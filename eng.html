@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Prayer Guide</title>
+  <title>Salah Guide</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -939,14 +939,30 @@
     .checklist-stack { display: flex; flex-direction: column; gap: var(--space-sm); }
 
     /* MAIN TAB BAR FOR NAMAZ VE ABDESTIN SARTLARI */
-    .sartlar-main-tab-bar {
+    .sartlar-tab-container {
       display: flex;
-      gap: var(--space-xs);
+      flex-direction: column;
+      gap: 4px;
       background-color: var(--surface-container-low);
       padding: 4px;
       border-radius: var(--rounded-lg);
       margin-bottom: var(--space-md);
       border: 1px solid var(--outline-variant);
+    }
+
+    .sartlar-main-tab-bar {
+      display: flex;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .sartlar-sub-tab-bar {
+      display: flex;
+      width: 100%;
+    }
+
+    .sartlar-sub-tab-bar .sartlar-main-tab-btn {
+      width: 100%;
     }
 
     .sartlar-main-tab-btn {
@@ -975,6 +991,33 @@
       background-color: var(--primary);
       color: var(--on-primary);
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .info-warning-box {
+      background-color: var(--warning-container);
+      border: 1px solid var(--warning);
+      color: var(--on-surface);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .warning-title-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--warning);
+      margin-bottom: var(--space-xs);
+    }
+
+    .info-warning-box p {
+      margin: 0;
+      font-size: var(--body-size);
+      line-height: 1.55;
+      color: var(--on-surface);
     }
 
     /* EĞİTİMCİ SAYFASI STYLES */
@@ -1375,7 +1418,7 @@
           </button>
           <div class="topbar-title-group">
             <span id="topbarEyebrow" class="topbar-eyebrow">Step-by-step guide</span>
-            <h1 id="topbarTitle" class="topbar-title">Prayer Guide</h1>
+            <h1 id="topbarTitle" class="topbar-title">Salah Guide</h1>
           </div>
         </div>
         <div class="topbar-right">
@@ -1482,7 +1525,7 @@
           </div>
         </section>
 
-        <section id="prayerView" class="view hidden" aria-label="Prayer guide">
+        <section id="prayerView" class="view hidden" aria-label="Salah guide">
           <div class="prayer-top-strip">
             <span id="prayerContextChip" class="prayer-context-chip">Fajr · 2 Rakah Sunnah</span>
             <div class="prayer-quick-actions">
@@ -1541,13 +1584,20 @@
         </section>
 
         <section id="sartlarView" class="view hidden" aria-label="Essentials of Wudu &amp; Prayer">
-          <div class="sartlar-main-tab-bar">
-            <button id="sartlarMainTabAbdest" class="sartlar-main-tab-btn active" type="button">
-              <span>Essentials of Wudu</span>
-            </button>
-            <button id="sartlarMainTabSartlar" class="sartlar-main-tab-btn" type="button">
-              <span>Essentials of Prayer</span>
-            </button>
+          <div class="sartlar-tab-container">
+            <div class="sartlar-sub-tab-bar">
+              <button id="sartlarMainTabBilgiler" class="sartlar-main-tab-btn" type="button">
+                <span>Important Information</span>
+              </button>
+            </div>
+            <div class="sartlar-main-tab-bar">
+              <button id="sartlarMainTabAbdest" class="sartlar-main-tab-btn active" type="button">
+                <span>Essentials of Wudu</span>
+              </button>
+              <button id="sartlarMainTabSartlar" class="sartlar-main-tab-btn" type="button">
+                <span>Essentials of Prayer</span>
+              </button>
+            </div>
           </div>
 
           <div id="sartlarAbdestContent">
@@ -1570,6 +1620,63 @@
               </div>
             </div>
             <div id="sartlarList" class="abdest-steps-list"></div>
+          </div>
+
+          <div id="sartlarBilgilerContent" class="hidden">
+            <div id="bilgilerHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">GUIDELINES &amp; WARNINGS</div>
+                <h2 class="abdest-header-title">Important Information</h2>
+                <p class="abdest-header-desc">This page contains essential guidelines and key points to observe during wudu and prayer. Some of these are as follows:</p>
+              </div>
+            </div>
+
+            <div class="abdest-steps-list">
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">1</div>
+                <div class="abdest-step-body">
+                  <div class="abdest-step-title-row">
+                    <span class="abdest-step-title">Toes Position in Sujud (Prostration)</span>
+                    <span class="badge-farz">[Essential / Obligatory]</span>
+                  </div>
+                  <p class="abdest-step-desc">While in sujud, the toes should be placed upright on the ground facing toward the Qiblah.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">2</div>
+                <div class="abdest-step-body">
+                  <div class="abdest-step-title-row">
+                    <span class="abdest-step-title">Forehead Contact in Sujud</span>
+                    <span class="badge-farz">[Essential]</span>
+                  </div>
+                  <p class="abdest-step-desc">The forehead should be uncovered and touch the ground directly without any obstruction.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">3</div>
+                <div class="abdest-step-body">
+                  <div class="abdest-step-title-row">
+                    <span class="abdest-step-title">Posture Differences for Women</span>
+                    <span class="badge-sunnet">[Sunnah / Etiquette]</span>
+                  </div>
+                  <p class="abdest-step-desc">Unlike men, women should keep their elbows close to their body during ruku (bowing) and sujud (prostration) rather than spreading them outward.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-warning-box">
+              <div class="warning-title-row">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <span>Important Note</span>
+              </div>
+              <p>This prayer application is intended for educational and learning purposes. Once you have learned how to perform prayer independently, you should not use the application as a guide during actual prayer.</p>
+            </div>
           </div>
         </section>
 
@@ -2518,7 +2625,7 @@
         if (main) main.scrollTop = 0;
 
         if (viewId === `homeView`) {
-          updateTopbar(`Step-by-step guide`, `Prayer Guide`, false);
+          updateTopbar(`Step-by-step guide`, `Salah Guide`, false);
           renderHomeState();
         } else if (viewId === `rekatView` && appState.selectedVakit) {
           const v = VAKITLER[appState.selectedVakit];
@@ -2538,21 +2645,26 @@
       }
 
       function renderSartlarCombined() {
-        const isAbdest = appState.sartlarMainTab === `abdest`;
+        const tab = appState.sartlarMainTab || `abdest`;
         const tabAbdest = el(`sartlarMainTabAbdest`);
         const tabSartlar = el(`sartlarMainTabSartlar`);
+        const tabBilgiler = el(`sartlarMainTabBilgiler`);
+
         const contentAbdest = el(`sartlarAbdestContent`);
         const contentNamaz = el(`sartlarNamazContent`);
+        const contentBilgiler = el(`sartlarBilgilerContent`);
 
-        if (tabAbdest) tabAbdest.classList.toggle(`active`, isAbdest);
-        if (tabSartlar) tabSartlar.classList.toggle(`active`, !isAbdest);
+        if (tabAbdest) tabAbdest.classList.toggle(`active`, tab === `abdest`);
+        if (tabSartlar) tabSartlar.classList.toggle(`active`, tab === `sartlar`);
+        if (tabBilgiler) tabBilgiler.classList.toggle(`active`, tab === `bilgiler`);
 
-        if (contentAbdest) contentAbdest.classList.toggle(`hidden`, !isAbdest);
-        if (contentNamaz) contentNamaz.classList.toggle(`hidden`, isAbdest);
+        if (contentAbdest) contentAbdest.classList.toggle(`hidden`, tab !== `abdest`);
+        if (contentNamaz) contentNamaz.classList.toggle(`hidden`, tab !== `sartlar`);
+        if (contentBilgiler) contentBilgiler.classList.toggle(`hidden`, tab !== `bilgiler`);
 
-        if (isAbdest) {
+        if (tab === `abdest`) {
           renderAbdest();
-        } else {
+        } else if (tab === `sartlar`) {
           renderSartlar();
         }
       }
@@ -3054,6 +3166,14 @@
           });
         }
 
+        const sartlarMainTabBilgiler = el(`sartlarMainTabBilgiler`);
+        if (sartlarMainTabBilgiler) {
+          sartlarMainTabBilgiler.addEventListener(`click`, function () {
+            appState.sartlarMainTab = `bilgiler`;
+            renderSartlarCombined();
+          });
+        }
+
         const sartlarTabE = el(`sartlarTabE`);
         if (sartlarTabE) {
           sartlarTabE.addEventListener(`click`, function () {
@@ -3261,7 +3381,8 @@
           step: appState.stepIndex || 0,
           abdestTab: appState.abdestTab || 'e',
           sartlarTab: appState.sartlarTab || 'e',
-          sartTab: appState.sartTab || 'dis'
+          sartTab: appState.sartTab || 'dis',
+          sartlarMainTab: appState.sartlarMainTab || 'abdest'
         };
         try {
           sessionStorage.setItem('namaz_nav_state', JSON.stringify(navState));
@@ -3275,6 +3396,7 @@
         if (navState.abdestTab) params.set('abdestTab', navState.abdestTab);
         if (navState.sartlarTab) params.set('sartlarTab', navState.sartlarTab);
         if (navState.sartTab) params.set('sartTab', navState.sartTab);
+        if (navState.sartlarMainTab) params.set('sartlarMainTab', navState.sartlarMainTab);
 
         const queryStr = params.toString();
         window.location.href = targetFile + (queryStr ? '?' + queryStr : '');
@@ -3301,7 +3423,8 @@
                 step: parseInt(urlParams.get('step') || '0', 10),
                 abdestTab: urlParams.get('abdestTab') || 'e',
                 sartlarTab: urlParams.get('sartlarTab') || 'e',
-                sartTab: urlParams.get('sartTab') || 'dis'
+                sartTab: urlParams.get('sartTab') || 'dis',
+                sartlarMainTab: urlParams.get('sartlarMainTab') || 'abdest'
               };
             }
           } catch (e) {}
@@ -3332,12 +3455,23 @@
           showView('abdestView');
           return true;
         } else if (nav.view === 'sartlarView') {
+          if (nav.sartlarMainTab === 'abdest' || nav.sartlarMainTab === 'sartlar' || nav.sartlarMainTab === 'bilgiler') {
+            appState.sartlarMainTab = nav.sartlarMainTab;
+          }
           if (nav.sartlarTab === 'e' || nav.sartlarTab === 'k') appState.sartlarTab = nav.sartlarTab;
           if (nav.sartTab === 'dis' || nav.sartTab === 'ic') appState.sartTab = nav.sartTab;
           showView('sartlarView');
+          renderSartlarCombined();
+          return true;
+        } else if (nav.view === 'egitimciView') {
+          showView('egitimciView');
           return true;
         } else if (nav.view === 'settingsView') {
           showView('settingsView');
+          return true;
+        } else if (nav.view === 'rekatView' && nav.vakit) {
+          appState.selectedVakit = nav.vakit;
+          showView('rekatView');
           return true;
         }
         return false;
