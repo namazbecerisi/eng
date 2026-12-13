@@ -1403,6 +1403,442 @@
       min-height: 18px;
     }
 
+    /* FORM & PRAYER TIMES STYLES */
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .form-select,
+    .form-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-md);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 500;
+      outline: none;
+    }
+
+    .form-select:focus,
+    .form-input:focus {
+      border-color: var(--focus);
+    }
+
+    .tz-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: var(--space-sm);
+      padding: 4px 10px;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    .vakit-search-wrap {
+      margin: var(--space-sm) 0 var(--space-md) 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .vakit-search-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .vakit-search-row .form-input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .vakit-search-status {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      min-height: 0;
+    }
+
+    .vakit-search-results {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 240px;
+      overflow-y: auto;
+      padding: 4px 0;
+    }
+
+    .vakit-search-results.hidden {
+      display: none;
+    }
+
+    .vakit-search-item {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: var(--rounded-md);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .vakit-search-item:hover,
+    .vakit-search-item:focus-visible {
+      border-color: var(--primary);
+      background-color: var(--primary-container);
+      outline: none;
+    }
+
+    .vakit-search-item-title {
+      font-weight: 700;
+      font-size: var(--body-size);
+    }
+
+    .vakit-search-item-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .vakit-times-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-sm);
+    }
+
+    .vakit-times-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .vakit-time-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      min-height: 48px;
+    }
+
+    .vakit-time-row.is-active-vakit {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .vakit-time-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .vakit-time-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .vakit-time-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    /* LOGGING & RECORD ROWS */
+    .birth-row {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr 1.35fr;
+      gap: var(--space-xs);
+    }
+
+    .birth-row .form-select {
+      padding-left: 10px;
+      padding-right: 6px;
+    }
+
+    .two-col-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xs);
+    }
+
+    .code-input-row {
+      display: flex;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .records-action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      margin-bottom: 8px;
+    }
+
+    .generated-code-box {
+      margin-top: var(--space-sm);
+      padding: var(--space-md);
+      border-radius: var(--rounded-md);
+      background-color: var(--positive-container);
+      border: 1px solid var(--positive);
+      text-align: center;
+    }
+
+    .generated-code-value {
+      font-family: var(--font-headline);
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--positive);
+      font-variant-numeric: tabular-nums;
+      margin: 4px 0;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .error-toast {
+      font-size: var(--label-size);
+      color: var(--error);
+      font-weight: 600;
+      margin-top: var(--space-xs);
+      min-height: 18px;
+    }
+
+    .profile-summary-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-sm);
+    }
+
+    .record-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .record-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: var(--rounded-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      font-size: 0.78rem;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .record-row.is-selectable {
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .record-row.is-selectable:hover {
+      border-color: var(--primary);
+    }
+
+    .record-row.is-selected {
+      border-color: var(--error);
+      background-color: rgba(220, 38, 38, 0.08);
+    }
+
+    .record-select-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      border: 2px solid var(--outline);
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .record-row.is-selected .record-select-dot {
+      border-color: var(--error);
+      background-color: var(--error);
+      box-shadow: inset 0 0 0 2px var(--background);
+    }
+
+    .btn-danger-outline {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--rounded-md);
+      border: 1px solid var(--error);
+      background-color: rgba(220, 38, 38, 0.08);
+      color: var(--error);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-danger-outline:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .delete-confirm-box {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: var(--rounded-md);
+      border: 1px solid var(--error);
+      background-color: rgba(220, 38, 38, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .delete-confirm-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .record-row-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .record-row-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .score-badge {
+      padding: 2px 7px;
+      border-radius: var(--rounded-full);
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-100 { background-color: var(--positive-container); color: var(--positive); }
+    .score-80 { background-color: var(--primary-container); color: var(--on-primary-container); }
+    .score-50 { background-color: var(--warning-container); color: var(--warning); }
+
+    .total-score-bar {
+      margin-top: var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--body-size);
+    }
+
+    /* EDUCATOR TABS & PDF BUTTON */
+    .edu-report-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .pdf-btn {
+      min-height: 40px;
+      padding: 6px 14px;
+      border-radius: var(--rounded-full);
+      border: 0;
+      background-color: var(--secondary);
+      color: #ffffff;
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .pdf-btn:active {
+      transform: scale(0.97);
+    }
+
+    .edu-tabs-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: var(--space-xs);
+      scrollbar-width: none;
+    }
+
+    .edu-tabs-row::-webkit-scrollbar { display: none; }
+
+    .edu-tab-btn {
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded-full);
+      padding: 6px 12px;
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .edu-tab-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -1422,10 +1858,10 @@
           </div>
         </div>
         <div class="topbar-right">
-          <button id="topLangBtn" class="icon-btn" type="button" aria-label="Türkçe / Turkish" title="Türkçe / Turkish">
+          <button id="topVakitlerBtn" class="icon-btn" type="button" aria-label="Prayer Times" title="Prayer Times">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 5h7M7 2v3M5 9c0 2.5 1.5 4.5 4 5M11 5c-1 3-3 6.5-6 9"></path>
-              <path d="M13 20l4-9 4 9M15 16h4"></path>
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15.5 14"></polyline>
             </svg>
           </button>
           <button id="topEgitimciBtn" class="icon-btn" type="button" aria-label="Educator Page" title="Educator Page">
@@ -1569,12 +2005,12 @@
           <div id="completeCard" class="complete-card hidden">
             <div class="complete-title">This section is complete</div>
             <p style="margin:0;font-size:var(--label-size);color:var(--on-surface-variant);">
-              You can fill out the feedback form, repeat from the beginning, or return to the prayer selection screen.
+              You can log your completed prayer inside the app with your 10-digit code, repeat from the beginning, or return to the prayer selection screen.
             </p>
             <div style="display:flex;flex-direction:column;gap:var(--space-sm);align-items:center;width:100%;">
-              <a href="https://forms.gle/2EdJapkawRMwGSg29" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:var(--space-sm) var(--space-lg);">
-                Submit Form
-              </a>
+              <button id="openNamazKayitBtn" class="btn-primary" type="button" style="width:100%;">
+                Log My Prayer
+              </button>
               <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;justify-content:center;width:100%;">
                 <button id="restartPrayerBtn" class="btn-secondary" type="button" style="flex:1;">Repeat from Start</button>
                 <button id="backToRekatBtn" class="btn-primary" type="button" style="flex:1;">Back to Prayers</button>
@@ -1671,9 +2107,9 @@
         <section id="egitimciView" class="view hidden" aria-label="Educators & Parents Guide">
           <div class="abdest-header-card">
             <div>
-              <div class="abdest-header-kicker">EDUCATORS &amp; PARENTS GUIDE</div>
-              <h2 class="abdest-header-title">Educator Page</h2>
-              <p class="abdest-header-desc">With the work to be carried out on this page, teachers will be able to track their students, and parents will be able to track their children.</p>
+              <div class="abdest-header-kicker">EDUCATORS &amp; PARENTS TRACKING SYSTEM</div>
+              <h2 class="abdest-header-title">Educator &amp; Parent Page</h2>
+              <p class="abdest-header-desc">No separate page password is required. The 10-digit personal code belongs exclusively to the user and is shared only with their teacher or parent. Enter the 10-digit code below to view prayer records, times, scores, total points, and export a PDF report.</p>
             </div>
             <div class="egitimci-avatar-badge" aria-hidden="true">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1685,45 +2121,208 @@
             </div>
           </div>
 
-          <div class="egitimci-cards-stack">
-            <div class="info-box">
-              <div class="egitimci-card-header">
-                <div class="egitimci-card-icon blue">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="9" cy="7" r="4"></circle>
-                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                  </svg>
-                </div>
-                <h3>Student &amp; Child Tracking System</h3>
-              </div>
-              <p>Teachers and parents can easily follow students' and children's daily obligatory prayers, wudu steps, and completed rakats.</p>
-            </div>
+          <div class="info-box" style="border-left:4px solid var(--primary);">
+            <span class="setting-label" style="color:var(--primary);">Attention</span>
+            <p style="margin:0;">Users who pray without following the app can also collect points by opening the <strong>Steps</strong> tab on any prayer page, jumping directly to the final step, and filling out the prayer log form. Therefore, submitting the form does not necessarily mean the prayer was performed step by step with the app.</p>
+          </div>
 
-            <div class="info-box">
-              <div class="egitimci-card-header">
-                <div class="egitimci-card-icon green">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
-                  </svg>
+          <div class="info-box">
+            <span class="setting-label">Query with 10-Digit Code</span>
+            <p>Enter the 10-digit personal code of the student or child you want to view.</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="eduCodeInput">10-Digit Personal Code</label>
+                <div class="code-input-row">
+                  <input id="eduCodeInput" class="form-input" type="text" inputmode="numeric" maxlength="10" placeholder="e.g. 4829103756">
+                  <button id="eduSearchBtn" class="btn-primary" type="button" style="flex-shrink:0;padding:0 18px;">Query</button>
                 </div>
-                <h3>Learning &amp; Development Progress</h3>
               </div>
-              <p>Motivation is supported with tracking materials and guidance resources designed to reinforce prayer habits and wudu skills.</p>
             </div>
+            <div id="eduError" class="error-toast" aria-live="polite"></div>
+          </div>
+
+          <div id="eduReportCard" class="info-box hidden">
+            <div class="edu-report-header">
+              <div id="eduProfileSummary" style="min-width:0;display:flex;flex-direction:column;gap:2px;"></div>
+              <button id="eduPdfBtn" class="pdf-btn" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="12" y1="18" x2="12" y2="12"></line>
+                  <polyline points="9 15 12 18 15 15"></polyline>
+                </svg>
+                <span>Export to PDF</span>
+              </button>
+            </div>
+            <div id="eduPdfStatus" class="status-toast" aria-live="polite"></div>
+            <div id="eduFilterTabs" class="edu-tabs-row" role="tablist" aria-label="Prayer filter tabs"></div>
+            <div id="eduPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="Page tabs"></div>
+            <div id="eduRecordsList" class="record-list"></div>
+            <div id="eduTotalScoreBar" class="total-score-bar"></div>
+          </div>
+        </section>
+
+        <section id="vakitlerView" class="view hidden" aria-label="Prayer Times">
+          <div class="info-box">
+            <span class="setting-label">Location Selection (Country / Province / District / Worldwide)</span>
+            <p>Choose from all countries, provinces, and districts worldwide (including all 81 Turkish provinces & 973 districts) or search any town directly below.</p>
+            <div class="vakit-search-wrap">
+              <label class="form-label" for="vakitSearchInput">Quick Global Location Search (City / District / Town)</label>
+              <div class="vakit-search-row">
+                <input id="vakitSearchInput" class="form-input" type="search" placeholder="e.g. London, Fatih, Makkah, Toronto...">
+                <button id="vakitSearchOnlineBtn" class="btn-secondary" type="button" style="flex-shrink:0;padding:0 12px;">Search World</button>
+              </div>
+              <div id="vakitSearchStatus" class="vakit-search-status"></div>
+              <div id="vakitSearchResults" class="vakit-search-results hidden"></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="vakitCountrySelect">Country</label>
+                <select id="vakitCountrySelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitProvinceSelect">Province / State</label>
+                <select id="vakitProvinceSelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitDistrictSelect">District / City</label>
+                <select id="vakitDistrictSelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitMethodSelect">Calculation Standard</label>
+                <select id="vakitMethodSelect" class="form-select"></select>
+              </div>
+            </div>
+            <div id="vakitTzPill" class="tz-meta-pill">Time Zone: Europe/Istanbul</div>
+          </div>
+
+          <div class="info-box">
+            <div class="vakit-times-header">
+              <div>
+                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">Daily Prayer Times</span>
+                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+              </div>
+            </div>
+            <div id="vakitTimesList" class="vakit-times-list"></div>
+          </div>
+        </section>
+
+        <section id="namazKayitView" class="view hidden" aria-label="Prayer Log">
+          <div class="info-box">
+            <span class="setting-label">Log Prayer (with 10-Digit Code)</span>
+            <p>Select your 10-digit personal code from the dropdown to record your prayer. Score is calculated automatically using your selected location's prayer times.</p>
+            <div id="kayitLocationBadge" class="tz-meta-pill">Location: -</div>
+            <div id="kayitRuleHint" class="tz-meta-pill" style="margin-top:6px;display:block;line-height:1.45;">Loading prayer logging rules...</div>
+            <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="kayitCodeSelect">10-Digit Personal Code (Dropdown)</label>
+                <select id="kayitCodeSelect" class="form-select" aria-label="10-Digit Personal Code">
+                  <option value="">Select</option>
+                </select>
+                <div id="kayitUserDeleteConfirmBox" class="delete-confirm-box hidden" role="alert">
+                  <div id="kayitUserDeleteConfirmText" style="font-size:var(--label-size);font-weight:600;color:var(--error);line-height:1.4;"></div>
+                  <div class="delete-confirm-actions">
+                    <button id="kayitUserDeleteCancelBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 12px;font-size:var(--label-size);">Cancel</button>
+                    <button id="kayitUserDeleteConfirmBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 14px;font-size:var(--label-size);background:var(--error);color:#fff;border-color:var(--error);">Yes, Delete</button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="kayitVakitSelect">Prayer</label>
+                <select id="kayitVakitSelect" class="form-select">
+                  <option value="sabah">Fajr</option>
+                  <option value="ogle">Dhuhr</option>
+                  <option value="ikindi">Asr</option>
+                  <option value="aksam">Maghrib</option>
+                  <option value="yatsi">Isha</option>
+                </select>
+              </div>
+              <div class="two-col-row">
+                <div class="form-field">
+                  <label class="form-label" for="kayitDateInput">Date (Today)</label>
+                  <input id="kayitDateInput" class="form-input" type="date" disabled aria-readonly="true" style="opacity:0.85;cursor:not-allowed;">
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="kayitTimeInput">Time</label>
+                  <input id="kayitTimeInput" class="form-input" type="time">
+                </div>
+              </div>
+              <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">Save Prayer &amp; Score</button>
+            </div>
+            <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
+            <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Don't Have a 10-Digit Code? (New Profile)</span>
+            <p>Enter your Full Name and Date of Birth (Day-Month-Year) to generate your unique 10-digit code.</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="regFullNameInput">Full Name</label>
+                <input id="regFullNameInput" class="form-input" type="text" placeholder="e.g. John Doe">
+              </div>
+              <div class="form-field">
+                <label class="form-label">Date of Birth (Day - Month - Year)</label>
+                <div class="birth-row">
+                  <input id="regBirthDay" class="form-input" type="text" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Birth day">
+                  <select id="regBirthMonth" class="form-select" aria-label="Birth month">
+                    <option value="">MM</option>
+                    <option value="01">01</option>
+                    <option value="02">02</option>
+                    <option value="03">03</option>
+                    <option value="04">04</option>
+                    <option value="05">05</option>
+                    <option value="06">06</option>
+                    <option value="07">07</option>
+                    <option value="08">08</option>
+                    <option value="09">09</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                  </select>
+                  <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Birth year">
+                </div>
+              </div>
+              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">Generate 10-Digit Code</button>
+            </div>
+            <div id="regError" class="error-toast" aria-live="polite"></div>
+            <div id="regResultBox" class="generated-code-box hidden">
+              <div style="font-size:var(--label-size);font-weight:600;color:var(--positive);">Your 10-Digit Personal Code is Ready</div>
+              <div id="regGeneratedCode" class="generated-code-value"></div>
+              <div style="font-size:var(--label-size);color:var(--on-surface-variant);">Keep this code safe; share it only with your teacher or parent for tracking.</div>
+              <div id="regSyncHint" class="hidden" style="font-size:var(--label-size);color:#b45309;margin-top:4px;"></div>
+              <button id="regCopyCodeBtn" class="btn-secondary" type="button" style="margin-top:8px;min-height:36px;padding:4px 14px;font-size:var(--label-size);">Copy Code</button>
+            </div>
+          </div>
+
+          <div id="kayitReportCard" class="info-box hidden">
+            <span class="setting-label">Personal Prayer Records</span>
+            <div id="kayitProfileSummary" class="profile-summary-bar"></div>
+            <div id="kayitRecordsActionBar" class="records-action-bar">
+              <div id="kayitSelectHint" style="font-size:0.74rem;color:var(--on-surface-variant);flex:1;">Tap any record below to select it, then press "Delete".</div>
+              <button id="kayitDeleteBtn" class="btn-danger-outline" type="button" style="min-height:36px;padding:0 14px;">Delete</button>
+            </div>
+            <div id="kayitDeleteConfirmBox" class="delete-confirm-box hidden" role="alert" style="margin-top:0;margin-bottom:8px;">
+              <div id="kayitDeleteConfirmText" style="font-size:var(--label-size);font-weight:600;color:var(--error);line-height:1.4;"></div>
+              <div class="delete-confirm-actions">
+                <button id="kayitDeleteCancelBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 12px;font-size:var(--label-size);">Cancel</button>
+                <button id="kayitDeleteConfirmBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 14px;font-size:var(--label-size);background:var(--error);color:#fff;border-color:var(--error);">Yes, Delete</button>
+              </div>
+            </div>
+            <div id="kayitRecordStatus" class="status-toast" style="margin-top:0;margin-bottom:4px;" aria-live="polite"></div>
+            <div id="kayitRecordError" class="error-toast" style="margin-top:0;margin-bottom:4px;min-height:0;" aria-live="polite"></div>
+            <div id="kayitRecordsList" class="record-list"></div>
+            <div id="kayitPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="Personal record pages" style="margin-top:8px;margin-bottom:4px;flex-wrap:wrap;"></div>
+            <div id="kayitTotalScoreBar" class="total-score-bar"></div>
           </div>
         </section>
 
         <section id="settingsView" class="view hidden" aria-label="Settings">
           <div class="info-box">
             <span class="setting-label">APPLICATION LANGUAGE / DİL SEÇİMİ</span>
-            <p>Choose application language between English and Turkish.</p>
-            <div class="pill-row" id="langRow">
-              <button class="pill-btn" type="button" data-lang="tr">Türkçe</button>
-              <button class="pill-btn active" type="button" data-lang="en">English</button>
-            </div>
+            <p>Select the application language. You stay on your current page when switching.</p>
+            <div class="pill-row" id="langRow"></div>
           </div>
 
           <div class="info-box">
@@ -1819,9 +2418,19 @@
     </div>
   </div>
 
+  <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-compat.js"></script>
+  <script src="locations_data.js"></script>
+  <script src="namaz-web-bridge.js"></script>
   <script>
     (function () {
       'use strict';
+
+      const CURRENT_LANG = `en`;
+      const SUPPORTED_LANGUAGES = [
+        { code: `tr`, label: `Türkçe`, androidFile: `index.html`, webFile: `index.html` },
+        { code: `en`, label: `English`, androidFile: `eng.html`, webFile: `indexeng.html` }
+      ];
 
       const TEXTS = {
         tekbir: {
@@ -2581,12 +3190,14 @@
         const eb = el(`topbarEyebrow`);
         const tt = el(`topbarTitle`);
         const bb = el(`backBtn`);
+        const tv = el(`topVakitlerBtn`);
         const te = el(`topEgitimciBtn`);
         const ts = el(`topSartlarBtn`);
         const sb = el(`settingsBtn`);
         if (eb) eb.textContent = eyebrow;
         if (tt) tt.textContent = title;
         if (bb) bb.classList.toggle(`hidden`, !showBack);
+        if (tv) tv.classList.toggle(`is-active`, appState.currentView === `vakitlerView`);
         if (te) te.classList.toggle(`is-active`, appState.currentView === `egitimciView`);
         if (ts) ts.classList.toggle(`is-active`, appState.currentView === `sartlarView`);
         if (sb) sb.classList.toggle(`is-active`, appState.currentView === `settingsView`);
@@ -2601,7 +3212,7 @@
         }
         appState.currentView = viewId;
 
-        [`homeView`, `rekatView`, `prayerView`, `sartlarView`, `egitimciView`, `settingsView`].forEach(function (id) {
+        [`homeView`, `rekatView`, `prayerView`, `sartlarView`, `egitimciView`, `vakitlerView`, `namazKayitView`, `settingsView`].forEach(function (id) {
           const node = el(id);
           if (node) node.classList.toggle(`hidden`, id !== viewId);
         });
@@ -2627,6 +3238,16 @@
           renderSartlarCombined();
         } else if (viewId === `egitimciView`) {
           updateTopbar(`Guidance & Tracking`, `Educator Page`, true);
+          const eduIn = el(`eduCodeInput`);
+          if (eduIn && /^\d{10}$/.test(eduIn.value.trim())) {
+            queryEducatorReport(true);
+          }
+        } else if (viewId === `vakitlerView`) {
+          updateTopbar(`Location & Timezone`, `Prayer Times`, true);
+          initVakitlerView();
+        } else if (viewId === `namazKayitView`) {
+          updateTopbar(`Scored Tracking`, `Prayer Log`, true);
+          initNamazKayitView();
         } else if (viewId === `settingsView`) {
           updateTopbar(`Preferences`, `Display & Audio Settings`, true);
         }
@@ -3051,13 +3672,12 @@
       }
 
       function handleBackNavigation() {
-        const formModal = el(`formModal`);
-        if (formModal && !formModal.classList.contains(`hidden`)) {
-          formModal.classList.add(`hidden`);
-          return true;
-        }
         if (appState.currentView === `settingsView`) {
           showView(appState.prevView || `homeView`);
+          return true;
+        } else if (appState.currentView === `namazKayitView`) {
+          if (appState.selectedVakit && appState.selectedRekat) showView(`prayerView`);
+          else showView(`homeView`);
           return true;
         } else if (appState.currentView === `prayerView`) {
           if (appState.drawerOpen) {
@@ -3105,14 +3725,51 @@
           });
         }
 
+        const topVakitlerBtn = el(`topVakitlerBtn`);
+        if (topVakitlerBtn) topVakitlerBtn.addEventListener(`click`, function () { showView(`vakitlerView`); });
+
         const topEgitimciBtn = el(`topEgitimciBtn`);
         if (topEgitimciBtn) topEgitimciBtn.addEventListener(`click`, function () { showView(`egitimciView`); });
 
-        const topLangBtn = el(`topLangBtn`);
-        if (topLangBtn) {
-          topLangBtn.addEventListener(`click`, function () {
-            switchLanguage(`index.html`);
+        const countrySel = el(`vakitCountrySelect`);
+        const provinceSel = el(`vakitProvinceSelect`);
+        const districtSel = el(`vakitDistrictSelect`);
+        const methodSel = el(`vakitMethodSelect`);
+        const vakitSearchInput = el(`vakitSearchInput`);
+        const vakitSearchOnlineBtn = el(`vakitSearchOnlineBtn`);
+        if (countrySel) {
+          countrySel.addEventListener(`change`, function () {
+            onCountryChanged(countrySel.value);
           });
+        }
+        if (provinceSel) {
+          provinceSel.addEventListener(`change`, function () {
+            onProvinceChanged(countrySel.value, provinceSel.value);
+          });
+        }
+        if (districtSel) {
+          districtSel.addEventListener(`change`, function () {
+            saveAndRenderVakitler(countrySel.value, provinceSel.value, districtSel.value);
+          });
+        }
+        if (methodSel) {
+          methodSel.addEventListener(`change`, function () {
+            onCalcMethodChanged(methodSel.value);
+          });
+        }
+        if (vakitSearchInput) {
+          vakitSearchInput.addEventListener(`input`, function () {
+            runOfflineLocationSearch(vakitSearchInput.value);
+          });
+          vakitSearchInput.addEventListener(`keydown`, function (ev) {
+            if (ev.key === `Enter`) {
+              ev.preventDefault();
+              runOnlineLocationSearch();
+            }
+          });
+        }
+        if (vakitSearchOnlineBtn) {
+          vakitSearchOnlineBtn.addEventListener(`click`, runOnlineLocationSearch);
         }
 
         const abdestTabE = el(`abdestTabE`);
@@ -3264,14 +3921,148 @@
         const backToRekatBtn = el(`backToRekatBtn`);
         if (backToRekatBtn) backToRekatBtn.addEventListener(`click`, function () { showView(`homeView`); });
 
-        document.querySelectorAll(`#langRow .pill-btn`).forEach(function (btn) {
-          btn.addEventListener(`click`, function () {
-            const l = btn.getAttribute(`data-lang`);
-            if (l === `tr`) {
-              switchLanguage(`index.html`);
+        const openNamazKayitBtn = el(`openNamazKayitBtn`);
+        if (openNamazKayitBtn) {
+          openNamazKayitBtn.addEventListener(`click`, function () {
+            showView(`namazKayitView`);
+          });
+        }
+
+        const kayitUserDeleteCancelBtn = el(`kayitUserDeleteCancelBtn`);
+        if (kayitUserDeleteCancelBtn) {
+          kayitUserDeleteCancelBtn.addEventListener(`click`, function () {
+            hideKayitUserDeleteConfirm();
+          });
+        }
+
+        const kayitUserDeleteConfirmBtn = el(`kayitUserDeleteConfirmBtn`);
+        if (kayitUserDeleteConfirmBtn) {
+          kayitUserDeleteConfirmBtn.addEventListener(`click`, function () {
+            executeDeleteActiveKayitUser();
+          });
+        }
+
+        const kayitDeleteBtn = el(`kayitDeleteBtn`);
+        if (kayitDeleteBtn) {
+          kayitDeleteBtn.addEventListener(`click`, function () {
+            requestDeleteSelectedKayitRecord();
+          });
+        }
+
+        const kayitDeleteCancelBtn = el(`kayitDeleteCancelBtn`);
+        if (kayitDeleteCancelBtn) {
+          kayitDeleteCancelBtn.addEventListener(`click`, function () {
+            hideKayitDeleteConfirm();
+          });
+        }
+
+        const kayitDeleteConfirmBtn = el(`kayitDeleteConfirmBtn`);
+        if (kayitDeleteConfirmBtn) {
+          kayitDeleteConfirmBtn.addEventListener(`click`, function () {
+            executeDeleteSelectedKayitRecord();
+          });
+        }
+
+        const kayitCodeSelect = el(`kayitCodeSelect`);
+        if (kayitCodeSelect) {
+          kayitCodeSelect.addEventListener(`change`, function () {
+            const val = kayitCodeSelect.value.trim();
+            if (val === `__DELETE_USER__`) {
+              kayitCodeSelect.value = kayitState.activeUserCode || ``;
+              requestDeleteActiveKayitUser();
+              return;
+            }
+            const statusEl = el(`kayitSaveStatus`);
+            if (statusEl) statusEl.textContent = ``;
+            clearKayitRecordFeedback();
+            hideKayitUserDeleteConfirm();
+            hideKayitDeleteConfirm();
+            kayitState.selectedKey = ``;
+            kayitState.pageIndex = 0;
+            if (/^\d{10}$/.test(val)) {
+              const selOpt = kayitCodeSelect.options[kayitCodeSelect.selectedIndex];
+              kayitState.activeUserCode = val;
+              kayitState.activeUserLabel = selOpt ? selOpt.textContent : val;
+              loadKayitProfileAndRecords(true);
+            } else {
+              kayitState.activeUserCode = ``;
+              kayitState.activeUserLabel = ``;
+              const card = el(`kayitReportCard`);
+              const errEl = el(`kayitSaveError`);
+              kayitState.report = null;
+              if (card) card.classList.add(`hidden`);
+              if (errEl) errEl.textContent = ``;
+              refreshKayitEligibility();
             }
           });
-        });
+        }
+
+        const kayitSaveBtn = el(`kayitSaveBtn`);
+        if (kayitSaveBtn) {
+          kayitSaveBtn.addEventListener(`click`, function () {
+            submitPrayerRecord();
+          });
+        }
+
+        const regCreateBtn = el(`regCreateBtn`);
+        if (regCreateBtn) {
+          regCreateBtn.addEventListener(`click`, function () {
+            createNewPersonalProfile();
+          });
+        }
+
+        const regCopyCodeBtn = el(`regCopyCodeBtn`);
+        if (regCopyCodeBtn) {
+          regCopyCodeBtn.addEventListener(`click`, function () {
+            const codeEl = el(`regGeneratedCode`);
+            const codeVal = codeEl ? codeEl.textContent.trim() : ``;
+            if (!codeVal) return;
+            const markCopied = function () {
+              regCopyCodeBtn.textContent = `Copied ✓`;
+              setTimeout(function () { regCopyCodeBtn.textContent = `Copy Code`; }, 1800);
+            };
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+              navigator.clipboard.writeText(codeVal).then(markCopied).catch(function () {});
+            } else {
+              try {
+                const ta = document.createElement(`textarea`);
+                ta.value = codeVal;
+                ta.style.position = `fixed`;
+                ta.style.opacity = `0`;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand(`copy`);
+                document.body.removeChild(ta);
+                markCopied();
+              } catch (e) {}
+            }
+          });
+        }
+
+        const eduSearchBtn = el(`eduSearchBtn`);
+        if (eduSearchBtn) {
+          eduSearchBtn.addEventListener(`click`, function () {
+            queryEducatorReport(false);
+          });
+        }
+
+        const eduCodeInput = el(`eduCodeInput`);
+        if (eduCodeInput) {
+          eduCodeInput.addEventListener(`input`, function () {
+            const digits = eduCodeInput.value.replace(/\D/g, ``).slice(0, 10);
+            if (eduCodeInput.value !== digits) eduCodeInput.value = digits;
+            if (digits.length === 10) queryEducatorReport(true);
+          });
+        }
+
+        const eduPdfBtn = el(`eduPdfBtn`);
+        if (eduPdfBtn) {
+          eduPdfBtn.addEventListener(`click`, function () {
+            exportEducatorPdf();
+          });
+        }
+
+        renderLanguageSelector();
 
         document.querySelectorAll(`#themeRow .pill-btn`).forEach(function (btn) {
           btn.addEventListener(`click`, function () {
@@ -3361,41 +4152,98 @@
         }
       }
 
-      function switchLanguage(targetFile) {
+      function renderLanguageSelector() {
+        const langRow = el(`langRow`);
+        if (!langRow) return;
+        langRow.innerHTML = ``;
+        SUPPORTED_LANGUAGES.forEach(function (lang) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = lang.code === CURRENT_LANG ? `pill-btn active` : `pill-btn`;
+          btn.setAttribute(`data-lang`, lang.code);
+          btn.setAttribute(`aria-pressed`, String(lang.code === CURRENT_LANG));
+          btn.textContent = lang.label;
+          btn.addEventListener(`click`, function () {
+            switchLanguageByCode(lang.code);
+          });
+          langRow.appendChild(btn);
+        });
+      }
+
+      function resolveLanguageTargetFile(langCode) {
+        const entry = SUPPORTED_LANGUAGES.find(function (l) { return l.code === langCode; });
+        if (!entry) return null;
+        const isWebBridge = !!(window.NamazAndroid && window.NamazAndroid.__isWebBridge);
+        return isWebBridge ? (entry.webFile || entry.androidFile) : entry.androidFile;
+      }
+
+      function switchLanguageByCode(langCode) {
+        const entry = SUPPORTED_LANGUAGES.find(function (l) { return l.code === langCode; });
+        if (!entry || entry.code === CURRENT_LANG) return;
+        const targetFile = resolveLanguageTargetFile(entry.code);
+        if (!targetFile) return;
+
+        if (window.NamazAndroid && typeof window.NamazAndroid.setPreferredLanguage === `function`) {
+          try {
+            window.NamazAndroid.setPreferredLanguage(entry.code);
+          } catch (e) {}
+        }
+
+        const eduCodeVal = el(`eduCodeInput`) ? el(`eduCodeInput`).value.trim() : ``;
         const navState = {
-          view: appState.currentView,
-          vakit: appState.selectedVakit || '',
-          rekat: appState.selectedRekat ? appState.selectedRekat.id : '',
+          view: appState.currentView || `homeView`,
+          prevView: appState.prevView || `homeView`,
+          vakit: appState.selectedVakit || ``,
+          rekat: appState.selectedRekat ? appState.selectedRekat.id : ``,
           step: appState.stepIndex || 0,
-          abdestTab: appState.abdestTab || 'e',
-          sartlarTab: appState.sartlarTab || 'e',
-          sartTab: appState.sartTab || 'dis',
-          sartlarMainTab: appState.sartlarMainTab || 'abdest'
+          drawerOpen: appState.drawerOpen ? `1` : `0`,
+          abdestTab: appState.abdestTab || `e`,
+          sartlarTab: appState.sartlarTab || `e`,
+          sartTab: appState.sartTab || `dis`,
+          sartlarMainTab: appState.sartlarMainTab || `abdest`,
+          kayitVakit: el(`kayitVakitSelect`) ? el(`kayitVakitSelect`).value : ``,
+          kayitTime: el(`kayitTimeInput`) ? el(`kayitTimeInput`).value : ``,
+          regFullName: el(`regFullNameInput`) ? el(`regFullNameInput`).value : ``,
+          regBirthDay: el(`regBirthDay`) ? el(`regBirthDay`).value : ``,
+          regBirthMonth: el(`regBirthMonth`) ? el(`regBirthMonth`).value : ``,
+          regBirthYear: el(`regBirthYear`) ? el(`regBirthYear`).value : ``,
+          eduCode: eduCodeVal,
+          eduTab: (typeof eduState !== `undefined` && eduState.activeTab) ? eduState.activeTab : `all`,
+          eduPage: (typeof eduState !== `undefined` && typeof eduState.pageIndex === `number`) ? eduState.pageIndex : 0,
+          vakitSearch: el(`vakitSearchInput`) ? el(`vakitSearchInput`).value : ``
         };
         try {
-          sessionStorage.setItem('namaz_nav_state', JSON.stringify(navState));
+          sessionStorage.setItem(`namaz_nav_state`, JSON.stringify(navState));
         } catch (e) {}
 
         const params = new URLSearchParams();
-        if (navState.view) params.set('view', navState.view);
-        if (navState.vakit) params.set('vakit', navState.vakit);
-        if (navState.rekat) params.set('rekat', navState.rekat);
-        if (navState.step) params.set('step', navState.step);
-        if (navState.abdestTab) params.set('abdestTab', navState.abdestTab);
-        if (navState.sartlarTab) params.set('sartlarTab', navState.sartlarTab);
-        if (navState.sartTab) params.set('sartTab', navState.sartTab);
-        if (navState.sartlarMainTab) params.set('sartlarMainTab', navState.sartlarMainTab);
-
+        Object.keys(navState).forEach(function (k) {
+          const val = navState[k];
+          if (val !== `` && val !== null && val !== undefined) {
+            params.set(k, String(val));
+          }
+        });
         const queryStr = params.toString();
-        window.location.href = targetFile + (queryStr ? '?' + queryStr : '');
+        window.location.href = targetFile + (queryStr ? `?` + queryStr : ``);
+      }
+
+      function switchLanguage(targetFile) {
+        const entry = SUPPORTED_LANGUAGES.find(function (l) {
+          return l.androidFile === targetFile || l.webFile === targetFile || l.code === targetFile;
+        });
+        if (entry) {
+          switchLanguageByCode(entry.code);
+          return;
+        }
+        window.location.href = targetFile;
       }
 
       function restoreNavState() {
         let nav = null;
         try {
-          const raw = sessionStorage.getItem('namaz_nav_state');
+          const raw = sessionStorage.getItem(`namaz_nav_state`);
           if (raw) {
-            sessionStorage.removeItem('namaz_nav_state');
+            sessionStorage.removeItem(`namaz_nav_state`);
             nav = JSON.parse(raw);
           }
         } catch (e) {}
@@ -3403,16 +4251,28 @@
         if (!nav) {
           try {
             const urlParams = new URLSearchParams(window.location.search);
-            if (urlParams.has('view')) {
+            if (urlParams.has(`view`)) {
               nav = {
-                view: urlParams.get('view'),
-                vakit: urlParams.get('vakit') || '',
-                rekat: urlParams.get('rekat') || '',
-                step: parseInt(urlParams.get('step') || '0', 10),
-                abdestTab: urlParams.get('abdestTab') || 'e',
-                sartlarTab: urlParams.get('sartlarTab') || 'e',
-                sartTab: urlParams.get('sartTab') || 'dis',
-                sartlarMainTab: urlParams.get('sartlarMainTab') || 'abdest'
+                view: urlParams.get(`view`),
+                prevView: urlParams.get(`prevView`) || `homeView`,
+                vakit: urlParams.get(`vakit`) || ``,
+                rekat: urlParams.get(`rekat`) || ``,
+                step: parseInt(urlParams.get(`step`) || `0`, 10),
+                drawerOpen: urlParams.get(`drawerOpen`) || `0`,
+                abdestTab: urlParams.get(`abdestTab`) || `e`,
+                sartlarTab: urlParams.get(`sartlarTab`) || `e`,
+                sartTab: urlParams.get(`sartTab`) || `dis`,
+                sartlarMainTab: urlParams.get(`sartlarMainTab`) || `abdest`,
+                kayitVakit: urlParams.get(`kayitVakit`) || ``,
+                kayitTime: urlParams.get(`kayitTime`) || ``,
+                regFullName: urlParams.get(`regFullName`) || ``,
+                regBirthDay: urlParams.get(`regBirthDay`) || ``,
+                regBirthMonth: urlParams.get(`regBirthMonth`) || ``,
+                regBirthYear: urlParams.get(`regBirthYear`) || ``,
+                eduCode: urlParams.get(`eduCode`) || ``,
+                eduTab: urlParams.get(`eduTab`) || `all`,
+                eduPage: parseInt(urlParams.get(`eduPage`) || `0`, 10),
+                vakitSearch: urlParams.get(`vakitSearch`) || ``
               };
             }
           } catch (e) {}
@@ -3420,49 +4280,1644 @@
 
         if (!nav || !nav.view) return false;
 
-        const rekatId = nav.rekat || nav.rekatId;
+        if (nav.regFullName && el(`regFullNameInput`)) el(`regFullNameInput`).value = nav.regFullName;
+        if (nav.regBirthDay && el(`regBirthDay`)) el(`regBirthDay`).value = nav.regBirthDay;
+        if (nav.regBirthMonth && el(`regBirthMonth`)) el(`regBirthMonth`).value = nav.regBirthMonth;
+        if (nav.regBirthYear && el(`regBirthYear`)) el(`regBirthYear`).value = nav.regBirthYear;
+        if (nav.eduCode && el(`eduCodeInput`)) el(`eduCodeInput`).value = nav.eduCode;
+        if (nav.vakitSearch && el(`vakitSearchInput`)) el(`vakitSearchInput`).value = nav.vakitSearch;
 
-        if (nav.view === 'prayerView' && nav.vakit && rekatId) {
-          const v = VAKITLER[nav.vakit];
-          if (v) {
-            const rk = v.rekats.find(function (r) { return r.id === rekatId; });
+        if (nav.abdestTab === `e` || nav.abdestTab === `k`) appState.abdestTab = nav.abdestTab;
+        if (nav.sartlarMainTab === `abdest` || nav.sartlarMainTab === `sartlar` || nav.sartlarMainTab === `bilgiler`) {
+          appState.sartlarMainTab = nav.sartlarMainTab;
+        }
+        if (nav.sartlarTab === `e` || nav.sartlarTab === `k`) appState.sartlarTab = nav.sartlarTab;
+        if (nav.sartTab === `dis` || nav.sartTab === `ic`) appState.sartTab = nav.sartTab;
+
+        const rekatId = nav.rekat || nav.rekatId;
+        if (nav.vakit && VAKITLER[nav.vakit]) {
+          appState.selectedVakit = nav.vakit;
+          if (rekatId) {
+            const rk = VAKITLER[nav.vakit].rekats.find(function (r) { return r.id === rekatId; });
             if (rk) {
-              appState.selectedVakit = nav.vakit;
               appState.selectedRekat = rk;
               appState.steps = buildPrayerSteps(nav.vakit, rk);
-              appState.stepIndex = (typeof nav.step === 'number' && nav.step >= 0 && nav.step < appState.steps.length) ? nav.step : 0;
+              appState.stepIndex = (typeof nav.step === `number` && !isNaN(nav.step) && nav.step >= 0 && nav.step < appState.steps.length)
+                ? nav.step
+                : 0;
               appState.drawerOpen = false;
               renderStepDrawer();
-              showView('prayerView');
-              renderPrayerStep(false);
-              return true;
             }
           }
-        } else if (nav.view === 'abdestView') {
-          if (nav.abdestTab === 'e' || nav.abdestTab === 'k') appState.abdestTab = nav.abdestTab;
-          showView('abdestView');
+        }
+
+        if (nav.view === `prayerView` && appState.selectedVakit && appState.selectedRekat) {
+          showView(`prayerView`);
+          renderPrayerStep(false);
+          if (nav.drawerOpen === `1`) toggleDrawer(true);
           return true;
-        } else if (nav.view === 'sartlarView') {
-          if (nav.sartlarMainTab === 'abdest' || nav.sartlarMainTab === 'sartlar' || nav.sartlarMainTab === 'bilgiler') {
-            appState.sartlarMainTab = nav.sartlarMainTab;
-          }
-          if (nav.sartlarTab === 'e' || nav.sartlarTab === 'k') appState.sartlarTab = nav.sartlarTab;
-          if (nav.sartTab === 'dis' || nav.sartTab === 'ic') appState.sartTab = nav.sartTab;
-          showView('sartlarView');
+        } else if (nav.view === `abdestView`) {
+          showView(`abdestView`);
+          return true;
+        } else if (nav.view === `sartlarView`) {
+          showView(`sartlarView`);
           renderSartlarCombined();
           return true;
-        } else if (nav.view === 'egitimciView') {
-          showView('egitimciView');
+        } else if (nav.view === `egitimciView`) {
+          showView(`egitimciView`);
+          if (typeof eduState !== `undefined` && eduState.report) {
+            eduState.activeTab = nav.eduTab || `all`;
+            eduState.pageIndex = (typeof nav.eduPage === `number` && !isNaN(nav.eduPage) && nav.eduPage >= 0) ? nav.eduPage : 0;
+            renderEducatorReport();
+          }
           return true;
-        } else if (nav.view === 'settingsView') {
-          showView('settingsView');
+        } else if (nav.view === `vakitlerView`) {
+          showView(`vakitlerView`);
+          if (nav.vakitSearch) runOfflineLocationSearch();
           return true;
-        } else if (nav.view === 'rekatView' && nav.vakit) {
-          appState.selectedVakit = nav.vakit;
-          showView('rekatView');
+        } else if (nav.view === `namazKayitView`) {
+          showView(`namazKayitView`);
+          if (nav.kayitVakit && el(`kayitVakitSelect`)) {
+            const opt = Array.from(el(`kayitVakitSelect`).options).find(function (o) { return o.value === nav.kayitVakit && !o.disabled; });
+            if (opt) el(`kayitVakitSelect`).value = nav.kayitVakit;
+          }
+          if (nav.kayitTime && el(`kayitTimeInput`)) el(`kayitTimeInput`).value = nav.kayitTime;
+          return true;
+        } else if (nav.view === `settingsView`) {
+          showView(`settingsView`);
+          appState.prevView = (nav.prevView && nav.prevView !== `settingsView`) ? nav.prevView : `homeView`;
+          return true;
+        } else if (nav.view === `rekatView` && appState.selectedVakit) {
+          showView(`rekatView`);
+          return true;
+        } else if (nav.view === `homeView`) {
+          showView(`homeView`);
           return true;
         }
         return false;
+      }
+
+      function escapeHtml(str) {
+        return String(str || ``)
+          .replace(/&/g, `&amp;`)
+          .replace(/</g, `&lt;`)
+          .replace(/>/g, `&gt;`)
+          .replace(/"/g, `&quot;`)
+          .replace(/'/g, `&#39;`);
+      }
+
+      function formatTimeH23(date, tzId) {
+        let hm = new Intl.DateTimeFormat(`en-GB`, {
+          timeZone: tzId,
+          hour: `2-digit`,
+          minute: `2-digit`,
+          hourCycle: `h23`
+        }).format(date);
+        if (hm.indexOf(`24:`) === 0) hm = `00:` + hm.slice(3);
+        return hm;
+      }
+
+      let cachedCatalog = null;
+
+      function getLocationsCatalog() {
+        if (cachedCatalog) return cachedCatalog;
+        if (window.NamazAndroid && typeof window.NamazAndroid.getLocationsCatalogJson === `function`) {
+          try {
+            cachedCatalog = JSON.parse(window.NamazAndroid.getLocationsCatalogJson());
+          } catch (e) {}
+        }
+        return cachedCatalog || { countries: [] };
+      }
+
+      function populateSelect(selectEl, items, selectedVal) {
+        if (!selectEl) return;
+        selectEl.innerHTML = ``;
+        items.forEach(function (item) {
+          const opt = document.createElement(`option`);
+          opt.value = item.value;
+          opt.textContent = item.label;
+          if (item.value === selectedVal) opt.selected = true;
+          selectEl.appendChild(opt);
+        });
+      }
+
+      function getSortedCountriesEn(countries) {
+        return countries.slice().sort(function (a, b) {
+          if (a.code === `TR`) return -1;
+          if (b.code === `TR`) return 1;
+          if (a.code === `CY`) return -1;
+          if (b.code === `CY`) return 1;
+          return (a.nameEn || a.nameTr || ``).localeCompare(b.nameEn || b.nameTr || ``, `en`);
+        });
+      }
+
+      const METHOD_LABELS_EN = {
+        DIYANET: `Diyanet`,
+        MWL: `MWL`,
+        ISNA: `ISNA`,
+        UMM_AL_QURA: `Umm al-Qura`,
+        EGYPTIAN: `Egyptian`,
+        KARACHI: `Karachi`,
+        SINGAPORE: `Singapore`,
+        DUBAI: `Dubai`,
+        KUWAIT: `Kuwait`,
+        QATAR: `Qatar`,
+        TEHRAN: `Tehran`
+      };
+
+      function initMethodSelector() {
+        const methodSel = el(`vakitMethodSelect`);
+        if (!methodSel) return;
+        let mode = `AUTO`;
+        let methods = [
+          { id: `DIYANET`, labelEn: `Diyanet (Turkey / Europe)` },
+          { id: `MWL`, labelEn: `Muslim World League (MWL)` },
+          { id: `ISNA`, labelEn: `ISNA (North America)` },
+          { id: `UMM_AL_QURA`, labelEn: `Umm al-Qura (Makkah)` },
+          { id: `EGYPTIAN`, labelEn: `Egyptian General Authority` },
+          { id: `KARACHI`, labelEn: `Univ. of Islamic Sciences, Karachi` },
+          { id: `SINGAPORE`, labelEn: `Singapore / Malaysia (MUIS)` },
+          { id: `DUBAI`, labelEn: `Dubai / UAE` },
+          { id: `KUWAIT`, labelEn: `Kuwait` },
+          { id: `QATAR`, labelEn: `Qatar` },
+          { id: `TEHRAN`, labelEn: `Tehran` }
+        ];
+        if (window.NamazAndroid && typeof window.NamazAndroid.getCalcMethodsJson === `function`) {
+          try {
+            const data = JSON.parse(window.NamazAndroid.getCalcMethodsJson());
+            if (data && data.mode) mode = data.mode;
+            if (data && Array.isArray(data.methods) && data.methods.length) methods = data.methods;
+          } catch (e) {}
+        }
+        const items = [{ value: `AUTO`, label: `Auto (By Region)` }].concat(
+          methods.map(function (m) { return { value: m.id, label: m.labelEn || m.id }; })
+        );
+        populateSelect(methodSel, items, mode);
+      }
+
+      function onCalcMethodChanged(mode) {
+        if (!window.NamazAndroid || typeof window.NamazAndroid.setCalcMethodMode !== `function`) return;
+        try {
+          const res = JSON.parse(window.NamazAndroid.setCalcMethodMode(mode));
+          if (res && res.ok) {
+            renderVakitTimesResult(res.location, res.times);
+          }
+        } catch (e) {}
+      }
+
+      function initVakitlerView() {
+        const catalog = getLocationsCatalog();
+        const rawCountries = catalog.countries || [];
+        if (!rawCountries.length) return;
+        const countries = getSortedCountriesEn(rawCountries);
+
+        let savedLoc = null;
+        if (window.NamazAndroid && typeof window.NamazAndroid.getSelectedLocationJson === `function`) {
+          try {
+            savedLoc = JSON.parse(window.NamazAndroid.getSelectedLocationJson());
+          } catch (e) {}
+        }
+
+        const cCode = (savedLoc && savedLoc.countryCode) ? savedLoc.countryCode : countries[0].code;
+        const countryObj = countries.find(function (c) { return c.code === cCode; }) || countries[0];
+        const provinces = countryObj.provinces || [];
+        const pName = (savedLoc && savedLoc.province) ? savedLoc.province : (provinces[0] ? provinces[0].name : ``);
+        const provinceObj = provinces.find(function (p) { return p.name === pName; }) || provinces[0];
+        const districts = (provinceObj && provinceObj.districts) ? provinceObj.districts : [];
+        const dName = (savedLoc && savedLoc.district) ? savedLoc.district : (districts[0] ? districts[0].name : ``);
+
+        populateSelect(
+          el(`vakitCountrySelect`),
+          countries.map(function (c) { return { value: c.code, label: c.nameEn || c.nameTr }; }),
+          countryObj.code
+        );
+        populateSelect(
+          el(`vakitProvinceSelect`),
+          provinces.map(function (p) { return { value: p.name, label: p.name }; }),
+          provinceObj ? provinceObj.name : ``
+        );
+        populateSelect(
+          el(`vakitDistrictSelect`),
+          districts.map(function (d) { return { value: d.name, label: d.name }; }),
+          dName
+        );
+
+        initMethodSelector();
+        renderPrayerTimesForCurrentLocation();
+      }
+
+      function onCountryChanged(countryCode) {
+        const catalog = getLocationsCatalog();
+        const countryObj = (catalog.countries || []).find(function (c) { return c.code === countryCode; });
+        if (!countryObj) return;
+        const provinces = countryObj.provinces || [];
+        const firstProv = provinces[0];
+        const districts = (firstProv && firstProv.districts) ? firstProv.districts : [];
+        const firstDist = districts[0];
+
+        populateSelect(
+          el(`vakitProvinceSelect`),
+          provinces.map(function (p) { return { value: p.name, label: p.name }; }),
+          firstProv ? firstProv.name : ``
+        );
+        populateSelect(
+          el(`vakitDistrictSelect`),
+          districts.map(function (d) { return { value: d.name, label: d.name }; }),
+          firstDist ? firstDist.name : ``
+        );
+
+        saveAndRenderVakitler(countryObj.code, firstProv ? firstProv.name : ``, firstDist ? firstDist.name : ``);
+      }
+
+      function onProvinceChanged(countryCode, provinceName) {
+        const catalog = getLocationsCatalog();
+        const countryObj = (catalog.countries || []).find(function (c) { return c.code === countryCode; });
+        if (!countryObj) return;
+        const provinceObj = (countryObj.provinces || []).find(function (p) { return p.name === provinceName; });
+        if (!provinceObj) return;
+        const districts = provinceObj.districts || [];
+        const firstDist = districts[0];
+
+        populateSelect(
+          el(`vakitDistrictSelect`),
+          districts.map(function (d) { return { value: d.name, label: d.name }; }),
+          firstDist ? firstDist.name : ``
+        );
+
+        saveAndRenderVakitler(countryObj.code, provinceObj.name, firstDist ? firstDist.name : ``);
+      }
+
+      function saveAndRenderVakitler(countryCode, province, district) {
+        if (!window.NamazAndroid || typeof window.NamazAndroid.setSelectedLocation !== `function`) return;
+        try {
+          const res = JSON.parse(window.NamazAndroid.setSelectedLocation(countryCode, province, district));
+          if (res && res.ok) {
+            renderVakitTimesResult(res.location, res.times);
+          }
+        } catch (e) {}
+      }
+
+      function runOfflineLocationSearch(queryRaw) {
+        const statusEl = el(`vakitSearchStatus`);
+        const resultsEl = el(`vakitSearchResults`);
+        if (!resultsEl) return;
+        const q = (queryRaw || ``).trim();
+        if (q.length < 2) {
+          resultsEl.innerHTML = ``;
+          resultsEl.classList.add(`hidden`);
+          if (statusEl) statusEl.textContent = ``;
+          return;
+        }
+        if (!window.NamazAndroid || typeof window.NamazAndroid.searchOfflineLocations !== `function`) return;
+        try {
+          const res = JSON.parse(window.NamazAndroid.searchOfflineLocations(q));
+          const list = (res && res.ok && Array.isArray(res.results)) ? res.results : [];
+          renderSearchResultItems(list, false);
+          if (statusEl) {
+            statusEl.textContent = list.length
+              ? `${list.length} locations found (offline catalog). Press "Search World" for smaller towns.`
+              : `No match in offline catalog. Press "Search World" to search online worldwide.`;
+          }
+        } catch (e) {}
+      }
+
+      function runOnlineLocationSearch() {
+        const input = el(`vakitSearchInput`);
+        const statusEl = el(`vakitSearchStatus`);
+        const resultsEl = el(`vakitSearchResults`);
+        const q = input ? input.value.trim() : ``;
+        if (q.length < 2) {
+          if (statusEl) statusEl.textContent = `Enter at least 2 characters to search.`;
+          return;
+        }
+        if (!window.NamazAndroid) return;
+        const hasAsync = typeof window.NamazAndroid.searchOnlineLocationsAsync === `function`;
+        const hasSync = typeof window.NamazAndroid.searchOnlineLocations === `function`;
+        if (!hasAsync && !hasSync) return;
+
+        if (statusEl) statusEl.textContent = `Searching worldwide...`;
+        if (resultsEl) resultsEl.classList.add(`hidden`);
+
+        function handleOnlineResponse(raw) {
+          try {
+            const res = typeof raw === `string` ? JSON.parse(raw) : raw;
+            if (res && res.ok && Array.isArray(res.results) && res.results.length) {
+              renderSearchResultItems(res.results, true);
+              if (statusEl) statusEl.textContent = `Found ${res.results.length} worldwide results:`;
+            } else {
+              if (statusEl) statusEl.textContent = `No online results or connection unavailable. Check your internet connection.`;
+            }
+          } catch (e) {
+            if (statusEl) statusEl.textContent = `Search failed.`;
+          }
+        }
+
+        if (hasAsync) {
+          window.NamazAndroid.searchOnlineLocationsAsync(q, CURRENT_LANG)
+            .then(handleOnlineResponse)
+            .catch(function () {
+              if (statusEl) statusEl.textContent = `Search failed.`;
+            });
+        } else {
+          setTimeout(function () {
+            try {
+              handleOnlineResponse(window.NamazAndroid.searchOnlineLocations(q, CURRENT_LANG));
+            } catch (e) {
+              if (statusEl) statusEl.textContent = `Search failed.`;
+            }
+          }, 25);
+        }
+      }
+
+      function renderSearchResultItems(items, isOnline) {
+        const resultsEl = el(`vakitSearchResults`);
+        if (!resultsEl) return;
+        resultsEl.innerHTML = ``;
+        if (!items || !items.length) {
+          resultsEl.classList.add(`hidden`);
+          return;
+        }
+        items.forEach(function (item) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `vakit-search-item`;
+          const title = `${item.district || item.province} — ${item.province || ``}`;
+          const sub = isOnline
+            ? (item.displayName || `${item.countryNameEn || item.countryCode} (${item.tz})`)
+            : `${item.countryNameEn || item.countryNameTr} · ${item.tz}`;
+          btn.innerHTML = `
+            <span class="vakit-search-item-title">${escapeHtml(title)}</span>
+            <span class="vakit-search-item-sub">${escapeHtml(sub)}</span>
+          `;
+          btn.addEventListener(`click`, function () {
+            applySearchedLocation(item);
+          });
+          resultsEl.appendChild(btn);
+        });
+        resultsEl.classList.remove(`hidden`);
+      }
+
+      function applySearchedLocation(item) {
+        const resultsEl = el(`vakitSearchResults`);
+        const statusEl = el(`vakitSearchStatus`);
+        if (resultsEl) resultsEl.classList.add(`hidden`);
+
+        if (!item.isCustom) {
+          const catalog = getLocationsCatalog();
+          const countries = getSortedCountriesEn(catalog.countries || []);
+          const countryObj = countries.find(function (c) { return c.code === item.countryCode; });
+          if (countryObj) {
+            const provinces = countryObj.provinces || [];
+            const provinceObj = provinces.find(function (p) { return p.name === item.province; }) || provinces[0];
+            const districts = (provinceObj && provinceObj.districts) ? provinceObj.districts : [];
+            populateSelect(el(`vakitCountrySelect`), countries.map(function (c) { return { value: c.code, label: c.nameEn || c.nameTr }; }), countryObj.code);
+            populateSelect(el(`vakitProvinceSelect`), provinces.map(function (p) { return { value: p.name, label: p.name }; }), provinceObj ? provinceObj.name : ``);
+            populateSelect(el(`vakitDistrictSelect`), districts.map(function (d) { return { value: d.name, label: d.name }; }), item.district);
+          }
+          saveAndRenderVakitler(item.countryCode, item.province, item.district);
+          if (statusEl) statusEl.textContent = `Selected: ${item.province} / ${item.district}`;
+        } else if (window.NamazAndroid && typeof window.NamazAndroid.setCustomLocation === `function`) {
+          try {
+            const res = JSON.parse(window.NamazAndroid.setCustomLocation(
+              item.countryCode || `XX`,
+              item.countryNameTr || item.countryCode || ``,
+              item.countryNameEn || item.countryCode || ``,
+              item.province || ``,
+              item.district || ``,
+              Number(item.lat),
+              Number(item.lng),
+              item.tz || ``
+            ));
+            if (res && res.ok) {
+              renderVakitTimesResult(res.location, res.times);
+              if (statusEl) statusEl.textContent = `Selected worldwide: ${res.location.province} / ${res.location.district}`;
+            }
+          } catch (e) {}
+        }
+      }
+
+      function renderPrayerTimesForCurrentLocation() {
+        if (!window.NamazAndroid || typeof window.NamazAndroid.getPrayerTimesForDate !== `function`) return;
+        try {
+          const res = JSON.parse(window.NamazAndroid.getPrayerTimesForDate(``));
+          if (res && res.ok) {
+            renderVakitTimesResult(res.location, res.times);
+          }
+        } catch (e) {}
+      }
+
+      function renderVakitTimesResult(loc, times) {
+        if (!loc || !times) return;
+        const methodCode = times.calcMethod || loc.calcMethod || `DIYANET`;
+        const methodLabel = METHOD_LABELS_EN[methodCode] || methodCode;
+        const tzPill = el(`vakitTzPill`);
+        if (tzPill) tzPill.textContent = `Time Zone: ${times.timeZoneId} · Method: ${methodLabel}`;
+
+        const heading = el(`vakitLocationHeading`);
+        if (heading) heading.textContent = `${loc.province} / ${loc.district} (${loc.countryNameEn || loc.countryNameTr})`;
+
+        let nowHm = ``;
+        let displayDate = times.dateIso.split(`-`).reverse().join(`.`);
+        try {
+          const now = new Date();
+          nowHm = formatTimeH23(now, times.timeZoneId);
+          displayDate = new Intl.DateTimeFormat(`en-US`, {
+            timeZone: times.timeZoneId,
+            day: `2-digit`,
+            month: `long`,
+            year: `numeric`
+          }).format(now);
+        } catch (e) {}
+
+        const dateSub = el(`vakitDateSub`);
+        if (dateSub) dateSub.textContent = `${displayDate}${nowHm ? ` · Local Time: ${nowHm}` : ``}`;
+
+        const rows = [
+          { key: `imsak`, label: `Fajr (Imsak)`, time: times.imsak },
+          { key: `gunes`, label: `Sunrise`, time: times.gunes },
+          { key: `ogle`, label: `Dhuhr`, time: times.ogle },
+          { key: `ikindi`, label: `Asr`, time: times.ikindi },
+          { key: `aksam`, label: `Maghrib`, time: times.aksam },
+          { key: `yatsi`, label: `Isha`, time: times.yatsi }
+        ];
+
+        let activeKey = ``;
+        if (nowHm) {
+          for (let i = 0; i < rows.length; i += 1) {
+            if (nowHm < rows[i].time) {
+              activeKey = rows[i].key;
+              break;
+            }
+          }
+          if (!activeKey) activeKey = `imsak`;
+        }
+
+        const listEl = el(`vakitTimesList`);
+        if (!listEl) return;
+        listEl.innerHTML = ``;
+        rows.forEach(function (row) {
+          const isNext = row.key === activeKey;
+          const div = document.createElement(`div`);
+          div.className = isNext ? `vakit-time-row is-active-vakit` : `vakit-time-row`;
+          div.innerHTML = `
+            <span class="vakit-time-name">
+              <span>${row.label}</span>
+              ${isNext ? `<span class="vakit-time-badge">Next</span>` : ``}
+            </span>
+            <span class="vakit-time-val">${row.time}</span>
+          `;
+          listEl.appendChild(div);
+        });
+      }
+
+      const VAKIT_LABELS_EN = {
+        sabah: `Fajr`,
+        ogle: `Dhuhr`,
+        ikindi: `Asr`,
+        aksam: `Maghrib`,
+        yatsi: `Isha`
+      };
+
+      const STATUS_LABELS_EN = {
+        on_time_30: `On Time`,
+        in_time: `30m+`,
+        qada: `Qada`
+      };
+
+      function getScoreBadgeClass(score) {
+        if (score >= 100) return `score-100`;
+        if (score >= 80) return `score-80`;
+        return `score-50`;
+      }
+
+      const __namazPendingCallbacks = {};
+      let __namazCallbackSeq = 0;
+
+      window.__namazResolveCallback = function (callbackId, jsonPayload) {
+        const entry = __namazPendingCallbacks[callbackId];
+        if (!entry) return;
+        delete __namazPendingCallbacks[callbackId];
+        if (entry.timer) clearTimeout(entry.timer);
+        try {
+          const parsed = typeof jsonPayload === `string` ? JSON.parse(jsonPayload) : jsonPayload;
+          entry.resolve(parsed);
+        } catch (e) {
+          entry.resolve({ ok: false, error: `CLOUD_UNAVAILABLE` });
+        }
+      };
+
+      function callAndroidAsync(asyncMethod, args, fallbackSyncMethod, fallbackArgs) {
+        return new Promise(function (resolve) {
+          if (window.NamazAndroid && typeof window.NamazAndroid[asyncMethod] === `function`) {
+            __namazCallbackSeq += 1;
+            const cbId = `cb_${Date.now()}_${__namazCallbackSeq}`;
+            const timer = setTimeout(function () {
+              if (__namazPendingCallbacks[cbId]) {
+                delete __namazPendingCallbacks[cbId];
+                resolve({ ok: false, error: `CLOUD_TIMEOUT` });
+              }
+            }, 25000);
+            __namazPendingCallbacks[cbId] = { resolve: resolve, timer: timer };
+            try {
+              const callArgs = Array.isArray(args) ? args.slice() : [];
+              callArgs.push(cbId);
+              window.NamazAndroid[asyncMethod].apply(window.NamazAndroid, callArgs);
+            } catch (e) {
+              clearTimeout(timer);
+              delete __namazPendingCallbacks[cbId];
+              resolve({ ok: false, error: `CLOUD_UNAVAILABLE` });
+            }
+            return;
+          }
+          if (window.NamazAndroid && fallbackSyncMethod && typeof window.NamazAndroid[fallbackSyncMethod] === `function`) {
+            try {
+              const res = JSON.parse(window.NamazAndroid[fallbackSyncMethod].apply(window.NamazAndroid, fallbackArgs || args || []));
+              resolve(res);
+            } catch (e) {
+              resolve({ ok: false, error: `CLOUD_UNAVAILABLE` });
+            }
+            return;
+          }
+          resolve({ ok: false, error: `BRIDGE_UNAVAILABLE` });
+        });
+      }
+
+      let __eligReqSeq = 0;
+      let __kayitReportSeq = 0;
+      let __eduReqSeq = 0;
+      let __syncBannerTimer = null;
+
+      function updatePendingSyncBadge(pendingCountOverride, syncedProfiles, syncedRecords, online) {
+        const badge = el(`kayitSyncBadge`);
+        if (!badge) return;
+        let pending = typeof pendingCountOverride === `number` ? pendingCountOverride : 0;
+        if (typeof pendingCountOverride !== `number` && window.NamazAndroid && typeof window.NamazAndroid.getPendingSyncCount === `function`) {
+          try {
+            pending = Number(window.NamazAndroid.getPendingSyncCount()) || 0;
+          } catch (e) {}
+        }
+        if (__syncBannerTimer) {
+          clearTimeout(__syncBannerTimer);
+          __syncBannerTimer = null;
+        }
+        if (pending > 0) {
+          badge.classList.remove(`hidden`);
+          badge.style.background = `rgba(245, 158, 11, 0.14)`;
+          badge.style.color = `#b45309`;
+          badge.textContent = online === false
+            ? `Offline mode: ${pending} record(s) queued locally. Will sync to cloud automatically once online.`
+            : `Pending cloud sync (${pending} item(s)). Will upload automatically once connected.`;
+        } else if ((syncedProfiles || 0) > 0 || (syncedRecords || 0) > 0) {
+          badge.classList.remove(`hidden`);
+          badge.style.background = `rgba(16, 185, 129, 0.14)`;
+          badge.style.color = `#047857`;
+          badge.textContent = `All pending local records have been synced to cloud ✓`;
+          __syncBannerTimer = setTimeout(function () {
+            if (el(`kayitSyncBadge`)) el(`kayitSyncBadge`).classList.add(`hidden`);
+          }, 5000);
+        } else {
+          badge.classList.add(`hidden`);
+          badge.textContent = ``;
+        }
+      }
+
+      window.__namazOnSyncCompleted = function (payloadStr) {
+        try {
+          const res = typeof payloadStr === `string` ? JSON.parse(payloadStr) : (payloadStr || {});
+          updatePendingSyncBadge(
+            res.remainingPending,
+            (res.syncedProfiles || 0) + (res.syncedDeletes || 0) + (res.syncedUserDeletes || 0),
+            res.syncedRecords,
+            res.online
+          );
+          const didSync = (res.syncedProfiles || 0) > 0 ||
+            (res.syncedRecords || 0) > 0 ||
+            (res.syncedDeletes || 0) > 0 ||
+            (res.syncedUserDeletes || 0) > 0;
+          if (didSync) {
+            if (appState.currentView === `namazKayitView`) {
+              const codeSel = el(`kayitCodeSelect`);
+              if (codeSel && /^\d{10}$/.test(codeSel.value.trim())) {
+                loadKayitProfileAndRecords(true);
+              } else {
+                refreshKayitEligibility();
+              }
+            }
+            if (appState.currentView === `egitimciView` && eduState && eduState.report) {
+              queryEducatorReport(true);
+            }
+          }
+        } catch (e) {}
+      };
+
+      function triggerBackgroundSync() {
+        if (!window.NamazAndroid || typeof window.NamazAndroid.syncPendingDataAsync !== `function`) return;
+        callAndroidAsync(`syncPendingDataAsync`, [CURRENT_LANG], null, null).then(function (res) {
+          if (res && res.ok) {
+            window.__namazOnSyncCompleted(res);
+          }
+        }).catch(function () {});
+      }
+
+      const kayitState = {
+        report: null,
+        pageIndex: 0,
+        pageSize: 10,
+        selectedKey: ``,
+        activeUserCode: ``,
+        activeUserLabel: ``
+      };
+      let __kayitEligibilityTimer = null;
+
+      function getKayitRecordKey(rec) {
+        if (!rec) return ``;
+        return `${rec.prayerDate || ``}_${rec.vakitKey || ``}`;
+      }
+
+      function hideKayitUserDeleteConfirm() {
+        const box = el(`kayitUserDeleteConfirmBox`);
+        const txt = el(`kayitUserDeleteConfirmText`);
+        if (box) box.classList.add(`hidden`);
+        if (txt) txt.textContent = ``;
+      }
+
+      function hideKayitDeleteConfirm() {
+        const box = el(`kayitDeleteConfirmBox`);
+        const txt = el(`kayitDeleteConfirmText`);
+        if (box) box.classList.add(`hidden`);
+        if (txt) txt.textContent = ``;
+      }
+
+      function clearKayitRecordFeedback() {
+        const rs = el(`kayitRecordStatus`);
+        const re = el(`kayitRecordError`);
+        if (rs) rs.textContent = ``;
+        if (re) re.textContent = ``;
+      }
+
+      function refreshKayitProfilesDropdown() {
+        const codeSel = el(`kayitCodeSelect`);
+        const card = el(`kayitReportCard`);
+        if (card) card.classList.add(`hidden`);
+        hideKayitUserDeleteConfirm();
+        hideKayitDeleteConfirm();
+        clearKayitRecordFeedback();
+        kayitState.report = null;
+        kayitState.selectedKey = ``;
+        kayitState.pageIndex = 0;
+        kayitState.activeUserCode = ``;
+        kayitState.activeUserLabel = ``;
+        if (!codeSel) return;
+
+        codeSel.innerHTML = ``;
+        const placeholderOpt = document.createElement(`option`);
+        placeholderOpt.value = ``;
+        placeholderOpt.textContent = `Select`;
+        codeSel.appendChild(placeholderOpt);
+
+        if (window.NamazAndroid && typeof window.NamazAndroid.getProfilesJson === `function`) {
+          try {
+            const res = JSON.parse(window.NamazAndroid.getProfilesJson());
+            if (res && res.ok && Array.isArray(res.profiles)) {
+              res.profiles.forEach(function (profile) {
+                const code = profile && profile.code ? String(profile.code).trim() : ``;
+                if (/^\d{10}$/.test(code)) {
+                  const fullName = (typeof profile.fullName === `string`) ? profile.fullName.trim() : ``;
+                  const opt = document.createElement(`option`);
+                  opt.value = code;
+                  opt.textContent = fullName ? `${code} - ${fullName}` : code;
+                  codeSel.appendChild(opt);
+                }
+              });
+            }
+          } catch (e) {}
+        }
+
+        const deleteUserOpt = document.createElement(`option`);
+        deleteUserOpt.value = `__DELETE_USER__`;
+        deleteUserOpt.textContent = `Delete User`;
+        codeSel.appendChild(deleteUserOpt);
+
+        codeSel.value = ``;
+        codeSel.selectedIndex = 0;
+      }
+
+      function applyKayitEligibilityResult(elig) {
+        if (!elig || !elig.ok) return;
+        const vakitSel = el(`kayitVakitSelect`);
+        const dInput = el(`kayitDateInput`);
+        const hintEl = el(`kayitRuleHint`);
+
+        if (dInput && elig.todayIso) {
+          dInput.min = elig.todayIso;
+          dInput.max = elig.todayIso;
+          dInput.value = elig.todayIso;
+        }
+
+        const allowed = Array.isArray(elig.allowedVakits) ? elig.allowedVakits : [];
+        const logged = Array.isArray(elig.loggedToday) ? elig.loggedToday : [];
+
+        if (vakitSel) {
+          const opts = Array.from(vakitSel.options);
+          opts.forEach(function (opt) {
+            const key = opt.value;
+            const baseLabel = VAKIT_LABELS_EN[key] || key;
+            const isAllowed = allowed.indexOf(key) !== -1;
+            const isLogged = logged.indexOf(key) !== -1;
+            opt.disabled = !isAllowed || isLogged;
+            if (isLogged) {
+              opt.textContent = `${baseLabel} (Already logged today)`;
+            } else if (key === elig.currentVakit) {
+              opt.textContent = `${baseLabel} (Active)`;
+            } else if (key === elig.previousQadaVakit) {
+              opt.textContent = `${baseLabel} (Qada · Previous)`;
+            } else {
+              opt.textContent = `${baseLabel} (Locked)`;
+            }
+          });
+
+          const currentOpt = vakitSel.options[vakitSel.selectedIndex];
+          if (!currentOpt || currentOpt.disabled) {
+            const preferredOrder = [];
+            if (appState.selectedVakit) preferredOrder.push(appState.selectedVakit);
+            if (elig.currentVakit) preferredOrder.push(elig.currentVakit);
+            if (elig.previousQadaVakit) preferredOrder.push(elig.previousQadaVakit);
+            let picked = ``;
+            for (let i = 0; i < preferredOrder.length; i += 1) {
+              const candidate = preferredOrder[i];
+              const matchOpt = opts.find(function (o) { return o.value === candidate && !o.disabled; });
+              if (matchOpt) {
+                picked = candidate;
+                break;
+              }
+            }
+            if (!picked) {
+              const firstEnabled = opts.find(function (o) { return !o.disabled; });
+              if (firstEnabled) picked = firstEnabled.value;
+            }
+            if (picked) vakitSel.value = picked;
+          }
+        }
+
+        if (hintEl) {
+          if (!allowed.length) {
+            hintEl.textContent = `Today's prayers have not started before Fajr (Imsak); past/future days and future prayers cannot be logged.`;
+          } else {
+            const parts = [];
+            if (elig.currentVakit) {
+              parts.push(`Active: ${VAKIT_LABELS_EN[elig.currentVakit] || elig.currentVakit}`);
+            }
+            if (elig.previousQadaVakit) {
+              parts.push(`Qada (previous only): ${VAKIT_LABELS_EN[elig.previousQadaVakit] || elig.previousQadaVakit}`);
+            }
+            let msg = `${parts.join(` · `)}. Past/future days and older/future prayers are not accepted; each prayer can only be logged once per day.`;
+            if (logged.length) {
+              const loggedLabels = logged.map(function (k) { return VAKIT_LABELS_EN[k] || k; }).join(`, `);
+              msg += ` Logged today: ${loggedLabels}.`;
+            }
+            hintEl.textContent = msg;
+          }
+        }
+      }
+
+      async function refreshKayitEligibility() {
+        const codeSel = el(`kayitCodeSelect`);
+        const code = codeSel ? codeSel.value.trim() : ``;
+        if (!window.NamazAndroid) return;
+
+        // Immediately apply local clock + local prayer time eligibility with zero network wait
+        if (typeof window.NamazAndroid.getPrayerEligibilityJson === `function`) {
+          try {
+            const localElig = JSON.parse(window.NamazAndroid.getPrayerEligibilityJson(code));
+            applyKayitEligibilityResult(localElig);
+          } catch (e) {}
+        }
+
+        if (!/^\d{10}$/.test(code)) return;
+        const mySeq = ++__eligReqSeq;
+        try {
+          const cloudElig = await callAndroidAsync(`getPrayerEligibilityAsync`, [code], `getPrayerEligibilityJson`, [code]);
+          if (mySeq !== __eligReqSeq) return;
+          if ((codeSel ? codeSel.value.trim() : ``) !== code) return;
+          applyKayitEligibilityResult(cloudElig);
+        } catch (e) {}
+      }
+
+      function ensureKayitEligibilityWatcher() {
+        if (__kayitEligibilityTimer) return;
+        __kayitEligibilityTimer = setInterval(function () {
+          if (appState.currentView === `namazKayitView`) {
+            refreshKayitEligibility();
+          }
+        }, 20000);
+      }
+
+      function initNamazKayitView() {
+        const statusEl = el(`kayitSaveStatus`);
+        const errEl = el(`kayitSaveError`);
+        const regErr = el(`regError`);
+        const resBox = el(`regResultBox`);
+        const regSyncHint = el(`regSyncHint`);
+        const codeOut = el(`regGeneratedCode`);
+        if (statusEl) statusEl.textContent = ``;
+        if (errEl) errEl.textContent = ``;
+        if (regErr) regErr.textContent = ``;
+        if (resBox) resBox.classList.add(`hidden`);
+        if (regSyncHint) {
+          regSyncHint.textContent = ``;
+          regSyncHint.classList.add(`hidden`);
+        }
+        if (codeOut) codeOut.textContent = ``;
+
+        refreshKayitProfilesDropdown();
+        updatePendingSyncBadge();
+        triggerBackgroundSync();
+        ensureKayitEligibilityWatcher();
+
+        const vakitSel = el(`kayitVakitSelect`);
+        if (vakitSel && appState.selectedVakit) {
+          vakitSel.value = appState.selectedVakit;
+        }
+
+        let loc = null;
+        if (window.NamazAndroid && typeof window.NamazAndroid.getSelectedLocationJson === `function`) {
+          try { loc = JSON.parse(window.NamazAndroid.getSelectedLocationJson()); } catch (e) {}
+        }
+
+        const badge = el(`kayitLocationBadge`);
+        if (badge && loc) {
+          badge.textContent = `Location: ${loc.province} / ${loc.district} (${loc.tz})`;
+        }
+
+        const tzId = (loc && loc.tz) ? loc.tz : `Europe/Istanbul`;
+        const now = new Date();
+        try {
+          const isoParts = new Intl.DateTimeFormat(`en-CA`, {
+            timeZone: tzId,
+            year: `numeric`,
+            month: `2-digit`,
+            day: `2-digit`
+          }).format(now);
+          const hmParts = formatTimeH23(now, tzId);
+          const dInput = el(`kayitDateInput`);
+          const tInput = el(`kayitTimeInput`);
+          if (dInput) {
+            dInput.min = isoParts;
+            dInput.max = isoParts;
+            dInput.value = isoParts;
+          }
+          if (tInput) tInput.value = hmParts;
+        } catch (e) {}
+
+        refreshKayitEligibility();
+      }
+
+      async function createNewPersonalProfile() {
+        const nameEl = el(`regFullNameInput`);
+        const dEl = el(`regBirthDay`);
+        const mEl = el(`regBirthMonth`);
+        const yEl = el(`regBirthYear`);
+        const errEl = el(`regError`);
+        const resBox = el(`regResultBox`);
+        const regSyncHint = el(`regSyncHint`);
+        const codeOut = el(`regGeneratedCode`);
+        const createBtn = el(`regCreateBtn`);
+
+        if (errEl) errEl.textContent = ``;
+        if (resBox) resBox.classList.add(`hidden`);
+        if (regSyncHint) {
+          regSyncHint.textContent = ``;
+          regSyncHint.classList.add(`hidden`);
+        }
+
+        const fullName = nameEl ? nameEl.value.trim() : ``;
+        const ddRaw = dEl ? dEl.value.trim() : ``;
+        const mmRaw = mEl ? mEl.value.trim() : ``;
+        const dd = ddRaw ? ddRaw.padStart(2, `0`) : ``;
+        const mm = mmRaw ? mmRaw.padStart(2, `0`) : ``;
+        const yyyy = yEl ? yEl.value.trim() : ``;
+
+        if (fullName.length < 2) {
+          if (errEl) errEl.textContent = `Please enter a valid Full Name.`;
+          return;
+        }
+        if (!/^\d{2}$/.test(dd) || !/^\d{2}$/.test(mm) || !/^\d{4}$/.test(yyyy)) {
+          if (errEl) errEl.textContent = `Please enter Date of Birth as DD - MM - YYYY.`;
+          return;
+        }
+
+        const birthDate = `${dd}-${mm}-${yyyy}`;
+        if (!window.NamazAndroid) {
+          if (errEl) errEl.textContent = `App storage bridge unavailable.`;
+          return;
+        }
+
+        if (createBtn) createBtn.disabled = true;
+        try {
+          const res = await callAndroidAsync(`createProfileAsync`, [fullName, birthDate], `createProfile`, [fullName, birthDate]);
+          if (!res || !res.ok) {
+            if (errEl) {
+              if (res && res.error === `INVALID_BIRTHDATE`) {
+                errEl.textContent = `Please enter a valid date of birth.`;
+              } else if (res && res.error === `INVALID_NAME`) {
+                errEl.textContent = `Please enter a valid Full Name.`;
+              } else {
+                errEl.textContent = `Could not create profile. Please check your details.`;
+              }
+            }
+            return;
+          }
+          const code = res.profile.code;
+          if (codeOut) codeOut.textContent = code;
+          if (resBox) resBox.classList.remove(`hidden`);
+          if (regSyncHint) {
+            if (res.synced === false) {
+              regSyncHint.textContent = `Saved offline; will sync to cloud automatically once connected.`;
+              regSyncHint.classList.remove(`hidden`);
+            } else {
+              regSyncHint.textContent = ``;
+              regSyncHint.classList.add(`hidden`);
+            }
+          }
+
+          if (nameEl) nameEl.value = ``;
+          if (dEl) dEl.value = ``;
+          if (mEl) mEl.value = ``;
+          if (yEl) yEl.value = ``;
+
+          refreshKayitProfilesDropdown();
+          updatePendingSyncBadge(res.pendingSyncCount);
+          refreshKayitEligibility();
+        } catch (e) {
+          if (errEl) errEl.textContent = `An error occurred while saving profile.`;
+        } finally {
+          if (createBtn) createBtn.disabled = false;
+        }
+      }
+
+      async function loadKayitProfileAndRecords(silentNotFound) {
+        const codeSel = el(`kayitCodeSelect`);
+        const errEl = el(`kayitSaveError`);
+        const card = el(`kayitReportCard`);
+        const code = codeSel ? codeSel.value.trim() : ``;
+
+        if (errEl) errEl.textContent = ``;
+        if (!/^\d{10}$/.test(code)) {
+          if (!silentNotFound && errEl) errEl.textContent = `Please select your 10-digit personal code from the dropdown.`;
+          if (card) card.classList.add(`hidden`);
+          refreshKayitEligibility();
+          return;
+        }
+
+        if (!window.NamazAndroid) return;
+        const mySeq = ++__kayitReportSeq;
+        try {
+          const res = await callAndroidAsync(`getStudentReportAsync`, [code], `getStudentReport`, [code]);
+          if (mySeq !== __kayitReportSeq) return;
+          if ((codeSel ? codeSel.value.trim() : ``) !== code) return;
+
+          if (!res || !res.ok) {
+            if (errEl) {
+              if (res && (res.error === `CLOUD_UNAVAILABLE` || res.error === `CLOUD_TIMEOUT` || res.error === `CLOUD_PERMISSION_DENIED`)) {
+                errEl.textContent = `Could not reach cloud database. Please check your internet connection.`;
+              } else if (!silentNotFound) {
+                errEl.textContent = `No profile found for this 10-digit code.`;
+              }
+            }
+            if (card) card.classList.add(`hidden`);
+            refreshKayitEligibility();
+            return;
+          }
+          renderKayitReport(res);
+          refreshKayitEligibility();
+        } catch (e) {}
+      }
+
+      async function submitPrayerRecord() {
+        const codeSel = el(`kayitCodeSelect`);
+        const vakitSel = el(`kayitVakitSelect`);
+        const dateIn = el(`kayitDateInput`);
+        const timeIn = el(`kayitTimeInput`);
+        const statusEl = el(`kayitSaveStatus`);
+        const errEl = el(`kayitSaveError`);
+        const card = el(`kayitReportCard`);
+        const saveBtn = el(`kayitSaveBtn`);
+
+        if (statusEl) statusEl.textContent = ``;
+        if (errEl) errEl.textContent = ``;
+
+        const code = codeSel ? codeSel.value.trim() : ``;
+        const vakitKey = vakitSel ? vakitSel.value : `sabah`;
+        const dateIso = dateIn ? dateIn.value : ``;
+        const timeHm = timeIn ? timeIn.value : ``;
+
+        if (!/^\d{10}$/.test(code)) {
+          if (errEl) errEl.textContent = `Please select your 10-digit personal code from the dropdown first.`;
+          return;
+        }
+        if (!dateIso || !timeHm) {
+          if (errEl) errEl.textContent = `Please select both date and time.`;
+          return;
+        }
+        if (!window.NamazAndroid) return;
+
+        if (saveBtn) saveBtn.disabled = true;
+        if (statusEl) statusEl.textContent = `Saving...`;
+        try {
+          const res = await callAndroidAsync(
+            `logPrayerAsync`,
+            [code, vakitKey, dateIso, timeHm, CURRENT_LANG],
+            `logPrayer`,
+            [code, vakitKey, dateIso, timeHm]
+          );
+          if (!res || !res.ok) {
+            if (statusEl) statusEl.textContent = ``;
+            if (errEl) {
+              const errCode = res ? res.error : ``;
+              if (errCode === `CODE_NOT_FOUND`) {
+                errEl.textContent = `10-digit code not found. You can generate a new code below.`;
+              } else if (errCode === `DUPLICATE_PRAYER`) {
+                errEl.textContent = `This prayer has already been logged today; a second entry for the same prayer is not allowed.`;
+              } else if (errCode === `PAST_DATE_NOT_ALLOWED`) {
+                errEl.textContent = `Yesterday's and past dates' prayers are not allowed.`;
+              } else if (errCode === `FUTURE_DATE_NOT_ALLOWED`) {
+                errEl.textContent = `Future dates are not allowed.`;
+              } else if (errCode === `FUTURE_TIME_NOT_ALLOWED`) {
+                errEl.textContent = `Future times are not allowed.`;
+              } else if (errCode === `FUTURE_PRAYER_NOT_ALLOWED`) {
+                errEl.textContent = `Upcoming prayers that have not started yet cannot be logged.`;
+              } else if (errCode === `OLD_QADA_NOT_ALLOWED`) {
+                errEl.textContent = `Qada is only allowed for the prayer immediately preceding the current prayer time; older prayers are not accepted.`;
+              } else if (errCode === `TIME_BEFORE_VAKIT_START`) {
+                errEl.textContent = `The selected time cannot be before the prayer's start time.`;
+              } else if (errCode === `INVALID_DATE` || errCode === `INVALID_TIME`) {
+                errEl.textContent = `Please enter a valid date and time.`;
+              } else if (errCode === `CLOUD_UNAVAILABLE` || errCode === `CLOUD_TIMEOUT` || errCode === `CLOUD_PERMISSION_DENIED`) {
+                errEl.textContent = `Could not connect to cloud database. Please check your internet connection and try again.`;
+              } else {
+                errEl.textContent = `Could not log prayer. Please check your inputs.`;
+              }
+            }
+            refreshKayitEligibility();
+            return;
+          }
+          const rec = res.record;
+          const vLabel = VAKIT_LABELS_EN[rec.vakitKey] || rec.vakitKey;
+          const sLabel = STATUS_LABELS_EN[rec.statusKey] || ``;
+          const isSynced = res.synced !== false && rec.synced !== false;
+          if (statusEl) {
+            statusEl.textContent = isSynced
+              ? `${vLabel} logged and synced to cloud (${sLabel}: +${rec.score} pts). Total Score: ${res.totalScore}`
+              : `${vLabel} saved locally (${sLabel}: +${rec.score} pts). Total Score: ${res.totalScore}. Will upload automatically when online.`;
+          }
+          if (codeSel) {
+            codeSel.value = ``;
+            codeSel.selectedIndex = 0;
+          }
+          hideKayitUserDeleteConfirm();
+          hideKayitDeleteConfirm();
+          clearKayitRecordFeedback();
+          kayitState.activeUserCode = ``;
+          kayitState.activeUserLabel = ``;
+          kayitState.report = null;
+          kayitState.selectedKey = ``;
+          kayitState.pageIndex = 0;
+          if (card) card.classList.add(`hidden`);
+          updatePendingSyncBadge(res.pendingSyncCount, 0, 0, isSynced);
+          refreshKayitEligibility();
+        } catch (e) {
+          if (statusEl) statusEl.textContent = ``;
+          if (errEl) errEl.textContent = `An error occurred while logging prayer.`;
+        } finally {
+          if (saveBtn) saveBtn.disabled = false;
+        }
+      }
+
+      function requestDeleteActiveKayitUser() {
+        const codeSel = el(`kayitCodeSelect`);
+        const errEl = el(`kayitSaveError`);
+        const statusEl = el(`kayitSaveStatus`);
+        const box = el(`kayitUserDeleteConfirmBox`);
+        const txt = el(`kayitUserDeleteConfirmText`);
+        if (errEl) errEl.textContent = ``;
+        if (statusEl) statusEl.textContent = ``;
+        hideKayitDeleteConfirm();
+
+        const activeCode = kayitState.activeUserCode || (codeSel ? codeSel.value.trim() : ``);
+        if (!/^\d{10}$/.test(activeCode)) {
+          hideKayitUserDeleteConfirm();
+          const hasProfiles = codeSel
+            ? Array.from(codeSel.options).some(function (o) { return /^\d{10}$/.test(o.value); })
+            : false;
+          if (errEl) {
+            errEl.textContent = hasProfiles
+              ? `Please select the user you want to delete from the "Select" list first, then choose "Delete User".`
+              : `There are no saved user profiles to delete.`;
+          }
+          return;
+        }
+
+        const label = kayitState.activeUserLabel || activeCode;
+        if (txt) {
+          txt.textContent = `You are about to delete ${label} and all associated prayer data. Are you sure?`;
+        }
+        if (box) box.classList.remove(`hidden`);
+      }
+
+      async function executeDeleteActiveKayitUser() {
+        const codeSel = el(`kayitCodeSelect`);
+        const errEl = el(`kayitSaveError`);
+        const statusEl = el(`kayitSaveStatus`);
+        const cancelBtn = el(`kayitUserDeleteCancelBtn`);
+        const confirmBtn = el(`kayitUserDeleteConfirmBtn`);
+        const code = kayitState.activeUserCode;
+        const label = kayitState.activeUserLabel || code;
+
+        if (!/^\d{10}$/.test(code)) {
+          hideKayitUserDeleteConfirm();
+          return;
+        }
+        if (!window.NamazAndroid) return;
+
+        if (codeSel) codeSel.disabled = true;
+        if (cancelBtn) cancelBtn.disabled = true;
+        if (confirmBtn) confirmBtn.disabled = true;
+        if (errEl) errEl.textContent = ``;
+        if (statusEl) statusEl.textContent = `Deleting user...`;
+
+        try {
+          const res = await callAndroidAsync(
+            `deleteUserProfileAsync`,
+            [code],
+            `deleteUserProfile`,
+            [code]
+          );
+          if (!res || !res.ok) {
+            if (statusEl) statusEl.textContent = ``;
+            if (errEl) {
+              const errCode = res ? res.error : ``;
+              if (errCode === `CLOUD_PERMISSION_DENIED`) {
+                errEl.textContent = `Cloud user delete permission denied. Check Firestore rules.`;
+              } else {
+                errEl.textContent = `Could not delete user.`;
+              }
+            }
+            return;
+          }
+
+          hideKayitUserDeleteConfirm();
+          hideKayitDeleteConfirm();
+          clearKayitRecordFeedback();
+          refreshKayitProfilesDropdown();
+
+          const isSynced = res.synced !== false;
+          if (statusEl) {
+            statusEl.textContent = isSynced
+              ? `User ${label} and all associated data were successfully deleted.`
+              : `User ${label} and all associated data were successfully deleted locally. They will be removed from the cloud once online.`;
+          }
+          updatePendingSyncBadge(res.pendingSyncCount, 0, 0, isSynced);
+          refreshKayitEligibility();
+        } catch (e) {
+          if (statusEl) statusEl.textContent = ``;
+          if (errEl) errEl.textContent = `An error occurred while deleting user.`;
+        } finally {
+          if (codeSel) codeSel.disabled = false;
+          if (cancelBtn) cancelBtn.disabled = false;
+          if (confirmBtn) confirmBtn.disabled = false;
+        }
+      }
+
+      function findSelectedKayitRecord() {
+        if (!kayitState.report || !Array.isArray(kayitState.report.records) || !kayitState.selectedKey) {
+          return null;
+        }
+        return kayitState.report.records.find(function (rec) {
+          return getKayitRecordKey(rec) === kayitState.selectedKey;
+        }) || null;
+      }
+
+      function requestDeleteSelectedKayitRecord() {
+        const codeSel = el(`kayitCodeSelect`);
+        const errEl = el(`kayitRecordError`) || el(`kayitSaveError`);
+        const statusEl = el(`kayitRecordStatus`);
+        const box = el(`kayitDeleteConfirmBox`);
+        const txt = el(`kayitDeleteConfirmText`);
+        if (errEl) errEl.textContent = ``;
+        if (statusEl) statusEl.textContent = ``;
+        hideKayitUserDeleteConfirm();
+
+        const code = codeSel ? codeSel.value.trim() : ``;
+        if (!/^\d{10}$/.test(code)) {
+          hideKayitDeleteConfirm();
+          if (errEl) errEl.textContent = `Please select your 10-digit personal code from the dropdown first.`;
+          return;
+        }
+        const rec = findSelectedKayitRecord();
+        if (!rec) {
+          hideKayitDeleteConfirm();
+          if (errEl) errEl.textContent = `Please tap a prayer record below to select it for deletion.`;
+          return;
+        }
+
+        const dFormatted = rec.prayerDate.split(`-`).reverse().join(`.`);
+        const vLabel = VAKIT_LABELS_EN[rec.vakitKey] || rec.vakitKey;
+        if (txt) {
+          txt.textContent = `Permanently delete ${dFormatted} · ${vLabel} · ${rec.prayerTime} (${rec.score} pts)?`;
+        }
+        if (box) box.classList.remove(`hidden`);
+      }
+
+      async function executeDeleteSelectedKayitRecord() {
+        const codeSel = el(`kayitCodeSelect`);
+        const errEl = el(`kayitRecordError`) || el(`kayitSaveError`);
+        const statusEl = el(`kayitRecordStatus`) || el(`kayitSaveStatus`);
+        const delBtn = el(`kayitDeleteBtn`);
+        const confirmBtn = el(`kayitDeleteConfirmBtn`);
+        const code = codeSel ? codeSel.value.trim() : ``;
+        const rec = findSelectedKayitRecord();
+
+        if (!/^\d{10}$/.test(code) || !rec) {
+          hideKayitDeleteConfirm();
+          return;
+        }
+        if (!window.NamazAndroid) return;
+
+        if (delBtn) delBtn.disabled = true;
+        if (confirmBtn) confirmBtn.disabled = true;
+        if (errEl) errEl.textContent = ``;
+        if (statusEl) statusEl.textContent = `Deleting record...`;
+
+        try {
+          const recId = rec.id || `${rec.prayerDate}_${rec.vakitKey}`;
+          const res = await callAndroidAsync(
+            `deletePrayerRecordAsync`,
+            [code, recId, rec.prayerDate, rec.vakitKey],
+            `deletePrayerRecord`,
+            [code, recId, rec.prayerDate, rec.vakitKey]
+          );
+          if (!res || !res.ok) {
+            if (statusEl) statusEl.textContent = ``;
+            if (errEl) {
+              const errCode = res ? res.error : ``;
+              if (errCode === `CLOUD_PERMISSION_DENIED`) {
+                errEl.textContent = `Cloud delete permission denied. Check Firestore rules.`;
+              } else {
+                errEl.textContent = `Could not delete record.`;
+              }
+            }
+            return;
+          }
+
+          const deletedKey = getKayitRecordKey(rec);
+          if (kayitState.report && Array.isArray(kayitState.report.records)) {
+            kayitState.report.records = kayitState.report.records.filter(function (item) {
+              return getKayitRecordKey(item) !== deletedKey;
+            });
+            kayitState.report.totalScore = typeof res.totalScore === `number`
+              ? res.totalScore
+              : kayitState.report.records.reduce(function (acc, item) { return acc + (item.score || 0); }, 0);
+          }
+          kayitState.selectedKey = ``;
+          hideKayitDeleteConfirm();
+
+          const dFormatted = rec.prayerDate.split(`-`).reverse().join(`.`);
+          const vLabel = VAKIT_LABELS_EN[rec.vakitKey] || rec.vakitKey;
+          const isSynced = res.synced !== false;
+          if (statusEl) {
+            statusEl.textContent = isSynced
+              ? `${dFormatted} · ${vLabel} deleted locally and from cloud.`
+              : `${dFormatted} · ${vLabel} deleted locally. Will be removed from cloud once online.`;
+          }
+
+          if (kayitState.report) {
+            renderKayitReport(kayitState.report);
+          }
+          updatePendingSyncBadge(res.pendingSyncCount, 0, 0, isSynced);
+          refreshKayitEligibility();
+        } catch (e) {
+          if (statusEl) statusEl.textContent = ``;
+          if (errEl) errEl.textContent = `An error occurred while deleting record.`;
+        } finally {
+          if (delBtn) delBtn.disabled = false;
+          if (confirmBtn) confirmBtn.disabled = false;
+        }
+      }
+
+      function renderKayitReport(report) {
+        const card = el(`kayitReportCard`);
+        const summary = el(`kayitProfileSummary`);
+        const actionBar = el(`kayitRecordsActionBar`);
+        const list = el(`kayitRecordsList`);
+        const pageTabs = el(`kayitPageTabs`);
+        const totalBar = el(`kayitTotalScoreBar`);
+        if (!card || !summary || !list || !totalBar) return;
+
+        kayitState.report = report;
+        const recs = Array.isArray(report.records) ? report.records : [];
+        if (kayitState.selectedKey && !recs.some(function (r) { return getKayitRecordKey(r) === kayitState.selectedKey; })) {
+          kayitState.selectedKey = ``;
+          hideKayitDeleteConfirm();
+        }
+
+        const totalPages = Math.max(1, Math.ceil(recs.length / kayitState.pageSize));
+        if (kayitState.pageIndex >= totalPages) kayitState.pageIndex = totalPages - 1;
+        if (kayitState.pageIndex < 0) kayitState.pageIndex = 0;
+
+        const p = report.profile;
+        summary.innerHTML = `
+          <strong style="font-size:var(--body-size);color:var(--on-surface);">${escapeHtml(p.fullName)}</strong>
+          <span style="font-size:var(--label-size);color:var(--on-surface-variant);">Date of Birth: ${escapeHtml(p.birthDate)} · Code: ${escapeHtml(p.code)}</span>
+        `;
+
+        if (actionBar) {
+          actionBar.classList.toggle(`hidden`, recs.length === 0);
+        }
+
+        const startIdx = kayitState.pageIndex * kayitState.pageSize;
+        const pageItems = recs.slice(startIdx, startIdx + kayitState.pageSize);
+
+        list.innerHTML = ``;
+        if (!recs.length) {
+          list.innerHTML = `<p style="margin:0;font-size:var(--label-size);color:var(--on-surface-variant);">No prayer records yet.</p>`;
+        } else {
+          pageItems.forEach(function (rec) {
+            const rKey = getKayitRecordKey(rec);
+            const isSelected = rKey === kayitState.selectedKey;
+            const dFormatted = rec.prayerDate.split(`-`).reverse().join(`.`);
+            const vLabel = VAKIT_LABELS_EN[rec.vakitKey] || rec.vakitKey;
+            const sLabel = STATUS_LABELS_EN[rec.statusKey] || ``;
+            const pendingTag = rec.synced === false
+              ? `<span class="score-badge" style="background:rgba(245,158,11,0.16);color:#b45309;">⏳ Local</span>`
+              : ``;
+            const row = document.createElement(`div`);
+            row.className = isSelected ? `record-row is-selectable is-selected` : `record-row is-selectable`;
+            row.setAttribute(`role`, `button`);
+            row.setAttribute(`tabindex`, `0`);
+            row.setAttribute(`aria-pressed`, isSelected ? `true` : `false`);
+            row.innerHTML = `
+              <span class="record-row-left">
+                <span class="record-select-dot" aria-hidden="true"></span>
+                <span>${dFormatted} · ${vLabel} · ${rec.prayerTime}</span>
+              </span>
+              <span class="record-row-right">
+                <span style="color:var(--on-surface-variant);font-size:0.72rem;">${sLabel}</span>
+                ${pendingTag}
+                <span class="score-badge ${getScoreBadgeClass(rec.score)}">${rec.score} pts</span>
+              </span>
+            `;
+            const onPick = function () {
+              kayitState.selectedKey = (kayitState.selectedKey === rKey) ? `` : rKey;
+              hideKayitDeleteConfirm();
+              clearKayitRecordFeedback();
+              const errEl = el(`kayitSaveError`);
+              if (errEl) errEl.textContent = ``;
+              renderKayitReport(kayitState.report);
+            };
+            row.addEventListener(`click`, onPick);
+            row.addEventListener(`keydown`, function (ev) {
+              if (ev.key === `Enter` || ev.key === ` `) {
+                ev.preventDefault();
+                onPick();
+              }
+            });
+            list.appendChild(row);
+          });
+        }
+
+        if (pageTabs) {
+          pageTabs.innerHTML = ``;
+          if (totalPages > 1) {
+            pageTabs.classList.remove(`hidden`);
+            for (let i = 0; i < totalPages; i += 1) {
+              const pBtn = document.createElement(`button`);
+              pBtn.type = `button`;
+              pBtn.className = i === kayitState.pageIndex ? `edu-tab-btn active` : `edu-tab-btn`;
+              pBtn.textContent = String(i + 1);
+              pBtn.setAttribute(`aria-label`, `Page ${i + 1}`);
+              pBtn.addEventListener(`click`, function () {
+                kayitState.pageIndex = i;
+                renderKayitReport(kayitState.report);
+              });
+              pageTabs.appendChild(pBtn);
+            }
+          } else {
+            pageTabs.classList.add(`hidden`);
+          }
+        }
+
+        totalBar.innerHTML = `
+          <span>Total Score (${recs.length} Prayers)</span>
+          <span>${report.totalScore} Pts</span>
+        `;
+        card.classList.remove(`hidden`);
+      }
+
+      const eduState = {
+        report: null,
+        activeTab: `all`,
+        pageIndex: 0,
+        pageSize: 8
+      };
+
+      async function queryEducatorReport(silent) {
+        const input = el(`eduCodeInput`);
+        const errEl = el(`eduError`);
+        const pdfStatus = el(`eduPdfStatus`);
+        const card = el(`eduReportCard`);
+        const searchBtn = el(`eduSearchBtn`);
+        if (errEl) errEl.textContent = ``;
+        if (pdfStatus) pdfStatus.textContent = ``;
+
+        const code = input ? input.value.trim() : ``;
+        if (!/^\d{10}$/.test(code)) {
+          if (!silent && errEl) errEl.textContent = `Please enter a valid 10-digit personal code.`;
+          if (card) card.classList.add(`hidden`);
+          eduState.report = null;
+          return;
+        }
+
+        if (!window.NamazAndroid) {
+          if (errEl) errEl.textContent = `App storage bridge unavailable.`;
+          return;
+        }
+
+        const mySeq = ++__eduReqSeq;
+        if (searchBtn) searchBtn.disabled = true;
+        try {
+          const res = await callAndroidAsync(`getStudentReportAsync`, [code], `getStudentReport`, [code]);
+          if (mySeq !== __eduReqSeq) return;
+          if ((input ? input.value.trim() : ``) !== code) return;
+
+          if (!res || !res.ok) {
+            const errCode = res ? res.error : ``;
+            if (errCode === `CLOUD_UNAVAILABLE` || errCode === `CLOUD_TIMEOUT` || errCode === `CLOUD_PERMISSION_DENIED`) {
+              if (errEl) errEl.textContent = `Could not reach cloud database. Please check your internet connection.`;
+            } else if (!silent && errEl) {
+              errEl.textContent = `No user found for this 10-digit code.`;
+            }
+            if (card) card.classList.add(`hidden`);
+            eduState.report = null;
+            return;
+          }
+          eduState.report = res;
+          eduState.activeTab = `all`;
+          eduState.pageIndex = 0;
+          renderEducatorReport();
+        } catch (e) {
+          if (errEl) errEl.textContent = `An error occurred while querying records.`;
+        } finally {
+          if (searchBtn) searchBtn.disabled = false;
+        }
+      }
+
+      function renderEducatorReport() {
+        const report = eduState.report;
+        const card = el(`eduReportCard`);
+        const summary = el(`eduProfileSummary`);
+        const filterTabs = el(`eduFilterTabs`);
+        const pageTabs = el(`eduPageTabs`);
+        const list = el(`eduRecordsList`);
+        const totalBar = el(`eduTotalScoreBar`);
+        if (!report || !card || !summary || !filterTabs || !pageTabs || !list || !totalBar) return;
+
+        const p = report.profile;
+        summary.innerHTML = `
+          <strong style="font-size:var(--subhead-size);color:var(--on-surface);">${escapeHtml(p.fullName)}</strong>
+          <span style="font-size:var(--label-size);color:var(--on-surface-variant);">Date of Birth: ${escapeHtml(p.birthDate)} · Code: ${escapeHtml(p.code)}</span>
+        `;
+
+        const allRecords = report.records || [];
+        const counts = report.vakitCounts || {};
+        const tabsDef = [
+          { key: `all`, label: `All (${allRecords.length})` },
+          { key: `sabah`, label: `Fajr (${counts.sabah || 0})` },
+          { key: `ogle`, label: `Dhuhr (${counts.ogle || 0})` },
+          { key: `ikindi`, label: `Asr (${counts.ikindi || 0})` },
+          { key: `aksam`, label: `Maghrib (${counts.aksam || 0})` },
+          { key: `yatsi`, label: `Isha (${counts.yatsi || 0})` }
+        ];
+
+        filterTabs.innerHTML = ``;
+        tabsDef.forEach(function (t) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = t.key === eduState.activeTab ? `edu-tab-btn active` : `edu-tab-btn`;
+          btn.textContent = t.label;
+          btn.addEventListener(`click`, function () {
+            eduState.activeTab = t.key;
+            eduState.pageIndex = 0;
+            renderEducatorReport();
+          });
+          filterTabs.appendChild(btn);
+        });
+
+        const filtered = eduState.activeTab === `all`
+          ? allRecords
+          : allRecords.filter(function (r) { return r.vakitKey === eduState.activeTab; });
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / eduState.pageSize));
+        if (eduState.pageIndex >= totalPages) eduState.pageIndex = totalPages - 1;
+
+        pageTabs.innerHTML = ``;
+        if (totalPages > 1) {
+          pageTabs.classList.remove(`hidden`);
+          for (let i = 0; i < totalPages; i += 1) {
+            const pBtn = document.createElement(`button`);
+            pBtn.type = `button`;
+            pBtn.className = i === eduState.pageIndex ? `edu-tab-btn active` : `edu-tab-btn`;
+            pBtn.textContent = `Tab ${i + 1}`;
+            pBtn.addEventListener(`click`, function () {
+              eduState.pageIndex = i;
+              renderEducatorReport();
+            });
+            pageTabs.appendChild(pBtn);
+          }
+        } else {
+          pageTabs.classList.add(`hidden`);
+        }
+
+        const startIdx = eduState.pageIndex * eduState.pageSize;
+        const pageItems = filtered.slice(startIdx, startIdx + eduState.pageSize);
+
+        list.innerHTML = ``;
+        if (!pageItems.length) {
+          list.innerHTML = `<p style="margin:6px 0;font-size:var(--label-size);color:var(--on-surface-variant);">No prayer records in this tab.</p>`;
+        } else {
+          pageItems.forEach(function (rec) {
+            const dFormatted = rec.prayerDate.split(`-`).reverse().join(`.`);
+            const vLabel = VAKIT_LABELS_EN[rec.vakitKey] || rec.vakitKey;
+            const sLabel = STATUS_LABELS_EN[rec.statusKey] || ``;
+            const pendingTag = rec.synced === false
+              ? `<span class="score-badge" style="background:rgba(245,158,11,0.16);color:#b45309;">⏳ Local</span>`
+              : ``;
+            const row = document.createElement(`div`);
+            row.className = `record-row`;
+            row.innerHTML = `
+              <span class="record-row-left">${dFormatted} · ${vLabel} · ${rec.prayerTime}</span>
+              <span class="record-row-right">
+                <span style="color:var(--on-surface-variant);font-size:0.72rem;">${sLabel}</span>
+                ${pendingTag}
+                <span class="score-badge ${getScoreBadgeClass(rec.score)}">${rec.score} pts</span>
+              </span>
+            `;
+            list.appendChild(row);
+          });
+        }
+
+        const tabScore = filtered.reduce(function (acc, item) { return acc + item.score; }, 0);
+        if (eduState.activeTab === `all`) {
+          totalBar.innerHTML = `
+            <span>Total Score (${allRecords.length} Prayers)</span>
+            <span>${report.totalScore} Pts</span>
+          `;
+        } else {
+          totalBar.innerHTML = `
+            <span>Tab: ${tabScore} Pts · Grand Total</span>
+            <span>${report.totalScore} Pts</span>
+          `;
+        }
+        card.classList.remove(`hidden`);
+      }
+
+      async function exportEducatorPdf() {
+        if (!eduState.report || !eduState.report.profile) return;
+        const statusEl = el(`eduPdfStatus`);
+        const errEl = el(`eduError`);
+        const pdfBtn = el(`eduPdfBtn`);
+        if (statusEl) statusEl.textContent = ``;
+        if (errEl) errEl.textContent = ``;
+
+        if (!window.NamazAndroid) {
+          if (errEl) errEl.textContent = `PDF generator is not ready.`;
+          return;
+        }
+        if (pdfBtn) pdfBtn.disabled = true;
+        if (statusEl) statusEl.textContent = `Generating PDF...`;
+        try {
+          const code = eduState.report.profile.code;
+          const res = await callAndroidAsync(`exportStudentPdfAsync`, [code, `en`], `exportStudentPdf`, [code, `en`]);
+          if (res && res.ok) {
+            if (statusEl) statusEl.textContent = res.message || `PDF report generated.`;
+          } else {
+            if (statusEl) statusEl.textContent = ``;
+            if (errEl) {
+              const errCode = res ? res.error : ``;
+              if (errCode === `CLOUD_UNAVAILABLE` || errCode === `CLOUD_TIMEOUT` || errCode === `CLOUD_PERMISSION_DENIED`) {
+                errEl.textContent = `Could not reach cloud database. Please check your internet connection.`;
+              } else if (errCode === `CODE_NOT_FOUND`) {
+                errEl.textContent = `No user found for this 10-digit code in cloud.`;
+              } else {
+                errEl.textContent = errCode || `Could not generate PDF.`;
+              }
+            }
+          }
+        } catch (e) {
+          if (statusEl) statusEl.textContent = ``;
+          if (errEl) errEl.textContent = `An error occurred while generating PDF.`;
+        } finally {
+          if (pdfBtn) pdfBtn.disabled = false;
+        }
       }
 
       function initApp() {
@@ -3474,6 +5929,16 @@
         applySpeed(appState.speed);
         applyLayerToggles();
         bindEvents();
+        window.addEventListener(`online`, triggerBackgroundSync);
+        window.addEventListener(`focus`, function () {
+          if (appState.currentView === `namazKayitView`) refreshKayitEligibility();
+        });
+        document.addEventListener(`visibilitychange`, function () {
+          if (document.visibilityState === `visible` && appState.currentView === `namazKayitView`) {
+            refreshKayitEligibility();
+          }
+        });
+        triggerBackgroundSync();
         if (!restoreNavState()) {
           showView(`homeView`);
         }
