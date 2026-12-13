@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Namaz Becerisi</title>
+  <title>Salah Guide</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -974,13 +974,17 @@
     .sartlar-tab-container {
       display: flex;
       flex-direction: column;
-      gap: var(--space-xs);
+      gap: 4px;
+      background-color: var(--surface-container-low);
+      padding: 4px;
+      border-radius: var(--rounded-lg);
       margin-bottom: var(--space-md);
+      border: 1px solid var(--outline-variant);
     }
 
     .sartlar-main-tab-bar {
       display: flex;
-      gap: var(--space-xs);
+      gap: 4px;
       width: 100%;
     }
 
@@ -1003,23 +1007,22 @@
       font-family: var(--font-label);
       font-size: var(--body-size);
       font-weight: 600;
-      min-height: 44px;
-      color: var(--on-surface);
-      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      background: transparent;
       border: 0;
-      border-radius: var(--rounded-full);
+      border-radius: var(--rounded-md);
       cursor: pointer;
-      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      transition: all var(--transition-fast);
     }
 
     .sartlar-main-tab-btn:active {
-      transform: scale(0.97);
+      transform: scale(0.98);
     }
 
     .sartlar-main-tab-btn.active {
       background-color: var(--primary);
       color: var(--on-primary);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
     }
 
     .info-warning-box {
@@ -1432,7 +1435,7 @@
       min-height: 18px;
     }
 
-    /* FORM & NAMAZ VAKITLERI STYLES */
+    /* FORM & PRAYER TIMES STYLES */
     .form-grid {
       display: flex;
       flex-direction: column;
@@ -1609,7 +1612,7 @@
       color: var(--primary);
     }
 
-    /* KAYIT & RAPOR SATIRLARI */
+    /* LOGGING & RECORD ROWS */
     .birth-row {
       display: grid;
       grid-template-columns: 1fr 1.05fr 1.35fr;
@@ -1809,7 +1812,7 @@
       font-size: var(--body-size);
     }
 
-    /* EĞİTMEN SEKMELER & PDF BUTONU */
+    /* EDUCATOR TABS & PDF BUTTON */
     .edu-report-header {
       display: flex;
       align-items: flex-start;
@@ -1883,38 +1886,38 @@
     <div class="app" id="appRoot">
       <header class="topbar">
         <div class="topbar-left">
-          <button id="backBtn" class="icon-btn hidden" type="button" aria-label="Geri dön">
+          <button id="backBtn" class="icon-btn hidden" type="button" aria-label="Go back">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M15 18l-6-6 6-6"></path>
             </svg>
           </button>
           <div class="topbar-title-group">
-            <span id="topbarEyebrow" class="topbar-eyebrow">Adım adım kılavuz</span>
-            <h1 id="topbarTitle" class="topbar-title">Namaz Becerisi</h1>
+            <span id="topbarEyebrow" class="topbar-eyebrow">Step-by-step guide</span>
+            <h1 id="topbarTitle" class="topbar-title">Salah Guide</h1>
           </div>
         </div>
         <div class="topbar-right">
-          <button id="topVakitlerBtn" class="icon-btn" type="button" aria-label="Namaz Vakitleri" title="Namaz Vakitleri">
+          <button id="topVakitlerBtn" class="icon-btn" type="button" aria-label="Prayer Times" title="Prayer Times">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="9" />
               <polyline points="12 7 12 12 15.5 14" />
             </svg>
           </button>
-          <button id="topEgitimciBtn" class="icon-btn" type="button" aria-label="Eğitimci Sayfası" title="Eğitimci Sayfası">
+          <button id="topEgitimciBtn" class="icon-btn" type="button" aria-label="Educator Page" title="Educator Page">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <rect x="3" y="4" width="18" height="12" rx="1.8" fill="#10b981" stroke="#065f46" stroke-width="1.6"/>
               <path d="M7 10h6M7 13h4" stroke="#ecfdf5" stroke-width="1.5" stroke-linecap="round"/>
               <path d="M8 16l-2 4M16 16l2 4M12 16v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
             </svg>
           </button>
-          <button id="topSartlarBtn" class="icon-btn" type="button" aria-label="Abdest ve Namazın Şartları" title="Abdest ve Namazın Şartları">
+          <button id="topSartlarBtn" class="icon-btn" type="button" aria-label="Essentials of Wudu &amp; Prayer" title="Essentials of Wudu &amp; Prayer">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M4 7.5C4 6.7 4.7 6 5.5 6H12v9H5.5C4.7 15 4 14.3 4 13.5v-6z" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
               <path d="M20 7.5C20 6.7 19.3 6 18.5 6H12v9h6.5c.8 0 1.5-.7 1.5-1.5v-6z" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>
               <path d="M7 19l5-4 5 4" stroke="#78350f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </button>
-          <button id="settingsBtn" class="icon-btn" type="button" aria-label="Ayarlar" title="Ayarlar">
+          <button id="settingsBtn" class="icon-btn" type="button" aria-label="Settings" title="Settings">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="3" />
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
@@ -1924,21 +1927,21 @@
       </header>
 
       <main class="content" id="mainContent">
-        <section id="homeView" class="view" aria-label="Vakit seçimi">
+        <section id="homeView" class="view" aria-label="Prayer selection">
           <div class="home-intro">
             <div>
-              <h2 class="home-heading">Vakit Seçin</h2>
-              <p class="home-lede">Beş vakit farz namaz, abdest ve temel şartlar</p>
+              <h2 class="home-heading">Select Prayer</h2>
+              <p class="home-lede">Five daily obligatory prayers, wudu, and essential conditions</p>
             </div>
-            <span id="homeProgressPill" class="progress-pill">0 / 5 farz</span>
+            <span id="homeProgressPill" class="progress-pill">0 / 5 fard</span>
           </div>
 
           <button id="resumeBanner" class="resume-banner hidden" type="button">
             <div>
-              <span class="resume-label">Kaldığınız yer</span>
+              <span class="resume-label">Where you left off</span>
               <span id="resumeTitle" class="resume-title"></span>
             </div>
-            <span class="resume-cta">Devam et ›</span>
+            <span class="resume-cta">Continue ›</span>
           </button>
 
           <div class="vakit-grid">
@@ -1966,8 +1969,8 @@
                 </svg>
               </span>
               <div class="vakit-info">
-                <div class="vakit-name">Sabah</div>
-                <div class="vakit-sub">2 Rekat Farz</div>
+                <div class="vakit-name">Fajr</div>
+                <div class="vakit-sub">2 Rakah Fard</div>
               </div>
             </button>
 
@@ -1996,8 +1999,8 @@
                 </svg>
               </span>
               <div class="vakit-info">
-                <div class="vakit-name">Öğle</div>
-                <div class="vakit-sub">4 Rekat Farz</div>
+                <div class="vakit-name">Dhuhr</div>
+                <div class="vakit-sub">4 Rakah Fard</div>
               </div>
             </button>
 
@@ -2021,8 +2024,8 @@
                 </svg>
               </span>
               <div class="vakit-info">
-                <div class="vakit-name">İkindi</div>
-                <div class="vakit-sub">4 Rekat Farz</div>
+                <div class="vakit-name">Asr</div>
+                <div class="vakit-sub">4 Rakah Fard</div>
               </div>
             </button>
 
@@ -2045,8 +2048,8 @@
                 </svg>
               </span>
               <div class="vakit-info">
-                <div class="vakit-name">Akşam</div>
-                <div class="vakit-sub">3 Rekat Farz</div>
+                <div class="vakit-name">Maghrib</div>
+                <div class="vakit-sub">3 Rakah Fard</div>
               </div>
             </button>
 
@@ -2072,8 +2075,8 @@
                 </svg>
               </span>
               <div class="vakit-info">
-                <div class="vakit-name">Yatsı</div>
-                <div class="vakit-sub">4 Rekat Farz</div>
+                <div class="vakit-name">Isha</div>
+                <div class="vakit-sub">4 Rakah Fard</div>
               </div>
             </button>
           </div>
@@ -2081,21 +2084,21 @@
 
         </section>
 
-        <section id="rekatView" class="view hidden" aria-label="Rekat seçimi">
+        <section id="rekatView" class="view hidden" aria-label="Rakah selection">
           <div class="rekat-panel">
             <div id="rekatIcon" class="rekat-icon-circle" aria-hidden="true"></div>
-            <h2 id="rekatHeading" class="rekat-heading">Sabah</h2>
-            <p id="rekatSubheading" class="rekat-summary">2 rekat sünnet ve 2 rekat farzdan oluşur.</p>
+            <h2 id="rekatHeading" class="rekat-heading">Fajr</h2>
+            <p id="rekatSubheading" class="rekat-summary">Consists of 2 rakah sunnah and 2 rakah fard.</p>
             <div id="rekatList" class="rekat-list"></div>
           </div>
         </section>
 
-        <section id="prayerView" class="view hidden" aria-label="Namaz becerisi">
+        <section id="prayerView" class="view hidden" aria-label="Salah guide">
           <div class="prayer-top-strip">
-            <span id="prayerContextChip" class="prayer-context-chip">Sabah · 2 Rekat Sünnet</span>
+            <span id="prayerContextChip" class="prayer-context-chip">Fajr · 2 Rakah Sunnah</span>
             <div class="prayer-quick-actions">
-              <button id="stepListToggleBtn" class="chip-action-btn" type="button" aria-expanded="false">Adımlar</button>
-              <span id="stepMeta" class="chip-action-btn" style="cursor:default;pointer-events:none;">Adım 1 / 1</span>
+              <button id="stepListToggleBtn" class="chip-action-btn" type="button" aria-expanded="false">Steps</button>
+              <span id="stepMeta" class="chip-action-btn" style="cursor:default;pointer-events:none;">Step 1 / 1</span>
             </div>
           </div>
 
@@ -2103,10 +2106,10 @@
             <div id="progressFill" class="progress-fill"></div>
           </div>
 
-          <div id="stepDrawer" class="step-drawer hidden" aria-label="Adım listesi">
+          <div id="stepDrawer" class="step-drawer hidden" aria-label="Step list">
             <div class="step-drawer-header">
-              <span class="step-drawer-title">Namaz Adımları</span>
-              <button id="closeDrawerBtn" class="chip-action-btn" type="button">Kapat</button>
+              <span class="step-drawer-title">Prayer Steps</span>
+              <button id="closeDrawerBtn" class="chip-action-btn" type="button">Close</button>
             </div>
             <div id="stepDrawerList" style="display:flex;flex-direction:column;gap:var(--space-xs);"></div>
           </div>
@@ -2114,16 +2117,16 @@
           <div id="poseStage" class="pose-stage">
             <div id="poseSvgWrap" class="pose-svg-wrap" aria-hidden="true"></div>
             <div class="pose-info-col">
-              <span id="poseRekatTag" class="pose-rekat-tag">Başlangıç</span>
-              <div id="poseTitle" class="pose-title">Niyet</div>
-              <div id="poseCue" class="pose-cue">Kıbleye yönelip kalben niyet edilir.</div>
+              <span id="poseRekatTag" class="pose-rekat-tag">Beginning</span>
+              <div id="poseTitle" class="pose-title">Intention (Niyyah)</div>
+              <div id="poseCue" class="pose-cue">Face the Qibla and make your intention silently in your heart.</div>
             </div>
             <div class="step-timer-track">
               <div id="stepTimerFill" class="step-timer-fill"></div>
             </div>
           </div>
 
-          <div id="stepBanner" class="step-banner">Niyet</div>
+          <div id="stepBanner" class="step-banner">Intention (Niyyah)</div>
 
           <div class="reading-stage">
             <div id="arabicLine" class="arabic-text"></div>
@@ -2132,35 +2135,35 @@
           </div>
 
           <div id="completeCard" class="complete-card hidden">
-            <div class="complete-title">Bu bölüm tamamlandı</div>
+            <div class="complete-title">This section is complete</div>
             <p style="margin:0;font-size:var(--label-size);color:var(--on-surface-variant);">
-              Kıldığınız namazı 10 haneli kişisel kodunuzla uygulama içine kaydedebilir, baştan tekrar edebilir veya vakit ekranına dönebilirsiniz.
+              You can log your completed prayer inside the app with your 10-digit code, repeat from the beginning, or return to the prayer selection screen.
             </p>
             <div style="display:flex;flex-direction:column;gap:var(--space-sm);align-items:center;width:100%;">
               <button id="openNamazKayitBtn" class="btn-primary" type="button" style="width:100%;">
-                Namazımı Kaydet
+                Log My Prayer
               </button>
               <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;justify-content:center;width:100%;">
-                <button id="restartPrayerBtn" class="btn-secondary" type="button" style="flex:1;">Baştan Tekrarla</button>
-                <button id="backToRekatBtn" class="btn-primary" type="button" style="flex:1;">Vakitlere Dön</button>
+                <button id="restartPrayerBtn" class="btn-secondary" type="button" style="flex:1;">Repeat from Start</button>
+                <button id="backToRekatBtn" class="btn-primary" type="button" style="flex:1;">Back to Prayers</button>
               </div>
             </div>
           </div>
         </section>
 
-        <section id="sartlarView" class="view hidden" aria-label="Abdest ve Namazın Şartları">
+        <section id="sartlarView" class="view hidden" aria-label="Essentials of Wudu &amp; Prayer">
           <div class="sartlar-tab-container">
             <div class="sartlar-sub-tab-bar">
               <button id="sartlarMainTabBilgiler" class="sartlar-main-tab-btn" type="button">
-                <span>Önemli Bilgiler</span>
+                <span>Important Information</span>
               </button>
             </div>
             <div class="sartlar-main-tab-bar">
               <button id="sartlarMainTabAbdest" class="sartlar-main-tab-btn active" type="button">
-                <span>Abdestin Şartları</span>
+                <span>Essentials of Wudu</span>
               </button>
               <button id="sartlarMainTabSartlar" class="sartlar-main-tab-btn" type="button">
-                <span>Namazın Şartları</span>
+                <span>Essentials of Prayer</span>
               </button>
             </div>
           </div>
@@ -2168,9 +2171,9 @@
           <div id="sartlarAbdestContent">
             <div id="abdestHeaderCard" class="abdest-header-card">
               <div>
-                <div class="abdest-header-kicker">NAMAZ ÖNCESİ HAZIRLIK</div>
-                <h2 class="abdest-header-title">Abdest Nasıl Alınır?</h2>
-                <p class="abdest-header-desc">Abdeste başlamadan önce niyet edilir ve “Bismillâhirrahmânirrahîm” denir. Organlar sağdan başlanarak sırasıyla yıkanır; suyu israf etmemeye özen gösterilir.</p>
+                <div class="abdest-header-kicker">PRE-PRAYER PREPARATION</div>
+                <h2 class="abdest-header-title">How to Perform Wudu (Ablution)?</h2>
+                <p class="abdest-header-desc">Before starting wudu, make the intention and say “Bismillahir-Rahmanir-Rahim”. Wash the limbs in order, starting from the right side, and be mindful not to waste water.</p>
               </div>
             </div>
             <div id="abdestStepsList" class="abdest-steps-list"></div>
@@ -2179,9 +2182,9 @@
           <div id="sartlarNamazContent" class="hidden">
             <div id="sartlarHeaderCard" class="abdest-header-card">
               <div>
-                <div class="abdest-header-kicker">12 TEMEL RÜKÜN VE HAZIRLIK</div>
-                <h2 class="abdest-header-title">Namazın Şartları</h2>
-                <p class="abdest-header-desc">Namazın sahih olması için başlanmadan önce yerine getirilmesi gereken altı hazırlık (dışındaki) ve namaz esnasında uyulması gereken altı uygulama (içindeki) şartı vardır.</p>
+                <div class="abdest-header-kicker">12 ESSENTIAL PILLARS &amp; PREREQUISITES</div>
+                <h2 class="abdest-header-title">Essentials of Prayer</h2>
+                <p class="abdest-header-desc">For a prayer to be valid, there are six prerequisites (external conditions) to fulfill before starting and six essential pillars (internal conditions) to observe during the prayer.</p>
               </div>
             </div>
             <div id="sartlarList" class="abdest-steps-list"></div>
@@ -2190,9 +2193,9 @@
           <div id="sartlarBilgilerContent" class="hidden">
             <div id="bilgilerHeaderCard" class="abdest-header-card">
               <div>
-                <div class="abdest-header-kicker">REHBER VE UYARILAR</div>
-                <h2 class="abdest-header-title">Önemli Bilgiler</h2>
-                <p class="abdest-header-desc">Bu sayfada abdest ve namaz konularında önemli bilgiler ve dikkat edilmesi gereken bazı hususlar yer almaktadır. Bunlardan bazıları şöyledir:</p>
+                <div class="abdest-header-kicker">GUIDELINES &amp; WARNINGS</div>
+                <h2 class="abdest-header-title">Important Information</h2>
+                <p class="abdest-header-desc">This page contains essential guidelines and key points to observe during wudu and prayer. Some of these are as follows:</p>
               </div>
             </div>
 
@@ -2200,21 +2203,21 @@
               <div class="abdest-step-card">
                 <div class="abdest-step-num">1</div>
                 <div class="abdest-step-body">
-                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Secdede ayak parmaklarının altı yere değmeli ve dik olmalıdır.</p>
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">In sujud (prostration), the underside of the toes must touch the ground and be kept upright.</p>
                 </div>
               </div>
 
               <div class="abdest-step-card">
                 <div class="abdest-step-num">2</div>
                 <div class="abdest-step-body">
-                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Secdede alın kısmı açık olmalı ve doğrudan secde yerine değmelidir.</p>
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">In sujud, the forehead should be uncovered and touch the ground directly.</p>
                 </div>
               </div>
 
               <div class="abdest-step-card">
                 <div class="abdest-step-num">3</div>
                 <div class="abdest-step-body">
-                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Kadınlar rükuda ve secdede iken erkeklerin aksine olarak; dirseklerini yana açmamalı, vücudlarına yakın tutmalıdır.</p>
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Unlike men, women during ruku (bowing) and sujud (prostration) should not spread their elbows outward, but keep them close to their body.</p>
                 </div>
               </div>
             </div>
@@ -2226,19 +2229,19 @@
                   <line x1="12" y1="9" x2="12" y2="13"></line>
                   <line x1="12" y1="17" x2="12.01" y2="17"></line>
                 </svg>
-                <span>Önemli Not</span>
+                <span>Important Note</span>
               </div>
-              <p>Bu namaz uygulaması eğitim ve öğrenme amacıyla kullanılabilir. Eğer tek başınıza namaz kılmayı öğrendiyseniz, namaz kılarken rehber olarak uygulamayı kullanmamalısınız.</p>
+              <p>This prayer application is intended for educational and learning purposes. Once you have learned how to perform prayer independently, you should not use the application as a guide during actual prayer.</p>
             </div>
           </div>
         </section>
 
-        <section id="egitimciView" class="view hidden" aria-label="Eğitimci ve Veli Rehberi">
+        <section id="egitimciView" class="view hidden" aria-label="Educators & Parents Guide">
           <div class="abdest-header-card">
             <div>
-              <div class="abdest-header-kicker">EĞİTİMCİ VE VELİ TAKİP SİSTEMİ</div>
-              <h2 class="abdest-header-title">Eğitmen ve Veli Sayfası</h2>
-              <p class="abdest-header-desc">Bu sistemde ayrı bir sayfa parolası yoktur. Kullanıcıya verilen 10 haneli kişisel numara yalnızca kullanıcıda ve onun paylaştığı öğretmen veya ebeveynde bulunur. Aşağıya 10 haneli numarayı girerek öğrencinizin/çocuğunuzun kıldığı namazları, saatlerini, puanlarını ve toplam puanını görüntüleyebilir, PDF raporu oluşturabilirsiniz.</p>
+              <div class="abdest-header-kicker">EDUCATORS &amp; PARENTS TRACKING SYSTEM</div>
+              <h2 class="abdest-header-title">Educator &amp; Parent Page</h2>
+              <p class="abdest-header-desc">No separate page password is required. The 10-digit personal code belongs exclusively to the user and is shared only with their teacher or parent. Enter the 10-digit code below to view prayer records, times, scores, total points, and export a PDF report.</p>
             </div>
             <div class="egitimci-avatar-badge" aria-hidden="true">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2251,19 +2254,19 @@
           </div>
 
           <div class="info-box" style="border-left:4px solid var(--primary);">
-            <span class="setting-label" style="color:var(--primary);">Dikkat</span>
-            <p style="margin:0;">Uygulamayı kullanmadan namaz kılanlar da puan toplamak için herhangi bir namaz sayfasındaki <strong>Adımlar</strong> sekmesinden doğrudan son adıma geçerek kayıt formunu doldurabilir. Bu nedenle formun doldurulması, namazın uygulama eşliğinde adım adım kılındığı anlamına gelmez.</p>
+            <span class="setting-label" style="color:var(--primary);">Attention</span>
+            <p style="margin:0;">Users who pray without following the app can also collect points by opening the <strong>Steps</strong> tab on any prayer page, jumping directly to the final step, and filling out the prayer log form. Therefore, submitting the form does not necessarily mean the prayer was performed step by step with the app.</p>
           </div>
 
           <div class="info-box">
-            <span class="setting-label">10 Haneli Numara ile Sorgulama</span>
-            <p>Takip etmek istediğiniz kişinin 10 rakamlı kişisel numarasını giriniz.</p>
+            <span class="setting-label">Query with 10-Digit Code</span>
+            <p>Enter the 10-digit personal code of the student or child you want to view.</p>
             <div class="form-grid">
               <div class="form-field">
-                <label class="form-label" for="eduCodeInput">10 Haneli Kişisel Numara</label>
+                <label class="form-label" for="eduCodeInput">10-Digit Personal Code</label>
                 <div class="code-input-row">
-                  <input id="eduCodeInput" class="form-input" type="text" inputmode="numeric" maxlength="10" placeholder="Örn: 4829103756">
-                  <button id="eduSearchBtn" class="btn-primary" type="button" style="flex-shrink:0;padding:0 18px;">Sorgula</button>
+                  <input id="eduCodeInput" class="form-input" type="text" inputmode="numeric" maxlength="10" placeholder="e.g. 4829103756">
+                  <button id="eduSearchBtn" class="btn-primary" type="button" style="flex-shrink:0;padding:0 18px;">Query</button>
                 </div>
               </div>
             </div>
@@ -2280,55 +2283,55 @@
                   <line x1="12" y1="18" x2="12" y2="12"></line>
                   <polyline points="9 15 12 18 15 15"></polyline>
                 </svg>
-                <span>PDF'ye Çevir</span>
+                <span>Export to PDF</span>
               </button>
             </div>
             <div id="eduPdfStatus" class="status-toast" aria-live="polite"></div>
-            <div id="eduFilterTabs" class="edu-tabs-row" role="tablist" aria-label="Namaz sekmeleri"></div>
-            <div id="eduPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="Sayfa sekmeleri"></div>
+            <div id="eduFilterTabs" class="edu-tabs-row" role="tablist" aria-label="Prayer filter tabs"></div>
+            <div id="eduPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="Page tabs"></div>
             <div id="eduRecordsList" class="record-list"></div>
             <div id="eduTotalScoreBar" class="total-score-bar"></div>
           </div>
         </section>
 
-        <section id="vakitlerView" class="view hidden" aria-label="Namaz Vakitleri">
+        <section id="vakitlerView" class="view hidden" aria-label="Prayer Times">
           <div class="info-box">
-            <span class="setting-label">Konum Seçimi (Ülke / İl / İlçe / Dünya Geneli)</span>
-            <p>Türkiye'deki tüm 81 il ve 973 ilçe ile dünya genelindeki tüm ülke ve şehirlerden seçim yapabilir veya arama kutusuyla dilediğiniz yerleşimi anında bulabilirsiniz.</p>
+            <span class="setting-label">Location Selection (Country / Province / District / Worldwide)</span>
+            <p>Choose from all countries, provinces, and districts worldwide (including all 81 Turkish provinces & 973 districts) or search any town directly below.</p>
             <div class="vakit-search-wrap">
-              <label class="form-label" for="vakitSearchInput">Dünya Geneli Hızlı Konum Arama (İl / İlçe / Şehir)</label>
+              <label class="form-label" for="vakitSearchInput">Quick Global Location Search (City / District / Town)</label>
               <div class="vakit-search-row">
-                <input id="vakitSearchInput" class="form-input" type="search" placeholder="Örn: Kadıköy, Berlin, Makkah, Tokyo...">
-                <button id="vakitSearchOnlineBtn" class="btn-secondary" type="button" style="flex-shrink:0;padding:0 12px;">Dünyada Ara</button>
+                <input id="vakitSearchInput" class="form-input" type="search" placeholder="e.g. London, Fatih, Makkah, Toronto...">
+                <button id="vakitSearchOnlineBtn" class="btn-secondary" type="button" style="flex-shrink:0;padding:0 12px;">Search World</button>
               </div>
               <div id="vakitSearchStatus" class="vakit-search-status"></div>
               <div id="vakitSearchResults" class="vakit-search-results hidden"></div>
             </div>
             <div class="form-grid">
               <div class="form-field">
-                <label class="form-label" for="vakitCountrySelect">Ülke</label>
+                <label class="form-label" for="vakitCountrySelect">Country</label>
                 <select id="vakitCountrySelect" class="form-select"></select>
               </div>
               <div class="form-field">
-                <label class="form-label" for="vakitProvinceSelect">İl / Bölge</label>
+                <label class="form-label" for="vakitProvinceSelect">Province / State</label>
                 <select id="vakitProvinceSelect" class="form-select"></select>
               </div>
               <div class="form-field">
-                <label class="form-label" for="vakitDistrictSelect">İlçe / Şehir</label>
+                <label class="form-label" for="vakitDistrictSelect">District / City</label>
                 <select id="vakitDistrictSelect" class="form-select"></select>
               </div>
               <div class="form-field">
-                <label class="form-label" for="vakitMethodSelect">Vakit Hesaplama Standardı</label>
+                <label class="form-label" for="vakitMethodSelect">Calculation Standard</label>
                 <select id="vakitMethodSelect" class="form-select"></select>
               </div>
             </div>
-            <div id="vakitTzPill" class="tz-meta-pill">Saat Dilimi: Europe/Istanbul</div>
+            <div id="vakitTzPill" class="tz-meta-pill">Time Zone: Europe/Istanbul</div>
           </div>
 
           <div class="info-box">
             <div class="vakit-times-header">
               <div>
-                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">Günlük Namaz Vakitleri</span>
+                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">Daily Prayer Times</span>
                 <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
               </div>
             </div>
@@ -2336,70 +2339,70 @@
           </div>
         </section>
 
-        <section id="namazKayitView" class="view hidden" aria-label="Namaz Sonu Kayıt">
+        <section id="namazKayitView" class="view hidden" aria-label="Prayer Log">
           <div class="info-box">
-            <span class="setting-label">Namaz Kayıt Ekranı (10 Haneli Kod ile)</span>
-            <p>Açılır menüden 10 rakamlı kişisel numaranızı seçerek kıldığınız namazı işleyin. Puanlama seçili konumunuzun namaz vakitlerine göre hesaplanır.</p>
-            <div id="kayitLocationBadge" class="tz-meta-pill">Seçili Konum: -</div>
-            <div id="kayitRuleHint" class="tz-meta-pill" style="margin-top:6px;display:block;line-height:1.45;">Kayıt kuralları yükleniyor...</div>
+            <span class="setting-label">Log Prayer (with 10-Digit Code)</span>
+            <p>Select your 10-digit personal code from the dropdown to record your prayer. Score is calculated automatically using your selected location's prayer times.</p>
+            <div id="kayitLocationBadge" class="tz-meta-pill">Location: -</div>
+            <div id="kayitRuleHint" class="tz-meta-pill" style="margin-top:6px;display:block;line-height:1.45;">Loading prayer logging rules...</div>
             <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
             <div class="form-grid">
               <div class="form-field">
-                <label class="form-label" for="kayitCodeSelect">10 Haneli Kişisel Numara (Açılır Menü)</label>
+                <label class="form-label" for="kayitCodeSelect">10-Digit Personal Code (Dropdown)</label>
                 <div class="code-input-row">
-                  <select id="kayitCodeSelect" class="form-select" aria-label="10 Haneli Kişisel Numara" style="flex:1;min-width:0;">
-                    <option value="">Seçiniz</option>
+                  <select id="kayitCodeSelect" class="form-select" aria-label="10-Digit Personal Code" style="flex:1;min-width:0;">
+                    <option value="">Select</option>
                   </select>
-                  <button id="kayitUserDeleteBtn" class="btn-danger-outline" type="button" disabled aria-label="Seçili kullanıcıyı sil">Kullanıcı Sil</button>
+                  <button id="kayitUserDeleteBtn" class="btn-danger-outline" type="button" disabled aria-label="Delete selected user">Delete User</button>
                 </div>
                 <div id="kayitUserDeleteConfirmBox" class="delete-confirm-box hidden" role="alert">
                   <div id="kayitUserDeleteConfirmText" style="font-size:var(--label-size);font-weight:600;color:var(--error);line-height:1.4;"></div>
                   <div class="delete-confirm-actions">
-                    <button id="kayitUserDeleteCancelBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 12px;font-size:var(--label-size);">İptal</button>
-                    <button id="kayitUserDeleteConfirmBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 14px;font-size:var(--label-size);background:var(--error);color:#fff;border-color:var(--error);">Evet, Sil</button>
+                    <button id="kayitUserDeleteCancelBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 12px;font-size:var(--label-size);">Cancel</button>
+                    <button id="kayitUserDeleteConfirmBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 14px;font-size:var(--label-size);background:var(--error);color:#fff;border-color:var(--error);">Yes, Delete</button>
                   </div>
                 </div>
               </div>
               <div class="form-field">
-                <label class="form-label" for="kayitVakitSelect">Kılınan Namaz</label>
+                <label class="form-label" for="kayitVakitSelect">Prayer</label>
                 <select id="kayitVakitSelect" class="form-select">
-                  <option value="sabah">Sabah</option>
-                  <option value="ogle">Öğle</option>
-                  <option value="ikindi">İkindi</option>
-                  <option value="aksam">Akşam</option>
-                  <option value="yatsi">Yatsı</option>
+                  <option value="sabah">Fajr</option>
+                  <option value="ogle">Dhuhr</option>
+                  <option value="ikindi">Asr</option>
+                  <option value="aksam">Maghrib</option>
+                  <option value="yatsi">Isha</option>
                 </select>
               </div>
               <div class="two-col-row">
                 <div class="form-field">
-                  <label class="form-label" for="kayitDateInput">Tarih (Bugün)</label>
+                  <label class="form-label" for="kayitDateInput">Date (Today)</label>
                   <input id="kayitDateInput" class="form-input" type="date" disabled aria-readonly="true" style="opacity:0.85;cursor:not-allowed;">
                 </div>
                 <div class="form-field">
-                  <label class="form-label" for="kayitTimeInput">Saat</label>
+                  <label class="form-label" for="kayitTimeInput">Time</label>
                   <input id="kayitTimeInput" class="form-input" type="time">
                 </div>
               </div>
-              <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">Namazı Kaydet ve Puanla</button>
+              <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">Save Prayer &amp; Score</button>
             </div>
             <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
             <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
           </div>
 
           <div class="info-box">
-            <span class="setting-label">10 Haneli Numaranız Yok mu? (Yeni Profil)</span>
-            <p>Ad Soyad ve Doğum Tarihi girerek size özel, benzersiz 10 rakamlı bir veri giriş/sorgulama numarası alabilirsiniz.</p>
+            <span class="setting-label">Don't Have a 10-Digit Code? (New Profile)</span>
+            <p>Enter your Full Name and Date of Birth (Day-Month-Year) to generate your unique 10-digit code.</p>
             <div class="form-grid">
               <div class="form-field">
-                <label class="form-label" for="regFullNameInput">Ad Soyad</label>
-                <input id="regFullNameInput" class="form-input" type="text" placeholder="Örn: Ahmet Yılmaz">
+                <label class="form-label" for="regFullNameInput">Full Name</label>
+                <input id="regFullNameInput" class="form-input" type="text" placeholder="e.g. John Doe">
               </div>
               <div class="form-field">
-                <label class="form-label">Doğum Tarihi (Gün - Ay - Yıl)</label>
+                <label class="form-label">Date of Birth (Day - Month - Year)</label>
                 <div class="birth-row">
-                  <input id="regBirthDay" class="form-input" type="text" inputmode="numeric" maxlength="2" placeholder="Gün" aria-label="Doğum günü">
-                  <select id="regBirthMonth" class="form-select" aria-label="Doğum ayı">
-                    <option value="">Ay</option>
+                  <input id="regBirthDay" class="form-input" type="text" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Birth day">
+                  <select id="regBirthMonth" class="form-select" aria-label="Birth month">
+                    <option value="">MM</option>
                     <option value="01">01</option>
                     <option value="02">02</option>
                     <option value="03">03</option>
@@ -2413,91 +2416,91 @@
                     <option value="11">11</option>
                     <option value="12">12</option>
                   </select>
-                  <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="Yıl" aria-label="Doğum yılı">
+                  <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Birth year">
                 </div>
               </div>
-              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">10 Haneli Kişisel Numara Oluştur</button>
+              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">Generate 10-Digit Code</button>
             </div>
             <div id="regError" class="error-toast" aria-live="polite"></div>
             <div id="regResultBox" class="generated-code-box hidden">
-              <div style="font-size:var(--label-size);font-weight:600;color:var(--positive);">10 Haneli Kişisel Numaranız Oluşturuldu</div>
+              <div style="font-size:var(--label-size);font-weight:600;color:var(--positive);">Your 10-Digit Personal Code is Ready</div>
               <div id="regGeneratedCode" class="generated-code-value"></div>
-              <div style="font-size:var(--label-size);color:var(--on-surface-variant);">Bu numara veri giriş ve sorgulama parolanızdır; yalnızca öğretmeniniz veya velinizle paylaşınız.</div>
+              <div style="font-size:var(--label-size);color:var(--on-surface-variant);">Keep this code safe; share it only with your teacher or parent for tracking.</div>
               <div id="regSyncHint" class="hidden" style="font-size:var(--label-size);color:#b45309;margin-top:4px;"></div>
-              <button id="regCopyCodeBtn" class="btn-secondary" type="button" style="margin-top:8px;min-height:36px;padding:4px 14px;font-size:var(--label-size);">Kodu Kopyala</button>
+              <button id="regCopyCodeBtn" class="btn-secondary" type="button" style="margin-top:8px;min-height:36px;padding:4px 14px;font-size:var(--label-size);">Copy Code</button>
             </div>
           </div>
 
           <div id="kayitReportCard" class="info-box hidden">
-            <span class="setting-label">Kişisel Namaz Kayıtları</span>
+            <span class="setting-label">Personal Prayer Records</span>
             <div id="kayitProfileSummary" class="profile-summary-bar"></div>
             <div id="kayitRecordsActionBar" class="records-action-bar">
-              <div id="kayitSelectHint" style="font-size:0.74rem;color:var(--on-surface-variant);flex:1;">Silmek istediğiniz kaydın üzerine dokununuz, ardından "Sil" butonuna basınız.</div>
-              <button id="kayitDeleteBtn" class="btn-danger-outline" type="button" style="min-height:36px;padding:0 14px;">Sil</button>
+              <div id="kayitSelectHint" style="font-size:0.74rem;color:var(--on-surface-variant);flex:1;">Tap any record below to select it, then press "Delete".</div>
+              <button id="kayitDeleteBtn" class="btn-danger-outline" type="button" style="min-height:36px;padding:0 14px;">Delete</button>
             </div>
             <div id="kayitDeleteConfirmBox" class="delete-confirm-box hidden" role="alert" style="margin-top:0;margin-bottom:8px;">
               <div id="kayitDeleteConfirmText" style="font-size:var(--label-size);font-weight:600;color:var(--error);line-height:1.4;"></div>
               <div class="delete-confirm-actions">
-                <button id="kayitDeleteCancelBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 12px;font-size:var(--label-size);">İptal</button>
-                <button id="kayitDeleteConfirmBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 14px;font-size:var(--label-size);background:var(--error);color:#fff;border-color:var(--error);">Evet, Sil</button>
+                <button id="kayitDeleteCancelBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 12px;font-size:var(--label-size);">Cancel</button>
+                <button id="kayitDeleteConfirmBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 14px;font-size:var(--label-size);background:var(--error);color:#fff;border-color:var(--error);">Yes, Delete</button>
               </div>
             </div>
             <div id="kayitRecordStatus" class="status-toast" style="margin-top:0;margin-bottom:4px;" aria-live="polite"></div>
             <div id="kayitRecordError" class="error-toast" style="margin-top:0;margin-bottom:4px;min-height:0;" aria-live="polite"></div>
             <div id="kayitRecordsList" class="record-list"></div>
-            <div id="kayitPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="Kişisel kayıt sayfaları" style="margin-top:8px;margin-bottom:4px;flex-wrap:wrap;"></div>
+            <div id="kayitPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="Personal record pages" style="margin-top:8px;margin-bottom:4px;flex-wrap:wrap;"></div>
             <div id="kayitTotalScoreBar" class="total-score-bar"></div>
           </div>
         </section>
 
-        <section id="settingsView" class="view hidden" aria-label="Ayarlar">
+        <section id="settingsView" class="view hidden" aria-label="Settings">
           <div class="info-box">
-            <span class="setting-label">Uygulama Dili / Language</span>
-            <p>Uygulama dilini seçin. Dil değiştiğinde bulunduğunuz sayfada devam edersiniz.</p>
+            <span class="setting-label">APPLICATION LANGUAGE / DİL SEÇİMİ</span>
+            <p>Select the application language. You stay on your current page when switching.</p>
             <div class="pill-row" id="langRow"></div>
           </div>
 
           <div class="info-box">
-            <span class="setting-label">TEMA (GÖRÜNÜM)</span>
-            <p>Açık tema veya karanlık (gece) modu tercihini seçin.</p>
+            <span class="setting-label">THEME (APPEARANCE)</span>
+            <p>Choose between Light Mode or Dark (Night) Mode.</p>
             <div class="pill-row" id="themeRow">
-              <button class="pill-btn active" type="button" data-theme="light">Açık Mod</button>
-              <button class="pill-btn" type="button" data-theme="dark">Gece Modu</button>
+              <button class="pill-btn active" type="button" data-theme="light">Light Mode</button>
+              <button class="pill-btn" type="button" data-theme="dark">Dark Mode</button>
             </div>
           </div>
 
           <div class="info-box">
-            <span class="setting-label">CİNSİYET SEÇ</span>
-            <p>Namaz pozisyonu görselleri seçtiğiniz cinsiyete göre gösterilir.</p>
+            <span class="setting-label">SELECT GENDER</span>
+            <p>Prayer posture illustrations are displayed according to your selected gender.</p>
             <div class="pill-row" id="genderRow">
-              <button class="pill-btn active" type="button" data-gender="e">Erkek</button>
-              <button class="pill-btn" type="button" data-gender="k">Bayan</button>
+              <button class="pill-btn active" type="button" data-gender="e">Male</button>
+              <button class="pill-btn" type="button" data-gender="k">Female</button>
             </div>
           </div>
 
           <div class="info-box">
-            <span class="setting-label">Yazı Boyutu</span>
-            <p>Okunuş ve Türkçe anlam satırlarının boyutunu ayarlayın.</p>
+            <span class="setting-label">Font Size</span>
+            <p>Adjust the text size of English transliteration and meaning lines.</p>
             <div class="pill-row" id="fontScaleRow">
-              <button class="pill-btn" type="button" data-scale="0.9">Küçük</button>
+              <button class="pill-btn" type="button" data-scale="0.9">Small</button>
               <button class="pill-btn active" type="button" data-scale="1">Normal</button>
-              <button class="pill-btn" type="button" data-scale="1.2">Büyük</button>
+              <button class="pill-btn" type="button" data-scale="1.2">Large</button>
             </div>
           </div>
 
           <div class="info-box">
-            <span class="setting-label">Sesli Rehber</span>
-            <p>Adım geçişlerinde sesli okuma veya yumuşak uyarı sesi tercihini seçin.</p>
+            <span class="setting-label">Audio Guide</span>
+            <p>Choose between voice recitation, gentle transition chime, or silent mode between steps.</p>
             <div class="pill-row" id="audioModeRow">
-              <button class="pill-btn active" type="button" data-audio="voice">Sesli Okuma</button>
-              <button class="pill-btn" type="button" data-audio="chime">Geçiş Sesi</button>
-              <button class="pill-btn" type="button" data-audio="silent">Sessiz</button>
+              <button class="pill-btn active" type="button" data-audio="voice">Voice Recitation</button>
+              <button class="pill-btn" type="button" data-audio="chime">Transition Chime</button>
+              <button class="pill-btn" type="button" data-audio="silent">Silent</button>
             </div>
           </div>
 
           <div class="info-box">
-            <span class="setting-label">Otomatik Akış Hızı</span>
-            <p>Oynat (▶) tuşu aktifken bir sonraki adıma geçiş hızını belirleyin.</p>
+            <span class="setting-label">Auto-Play Speed</span>
+            <p>Set the transition speed to the next step while Play (▶) is active.</p>
             <div class="pill-row" id="speedSettingRow">
               <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
               <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
@@ -2507,45 +2510,45 @@
           </div>
 
           <div class="info-box">
-            <span class="setting-label">Görünüm Katmanları</span>
-            <p>Namaz adım ekranında hangi metinlerin gösterileceğini seçin.</p>
+            <span class="setting-label">Display Layers</span>
+            <p>Select which text layers to display on the prayer step screen.</p>
             <div class="toggle-list">
               <div class="toggle-row">
-                <span class="toggle-text">Arapça Okunuş</span>
-                <button id="toggleArabicBtn" class="switch-btn" type="button" role="switch" aria-checked="false" aria-label="Arapça okunuşu göster"><span class="switch-thumb"></span></button>
+                <span class="toggle-text">Arabic Script</span>
+                <button id="toggleArabicBtn" class="switch-btn" type="button" role="switch" aria-checked="false" aria-label="Show Arabic script"><span class="switch-thumb"></span></button>
               </div>
               <div class="toggle-row">
-                <span class="toggle-text">Türkçe Okunuş</span>
-                <button id="toggleTransBtn" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="Türkçe okunuşu göster"><span class="switch-thumb"></span></button>
+                <span class="toggle-text">English Transliteration</span>
+                <button id="toggleTransBtn" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="Show English transliteration"><span class="switch-thumb"></span></button>
               </div>
               <div class="toggle-row">
-                <span class="toggle-text">Türkçe Anlamı (Meal)</span>
-                <button id="toggleMeaningBtn" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="Türkçe anlamını göster"><span class="switch-thumb"></span></button>
+                <span class="toggle-text">English Meaning</span>
+                <button id="toggleMeaningBtn" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="Show English meaning"><span class="switch-thumb"></span></button>
               </div>
             </div>
           </div>
 
           <div class="info-box">
-            <span class="setting-label">Kayıtlı İlerleme</span>
-            <p>Günlük kılınan her bir namaz için ana ekrandaki resmin etrafında yeşil bir kenar çizgisi belirir. Bu yeşil çizgiler, o gün kılınan namaz adedini gösterir. Buradan tamamlanan namaz kayıtlarını ve ilerlemenizi sıfırlayabilirsiniz.</p>
-            <button id="resetProgressBtn" class="danger-btn" type="button">İlerlemeyi Sıfırla</button>
+            <span class="setting-label">Saved Progress</span>
+            <p>Each daily prayer performed is highlighted with a green border around its card on the main screen, indicating the total number of prayers completed that day. You can reset all completed prayer records here.</p>
+            <button id="resetProgressBtn" class="danger-btn" type="button">Reset Progress</button>
             <div id="resetStatus" class="status-toast" aria-live="polite"></div>
           </div>
         </section>
       </main>
 
       <footer id="playerBar" class="player-bar hidden">
-        <button id="speedBtn" class="player-mini-btn" type="button" aria-label="Oynatma hızı">1.0x</button>
-        <button id="prevStepBtn" class="player-mini-btn" type="button" aria-label="Önceki adım">
+        <button id="speedBtn" class="player-mini-btn" type="button" aria-label="Playback speed">1.0x</button>
+        <button id="prevStepBtn" class="player-mini-btn" type="button" aria-label="Previous step">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
         </button>
-        <button id="playToggleBtn" class="play-circle" type="button" aria-label="Oynat veya Duraklat">
+        <button id="playToggleBtn" class="play-circle" type="button" aria-label="Play or Pause">
           <svg id="playIconSvg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
         </button>
-        <button id="nextStepBtn" class="player-mini-btn" type="button" aria-label="Sonraki adım">
+        <button id="nextStepBtn" class="player-mini-btn" type="button" aria-label="Next step">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
         </button>
-        <button id="fontCycleBtn" class="player-mini-btn" type="button" aria-label="Yazı boyutu değiştir">Aa</button>
+        <button id="fontCycleBtn" class="player-mini-btn" type="button" aria-label="Change font size">Aa</button>
       </footer>
     </div>
   </div>
@@ -2558,119 +2561,119 @@
     (function () {
       'use strict';
 
-      const CURRENT_LANG = `tr`;
-      // Yeni diller kolayca eklenebilir (ör. fr -> fr.html, de -> de.html, ru -> rus.html, zh -> zh.html)
+      const CURRENT_LANG = `en`;
+      // Additional languages can be added here easily (e.g. fr -> fr.html, de -> de.html, ru -> rus.html, zh -> zh.html)
       const SUPPORTED_LANGUAGES = [
-        { code: `tr`, label: `Türkçe`, file: `index.html` },
-        { code: `en`, label: `English`, file: `eng.html` },
+        { code: `tr`, label: `Türkçe`, file: `tr.html` },
+        { code: `en`, label: `English`, file: `index.html` },
         { code: `ru`, label: `Русский`, file: `rus.html` }
       ];
 
       const TEXTS = {
         tekbir: {
           arabic: `اَللّٰهُ اَكْبَرُ`,
-          trans: `Allâhü Ekber`,
-          meaning: `Allah en büyüktür.`,
+          trans: `Allahu Akbar`,
+          meaning: `Allah is the Greatest.`,
           audio: [`ses/tekbir_giris.mp3`]
         },
         subhanekeParts: [
           {
             arabic: `سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ`,
-            trans: `Sübhânekellâhümme ve bi hamdik`,
-            meaning: `Allah'ım! Sen eksik sıfatlardan münezzehsin, seni hamdinle tesbih ederim.`,
+            trans: `Subhanakallahumma wa bihamdik`,
+            meaning: `Glory be to You, O Allah, and all praise is due to You.`,
             audio: [`ses/subhaneke_1.mp3`],
             duration: 3500
           },
           {
             arabic: `وَتَبَارَكَ اسْمُكَ`,
-            trans: `Ve tebârakesmük`,
-            meaning: `Senin adın mübarektir.`,
+            trans: `Wa tabarakasmuk`,
+            meaning: `Blessed is Your Name.`,
             audio: [`ses/subhaneke_2.mp3`],
             duration: 2000
           },
           {
             arabic: `وَتَعَالٰى جَدُّكَ`,
-            trans: `Ve teâlâ ceddük`,
-            meaning: `Senin şanın yücedir.`,
+            trans: `Wa ta'ala jadduk`,
+            meaning: `Exalted is Your Majesty.`,
             audio: [`ses/subhaneke_3.mp3`],
             duration: 2000
           },
           {
             arabic: `وَلَا اِلٰهَ غَيْرُكَ`,
-            trans: `Ve lâ ilâhe ğayrük`,
-            meaning: `Senden başka ilâh yoktur.`,
+            trans: `Wa la ilaha ghayruk`,
+            meaning: `And there is no deity worthy of worship besides You.`,
             audio: [`ses/subhaneke_4.mp3`],
             duration: 2500
           }
         ],
         euzu: {
           arabic: `أَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيمِ`,
-          trans: `Eûzü billâhi mineş-şeytânirracîm`,
-          meaning: `Kovulmuş şeytandan Allah'a sığınırım.`,
+          trans: `A'udhu billahi minash-shaytanir-rajim`,
+          meaning: `I seek refuge in Allah from the accursed Satan.`,
           audio: [`ses/euzu.mp3`],
           duration: 4500
         },
         besmele: {
           arabic: `بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ`,
-          trans: `Bismillâhirrahmânirrahîm`,
-          meaning: `Rahmân ve Rahîm olan Allah'ın adıyla.`,
+          trans: `Bismillahir-Rahmanir-Rahim`,
+          meaning: `In the name of Allah, the Most Gracious, the Most Merciful.`,
           audio: [`ses/besmele.mp3`],
           duration: 3500
         },
         fatihaParts: [
           {
             arabic: `اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ`,
-            trans: `Elhamdü lillâhi rabbil-âlemîn`,
-            meaning: `Hamd, âlemlerin Rabbi Allah'a mahsustur.`,
+            trans: `Alhamdu lillahi Rabbil-'alamin`,
+            meaning: `All praise and thanks are due to Allah, Lord of all the worlds.`,
             audio: [`ses/fatiha_1.mp3`],
             duration: 3500
           },
           {
             arabic: `اَلرَّحْمٰنِ الرَّحِيمِ`,
-            trans: `Errahmânirrahîm`,
-            meaning: `O, Rahmân ve Rahîm'dir.`,
+            trans: `Ar-Rahmanir-Rahim`,
+            meaning: `The Most Gracious, the Most Merciful.`,
             audio: [`ses/fatiha_2.mp3`],
             duration: 2500
           },
           {
             arabic: `مَالِكِ يَوْمِ الدِّينِ`,
-            trans: `Mâliki yevmiddîn`,
-            meaning: `Hesap ve ceza gününün sahibidir.`,
+            trans: `Maliki yawmid-din`,
+            meaning: `Master of the Day of Judgment.`,
             audio: [`ses/fatiha_3.mp3`],
             duration: 3500
           },
           {
             arabic: `اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِينُ`,
-            trans: `İyyâke na'büdü ve iyyâke nestaîn`,
-            meaning: `Yalnız sana ibadet eder ve yalnız senden yardım dileriz.`,
+            trans: `Iyyaka na'budu wa iyyaka nasta'in`,
+            meaning: `You alone we worship, and You alone we ask for help.`,
             audio: [`ses/fatiha_4.mp3`],
             duration: 4500
           },
           {
             arabic: `اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ`,
-            trans: `İhdinessırâtal-müstakîm`,
-            meaning: `Bizi dosdoğru yola ilet;`,
+            trans: `Ihdinas-siratal-mustaqim`,
+            meaning: `Guide us to the straight path;`,
             audio: [`ses/fatiha_5.mp3`],
             duration: 3500
           },
           {
             arabic: `صِرَاطَ الَّذِينَ اَنْعَمْتَ عَلَيْهِمْ`,
-            trans: `Sırâtallezîne en'amte aleyhim`,
-            meaning: `Kendilerine nimet verdiklerinin yoluna;`,
+            trans: `Siratal-ladhina an'amta 'alayhim`,
+            meaning: `The path of those upon whom You have bestowed favor;`,
             audio: [`ses/fatiha_6.mp3`],
             duration: 4500
           },
           {
             arabic: `غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ`,
-            trans: `Ğayril-mağdûbi aleyhim ve leddâllîn`,
-            meaning: `Gazaba uğrayanların ve sapıtanların yoluna değil.`,
+            trans: `Ghayril-maghdubi 'alayhim wa lad-dallin`,
+            meaning: `Not of those who have evoked Your anger or of those who are astray.`,
             audio: [`ses/fatiha_7.mp3`],
             duration: 10500
           },
           {
             arabic: `اٰمِينَ`,
-            trans: `Âmîn`,
-            meaning: `Rabbimiz, duamızı kabul buyur.`,
+            trans: `Amin`,
+            meaning: `O Allah, accept our prayer.`,
             audio: [`ses/fatiha_8.mp3`],
             duration: 1800
           }
@@ -2678,22 +2681,22 @@
         kevserParts: [
           {
             arabic: `اِنَّا اَعْطَيْنَاكَ الْكَوْثَرَ`,
-            trans: `İnnâ a'taynâkel-kevser`,
-            meaning: `Şüphesiz biz sana Kevser'i verdik.`,
+            trans: `Inna a'taynakal-Kawthar`,
+            meaning: `Indeed, We have granted you Al-Kawthar (abundance).`,
             audio: [`ses/kevser_1.mp3`],
             duration: 4500
           },
           {
             arabic: `فَصَلِّ لِرَبِّكَ وَانْحَرْ`,
-            trans: `Fesalli lirabbike venhar`,
-            meaning: `Öyleyse Rabbin için namaz kıl ve kurban kes.`,
+            trans: `Fasalli li-Rabbika wanhar`,
+            meaning: `So pray to your Lord and sacrifice to Him alone.`,
             audio: [`ses/kevser_2.mp3`],
             duration: 2500
           },
           {
             arabic: `اِنَّ شَانِئَكَ هُوَ الْاَبْتَرُ`,
-            trans: `İnne şânieke hüvel-ebter`,
-            meaning: `Asıl sonu kesik olan, sana kin besleyendir.`,
+            trans: `Inna shani'aka huwal-abtar`,
+            meaning: `Indeed, your enemy is the one cut off.`,
             audio: [`ses/kevser_3.mp3`],
             duration: 4500
           }
@@ -2701,90 +2704,90 @@
         ihlasParts: [
           {
             arabic: `قُلْ هُوَ اللّٰهُ اَحَدٌ`,
-            trans: `Kul hüvellâhü ehad`,
-            meaning: `De ki: O, Allah'tır, tektir.`,
+            trans: `Qul huwallahu Ahad`,
+            meaning: `Say: He is Allah, the One and Only.`,
             audio: [`ses/ihlas_1.mp3`],
             duration: 2500
           },
           {
             arabic: `اَللّٰهُ الصَّمَدُ`,
-            trans: `Allâhüssamed`,
-            meaning: `Allah Samed'dir (her şey O'na muhtaçtır).`,
+            trans: `Allahus-Samad`,
+            meaning: `Allah, the Eternal Refuge (on whom all depend).`,
             audio: [`ses/ihlas_2.mp3`],
             duration: 2500
           },
           {
             arabic: `لَمْ يَلِدْ وَلَمْ يُولَدْ`,
-            trans: `Lem yelid ve lem yûled`,
-            meaning: `Doğurmamış ve doğrulmamıştır.`,
+            trans: `Lam yalid wa lam yulad`,
+            meaning: `He neither begets nor is born.`,
             audio: [`ses/ihlas_3.mp3`],
             duration: 3500
           },
           {
             arabic: `وَلَمْ يَكُنْ لَهُ كُفُوًا اَحَدٌ`,
-            trans: `Ve lem yekün lehû küfüven ehad`,
-            meaning: `Hiçbir şey O'na denk değildir.`,
+            trans: `Wa lam yakun lahu kufuwan ahad`,
+            meaning: `Nor is there to Him any equivalent.`,
             audio: [`ses/ihlas_4.mp3`],
             duration: 3500
           }
         ],
         ruku: {
           arabic: `سُبْحَانَ رَبِّيَ الْعَظِيمِ`,
-          trans: `Sübhâne Rabbiye'l-Azîm (3 kez)`,
-          meaning: `Yüce Rabbim her türlü eksiklikten münezzehtir.`,
+          trans: `Subhana Rabbiyal-'Adhim (3 times)`,
+          meaning: `Glory be to my Lord, the Supreme.`,
           audio: [`ses/ruku_1.mp3`, `ses/ruku_2.mp3`, `ses/ruku_3.mp3`]
         },
         kavme: {
           arabic: `سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ ۝ رَبَّنَا لَكَ الْحَمْدُ`,
-          trans: `Semiallâhü limen hamideh. Rabbenâ lekel-hamd.`,
-          meaning: `Allah, kendisine hamd edeni işitir. Rabbimiz, hamd sanadır.`,
+          trans: `Sami'Allahu liman hamidah. Rabbana lakal-hamd.`,
+          meaning: `Allah hears those who praise Him. Our Lord, to You belongs all praise.`,
           audio: [`ses/semiallahu.mp3`, `ses/rabbenalekelhamd.mp3`]
         },
         secde: {
           arabic: `سُبْحَانَ رَبِّيَ الْاَعْلٰى`,
-          trans: `Sübhâne Rabbiye'l-A'lâ (3 kez)`,
-          meaning: `En yüce olan Rabbim her türlü eksiklikten münezzehtir.`,
+          trans: `Subhana Rabbiyal-A'la (3 times)`,
+          meaning: `Glory be to my Lord, the Most High.`,
           audio: [`ses/subhanerabbiyelala_1.mp3`, `ses/subhanerabbiyelala_2.mp3`, `ses/subhanerabbiyelala_3.mp3`]
         },
         celse: {
           arabic: `اَللّٰهُ اَكْبَرُ`,
-          trans: `Allâhü Ekber (İki secde arası kısa oturuş)`,
-          meaning: `Secdeden doğrulup bir tesbih miktarı oturulur, ardından ikinci secdeye gidilir.`,
+          trans: `Allahu Akbar (Brief sitting between the two prostrations)`,
+          meaning: `Rise from prostration, sit calmly for a moment, then go into the second prostration.`,
           audio: [`ses/tekbir.mp3`]
         },
         tahiyyatParts: [
           {
             arabic: `اَلتَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ`,
-            trans: `Ettehiyyâtü lillâhi vessalevâtü vettayyibât`,
-            meaning: `Bütün sözlü, bedensel ve malî ibadetler Allah'a mahsustur.`,
+            trans: `At-tahiyyatu lillahi was-salawatu wat-tayyibat`,
+            meaning: `All greetings, prayers, and pure acts of worship belong to Allah.`,
             audio: [`ses/tahiyyat_1.mp3`],
             duration: 4500
           },
           {
             arabic: `اَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ`,
-            trans: `Esselâmü aleyke eyyühen-nebiyyü ve rahmetullâhi ve berekâtüh`,
-            meaning: `Ey Peygamber, Allah'ın selamı, rahmeti ve bereketi üzerine olsun.`,
+            trans: `As-salamu 'alayka ayyuhan-Nabiyyu wa rahmatullahi wa barakatuh`,
+            meaning: `Peace be upon you, O Prophet, and the mercy of Allah and His blessings.`,
             audio: [`ses/tahiyyat_2.mp3`],
             duration: 5500
           },
           {
             arabic: `اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِينَ`,
-            trans: `Esselâmü aleynâ ve alâ ibâdillâhis-sâlihîn`,
-            meaning: `Selam bizim ve Allah'ın salih kullarının üzerine olsun.`,
+            trans: `As-salamu 'alayna wa 'ala 'ibadillahis-salihin`,
+            meaning: `Peace be upon us and upon the righteous servants of Allah.`,
             audio: [`ses/tahiyyat_3.mp3`],
             duration: 5500
           },
           {
             arabic: `اَشْهَدُ اَنْ لَا اِلٰهَ اِلَّا اللّٰهُ`,
-            trans: `Eşhedü en lâ ilâhe illallâh`,
-            meaning: `Şahitlik ederim ki Allah'tan başka ilâh yoktur.`,
+            trans: `Ash-hadu an la ilaha illallah`,
+            meaning: `I bear witness that there is no deity worthy of worship except Allah.`,
             audio: [`ses/tahiyyat_4.mp3`],
             duration: 3500
           },
           {
             arabic: `وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ`,
-            trans: `Ve eşhedü enne Muhammeden abdühû ve rasûlüh`,
-            meaning: `Ve yine şahitlik ederim ki Muhammed O'nun kulu ve elçisidir.`,
+            trans: `Wa ash-hadu anna Muhammadan 'abduhu wa Rasuluh`,
+            meaning: `And I bear witness that Muhammad is His servant and Messenger.`,
             audio: [`ses/tahiyyat_5.mp3`],
             duration: 4500
           }
@@ -2792,22 +2795,22 @@
         salliParts: [
           {
             arabic: `اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰى اٰلِ مُحَمَّدٍ`,
-            trans: `Allâhümme salli alâ Muhammedin ve alâ âli Muhammed`,
-            meaning: `Allah'ım! Muhammed'e ve Muhammed'in ümmetine rahmet eyle.`,
+            trans: `Allahumma salli 'ala Muhammadin wa 'ala ali Muhammad`,
+            meaning: `O Allah, send Your grace and mercy upon Muhammad and upon the family of Muhammad,`,
             audio: [`ses/salli_1.mp3`],
             duration: 6500
           },
           {
             arabic: `كَمَا صَلَّيْتَ عَلٰى اِبْرَاهِيمَ وَعَلٰى اٰلِ اِبْرَاهِيمَ`,
-            trans: `Kemâ salleyte alâ İbrâhîme ve alâ âli İbrâhîm`,
-            meaning: `İbrahim'e ve İbrahim'in ümmetine rahmet ettiğin gibi.`,
+            trans: `Kama sallayta 'ala Ibrahima wa 'ala ali Ibrahim`,
+            meaning: `As You sent Your grace and mercy upon Ibrahim and upon the family of Ibrahim.`,
             audio: [`ses/salli_2.mp3`],
             duration: 5500
           },
           {
             arabic: `اِنَّكَ حَمِيدٌ مَجِيدٌ`,
-            trans: `İnneke hamîdün mecîd`,
-            meaning: `Şüphesiz sen övülmeye layık ve şanı yücesin.`,
+            trans: `Innaka Hamidun Majid`,
+            meaning: `Indeed, You are Praiseworthy and Glorious.`,
             audio: [`ses/salli_3.mp3`],
             duration: 3500
           }
@@ -2815,37 +2818,37 @@
         barikParts: [
           {
             arabic: `اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَعَلٰى اٰلِ مُحَمَّدٍ`,
-            trans: `Allâhümme bârik alâ Muhammedin ve alâ âli Muhammed`,
-            meaning: `Allah'ım! Muhammed'i ve Muhammed'in ümmetini mübarek kıl.`,
+            trans: `Allahumma barik 'ala Muhammadin wa 'ala ali Muhammad`,
+            meaning: `O Allah, bless Muhammad and the family of Muhammad,`,
             audio: [`ses/barik_1.mp3`],
             duration: 6500
           },
           {
             arabic: `كَمَا بَارَكْتَ عَلٰى اِبْرَاهِيمَ وَعَلٰى اٰلِ اِبْرَاهِيمَ`,
-            trans: `Kemâ bârekte alâ İbrâhîme ve alâ âli İbrâhîm`,
-            meaning: `İbrahim'i ve İbrahim'in ümmetini mübarek kıldığın gibi.`,
+            trans: `Kama barakta 'ala Ibrahima wa 'ala ali Ibrahim`,
+            meaning: `As You blessed Ibrahim and the family of Ibrahim.`,
             audio: [`ses/barik_2.mp3`],
             duration: 6500
           },
           {
             arabic: `اِنَّكَ حَمِيدٌ مَجِيدٌ`,
-            trans: `İnneke hamîdün mecîd`,
-            meaning: `Şüphesiz sen övülmeye layık ve şanı yücesin.`,
+            trans: `Innaka Hamidun Majid`,
+            meaning: `Indeed, You are Praiseworthy and Glorious.`,
             audio: [`ses/barik_3.mp3`],
             duration: 3500
           }
         ],
         selamSag: {
           arabic: `اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ`,
-          trans: `Esselâmü aleyküm ve rahmetullâh (Sağa)`,
-          meaning: `Baş sağ omuza çevrilerek selam verilir: Allah'ın selamı ve rahmeti üzerinize olsun.`,
+          trans: `As-salamu 'alaykum wa rahmatullah (To the right)`,
+          meaning: `Turn your head to the right shoulder and give salam: Peace and mercy of Allah be upon you.`,
           audio: [`ses/salam_1.mp3`],
           duration: 3500
         },
         selamSol: {
           arabic: `اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ`,
-          trans: `Esselâmü aleyküm ve rahmetullâh (Sola)`,
-          meaning: `Baş sol omuza çevrilerek selam verilir: Allah'ın selamı ve rahmeti üzerinize olsun.`,
+          trans: `As-salamu 'alaykum wa rahmatullah (To the left)`,
+          meaning: `Turn your head to the left shoulder and give salam: Peace and mercy of Allah be upon you.`,
           audio: [`ses/salam_2.mp3`],
           duration: 4500
         }
@@ -2853,101 +2856,101 @@
 
       const VAKITLER = {
         sabah: {
-          name: `Sabah`, sub: `Sabah Namazı`, summary: `2 rekat farz namazı.`,
+          name: `Fajr`, sub: `Dawn`, summary: `2 rakah obligatory (fard) prayer.`,
           iconSvg: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10V2"></path><path d="m4.93 10.93 1.41 1.41"></path><path d="M2 18h2"></path><path d="M20 18h2"></path><path d="m19.07 10.93-1.41 1.41"></path><path d="M22 22H2"></path><path d="m8 6 4-4 4 4"></path><path d="M16 18a4 4 0 0 0-8 0"></path></svg>`,
           rekats: [
-            { id: `farz`, label: `2 Rekat Farz`, count: 2, kind: `farz`, niyet: `Niyet ettim Allah rızası için bugünkü sabah namazının farzını kılmaya.` }
+            { id: `farz`, label: `2 Rakah Fard`, count: 2, kind: `farz`, niyet: `I intend to perform today's Fajr obligatory (fard) prayer sincerely for the sake of Allah.` }
           ]
         },
         ogle: {
-          name: `Öğle`, sub: `Öğle Namazı`, summary: `4 rekat farz namazı.`,
+          name: `Dhuhr`, sub: `Noon`, summary: `4 rakah obligatory (fard) prayer.`,
           iconSvg: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>`,
           rekats: [
-            { id: `farz`, label: `4 Rekat Farz`, count: 4, kind: `farz`, niyet: `Niyet ettim Allah rızası için bugünkü öğle namazının farzını kılmaya.` }
+            { id: `farz`, label: `4 Rakah Fard`, count: 4, kind: `farz`, niyet: `I intend to perform today's Dhuhr obligatory (fard) prayer sincerely for the sake of Allah.` }
           ]
         },
         ikindi: {
-          name: `İkindi`, sub: `İkindi Namazı`, summary: `4 rekat farz namazı.`,
+          name: `Asr`, sub: `Afternoon`, summary: `4 rakah obligatory (fard) prayer.`,
           iconSvg: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="M20 12h2"></path><path d="m19.07 4.93-1.41 1.41"></path><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"></path><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"></path></svg>`,
           rekats: [
-            { id: `farz`, label: `4 Rekat Farz`, count: 4, kind: `farz`, niyet: `Niyet ettim Allah rızası için bugünkü ikindi namazının farzını kılmaya.` }
+            { id: `farz`, label: `4 Rakah Fard`, count: 4, kind: `farz`, niyet: `I intend to perform today's Asr obligatory (fard) prayer sincerely for the sake of Allah.` }
           ]
         },
         aksam: {
-          name: `Akşam`, sub: `Akşam Namazı`, summary: `3 rekat farz namazı.`,
+          name: `Maghrib`, sub: `Sunset`, summary: `3 rakah obligatory (fard) prayer.`,
           iconSvg: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10V2"></path><path d="m4.93 10.93 1.41 1.41"></path><path d="M2 18h2"></path><path d="M20 18h2"></path><path d="m19.07 10.93-1.41 1.41"></path><path d="M22 22H2"></path><path d="m16 6-4 4-4-4"></path><path d="M16 18a4 4 0 0 0-8 0"></path></svg>`,
           rekats: [
-            { id: `farz`, label: `3 Rekat Farz`, count: 3, kind: `farz`, niyet: `Niyet ettim Allah rızası için bugünkü akşam namazının farzını kılmaya.` }
+            { id: `farz`, label: `3 Rakah Fard`, count: 3, kind: `farz`, niyet: `I intend to perform today's Maghrib obligatory (fard) prayer sincerely for the sake of Allah.` }
           ]
         },
         yatsi: {
-          name: `Yatsı`, sub: `Yatsı Namazı`, summary: `4 rekat farz namazı.`,
+          name: `Isha`, sub: `Night`, summary: `4 rakah obligatory (fard) prayer.`,
           iconSvg: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>`,
           rekats: [
-            { id: `farz`, label: `4 Rekat Farz`, count: 4, kind: `farz`, niyet: `Niyet ettim Allah rızası için bugünkü yatsı namazının farzını kılmaya.` }
+            { id: `farz`, label: `4 Rakah Fard`, count: 4, kind: `farz`, niyet: `I intend to perform today's Isha obligatory (fard) prayer sincerely for the sake of Allah.` }
           ]
         }
       };
 
       const ABDEST_STEPS_E = [
-        { title: `Niyet ve Besmele`, farz: false, badge: `Sünnet`, desc: `“Niyet ettim Allah rızası için abdest almaya” diye niyet edilir ve “Bismillâhirrahmânirrahîm” denir.`, img: `abdest/e_01.png` },
-        { title: `Elleri Bileklere Kadar Yıkamak`, farz: false, badge: `Sünnet`, desc: `Parmak araları ovularak her iki el bileklere kadar üç kez yıkanır.`, img: `abdest/e_02.png` },
-        { title: `Ağza Su Vermek (Mazmaza)`, farz: false, badge: `Sünnet`, desc: `Sağ avuçla ağza üç kez su alınıp çalkalanır.`, img: `abdest/e_03.png` },
-        { title: `Buruna Su Vermek (İstinşak)`, farz: false, badge: `Sünnet`, desc: `Sağ avuçla buruna üç kez su çekilip sol elle temizlenir.`, img: `abdest/e_04.png` },
-        { title: `Yüzü Yıkamak`, farz: true, badge: `Farz`, desc: `Alnın üstünden çene altına, bir kulak yumuşağından diğerine kadar yüz üç kez yıkanır. (Şâfiî mezhebine göre yüzü yıkarken de abdest niyeti getirilmesi gerekir.)`, img: `abdest/e_05.png` },
-        { title: `Kolları Dirseklerle Yıkamak`, farz: true, badge: `Farz`, desc: `Önce sağ, sonra sol kol dirseklerle birlikte kuru yer kalmayacak şekilde üçer kez yıkanır.`, img: `abdest/e_06.png` },
-        { title: `Başı Mesh Etmek`, farz: true, badge: `Farz`, desc: `Islak ellerle başın en az dörtte biri mesh edilir.`, img: `abdest/e_07.png` },
-        { title: `Kulakları ve Boynu Mesh Etmek`, farz: false, badge: `Sünnet`, desc: `Serçe parmaklarla kulak içi, başparmaklarla kulak arkası ve elin dışıyla boyun mesh edilir.`, img: `abdest/e_08.png` },
-        { title: `Ayakları Topuklarla Yıkamak`, farz: true, badge: `Farz`, desc: `Önce sağ, sonra sol ayak parmak aralarından başlanarak topuklarla birlikte üçer kez yıkanır.`, img: `abdest/e_09.png` }
+        { title: `Intention (Niyyah) and Bismillah`, farz: false, badge: `Sunnah`, desc: `Make the intention: “I intend to perform wudu sincerely for the sake of Allah” and say “Bismillahir-Rahmanir-Rahim”.`, img: `abdest/e_01.png` },
+        { title: `Washing Hands up to the Wrists`, farz: false, badge: `Sunnah`, desc: `Wash both hands up to the wrists three times, rubbing carefully between the fingers.`, img: `abdest/e_02.png` },
+        { title: `Rinsing the Mouth (Madmadah)`, farz: false, badge: `Sunnah`, desc: `Take water into the mouth with the right hand and rinse thoroughly three times.`, img: `abdest/e_03.png` },
+        { title: `Rinsing the Nose (Istinshaq)`, farz: false, badge: `Sunnah`, desc: `Sniff water gently into the nostrils using the right hand and clean it with the left hand three times.`, img: `abdest/e_04.png` },
+        { title: `Washing the Face`, farz: true, badge: `Fard`, desc: `Wash the entire face three times from the hairline to the bottom of the chin, and from one earlobe to the other. (In the Shafi'i school, the intention for wudu must also accompany washing the face.)`, img: `abdest/e_05.png` },
+        { title: `Washing the Arms Including Elbows`, farz: true, badge: `Fard`, desc: `Wash the right arm first, then the left arm, three times each up to and including the elbows, leaving no dry spots.`, img: `abdest/e_06.png` },
+        { title: `Wiping the Head (Masah)`, farz: true, badge: `Fard`, desc: `Wipe at least one-fourth of the head with wet hands.`, img: `abdest/e_07.png` },
+        { title: `Wiping the Ears and Neck`, farz: false, badge: `Sunnah`, desc: `Wipe the inside of the ears with the little fingers, behind the ears with the thumbs, and the back of the neck with the outer fingers.`, img: `abdest/e_08.png` },
+        { title: `Washing the Feet Including Ankles`, farz: true, badge: `Fard`, desc: `Wash the right foot first, then the left foot, three times each starting between the toes and including the ankles.`, img: `abdest/e_09.png` }
       ];
 
       const ABDEST_STEPS_K = [
-        { title: `Niyet ve Besmele`, farz: false, badge: `Sünnet`, desc: `“Niyet ettim Allah rızası için abdest almaya” diye niyet edilir ve “Bismillâhirrahmânirrahîm” denir.`, img: `abdest/k_01.png` },
-        { title: `Elleri Bileklere Kadar Yıkamak`, farz: false, badge: `Sünnet`, desc: `Parmak araları ovularak her iki el bileklere kadar üç kez yıkanır.`, img: `abdest/k_02.png` },
-        { title: `Ağza Su Vermek (Mazmaza)`, farz: false, badge: `Sünnet`, desc: `Sağ avuçla ağza üç kez su alınıp çalkalanır.`, img: `abdest/k_03.png` },
-        { title: `Buruna Su Vermek (İstinşak)`, farz: false, badge: `Sünnet`, desc: `Sağ avuçla buruna üç kez su çekilip sol elle temizlenir.`, img: `abdest/k_04.png` },
-        { title: `Yüzü Yıkamak`, farz: true, badge: `Farz`, desc: `Alnın üstünden çene altına, bir kulak yumuşağından diğerine kadar yüz üç kez yıkanır. (Şâfiî mezhebine göre yüzü yıkarken de abdest niyeti getirilmesi gerekir.)`, img: `abdest/k_05.png` },
-        { title: `Kolları Dirseklerle Yıkamak`, farz: true, badge: `Farz`, desc: `Önce sağ, sonra sol kol dirseklerle birlikte kuru yer kalmayacak şekilde üçer kez yıkanır.`, img: `abdest/k_06.png` },
-        { title: `Başı Mesh Etmek`, farz: true, badge: `Farz`, desc: `Islak ellerle başın en az dörtte biri mesh edilir.`, img: `abdest/k_07.png` },
-        { title: `Kulakları ve Boynu Mesh Etmek`, farz: false, badge: `Sünnet`, desc: `Serçe parmaklarla kulak içi, başparmaklarla kulak arkası ve elin dışıyla boyun mesh edilir.`, img: `abdest/k_08.png` },
-        { title: `Ayakları Topuklarla Yıkamak`, farz: true, badge: `Farz`, desc: `Önce sağ, sonra sol ayak parmak aralarından başlanarak topuklarla birlikte üçer kez yıkanır.`, img: `abdest/k_09.png` }
+        { title: `Intention (Niyyah) and Bismillah`, farz: false, badge: `Sunnah`, desc: `Make the intention: “I intend to perform wudu sincerely for the sake of Allah” and say “Bismillahir-Rahmanir-Rahim”.`, img: `abdest/k_01.png` },
+        { title: `Washing Hands up to the Wrists`, farz: false, badge: `Sunnah`, desc: `Wash both hands up to the wrists three times, rubbing carefully between the fingers.`, img: `abdest/k_02.png` },
+        { title: `Rinsing the Mouth (Madmadah)`, farz: false, badge: `Sunnah`, desc: `Take water into the mouth with the right hand and rinse thoroughly three times.`, img: `abdest/k_03.png` },
+        { title: `Rinsing the Nose (Istinshaq)`, farz: false, badge: `Sunnah`, desc: `Sniff water gently into the nostrils using the right hand and clean it with the left hand three times.`, img: `abdest/k_04.png` },
+        { title: `Washing the Face`, farz: true, badge: `Fard`, desc: `Wash the entire face three times from the hairline to the bottom of the chin, and from one earlobe to the other. (In the Shafi'i school, the intention for wudu must also accompany washing the face.)`, img: `abdest/k_05.png` },
+        { title: `Washing the Arms Including Elbows`, farz: true, badge: `Fard`, desc: `Wash the right arm first, then the left arm, three times each up to and including the elbows, leaving no dry spots.`, img: `abdest/k_06.png` },
+        { title: `Wiping the Head (Masah)`, farz: true, badge: `Fard`, desc: `Wipe at least one-fourth of the head with wet hands.`, img: `abdest/k_07.png` },
+        { title: `Wiping the Ears and Neck`, farz: false, badge: `Sunnah`, desc: `Wipe the inside of the ears with the little fingers, behind the ears with the thumbs, and the back of the neck with the outer fingers.`, img: `abdest/k_08.png` },
+        { title: `Washing the Feet Including Ankles`, farz: true, badge: `Fard`, desc: `Wash the right foot first, then the left foot, three times each starting between the toes and including the ankles.`, img: `abdest/k_09.png` }
       ];
 
       const SARTLAR_DATA_E = {
         dis: [
-          { name: `Hadesten Taharet`, desc: `Abdestsizlik veya cünüplük gibi hükmî kirlilikten abdest ya da gusül ile temizlenmektir.`, img: `sartlar/e_01.png` },
-          { name: `Necasetten Taharet`, desc: `Namaz kılınacak yerin, bedenin ve elbisenin görünür kir ve necasetten temiz olmasıdır.`, img: `sartlar/e_02.png` },
-          { name: `Setr-i Avret`, desc: `Namazda örtülmesi dinen zorunlu olan beden bölgelerinin örtülmesidir.`, img: `sartlar/e_03.png` },
-          { name: `İstikbal-i Kıble`, desc: `Namaz kılarken Mekke'deki Kâbe yönüne (Kıbleye) dönmektir.`, img: `sartlar/e_04.png` },
-          { name: `Vakit`, desc: `Her namazı kendi belirlenmiş vakti girdikten sonra kılmaktır.`, img: `sartlar/e_05.png` },
-          { name: `Niyet`, desc: `Hangi namazın kılınacağını kalben bilmek ve Allah rızası için yönelmektir.`, img: `sartlar/e_06.png` }
+          { name: `Purification from Ritual Impurity (Hadath)`, desc: `Being free from minor or major ritual impurity by performing wudu (ablution) or ghusl (full ritual bath).`, img: `sartlar/e_01.png` },
+          { name: `Purification from Physical Filth (Najasah)`, desc: `Ensuring that the body, clothing, and the place of prayer are clean and free from visible impurities.`, img: `sartlar/e_02.png` },
+          { name: `Covering the Awrah (Satr al-Awrah)`, desc: `Properly covering the parts of the body that are Islamically required to be covered during prayer.`, img: `sartlar/e_03.png` },
+          { name: `Facing the Qibla (Istiqbal al-Qiblah)`, desc: `Turning toward the direction of the Kaaba in Mecca while performing the prayer.`, img: `sartlar/e_04.png` },
+          { name: `Appointed Prayer Time (Waqt)`, desc: `Performing each prayer only after its prescribed time window has entered.`, img: `sartlar/e_05.png` },
+          { name: `Intention (Niyyah)`, desc: `Knowing in one's heart which specific prayer is being performed and intending it sincerely for Allah.`, img: `sartlar/e_06.png` }
         ],
         ic: [
-          { name: `İftitah Tekbiri`, desc: `Namaza “Allâhü Ekber” diyerek başlangıç tekbiriyle girmektir.`, img: `sartlar/e_07.png` },
-          { name: `Kıyam`, desc: `Gücü yeten kimsenin namazda ayakta durmasıdır.`, img: `sartlar/e_08.png` },
-          { name: `Kıraat`, desc: `Kıyamda iken Kur'an-ı Kerim'den Fatiha ve zamm-ı sure okumaktır.`, img: `sartlar/e_09.png` },
-          { name: `Rükû`, desc: `Eller dizlere ulaşacak şekilde belden eğilip kısa süre beklemektir.`, img: `sartlar/e_10.png` },
-          { name: `Secde`, desc: `Alın, burun, eller, dizler ve ayak uçlarını yere koyarak tam teslimiyetle eğilmektir.`, img: `sartlar/e_11.png` },
-          { name: `Ka'de-i Âhire`, desc: `Namazın sonunda Ettehiyyâtü okuyacak kadar son oturuşta bulunmaktır.`, img: `sartlar/e_12.png` }
+          { name: `Opening Takbir (Takbirat al-Ihram)`, desc: `Entering the state of prayer by raising the hands and saying “Allahu Akbar”.`, img: `sartlar/e_07.png` },
+          { name: `Standing (Qiyam)`, desc: `Standing upright during the prayer for those who are physically able to do so.`, img: `sartlar/e_08.png` },
+          { name: `Quranic Recitation (Qira'ah)`, desc: `Reciting Surah Al-Fatihah followed by an additional surah or verses from the Holy Quran while standing.`, img: `sartlar/e_09.png` },
+          { name: `Bowing (Ruku)`, desc: `Bowing forward from the waist with the back straight and hands placed on the knees, pausing calmly.`, img: `sartlar/e_10.png` },
+          { name: `Prostration (Sujud)`, desc: `Placing the forehead, nose, palms, knees, and toes firmly on the ground in complete humility and submission.`, img: `sartlar/e_11.png` },
+          { name: `Final Sitting (Qa'dah Akhirah)`, desc: `Sitting at the end of the prayer for at least the duration required to recite At-Tahiyyat.`, img: `sartlar/e_12.png` }
         ]
       };
 
       const SARTLAR_DATA_K = {
         dis: [
-          { name: `Hadesten Taharet`, desc: `Abdestsizlik veya cünüplük gibi hükmî kirlilikten abdest ya da gusül ile temizlenmektir.`, img: `sartlar/k_01.png` },
-          { name: `Necasetten Taharet`, desc: `Namaz kılınacak yerin, bedenin ve elbisenin görünür kir ve necasetten temiz olmasıdır.`, img: `sartlar/k_02.png` },
-          { name: `Setr-i Avret`, desc: `Namazda örtülmesi dinen zorunlu olan beden bölgelerinin örtülmesidir.`, img: `sartlar/k_03.png` },
-          { name: `İstikbal-i Kıble`, desc: `Namaz kılarken Mekke'deki Kâbe yönüne (Kıbleye) dönmektir.`, img: `sartlar/k_04.png` },
-          { name: `Vakit`, desc: `Her namazı kendi belirlenmiş vakti girdikten sonra kılmaktır.`, img: `sartlar/k_05.png` },
-          { name: `Niyet`, desc: `Hangi namazın kılınacağını kalben bilmek ve Allah rızası için yönelmektir.`, img: `sartlar/k_06.png` }
+          { name: `Purification from Ritual Impurity (Hadath)`, desc: `Being free from minor or major ritual impurity by performing wudu (ablution) or ghusl (full ritual bath).`, img: `sartlar/k_01.png` },
+          { name: `Purification from Physical Filth (Najasah)`, desc: `Ensuring that the body, clothing, and the place of prayer are clean and free from visible impurities.`, img: `sartlar/k_02.png` },
+          { name: `Covering the Awrah (Satr al-Awrah)`, desc: `Properly covering the parts of the body that are Islamically required to be covered during prayer.`, img: `sartlar/k_03.png` },
+          { name: `Facing the Qibla (Istiqbal al-Qiblah)`, desc: `Turning toward the direction of the Kaaba in Mecca while performing the prayer.`, img: `sartlar/k_04.png` },
+          { name: `Appointed Prayer Time (Waqt)`, desc: `Performing each prayer only after its prescribed time window has entered.`, img: `sartlar/k_05.png` },
+          { name: `Intention (Niyyah)`, desc: `Knowing in one's heart which specific prayer is being performed and intending it sincerely for Allah.`, img: `sartlar/k_06.png` }
         ],
         ic: [
-          { name: `İftitah Tekbiri`, desc: `Namaza “Allâhü Ekber” diyerek başlangıç tekbiriyle girmektir.`, img: `sartlar/k_07.png` },
-          { name: `Kıyam`, desc: `Gücü yeten kimsenin namazda ayakta durmasıdır.`, img: `sartlar/k_08.png` },
-          { name: `Kıraat`, desc: `Kıyamda iken Kur'an-ı Kerim'den Fatiha ve zamm-ı sure okumaktır.`, img: `sartlar/k_09.png` },
-          { name: `Rükû`, desc: `Eller dizlere ulaşacak şekilde belden eğilip kısa süre beklemektir.`, img: `sartlar/k_10.png` },
-          { name: `Secde`, desc: `Alın, burun, eller, dizler ve ayak uçlarını yere koyarak tam teslimiyetle eğilmektir.`, img: `sartlar/k_11.png` },
-          { name: `Ka'de-i Âhire`, desc: `Namazın sonunda Ettehiyyâtü okuyacak kadar son oturuşta bulunmaktır.`, img: `sartlar/k_12.png` }
+          { name: `Opening Takbir (Takbirat al-Ihram)`, desc: `Entering the state of prayer by raising the hands and saying “Allahu Akbar”.`, img: `sartlar/k_07.png` },
+          { name: `Standing (Qiyam)`, desc: `Standing upright during the prayer for those who are physically able to do so.`, img: `sartlar/k_08.png` },
+          { name: `Quranic Recitation (Qira'ah)`, desc: `Reciting Surah Al-Fatihah followed by an additional surah or verses from the Holy Quran while standing.`, img: `sartlar/k_09.png` },
+          { name: `Bowing (Ruku)`, desc: `Bowing forward from the waist with the back straight and hands placed on the knees, pausing calmly.`, img: `sartlar/k_10.png` },
+          { name: `Prostration (Sujud)`, desc: `Placing the forehead, nose, palms, knees, and toes firmly on the ground in complete humility and submission.`, img: `sartlar/k_11.png` },
+          { name: `Final Sitting (Qa'dah Akhirah)`, desc: `Sitting at the end of the prayer for at least the duration required to recite At-Tahiyyat.`, img: `sartlar/k_12.png` }
         ]
       };
 
@@ -2974,16 +2977,16 @@
       }
 
       const POSE_META = {
-        niyet:     { title: `Niyet`, cue: `Kıbleye yönelip kalben niyet edilir.` },
-        tekbir:    { title: `İftitah Tekbiri`, cue: `Eller kaldırılarak tekbir getirilir.` },
-        kiyam:     { title: `Kıyam`, cue: `Ayakta eller bağlanarak kıraat okunur.` },
-        ruku:      { title: `Rükû`, cue: `Sırt düz olacak şekilde eğilinir, eller dizlere konur.` },
-        kavme:     { title: `Kavme`, cue: `Rükûdan tam dik duruma doğrulunur.` },
-        secde:     { title: `Secde`, cue: `Alın, burun, eller, dizler ve ayaklar yere konur.` },
-        celse:     { title: `Celse (Secde Arası)`, cue: `İki secde arasında kısa süre oturulur.` },
-        oturus:    { title: `Oturuş (Ka'de)`, cue: `Dizler üzerinde oturulur, eller dizlere konur.` },
-        selam_sag: { title: `Sağa Selam`, cue: `Baş sağ omuza çevrilerek selam verilir.` },
-        selam_sol: { title: `Sola Selam`, cue: `Baş sol omuza çevrilerek selam verilir.` }
+        niyet:     { title: `Intention (Niyyah)`, cue: `Face the Qibla and make your intention silently in your heart.` },
+        tekbir:    { title: `Opening Takbir`, cue: `Raise your hands and say the opening Takbir.` },
+        kiyam:     { title: `Standing (Qiyam)`, cue: `Stand upright with hands folded and recite.` },
+        ruku:      { title: `Bowing (Ruku)`, cue: `Bow forward with your back straight and hands on your knees.` },
+        kavme:     { title: `Standing after Ruku (Qawmah)`, cue: `Rise from bowing to a completely upright standing position.` },
+        secde:     { title: `Prostration (Sujud)`, cue: `Place your forehead, nose, hands, knees, and toes on the floor.` },
+        celse:     { title: `Sitting Between Prostrations (Jalsah)`, cue: `Sit briefly and calmly between the two prostrations.` },
+        oturus:    { title: `Sitting (Qa'dah)`, cue: `Sit on your legs with your hands resting on your thighs.` },
+        selam_sag: { title: `Salam to the Right`, cue: `Turn your head toward your right shoulder and give salam.` },
+        selam_sol: { title: `Salam to the Left`, cue: `Turn your head toward your left shoulder and give salam.` }
       };
 
       function pushSentenceSteps(steps, pose, rekatLabel, bannerPrefix, parts) {
@@ -3009,53 +3012,53 @@
         const TEKBIR_TAHIYYAT = [`ses/tekbir_tahiyyat.mp3`];
         const TEKBIR_GENEL = [`ses/tekbir_genel.mp3`];
 
-        steps.push({ pose: `niyet`, rekatLabel: `Hazırlık`, banner: `Niyet`, arabic: ``, trans: rekatObj.niyet, meaning: `Kıbleye dönülür ve kılınacak namaza kalben niyet edilir.`, audio: NIYET_AUDIO, duration: 8100 });
-        steps.push({ pose: `tekbir`, rekatLabel: `Başlangıç`, banner: `İftitah Tekbiri`, arabic: TEXTS.tekbir.arabic, trans: TEXTS.tekbir.trans, meaning: TEXTS.tekbir.meaning, audio: TEKBIR_GIRIS, duration: 5500 });
+        steps.push({ pose: `niyet`, rekatLabel: `Preparation`, banner: `Intention (Niyyah)`, arabic: ``, trans: rekatObj.niyet, meaning: `Face the Qibla and silently make the intention for the prayer you are about to perform.`, audio: NIYET_AUDIO, duration: 8100 });
+        steps.push({ pose: `tekbir`, rekatLabel: `Beginning`, banner: `Opening Takbir`, arabic: TEXTS.tekbir.arabic, trans: TEXTS.tekbir.trans, meaning: TEXTS.tekbir.meaning, audio: TEKBIR_GIRIS, duration: 5500 });
 
         for (let r = 1; r <= total; r += 1) {
-          const rLabel = `${r}. Rekat`;
+          const rLabel = `Rakah ${r}`;
 
           if (r === 1) {
-            pushSentenceSteps(steps, `kiyam`, rLabel, `Sübhaneke Duası`, TEXTS.subhanekeParts);
-            steps.push({ pose: `kiyam`, rekatLabel: rLabel, banner: `Eûzü`, arabic: TEXTS.euzu.arabic, trans: TEXTS.euzu.trans, meaning: TEXTS.euzu.meaning, audio: TEXTS.euzu.audio, duration: TEXTS.euzu.duration });
-            steps.push({ pose: `kiyam`, rekatLabel: rLabel, banner: `Besmele`, arabic: TEXTS.besmele.arabic, trans: TEXTS.besmele.trans, meaning: TEXTS.besmele.meaning, audio: TEXTS.besmele.audio, duration: TEXTS.besmele.duration });
+            pushSentenceSteps(steps, `kiyam`, rLabel, `Subhanaka Supplication`, TEXTS.subhanekeParts);
+            steps.push({ pose: `kiyam`, rekatLabel: rLabel, banner: `Ta'awwudh (A'udhu)`, arabic: TEXTS.euzu.arabic, trans: TEXTS.euzu.trans, meaning: TEXTS.euzu.meaning, audio: TEXTS.euzu.audio, duration: TEXTS.euzu.duration });
+            steps.push({ pose: `kiyam`, rekatLabel: rLabel, banner: `Basmalah`, arabic: TEXTS.besmele.arabic, trans: TEXTS.besmele.trans, meaning: TEXTS.besmele.meaning, audio: TEXTS.besmele.audio, duration: TEXTS.besmele.duration });
           } else {
-            steps.push({ pose: `kiyam`, rekatLabel: rLabel, banner: `Besmele`, arabic: TEXTS.besmele.arabic, trans: TEXTS.besmele.trans, meaning: TEXTS.besmele.meaning, audio: TEXTS.besmele.audio, duration: TEXTS.besmele.duration });
+            steps.push({ pose: `kiyam`, rekatLabel: rLabel, banner: `Basmalah`, arabic: TEXTS.besmele.arabic, trans: TEXTS.besmele.trans, meaning: TEXTS.besmele.meaning, audio: TEXTS.besmele.audio, duration: TEXTS.besmele.duration });
           }
 
-          pushSentenceSteps(steps, `kiyam`, rLabel, `Fatiha Suresi`, TEXTS.fatihaParts);
+          pushSentenceSteps(steps, `kiyam`, rLabel, `Surah Al-Fatihah`, TEXTS.fatihaParts);
 
           if (r === 1) {
-            pushSentenceSteps(steps, `kiyam`, rLabel, `Kevser Suresi`, TEXTS.kevserParts);
+            pushSentenceSteps(steps, `kiyam`, rLabel, `Surah Al-Kawthar`, TEXTS.kevserParts);
           } else if (r === 2) {
-            pushSentenceSteps(steps, `kiyam`, rLabel, `İhlas Suresi`, TEXTS.ihlasParts);
+            pushSentenceSteps(steps, `kiyam`, rLabel, `Surah Al-Ikhlas`, TEXTS.ihlasParts);
           }
 
-          steps.push({ pose: `ruku`, rekatLabel: rLabel, banner: `Rükûya Gidiş Tekbiri`, trans: TEXTS.tekbir.trans, meaning: `Allâhü Ekber (Allah en büyüktür) diyerek rükûya eğilinir.`, audio: TEKBIR_GENEL, duration: 4400 });
-          steps.push({ pose: `ruku`, rekatLabel: rLabel, banner: `Rükû`, trans: TEXTS.ruku.trans, meaning: TEXTS.ruku.meaning, audio: TEXTS.ruku.audio, duration: 7500 });
-          steps.push({ pose: `kavme`, rekatLabel: rLabel, banner: `Rükûdan Doğrulma (Kavme)`, trans: TEXTS.kavme.trans, meaning: TEXTS.kavme.meaning, audio: TEXTS.kavme.audio, duration: 7000 });
-          steps.push({ pose: `secde`, rekatLabel: rLabel, banner: `1. Secdeye Gidiş Tekbiri`, trans: TEXTS.tekbir.trans, meaning: `Allâhü Ekber (Allah en büyüktür) diyerek secdeye gidilir.`, audio: TEKBIR_GENEL, duration: 4400 });
-          steps.push({ pose: `secde`, rekatLabel: rLabel, banner: `1. Secde`, trans: TEXTS.secde.trans, meaning: TEXTS.secde.meaning, audio: TEXTS.secde.audio, duration: 7500 });
-          steps.push({ pose: `celse`, rekatLabel: rLabel, banner: `İki Secde Arası Oturuş Tekbiri (Celse)`, trans: TEXTS.tekbir.trans, meaning: `Allâhü Ekber (Allah en büyüktür) diyerek secdeden doğrulup iki secde arasında kısa süre oturulur.`, audio: TEKBIR_GENEL, duration: 4400 });
-          steps.push({ pose: `secde`, rekatLabel: rLabel, banner: `2. Secdeye Gidiş Tekbiri`, trans: TEXTS.tekbir.trans, meaning: `Allâhü Ekber (Allah en büyüktür) diyerek ikinci secdeye gidilir.`, audio: TEKBIR_GENEL, duration: 4400 });
-          steps.push({ pose: `secde`, rekatLabel: rLabel, banner: `2. Secde`, trans: TEXTS.secde.trans, meaning: TEXTS.secde.meaning, audio: TEXTS.secde.audio, duration: 7500 });
+          steps.push({ pose: `ruku`, rekatLabel: rLabel, banner: `Takbir into Ruku (Bowing)`, trans: TEXTS.tekbir.trans, meaning: `Say “Allahu Akbar” (Allah is the Greatest) and bow down into Ruku.`, audio: TEKBIR_GENEL, duration: 4400 });
+          steps.push({ pose: `ruku`, rekatLabel: rLabel, banner: `Bowing (Ruku)`, trans: TEXTS.ruku.trans, meaning: TEXTS.ruku.meaning, audio: TEXTS.ruku.audio, duration: 7500 });
+          steps.push({ pose: `kavme`, rekatLabel: rLabel, banner: `Rising from Ruku (Qawmah)`, trans: TEXTS.kavme.trans, meaning: TEXTS.kavme.meaning, audio: TEXTS.kavme.audio, duration: 7000 });
+          steps.push({ pose: `secde`, rekatLabel: rLabel, banner: `Takbir into 1st Prostration`, trans: TEXTS.tekbir.trans, meaning: `Say “Allahu Akbar” (Allah is the Greatest) and go down into prostration.`, audio: TEKBIR_GENEL, duration: 4400 });
+          steps.push({ pose: `secde`, rekatLabel: rLabel, banner: `1st Prostration (Sujud)`, trans: TEXTS.secde.trans, meaning: TEXTS.secde.meaning, audio: TEXTS.secde.audio, duration: 7500 });
+          steps.push({ pose: `celse`, rekatLabel: rLabel, banner: `Takbir for Sitting Between Prostrations`, trans: TEXTS.tekbir.trans, meaning: `Say “Allahu Akbar” (Allah is the Greatest), rise from prostration, and sit calmly for a brief moment.`, audio: TEKBIR_GENEL, duration: 4400 });
+          steps.push({ pose: `secde`, rekatLabel: rLabel, banner: `Takbir into 2nd Prostration`, trans: TEXTS.tekbir.trans, meaning: `Say “Allahu Akbar” (Allah is the Greatest) and go down into the second prostration.`, audio: TEKBIR_GENEL, duration: 4400 });
+          steps.push({ pose: `secde`, rekatLabel: rLabel, banner: `2nd Prostration (Sujud)`, trans: TEXTS.secde.trans, meaning: TEXTS.secde.meaning, audio: TEXTS.secde.audio, duration: 7500 });
 
           if (r === 2 && total > 2) {
-            steps.push({ pose: `oturus`, rekatLabel: `2. Rekat Sonu`, banner: `İlk Oturuş Tekbiri`, arabic: TEXTS.tekbir.arabic, trans: TEXTS.tekbir.trans, meaning: `Oturuş vaziyetine geçerken “Allâhü Ekber” (Allah en büyüktür) denir.`, audio: TEKBIR_TAHIYYAT, duration: 3800 });
-            pushSentenceSteps(steps, `oturus`, `2. Rekat Sonu`, `İlk Oturuş · Ettehiyyâtü`, TEXTS.tahiyyatParts);
+            steps.push({ pose: `oturus`, rekatLabel: `End of Rakah 2`, banner: `Takbir for First Sitting`, arabic: TEXTS.tekbir.arabic, trans: TEXTS.tekbir.trans, meaning: `Say “Allahu Akbar” (Allah is the Greatest) as you move into the sitting position.`, audio: TEKBIR_TAHIYYAT, duration: 3800 });
+            pushSentenceSteps(steps, `oturus`, `End of Rakah 2`, `First Sitting · At-Tahiyyat`, TEXTS.tahiyyatParts);
           }
 
           if (r === total) {
-            steps.push({ pose: `oturus`, rekatLabel: `Son Oturuş`, banner: `Son Oturuş Tekbiri`, arabic: TEXTS.tekbir.arabic, trans: TEXTS.tekbir.trans, meaning: `Oturuş vaziyetine geçerken “Allâhü Ekber” (Allah en büyüktür) denir.`, audio: TEKBIR_TAHIYYAT, duration: 3800 });
-            pushSentenceSteps(steps, `oturus`, `Son Oturuş`, `Son Oturuş · Ettehiyyâtü`, TEXTS.tahiyyatParts);
-            pushSentenceSteps(steps, `oturus`, `Son Oturuş`, `Allâhümme Salli`, TEXTS.salliParts);
-            pushSentenceSteps(steps, `oturus`, `Son Oturuş`, `Allâhümme Bârik`, TEXTS.barikParts);
-            steps.push({ pose: `selam_sag`, rekatLabel: `Tamamlanış`, banner: `Sağa Selam`, trans: TEXTS.selamSag.trans, meaning: TEXTS.selamSag.meaning, audio: TEXTS.selamSag.audio, duration: TEXTS.selamSag.duration });
-            steps.push({ pose: `selam_sol`, rekatLabel: `Tamamlanış`, banner: `Sola Selam`, trans: TEXTS.selamSol.trans, meaning: TEXTS.selamSol.meaning, audio: TEXTS.selamSol.audio, duration: TEXTS.selamSol.duration });
+            steps.push({ pose: `oturus`, rekatLabel: `Final Sitting`, banner: `Takbir for Final Sitting`, arabic: TEXTS.tekbir.arabic, trans: TEXTS.tekbir.trans, meaning: `Say “Allahu Akbar” (Allah is the Greatest) as you move into the final sitting position.`, audio: TEKBIR_TAHIYYAT, duration: 3800 });
+            pushSentenceSteps(steps, `oturus`, `Final Sitting`, `Final Sitting · At-Tahiyyat`, TEXTS.tahiyyatParts);
+            pushSentenceSteps(steps, `oturus`, `Final Sitting`, `Allahumma Salli`, TEXTS.salliParts);
+            pushSentenceSteps(steps, `oturus`, `Final Sitting`, `Allahumma Barik`, TEXTS.barikParts);
+            steps.push({ pose: `selam_sag`, rekatLabel: `Completion`, banner: `Salam to the Right`, trans: TEXTS.selamSag.trans, meaning: TEXTS.selamSag.meaning, audio: TEXTS.selamSag.audio, duration: TEXTS.selamSag.duration });
+            steps.push({ pose: `selam_sol`, rekatLabel: `Completion`, banner: `Salam to the Left`, trans: TEXTS.selamSol.trans, meaning: TEXTS.selamSol.meaning, audio: TEXTS.selamSol.audio, duration: TEXTS.selamSol.duration });
           } else if (!(r === 2 && total > 2)) {
-            steps.push({ pose: `kiyam`, rekatLabel: `${r + 1}. Rekata Kalkış`, banner: `${r + 1}. Rekata Kalkış Tekbiri`, trans: TEXTS.tekbir.trans, meaning: `Secdeden “Allâhü Ekber” (Allah en büyüktür) diyerek ${r + 1}. rekat için ayağa kalkılır.`, audio: TEKBIR_GENEL, duration: 4400 });
+            steps.push({ pose: `kiyam`, rekatLabel: `Standing for Rakah ${r + 1}`, banner: `Takbir to Stand for Rakah ${r + 1}`, trans: TEXTS.tekbir.trans, meaning: `Say “Allahu Akbar” (Allah is the Greatest) as you rise from prostration to stand for Rakah ${r + 1}.`, audio: TEKBIR_GENEL, duration: 4400 });
           } else {
-            steps.push({ pose: `kiyam`, rekatLabel: `3. Rekata Kalkış`, banner: `3. Rekata Kalkış Tekbiri`, trans: TEXTS.tekbir.trans, meaning: `İlk oturuştan “Allâhü Ekber” (Allah en büyüktür) diyerek 3. rekat için ayağa kalkılır.`, audio: TEKBIR_GENEL, duration: 4400 });
+            steps.push({ pose: `kiyam`, rekatLabel: `Standing for Rakah 3`, banner: `Takbir to Stand for Rakah 3`, trans: TEXTS.tekbir.trans, meaning: `Say “Allahu Akbar” (Allah is the Greatest) as you rise from the first sitting to stand for Rakah 3.`, audio: TEKBIR_GENEL, duration: 4400 });
           }
         }
         return steps;
@@ -3199,7 +3202,7 @@
           if (`speechSynthesis` in window && window.speechSynthesis) {
             const textToSpeak = step.trans ? `${step.banner}. ${step.trans}` : step.banner;
             const utter = new SpeechSynthesisUtterance(textToSpeak);
-            utter.lang = `tr-TR`;
+            utter.lang = `en-US`;
             utter.rate = Math.min(1.5, Math.max(0.7, appState.speed));
             window.speechSynthesis.speak(utter);
           }
@@ -3289,7 +3292,7 @@
         });
         const quickLabel = el(`audioQuickLabel`);
         const quickBtn = el(`audioModeQuickBtn`);
-        if (quickLabel) quickLabel.textContent = mode === `voice` ? `Sesli` : (mode === `chime` ? `Uyarı` : `Sessiz`);
+        if (quickLabel) quickLabel.textContent = mode === `voice` ? `Voice` : (mode === `chime` ? `Chime` : `Silent`);
         if (quickBtn) quickBtn.classList.toggle(`is-on`, mode !== `silent`);
         if (mode !== `voice`) stopSpeech();
       }
@@ -3358,32 +3361,32 @@
         if (main) main.scrollTop = 0;
 
         if (viewId === `homeView`) {
-          updateTopbar(`Adım adım kılavuz`, `Namaz Becerisi`, false);
+          updateTopbar(`Step-by-step guide`, `Salah Guide`, false);
           renderHomeState();
         } else if (viewId === `rekatView` && appState.selectedVakit) {
           const v = VAKITLER[appState.selectedVakit];
-          updateTopbar(`${v.sub} vakti`, `${v.name} Namazı`, true);
+          updateTopbar(`${v.sub} prayer`, `${v.name} Prayer`, true);
         } else if (viewId === `prayerView` && appState.selectedVakit && appState.selectedRekat) {
           const v = VAKITLER[appState.selectedVakit];
-          updateTopbar(`${v.name} namazı`, appState.selectedRekat.label, true);
+          updateTopbar(`${v.name} prayer`, appState.selectedRekat.label, true);
           renderPrayerStep(false);
         } else if (viewId === `sartlarView`) {
-          updateTopbar(`Temel Şartlar ve Abdest`, `Abdest ve Namazın Şartları`, true);
+          updateTopbar(`Essentials & Wudu`, `Essentials of Prayer & Wudu`, true);
           renderSartlarCombined();
         } else if (viewId === `egitimciView`) {
-          updateTopbar(`Rehberlik ve Takip`, `Eğitimci Sayfası`, true);
+          updateTopbar(`Guidance & Tracking`, `Educator Page`, true);
           const eduIn = el(`eduCodeInput`);
           if (eduIn && /^\d{10}$/.test(eduIn.value.trim())) {
             queryEducatorReport(true);
           }
         } else if (viewId === `vakitlerView`) {
-          updateTopbar(`Konum ve Saat Dilimi`, `Namaz Vakitleri`, true);
+          updateTopbar(`Location & Timezone`, `Prayer Times`, true);
           initVakitlerView();
         } else if (viewId === `namazKayitView`) {
-          updateTopbar(`Puanlı Takip`, `Namaz Kayıt Ekranı`, true);
+          updateTopbar(`Scored Tracking`, `Prayer Log`, true);
           initNamazKayitView();
         } else if (viewId === `settingsView`) {
-          updateTopbar(`Tercihler`, `Görünüm ve Ses Ayarları`, true);
+          updateTopbar(`Preferences`, `Display & Audio Settings`, true);
         }
       }
 
@@ -3421,7 +3424,7 @@
           });
         }).length;
         const pill = el(`homeProgressPill`);
-        if (pill) pill.textContent = `${doneCount} / ${totalRekatSections} farz`;
+        if (pill) pill.textContent = `${doneCount} / ${totalRekatSections} fard`;
 
         vakitKeys.forEach(function (key) {
           const v = VAKITLER[key];
@@ -3554,7 +3557,7 @@
           meanEl.textContent = st.meaning || ``;
           meanEl.classList.toggle(`hidden`, !appState.showMeaning || !st.meaning);
         }
-        if (metaEl) metaEl.textContent = `Adım ${idx + 1} / ${steps.length}`;
+        if (metaEl) metaEl.textContent = `Step ${idx + 1} / ${steps.length}`;
 
         const prevBtn = el(`prevStepBtn`);
         const nextBtn = el(`nextStepBtn`);
@@ -3600,10 +3603,10 @@
         const btn = el(`playToggleBtn`);
         if (!svg || !btn) return;
         if (appState.isPlaying) {
-          btn.setAttribute(`aria-label`, `Duraklat`);
+          btn.setAttribute(`aria-label`, `Pause`);
           svg.innerHTML = `<rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect>`;
         } else {
-          btn.setAttribute(`aria-label`, `Oynat`);
+          btn.setAttribute(`aria-label`, `Play`);
           svg.innerHTML = `<polygon points="6 4 20 12 6 20 6 4"></polygon>`;
         }
       }
@@ -3707,7 +3710,7 @@
 
         if (headerPill) {
           headerPill.className = isErkek ? `gender-pill pill-e` : `gender-pill pill-k`;
-          headerPill.textContent = isErkek ? `Erkekler İçin` : `Kızlar İçin`;
+          headerPill.textContent = isErkek ? `For Men` : `For Women`;
         }
 
         const stepsData = isErkek ? ABDEST_STEPS_E : ABDEST_STEPS_K;
@@ -3746,7 +3749,7 @@
 
         if (headerPill) {
           headerPill.className = isErkek ? `gender-pill pill-e` : `gender-pill pill-k`;
-          headerPill.textContent = isErkek ? `Erkekler İçin` : `Kızlar İçin`;
+          headerPill.textContent = isErkek ? `For Men` : `For Women`;
         }
 
         const data = isErkek ? SARTLAR_DATA_E : SARTLAR_DATA_K;
@@ -3755,10 +3758,10 @@
         list.className = `abdest-steps-list ${sheetClass}`;
         list.innerHTML = ``;
 
-        // Section 1: Dışındaki 6 Şart
+        // Section 1: 6 External Conditions
         const sec1 = document.createElement(`div`);
         sec1.className = `section-bar-title`;
-        sec1.textContent = `Dışındaki 6 Şart (Hazırlık Şartları)`;
+        sec1.textContent = `6 External Conditions (Prerequisites)`;
         list.appendChild(sec1);
 
         data.dis.forEach(function (item, idx) {
@@ -3779,11 +3782,11 @@
           list.appendChild(card);
         });
 
-        // Section 2: İçindeki 6 Şart
+        // Section 2: 6 Internal Conditions
         const sec2 = document.createElement(`div`);
         sec2.className = `section-bar-title`;
         sec2.style.marginTop = `var(--space-md)`;
-        sec2.textContent = `İçindeki 6 Şart (Namazın Rükünleri)`;
+        sec2.textContent = `6 Internal Conditions (Pillars of Prayer)`;
         list.appendChild(sec2);
 
         data.ic.forEach(function (item, idx) {
@@ -4156,8 +4159,8 @@
             const codeVal = codeEl ? codeEl.textContent.trim() : ``;
             if (!codeVal) return;
             const markCopied = function () {
-              regCopyCodeBtn.textContent = `Kopyalandı ✓`;
-              setTimeout(function () { regCopyCodeBtn.textContent = `Kodu Kopyala`; }, 1800);
+              regCopyCodeBtn.textContent = `Copied ✓`;
+              setTimeout(function () { regCopyCodeBtn.textContent = `Copy Code`; }, 1800);
             };
             if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
               navigator.clipboard.writeText(codeVal).then(markCopied).catch(function () {});
@@ -4273,24 +4276,24 @@
             if (resetProgressBtn.dataset.armed !== `true`) {
               resetProgressBtn.dataset.armed = `true`;
               resetProgressBtn.classList.add(`is-armed`);
-              resetProgressBtn.textContent = `Onaylamak için tekrar dokunun`;
+              resetProgressBtn.textContent = `Tap again to confirm`;
               if (statusEl) statusEl.textContent = ``;
               return;
             }
             resetProgressBtn.dataset.armed = `false`;
             resetProgressBtn.classList.remove(`is-armed`);
-            resetProgressBtn.textContent = `İlerlemeyi Sıfırla`;
+            resetProgressBtn.textContent = `Reset Progress`;
             appState.completedRekats = [];
             appState.abdestChecked = [];
             appState.lastPrayer = null;
             persistState();
             renderHomeState();
-            if (statusEl) statusEl.textContent = `Tüm kayıtlı ilerleme sıfırlandı.`;
+            if (statusEl) statusEl.textContent = `All saved progress has been reset.`;
           });
         }
       }
 
-      const DEFAULT_ROOT_LANG = `tr`;
+      const DEFAULT_ROOT_LANG = `en`;
       const CANONICAL_LANG_FILES = { tr: `tr.html`, en: `eng.html`, ru: `rus.html` };
       let cachedPackageRootLang = null;
 
@@ -4351,7 +4354,7 @@
         const select = document.createElement(`select`);
         select.id = `langSelect`;
         select.className = `form-select`;
-        select.setAttribute(`aria-label`, `Uygulama Dili / Language / Язык`);
+        select.setAttribute(`aria-label`, `Application Language / Dil Seçimi / Язык`);
         SUPPORTED_LANGUAGES.forEach(function (lang) {
           const opt = document.createElement(`option`);
           opt.value = lang.code;
@@ -4607,28 +4610,28 @@
         });
       }
 
-      function getSortedCountriesTr(countries) {
+      function getSortedCountriesEn(countries) {
         return countries.slice().sort(function (a, b) {
           if (a.code === `TR`) return -1;
           if (b.code === `TR`) return 1;
           if (a.code === `CY`) return -1;
           if (b.code === `CY`) return 1;
-          return (a.nameTr || a.nameEn || ``).localeCompare(b.nameTr || b.nameEn || ``, `tr`);
+          return (a.nameEn || a.nameTr || ``).localeCompare(b.nameEn || b.nameTr || ``, `en`);
         });
       }
 
-      const METHOD_LABELS_TR = {
+      const METHOD_LABELS_EN = {
         DIYANET: `Diyanet`,
         MWL: `MWL`,
         ISNA: `ISNA`,
-        UMM_AL_QURA: `Ümmü'l-Kura`,
-        EGYPTIAN: `Mısır`,
+        UMM_AL_QURA: `Umm al-Qura`,
+        EGYPTIAN: `Egyptian`,
         KARACHI: `Karachi`,
-        SINGAPORE: `Singapur`,
+        SINGAPORE: `Singapore`,
         DUBAI: `Dubai`,
-        KUWAIT: `Kuveyt`,
-        QATAR: `Katar`,
-        TEHRAN: `Tahran`
+        KUWAIT: `Kuwait`,
+        QATAR: `Qatar`,
+        TEHRAN: `Tehran`
       };
 
       function initMethodSelector() {
@@ -4636,17 +4639,17 @@
         if (!methodSel) return;
         let mode = `AUTO`;
         let methods = [
-          { id: `DIYANET`, labelTr: `Diyanet İşleri Başkanlığı` },
-          { id: `MWL`, labelTr: `Dünya İslam Birliği (MWL)` },
-          { id: `ISNA`, labelTr: `ISNA (Kuzey Amerika)` },
-          { id: `UMM_AL_QURA`, labelTr: `Ümmü'l-Kura (Mekke)` },
-          { id: `EGYPTIAN`, labelTr: `Mısır Genel Kurumu` },
-          { id: `KARACHI`, labelTr: `Karachi İslam Bilimleri` },
-          { id: `SINGAPORE`, labelTr: `Singapur / Malezya (MUIS)` },
-          { id: `DUBAI`, labelTr: `Dubai / BAE` },
-          { id: `KUWAIT`, labelTr: `Kuveyt` },
-          { id: `QATAR`, labelTr: `Katar` },
-          { id: `TEHRAN`, labelTr: `Tahran` }
+          { id: `DIYANET`, labelEn: `Diyanet (Turkey / Europe)` },
+          { id: `MWL`, labelEn: `Muslim World League (MWL)` },
+          { id: `ISNA`, labelEn: `ISNA (North America)` },
+          { id: `UMM_AL_QURA`, labelEn: `Umm al-Qura (Makkah)` },
+          { id: `EGYPTIAN`, labelEn: `Egyptian General Authority` },
+          { id: `KARACHI`, labelEn: `Univ. of Islamic Sciences, Karachi` },
+          { id: `SINGAPORE`, labelEn: `Singapore / Malaysia (MUIS)` },
+          { id: `DUBAI`, labelEn: `Dubai / UAE` },
+          { id: `KUWAIT`, labelEn: `Kuwait` },
+          { id: `QATAR`, labelEn: `Qatar` },
+          { id: `TEHRAN`, labelEn: `Tehran` }
         ];
         if (window.NamazAndroid && typeof window.NamazAndroid.getCalcMethodsJson === `function`) {
           try {
@@ -4655,8 +4658,8 @@
             if (data && Array.isArray(data.methods) && data.methods.length) methods = data.methods;
           } catch (e) {}
         }
-        const items = [{ value: `AUTO`, label: `Otomatik (Bölgeye Göre)` }].concat(
-          methods.map(function (m) { return { value: m.id, label: m.labelTr || m.id }; })
+        const items = [{ value: `AUTO`, label: `Auto (By Region)` }].concat(
+          methods.map(function (m) { return { value: m.id, label: m.labelEn || m.id }; })
         );
         populateSelect(methodSel, items, mode);
       }
@@ -4675,7 +4678,7 @@
         const catalog = getLocationsCatalog();
         const rawCountries = catalog.countries || [];
         if (!rawCountries.length) return;
-        const countries = getSortedCountriesTr(rawCountries);
+        const countries = getSortedCountriesEn(rawCountries);
 
         let savedLoc = null;
         if (window.NamazAndroid && typeof window.NamazAndroid.getSelectedLocationJson === `function`) {
@@ -4694,7 +4697,7 @@
 
         populateSelect(
           el(`vakitCountrySelect`),
-          countries.map(function (c) { return { value: c.code, label: c.nameTr }; }),
+          countries.map(function (c) { return { value: c.code, label: c.nameEn || c.nameTr }; }),
           countryObj.code
         );
         populateSelect(
@@ -4781,8 +4784,8 @@
           renderSearchResultItems(list, false);
           if (statusEl) {
             statusEl.textContent = list.length
-              ? `${list.length} konum bulundu (çevrimdışı katalog). Daha küçük yerleşimler için "Dünyada Ara"ya basın.`
-              : `Kayıtlı katalogda eşleşme bulunamadı. "Dünyada Ara" ile çevrimiçi arayabilirsiniz.`;
+              ? `${list.length} locations found (offline catalog). Press "Search World" for smaller towns.`
+              : `No match in offline catalog. Press "Search World" to search online worldwide.`;
           }
         } catch (e) {}
       }
@@ -4793,7 +4796,7 @@
         const resultsEl = el(`vakitSearchResults`);
         const q = input ? input.value.trim() : ``;
         if (q.length < 2) {
-          if (statusEl) statusEl.textContent = `Aramak için en az 2 karakter yazın.`;
+          if (statusEl) statusEl.textContent = `Enter at least 2 characters to search.`;
           return;
         }
         if (!window.NamazAndroid) return;
@@ -4801,7 +4804,7 @@
         const hasSync = typeof window.NamazAndroid.searchOnlineLocations === `function`;
         if (!hasAsync && !hasSync) return;
 
-        if (statusEl) statusEl.textContent = `Dünya genelinde aranıyor...`;
+        if (statusEl) statusEl.textContent = `Searching worldwide...`;
         if (resultsEl) resultsEl.classList.add(`hidden`);
 
         function handleOnlineResponse(raw) {
@@ -4809,12 +4812,12 @@
             const res = typeof raw === `string` ? JSON.parse(raw) : raw;
             if (res && res.ok && Array.isArray(res.results) && res.results.length) {
               renderSearchResultItems(res.results, true);
-              if (statusEl) statusEl.textContent = `Dünya genelinde ${res.results.length} sonuç bulundu:`;
+              if (statusEl) statusEl.textContent = `Found ${res.results.length} worldwide results:`;
             } else {
-              if (statusEl) statusEl.textContent = `Çevrimiçi sonuç alınamadı veya eşleşme bulunamadı. İnternet bağlantınızı kontrol edin.`;
+              if (statusEl) statusEl.textContent = `No online results or connection unavailable. Check your internet connection.`;
             }
           } catch (e) {
-            if (statusEl) statusEl.textContent = `Arama sırasında hata oluştu.`;
+            if (statusEl) statusEl.textContent = `Search failed.`;
           }
         }
 
@@ -4822,14 +4825,14 @@
           window.NamazAndroid.searchOnlineLocationsAsync(q, CURRENT_LANG)
             .then(handleOnlineResponse)
             .catch(function () {
-              if (statusEl) statusEl.textContent = `Arama sırasında hata oluştu.`;
+              if (statusEl) statusEl.textContent = `Search failed.`;
             });
         } else {
           setTimeout(function () {
             try {
               handleOnlineResponse(window.NamazAndroid.searchOnlineLocations(q, CURRENT_LANG));
             } catch (e) {
-              if (statusEl) statusEl.textContent = `Arama sırasında hata oluştu.`;
+              if (statusEl) statusEl.textContent = `Search failed.`;
             }
           }, 25);
         }
@@ -4849,8 +4852,8 @@
           btn.className = `vakit-search-item`;
           const title = `${item.district || item.province} — ${item.province || ``}`;
           const sub = isOnline
-            ? (item.displayName || `${item.countryNameTr || item.countryCode} (${item.tz})`)
-            : `${item.countryNameTr || item.countryNameEn} · ${item.tz}`;
+            ? (item.displayName || `${item.countryNameEn || item.countryCode} (${item.tz})`)
+            : `${item.countryNameEn || item.countryNameTr} · ${item.tz}`;
           btn.innerHTML = `
             <span class="vakit-search-item-title">${escapeHtml(title)}</span>
             <span class="vakit-search-item-sub">${escapeHtml(sub)}</span>
@@ -4870,18 +4873,18 @@
 
         if (!item.isCustom) {
           const catalog = getLocationsCatalog();
-          const countries = getSortedCountriesTr(catalog.countries || []);
+          const countries = getSortedCountriesEn(catalog.countries || []);
           const countryObj = countries.find(function (c) { return c.code === item.countryCode; });
           if (countryObj) {
             const provinces = countryObj.provinces || [];
             const provinceObj = provinces.find(function (p) { return p.name === item.province; }) || provinces[0];
             const districts = (provinceObj && provinceObj.districts) ? provinceObj.districts : [];
-            populateSelect(el(`vakitCountrySelect`), countries.map(function (c) { return { value: c.code, label: c.nameTr }; }), countryObj.code);
+            populateSelect(el(`vakitCountrySelect`), countries.map(function (c) { return { value: c.code, label: c.nameEn || c.nameTr }; }), countryObj.code);
             populateSelect(el(`vakitProvinceSelect`), provinces.map(function (p) { return { value: p.name, label: p.name }; }), provinceObj ? provinceObj.name : ``);
             populateSelect(el(`vakitDistrictSelect`), districts.map(function (d) { return { value: d.name, label: d.name }; }), item.district);
           }
           saveAndRenderVakitler(item.countryCode, item.province, item.district);
-          if (statusEl) statusEl.textContent = `Seçilen konum: ${item.province} / ${item.district}`;
+          if (statusEl) statusEl.textContent = `Selected: ${item.province} / ${item.district}`;
         } else if (window.NamazAndroid && typeof window.NamazAndroid.setCustomLocation === `function`) {
           try {
             const res = JSON.parse(window.NamazAndroid.setCustomLocation(
@@ -4896,7 +4899,7 @@
             ));
             if (res && res.ok) {
               renderVakitTimesResult(res.location, res.times);
-              if (statusEl) statusEl.textContent = `Dünya konumundan seçildi: ${res.location.province} / ${res.location.district}`;
+              if (statusEl) statusEl.textContent = `Selected worldwide: ${res.location.province} / ${res.location.district}`;
             }
           } catch (e) {}
         }
@@ -4915,19 +4918,19 @@
       function renderVakitTimesResult(loc, times) {
         if (!loc || !times) return;
         const methodCode = times.calcMethod || loc.calcMethod || `DIYANET`;
-        const methodLabel = METHOD_LABELS_TR[methodCode] || methodCode;
+        const methodLabel = METHOD_LABELS_EN[methodCode] || methodCode;
         const tzPill = el(`vakitTzPill`);
-        if (tzPill) tzPill.textContent = `Saat Dilimi: ${times.timeZoneId} · Standart: ${methodLabel}`;
+        if (tzPill) tzPill.textContent = `Time Zone: ${times.timeZoneId} · Method: ${methodLabel}`;
 
         const heading = el(`vakitLocationHeading`);
-        if (heading) heading.textContent = `${loc.province} / ${loc.district} (${loc.countryNameTr})`;
+        if (heading) heading.textContent = `${loc.province} / ${loc.district} (${loc.countryNameEn || loc.countryNameTr})`;
 
         let nowHm = ``;
         let displayDate = times.dateIso.split(`-`).reverse().join(`.`);
         try {
           const now = new Date();
           nowHm = formatTimeH23(now, times.timeZoneId);
-          displayDate = new Intl.DateTimeFormat(`tr-TR`, {
+          displayDate = new Intl.DateTimeFormat(`en-US`, {
             timeZone: times.timeZoneId,
             day: `2-digit`,
             month: `long`,
@@ -4936,15 +4939,15 @@
         } catch (e) {}
 
         const dateSub = el(`vakitDateSub`);
-        if (dateSub) dateSub.textContent = `${displayDate}${nowHm ? ` · Yerel Saat: ${nowHm}` : ``}`;
+        if (dateSub) dateSub.textContent = `${displayDate}${nowHm ? ` · Local Time: ${nowHm}` : ``}`;
 
         const rows = [
-          { key: `imsak`, label: `İmsak (Sabah)`, time: times.imsak },
-          { key: `gunes`, label: `Güneş`, time: times.gunes },
-          { key: `ogle`, label: `Öğle`, time: times.ogle },
-          { key: `ikindi`, label: `İkindi`, time: times.ikindi },
-          { key: `aksam`, label: `Akşam`, time: times.aksam },
-          { key: `yatsi`, label: `Yatsı`, time: times.yatsi }
+          { key: `imsak`, label: `Fajr (Imsak)`, time: times.imsak },
+          { key: `gunes`, label: `Sunrise`, time: times.gunes },
+          { key: `ogle`, label: `Dhuhr`, time: times.ogle },
+          { key: `ikindi`, label: `Asr`, time: times.ikindi },
+          { key: `aksam`, label: `Maghrib`, time: times.aksam },
+          { key: `yatsi`, label: `Isha`, time: times.yatsi }
         ];
 
         let activeKey = ``;
@@ -4968,7 +4971,7 @@
           div.innerHTML = `
             <span class="vakit-time-name">
               <span>${row.label}</span>
-              ${isNext ? `<span class="vakit-time-badge">Sıradaki</span>` : ``}
+              ${isNext ? `<span class="vakit-time-badge">Next</span>` : ``}
             </span>
             <span class="vakit-time-val">${row.time}</span>
           `;
@@ -4976,18 +4979,18 @@
         });
       }
 
-      const VAKIT_LABELS_TR = {
-        sabah: `Sabah`,
-        ogle: `Öğle`,
-        ikindi: `İkindi`,
-        aksam: `Akşam`,
-        yatsi: `Yatsı`
+      const VAKIT_LABELS_EN = {
+        sabah: `Fajr`,
+        ogle: `Dhuhr`,
+        ikindi: `Asr`,
+        aksam: `Maghrib`,
+        yatsi: `Isha`
       };
 
-      const STATUS_LABELS_TR = {
-        on_time_30: `Vaktinde`,
-        in_time: `30dk+`,
-        qada: `Kaza`
+      const STATUS_LABELS_EN = {
+        on_time_30: `On Time`,
+        in_time: `30m+`,
+        qada: `Qada`
       };
 
       function getScoreBadgeClass(score) {
@@ -5071,13 +5074,13 @@
           badge.style.background = `rgba(245, 158, 11, 0.14)`;
           badge.style.color = `#b45309`;
           badge.textContent = online === false
-            ? `Çevrimdışı mod: ${pending} kayıt yerel hafızada bekliyor. İnternet geldiğinde otomatik olarak buluta aktarılacak.`
-            : `Bulut senkronizasyonu bekliyor (${pending} kayıt). İnternet bağlantısı kurulunca otomatik aktarılır.`;
+            ? `Offline mode: ${pending} record(s) queued locally. Will sync to cloud automatically once online.`
+            : `Pending cloud sync (${pending} item(s)). Will upload automatically once connected.`;
         } else if ((syncedProfiles || 0) > 0 || (syncedRecords || 0) > 0) {
           badge.classList.remove(`hidden`);
           badge.style.background = `rgba(16, 185, 129, 0.14)`;
           badge.style.color = `#047857`;
-          badge.textContent = `Bekleyen tüm yerel kayıtlar buluta başarıyla senkronize edildi ✓`;
+          badge.textContent = `All pending local records have been synced to cloud ✓`;
           __syncBannerTimer = setTimeout(function () {
             if (el(`kayitSyncBadge`)) el(`kayitSyncBadge`).classList.add(`hidden`);
           }, 5000);
@@ -5188,7 +5191,7 @@
         codeSel.innerHTML = ``;
         const placeholderOpt = document.createElement(`option`);
         placeholderOpt.value = ``;
-        placeholderOpt.textContent = `Seçiniz`;
+        placeholderOpt.textContent = `Select`;
         codeSel.appendChild(placeholderOpt);
 
         if (window.NamazAndroid && typeof window.NamazAndroid.getProfilesJson === `function`) {
@@ -5233,18 +5236,18 @@
           const opts = Array.from(vakitSel.options);
           opts.forEach(function (opt) {
             const key = opt.value;
-            const baseLabel = VAKIT_LABELS_TR[key] || key;
+            const baseLabel = VAKIT_LABELS_EN[key] || key;
             const isAllowed = allowed.indexOf(key) !== -1;
             const isLogged = logged.indexOf(key) !== -1;
             opt.disabled = !isAllowed || isLogged;
             if (isLogged) {
-              opt.textContent = `${baseLabel} (Bugün kaydedildi)`;
+              opt.textContent = `${baseLabel} (Already logged today)`;
             } else if (key === elig.currentVakit) {
-              opt.textContent = `${baseLabel} (Aktif vakit)`;
+              opt.textContent = `${baseLabel} (Active)`;
             } else if (key === elig.previousQadaVakit) {
-              opt.textContent = `${baseLabel} (Kaza · Önceki vakit)`;
+              opt.textContent = `${baseLabel} (Qada · Previous)`;
             } else {
-              opt.textContent = `${baseLabel} (Kapalı)`;
+              opt.textContent = `${baseLabel} (Locked)`;
             }
           });
 
@@ -5273,19 +5276,19 @@
 
         if (hintEl) {
           if (!allowed.length) {
-            hintEl.textContent = `İmsak vaktinden önce bugünün namazları henüz başlamamıştır; geçmiş günlere ve sonraki vakitlere kayıt yapılamaz.`;
+            hintEl.textContent = `Today's prayers have not started before Fajr (Imsak); past/future days and future prayers cannot be logged.`;
           } else {
             const parts = [];
             if (elig.currentVakit) {
-              parts.push(`Aktif vakit: ${VAKIT_LABELS_TR[elig.currentVakit] || elig.currentVakit}`);
+              parts.push(`Active: ${VAKIT_LABELS_EN[elig.currentVakit] || elig.currentVakit}`);
             }
             if (elig.previousQadaVakit) {
-              parts.push(`Kaza (yalnızca önceki vakit): ${VAKIT_LABELS_TR[elig.previousQadaVakit] || elig.previousQadaVakit}`);
+              parts.push(`Qada (previous only): ${VAKIT_LABELS_EN[elig.previousQadaVakit] || elig.previousQadaVakit}`);
             }
-            let msg = `${parts.join(` · `)}. Geçmiş/gelecek gün ve eski/sonraki vakitler kabul edilmez; aynı vakte ikinci giriş yapılamaz.`;
+            let msg = `${parts.join(` · `)}. Past/future days and older/future prayers are not accepted; each prayer can only be logged once per day.`;
             if (logged.length) {
-              const loggedLabels = logged.map(function (k) { return VAKIT_LABELS_TR[k] || k; }).join(`, `);
-              msg += ` Bugün kaydedilen: ${loggedLabels}.`;
+              const loggedLabels = logged.map(function (k) { return VAKIT_LABELS_EN[k] || k; }).join(`, `);
+              msg += ` Logged today: ${loggedLabels}.`;
             }
             hintEl.textContent = msg;
           }
@@ -5297,7 +5300,7 @@
         const code = codeSel ? codeSel.value.trim() : ``;
         if (!window.NamazAndroid) return;
 
-        // Önce cihazın yerel saati ve yerel vakit verisiyle anında vakit kilitlerini güncelle (internet beklemez)
+        // Immediately apply local clock + local prayer time eligibility with zero network wait
         if (typeof window.NamazAndroid.getPrayerEligibilityJson === `function`) {
           try {
             const localElig = JSON.parse(window.NamazAndroid.getPrayerEligibilityJson(code));
@@ -5358,7 +5361,7 @@
 
         const badge = el(`kayitLocationBadge`);
         if (badge && loc) {
-          badge.textContent = `Seçili Konum: ${loc.province} / ${loc.district} (${loc.tz})`;
+          badge.textContent = `Location: ${loc.province} / ${loc.district} (${loc.tz})`;
         }
 
         const tzId = (loc && loc.tz) ? loc.tz : `Europe/Istanbul`;
@@ -5410,17 +5413,17 @@
         const yyyy = yEl ? yEl.value.trim() : ``;
 
         if (fullName.length < 2) {
-          if (errEl) errEl.textContent = `Lütfen geçerli bir Ad Soyad giriniz.`;
+          if (errEl) errEl.textContent = `Please enter a valid Full Name.`;
           return;
         }
         if (!/^\d{2}$/.test(dd) || !/^\d{2}$/.test(mm) || !/^\d{4}$/.test(yyyy)) {
-          if (errEl) errEl.textContent = `Doğum tarihini Gün (2), Ay (2) ve Yıl (4) rakam olarak giriniz.`;
+          if (errEl) errEl.textContent = `Please enter Date of Birth as DD - MM - YYYY.`;
           return;
         }
 
         const birthDate = `${dd}-${mm}-${yyyy}`;
         if (!window.NamazAndroid) {
-          if (errEl) errEl.textContent = `Uygulama veri köprüsüne ulaşılamadı.`;
+          if (errEl) errEl.textContent = `App storage bridge unavailable.`;
           return;
         }
 
@@ -5430,11 +5433,11 @@
           if (!res || !res.ok) {
             if (errEl) {
               if (res && res.error === `INVALID_BIRTHDATE`) {
-                errEl.textContent = `Lütfen geçerli bir doğum tarihi giriniz.`;
+                errEl.textContent = `Please enter a valid date of birth.`;
               } else if (res && res.error === `INVALID_NAME`) {
-                errEl.textContent = `Lütfen geçerli bir Ad Soyad giriniz.`;
+                errEl.textContent = `Please enter a valid Full Name.`;
               } else {
-                errEl.textContent = `Profil oluşturulamadı. Bilgileri kontrol edin.`;
+                errEl.textContent = `Could not create profile. Please check your details.`;
               }
             }
             return;
@@ -5444,7 +5447,7 @@
           if (resBox) resBox.classList.remove(`hidden`);
           if (regSyncHint) {
             if (res.synced === false) {
-              regSyncHint.textContent = `Çevrimdışı kaydedildi; internet bağlantısı geldiğinde otomatik olarak buluta aktarılacaktır.`;
+              regSyncHint.textContent = `Saved offline; will sync to cloud automatically once connected.`;
               regSyncHint.classList.remove(`hidden`);
             } else {
               regSyncHint.textContent = ``;
@@ -5461,7 +5464,7 @@
           updatePendingSyncBadge(res.pendingSyncCount);
           refreshKayitEligibility();
         } catch (e) {
-          if (errEl) errEl.textContent = `Kayıt sırasında bir hata oluştu.`;
+          if (errEl) errEl.textContent = `An error occurred while saving profile.`;
         } finally {
           if (createBtn) createBtn.disabled = false;
         }
@@ -5475,7 +5478,7 @@
 
         if (errEl) errEl.textContent = ``;
         if (!/^\d{10}$/.test(code)) {
-          if (!silentNotFound && errEl) errEl.textContent = `Lütfen açılır menüden 10 haneli kişisel numaranızı seçiniz.`;
+          if (!silentNotFound && errEl) errEl.textContent = `Please select your 10-digit personal code from the dropdown.`;
           if (card) card.classList.add(`hidden`);
           refreshKayitEligibility();
           return;
@@ -5491,9 +5494,9 @@
           if (!res || !res.ok) {
             if (errEl) {
               if (res && (res.error === `CLOUD_UNAVAILABLE` || res.error === `CLOUD_TIMEOUT` || res.error === `CLOUD_PERMISSION_DENIED`)) {
-                errEl.textContent = `Bulut veritabanına ulaşılamadı. İnternet bağlantınızı kontrol edin.`;
+                errEl.textContent = `Could not reach cloud database. Please check your internet connection.`;
               } else if (!silentNotFound) {
-                errEl.textContent = `Bu 10 haneli numaraya ait kayıt bulunamadı.`;
+                errEl.textContent = `No profile found for this 10-digit code.`;
               }
             }
             if (card) card.classList.add(`hidden`);
@@ -5524,17 +5527,17 @@
         const timeHm = timeIn ? timeIn.value : ``;
 
         if (!/^\d{10}$/.test(code)) {
-          if (errEl) errEl.textContent = `Lütfen önce açılır menüden 10 haneli kişisel numaranızı seçiniz.`;
+          if (errEl) errEl.textContent = `Please select your 10-digit personal code from the dropdown first.`;
           return;
         }
         if (!dateIso || !timeHm) {
-          if (errEl) errEl.textContent = `Lütfen tarih ve saat bilgilerini seçiniz.`;
+          if (errEl) errEl.textContent = `Please select both date and time.`;
           return;
         }
         if (!window.NamazAndroid) return;
 
         if (saveBtn) saveBtn.disabled = true;
-        if (statusEl) statusEl.textContent = `Kaydediliyor...`;
+        if (statusEl) statusEl.textContent = `Saving...`;
         try {
           const res = await callAndroidAsync(
             `logPrayerAsync`,
@@ -5547,40 +5550,40 @@
             if (errEl) {
               const errCode = res ? res.error : ``;
               if (errCode === `CODE_NOT_FOUND`) {
-                errEl.textContent = `10 haneli numara bulunamadı. Önce aşağıdan yeni numara oluşturabilirsiniz.`;
+                errEl.textContent = `10-digit code not found. You can generate a new code below.`;
               } else if (errCode === `DUPLICATE_PRAYER`) {
-                errEl.textContent = `Bu vakit için bugün zaten kayıt yapılmış; aynı vakit için ikinci giriş kabul edilmez.`;
+                errEl.textContent = `This prayer has already been logged today; a second entry for the same prayer is not allowed.`;
               } else if (errCode === `PAST_DATE_NOT_ALLOWED`) {
-                errEl.textContent = `Dünkü ve geçmiş günlere ait namazlar kabul edilmez.`;
+                errEl.textContent = `Yesterday's and past dates' prayers are not allowed.`;
               } else if (errCode === `FUTURE_DATE_NOT_ALLOWED`) {
-                errEl.textContent = `Gelecek tarihe namaz kaydı yapılamaz.`;
+                errEl.textContent = `Future dates are not allowed.`;
               } else if (errCode === `FUTURE_TIME_NOT_ALLOWED`) {
-                errEl.textContent = `İleri bir saat için namaz kaydı yapılamaz.`;
+                errEl.textContent = `Future times are not allowed.`;
               } else if (errCode === `FUTURE_PRAYER_NOT_ALLOWED`) {
-                errEl.textContent = `Vakti henüz girmemiş sonraki namazlar kaydedilemez.`;
+                errEl.textContent = `Upcoming prayers that have not started yet cannot be logged.`;
               } else if (errCode === `OLD_QADA_NOT_ALLOWED`) {
-                errEl.textContent = `Kaza yalnızca içinde bulunulan vaktin hemen önceki namazı için geçerlidir; daha eski vakitler kabul edilmez.`;
+                errEl.textContent = `Qada is only allowed for the prayer immediately preceding the current prayer time; older prayers are not accepted.`;
               } else if (errCode === `TIME_BEFORE_VAKIT_START`) {
-                errEl.textContent = `Seçilen saat bu namazın başlangıç vaktinden önce olamaz.`;
+                errEl.textContent = `The selected time cannot be before the prayer's start time.`;
               } else if (errCode === `INVALID_DATE` || errCode === `INVALID_TIME`) {
-                errEl.textContent = `Lütfen geçerli bir tarih ve saat giriniz.`;
+                errEl.textContent = `Please enter a valid date and time.`;
               } else if (errCode === `CLOUD_UNAVAILABLE` || errCode === `CLOUD_TIMEOUT` || errCode === `CLOUD_PERMISSION_DENIED`) {
-                errEl.textContent = `Bulut veritabanına bağlanılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.`;
+                errEl.textContent = `Could not connect to cloud database. Please check your internet connection and try again.`;
               } else {
-                errEl.textContent = `Namaz kaydedilemedi. Bilgileri kontrol edin.`;
+                errEl.textContent = `Could not log prayer. Please check your inputs.`;
               }
             }
             refreshKayitEligibility();
             return;
           }
           const rec = res.record;
-          const vLabel = VAKIT_LABELS_TR[rec.vakitKey] || rec.vakitKey;
-          const sLabel = STATUS_LABELS_TR[rec.statusKey] || ``;
+          const vLabel = VAKIT_LABELS_EN[rec.vakitKey] || rec.vakitKey;
+          const sLabel = STATUS_LABELS_EN[rec.statusKey] || ``;
           const isSynced = res.synced !== false && rec.synced !== false;
           if (statusEl) {
             statusEl.textContent = isSynced
-              ? `${vLabel} namazı kaydedildi ve buluta aktarıldı (${sLabel}: +${rec.score} puan). Toplam Puan: ${res.totalScore}`
-              : `${vLabel} namazı yerel hafızaya kaydedildi (${sLabel}: +${rec.score} puan). Toplam Puan: ${res.totalScore}. İnternet geldiğinde otomatik olarak buluta gönderilecektir.`;
+              ? `${vLabel} logged and synced to cloud (${sLabel}: +${rec.score} pts). Total Score: ${res.totalScore}`
+              : `${vLabel} saved locally (${sLabel}: +${rec.score} pts). Total Score: ${res.totalScore}. Will upload automatically when online.`;
           }
           if (codeSel) {
             codeSel.value = ``;
@@ -5600,7 +5603,7 @@
           refreshKayitEligibility();
         } catch (e) {
           if (statusEl) statusEl.textContent = ``;
-          if (errEl) errEl.textContent = `Kayıt sırasında hata oluştu.`;
+          if (errEl) errEl.textContent = `An error occurred while logging prayer.`;
         } finally {
           if (saveBtn) saveBtn.disabled = false;
         }
@@ -5624,15 +5627,15 @@
             : false;
           if (errEl) {
             errEl.textContent = hasProfiles
-              ? `Lütfen önce "Seçiniz" listesinden silmek istediğiniz kullanıcıyı seçiniz.`
-              : `Sistemde silinecek kayıtlı kullanıcı bulunmuyor.`;
+              ? `Please select the user you want to delete from the "Select" dropdown first.`
+              : `There are no saved user profiles to delete.`;
           }
           return;
         }
 
         const label = kayitState.activeUserLabel || activeCode;
         if (txt) {
-          txt.textContent = `${label} kullanıcısını yalnızca bu cihazdaki yerel listeden kaldırmak üzeresiniz (sunucu kayıtları korunur). Emin misiniz?`;
+          txt.textContent = `You are about to remove ${label} from this device's local list (server records will be kept). Are you sure?`;
         }
         if (box) box.classList.remove(`hidden`);
       }
@@ -5656,7 +5659,7 @@
         if (cancelBtn) cancelBtn.disabled = true;
         if (confirmBtn) confirmBtn.disabled = true;
         if (errEl) errEl.textContent = ``;
-        if (statusEl) statusEl.textContent = `Kullanıcı yerel listeden kaldırılıyor...`;
+        if (statusEl) statusEl.textContent = `Removing user from local list...`;
 
         try {
           const res = await callAndroidAsync(
@@ -5668,7 +5671,7 @@
           if (!res || !res.ok) {
             if (statusEl) statusEl.textContent = ``;
             if (errEl) {
-              errEl.textContent = `Kullanıcı silinemedi.`;
+              errEl.textContent = `Could not delete user.`;
             }
             return;
           }
@@ -5679,13 +5682,13 @@
           refreshKayitProfilesDropdown();
 
           if (statusEl) {
-            statusEl.textContent = `${label} kullanıcısı yerel listeden kaldırıldı. Sunucudaki veriler korunmuştur; yeni kullanıcı oluşturursanız yeni bir 10 haneli numara verilecektir.`;
+            statusEl.textContent = `User ${label} was removed from the local list. Cloud/server data remains preserved; creating a new user will assign a new unique 10-digit code.`;
           }
           updatePendingSyncBadge(res.pendingSyncCount, 0, 0, true);
           refreshKayitEligibility();
         } catch (e) {
           if (statusEl) statusEl.textContent = ``;
-          if (errEl) errEl.textContent = `Kullanıcı silinirken bir hata oluştu.`;
+          if (errEl) errEl.textContent = `An error occurred while deleting user.`;
         } finally {
           if (codeSel) codeSel.disabled = false;
           if (cancelBtn) cancelBtn.disabled = false;
@@ -5716,20 +5719,20 @@
         const code = codeSel ? codeSel.value.trim() : ``;
         if (!/^\d{10}$/.test(code)) {
           hideKayitDeleteConfirm();
-          if (errEl) errEl.textContent = `Lütfen önce açılır menüden 10 haneli kişisel numaranızı seçiniz.`;
+          if (errEl) errEl.textContent = `Please select your 10-digit personal code from the dropdown first.`;
           return;
         }
         const rec = findSelectedKayitRecord();
         if (!rec) {
           hideKayitDeleteConfirm();
-          if (errEl) errEl.textContent = `Lütfen aşağıdan silmek istediğiniz namaz kaydına dokunarak seçiniz.`;
+          if (errEl) errEl.textContent = `Please tap a prayer record below to select it for deletion.`;
           return;
         }
 
         const dFormatted = rec.prayerDate.split(`-`).reverse().join(`.`);
-        const vLabel = VAKIT_LABELS_TR[rec.vakitKey] || rec.vakitKey;
+        const vLabel = VAKIT_LABELS_EN[rec.vakitKey] || rec.vakitKey;
         if (txt) {
-          txt.textContent = `${dFormatted} · ${vLabel} · ${rec.prayerTime} (${rec.score} puan) kaydını kalıcı olarak silmek istiyor musunuz?`;
+          txt.textContent = `Permanently delete ${dFormatted} · ${vLabel} · ${rec.prayerTime} (${rec.score} pts)?`;
         }
         if (box) box.classList.remove(`hidden`);
       }
@@ -5752,7 +5755,7 @@
         if (delBtn) delBtn.disabled = true;
         if (confirmBtn) confirmBtn.disabled = true;
         if (errEl) errEl.textContent = ``;
-        if (statusEl) statusEl.textContent = `Kayıt siliniyor...`;
+        if (statusEl) statusEl.textContent = `Deleting record...`;
 
         try {
           const recId = rec.id || `${rec.prayerDate}_${rec.vakitKey}`;
@@ -5767,9 +5770,9 @@
             if (errEl) {
               const errCode = res ? res.error : ``;
               if (errCode === `CLOUD_PERMISSION_DENIED`) {
-                errEl.textContent = `Bulut silme yetkisi reddedildi. Firestore kurallarını kontrol edin.`;
+                errEl.textContent = `Cloud delete permission denied. Check Firestore rules.`;
               } else {
-                errEl.textContent = `Kayıt silinemedi.`;
+                errEl.textContent = `Could not delete record.`;
               }
             }
             return;
@@ -5788,12 +5791,12 @@
           hideKayitDeleteConfirm();
 
           const dFormatted = rec.prayerDate.split(`-`).reverse().join(`.`);
-          const vLabel = VAKIT_LABELS_TR[rec.vakitKey] || rec.vakitKey;
+          const vLabel = VAKIT_LABELS_EN[rec.vakitKey] || rec.vakitKey;
           const isSynced = res.synced !== false;
           if (statusEl) {
             statusEl.textContent = isSynced
-              ? `${dFormatted} · ${vLabel} kaydı yerelden ve buluttan silindi.`
-              : `${dFormatted} · ${vLabel} kaydı yerelden silindi. İnternet geldiğinde buluttan da silinecektir.`;
+              ? `${dFormatted} · ${vLabel} deleted locally and from cloud.`
+              : `${dFormatted} · ${vLabel} deleted locally. Will be removed from cloud once online.`;
           }
 
           if (kayitState.report) {
@@ -5803,7 +5806,7 @@
           refreshKayitEligibility();
         } catch (e) {
           if (statusEl) statusEl.textContent = ``;
-          if (errEl) errEl.textContent = `Kayıt silinirken bir hata oluştu.`;
+          if (errEl) errEl.textContent = `An error occurred while deleting record.`;
         } finally {
           if (delBtn) delBtn.disabled = false;
           if (confirmBtn) confirmBtn.disabled = false;
@@ -5833,7 +5836,7 @@
         const p = report.profile;
         summary.innerHTML = `
           <strong style="font-size:var(--body-size);color:var(--on-surface);">${escapeHtml(p.fullName)}</strong>
-          <span style="font-size:var(--label-size);color:var(--on-surface-variant);">Doğum Tarihi: ${escapeHtml(p.birthDate)} · Kod: ${escapeHtml(p.code)}</span>
+          <span style="font-size:var(--label-size);color:var(--on-surface-variant);">Date of Birth: ${escapeHtml(p.birthDate)} · Code: ${escapeHtml(p.code)}</span>
         `;
 
         if (actionBar) {
@@ -5845,16 +5848,16 @@
 
         list.innerHTML = ``;
         if (!recs.length) {
-          list.innerHTML = `<p style="margin:0;font-size:var(--label-size);color:var(--on-surface-variant);">Henüz namaz kaydı bulunmuyor.</p>`;
+          list.innerHTML = `<p style="margin:0;font-size:var(--label-size);color:var(--on-surface-variant);">No prayer records yet.</p>`;
         } else {
           pageItems.forEach(function (rec) {
             const rKey = getKayitRecordKey(rec);
             const isSelected = rKey === kayitState.selectedKey;
             const dFormatted = rec.prayerDate.split(`-`).reverse().join(`.`);
-            const vLabel = VAKIT_LABELS_TR[rec.vakitKey] || rec.vakitKey;
-            const sLabel = STATUS_LABELS_TR[rec.statusKey] || ``;
+            const vLabel = VAKIT_LABELS_EN[rec.vakitKey] || rec.vakitKey;
+            const sLabel = STATUS_LABELS_EN[rec.statusKey] || ``;
             const pendingTag = rec.synced === false
-              ? `<span class="score-badge" style="background:rgba(245,158,11,0.16);color:#b45309;">⏳ Yerel</span>`
+              ? `<span class="score-badge" style="background:rgba(245,158,11,0.16);color:#b45309;">⏳ Local</span>`
               : ``;
             const row = document.createElement(`div`);
             row.className = isSelected ? `record-row is-selectable is-selected` : `record-row is-selectable`;
@@ -5869,7 +5872,7 @@
               <span class="record-row-right">
                 <span style="color:var(--on-surface-variant);font-size:0.72rem;">${sLabel}</span>
                 ${pendingTag}
-                <span class="score-badge ${getScoreBadgeClass(rec.score)}">${rec.score} p</span>
+                <span class="score-badge ${getScoreBadgeClass(rec.score)}">${rec.score} pts</span>
               </span>
             `;
             const onPick = function () {
@@ -5900,7 +5903,7 @@
               pBtn.type = `button`;
               pBtn.className = i === kayitState.pageIndex ? `edu-tab-btn active` : `edu-tab-btn`;
               pBtn.textContent = String(i + 1);
-              pBtn.setAttribute(`aria-label`, `Sayfa ${i + 1}`);
+              pBtn.setAttribute(`aria-label`, `Page ${i + 1}`);
               pBtn.addEventListener(`click`, function () {
                 kayitState.pageIndex = i;
                 renderKayitReport(kayitState.report);
@@ -5913,8 +5916,8 @@
         }
 
         totalBar.innerHTML = `
-          <span>Toplam Puan (${recs.length} Namaz)</span>
-          <span>${report.totalScore} Puan</span>
+          <span>Total Score (${recs.length} Prayers)</span>
+          <span>${report.totalScore} Pts</span>
         `;
         card.classList.remove(`hidden`);
       }
@@ -5937,14 +5940,14 @@
 
         const code = input ? input.value.trim() : ``;
         if (!/^\d{10}$/.test(code)) {
-          if (!silent && errEl) errEl.textContent = `Lütfen 10 haneli kişisel numarayı eksiksiz giriniz.`;
+          if (!silent && errEl) errEl.textContent = `Please enter a valid 10-digit personal code.`;
           if (card) card.classList.add(`hidden`);
           eduState.report = null;
           return;
         }
 
         if (!window.NamazAndroid) {
-          if (errEl) errEl.textContent = `Uygulama veri köprüsüne ulaşılamadı.`;
+          if (errEl) errEl.textContent = `App storage bridge unavailable.`;
           return;
         }
 
@@ -5958,9 +5961,9 @@
           if (!res || !res.ok) {
             const errCode = res ? res.error : ``;
             if (errCode === `CLOUD_UNAVAILABLE` || errCode === `CLOUD_TIMEOUT` || errCode === `CLOUD_PERMISSION_DENIED`) {
-              if (errEl) errEl.textContent = `Bulut veritabanına ulaşılamadı. İnternet bağlantınızı kontrol edin.`;
+              if (errEl) errEl.textContent = `Could not reach cloud database. Please check your internet connection.`;
             } else if (!silent && errEl) {
-              errEl.textContent = `Bu 10 haneli numaraya ait kullanıcı bulunamadı.`;
+              errEl.textContent = `No user found for this 10-digit code.`;
             }
             if (card) card.classList.add(`hidden`);
             eduState.report = null;
@@ -5971,7 +5974,7 @@
           eduState.pageIndex = 0;
           renderEducatorReport();
         } catch (e) {
-          if (errEl) errEl.textContent = `Sorgulama sırasında hata oluştu.`;
+          if (errEl) errEl.textContent = `An error occurred while querying records.`;
         } finally {
           if (searchBtn) searchBtn.disabled = false;
         }
@@ -5990,18 +5993,18 @@
         const p = report.profile;
         summary.innerHTML = `
           <strong style="font-size:var(--subhead-size);color:var(--on-surface);">${escapeHtml(p.fullName)}</strong>
-          <span style="font-size:var(--label-size);color:var(--on-surface-variant);">Doğum Tarihi: ${escapeHtml(p.birthDate)} · Kod: ${escapeHtml(p.code)}</span>
+          <span style="font-size:var(--label-size);color:var(--on-surface-variant);">Date of Birth: ${escapeHtml(p.birthDate)} · Code: ${escapeHtml(p.code)}</span>
         `;
 
         const allRecords = report.records || [];
         const counts = report.vakitCounts || {};
         const tabsDef = [
-          { key: `all`, label: `Tümü (${allRecords.length})` },
-          { key: `sabah`, label: `Sabah (${counts.sabah || 0})` },
-          { key: `ogle`, label: `Öğle (${counts.ogle || 0})` },
-          { key: `ikindi`, label: `İkindi (${counts.ikindi || 0})` },
-          { key: `aksam`, label: `Akşam (${counts.aksam || 0})` },
-          { key: `yatsi`, label: `Yatsı (${counts.yatsi || 0})` }
+          { key: `all`, label: `All (${allRecords.length})` },
+          { key: `sabah`, label: `Fajr (${counts.sabah || 0})` },
+          { key: `ogle`, label: `Dhuhr (${counts.ogle || 0})` },
+          { key: `ikindi`, label: `Asr (${counts.ikindi || 0})` },
+          { key: `aksam`, label: `Maghrib (${counts.aksam || 0})` },
+          { key: `yatsi`, label: `Isha (${counts.yatsi || 0})` }
         ];
 
         filterTabs.innerHTML = ``;
@@ -6032,7 +6035,7 @@
             const pBtn = document.createElement(`button`);
             pBtn.type = `button`;
             pBtn.className = i === eduState.pageIndex ? `edu-tab-btn active` : `edu-tab-btn`;
-            pBtn.textContent = `Sekme ${i + 1}`;
+            pBtn.textContent = `Tab ${i + 1}`;
             pBtn.addEventListener(`click`, function () {
               eduState.pageIndex = i;
               renderEducatorReport();
@@ -6048,14 +6051,14 @@
 
         list.innerHTML = ``;
         if (!pageItems.length) {
-          list.innerHTML = `<p style="margin:6px 0;font-size:var(--label-size);color:var(--on-surface-variant);">Bu sekmede namaz kaydı bulunmuyor.</p>`;
+          list.innerHTML = `<p style="margin:6px 0;font-size:var(--label-size);color:var(--on-surface-variant);">No prayer records in this tab.</p>`;
         } else {
           pageItems.forEach(function (rec) {
             const dFormatted = rec.prayerDate.split(`-`).reverse().join(`.`);
-            const vLabel = VAKIT_LABELS_TR[rec.vakitKey] || rec.vakitKey;
-            const sLabel = STATUS_LABELS_TR[rec.statusKey] || ``;
+            const vLabel = VAKIT_LABELS_EN[rec.vakitKey] || rec.vakitKey;
+            const sLabel = STATUS_LABELS_EN[rec.statusKey] || ``;
             const pendingTag = rec.synced === false
-              ? `<span class="score-badge" style="background:rgba(245,158,11,0.16);color:#b45309;">⏳ Yerel</span>`
+              ? `<span class="score-badge" style="background:rgba(245,158,11,0.16);color:#b45309;">⏳ Local</span>`
               : ``;
             const row = document.createElement(`div`);
             row.className = `record-row`;
@@ -6064,7 +6067,7 @@
               <span class="record-row-right">
                 <span style="color:var(--on-surface-variant);font-size:0.72rem;">${sLabel}</span>
                 ${pendingTag}
-                <span class="score-badge ${getScoreBadgeClass(rec.score)}">${rec.score} p</span>
+                <span class="score-badge ${getScoreBadgeClass(rec.score)}">${rec.score} pts</span>
               </span>
             `;
             list.appendChild(row);
@@ -6074,13 +6077,13 @@
         const tabScore = filtered.reduce(function (acc, item) { return acc + item.score; }, 0);
         if (eduState.activeTab === `all`) {
           totalBar.innerHTML = `
-            <span>Toplam Puan (${allRecords.length} Namaz)</span>
-            <span>${report.totalScore} Puan</span>
+            <span>Total Score (${allRecords.length} Prayers)</span>
+            <span>${report.totalScore} Pts</span>
           `;
         } else {
           totalBar.innerHTML = `
-            <span>Sekme: ${tabScore} Puan · Genel Toplam</span>
-            <span>${report.totalScore} Puan</span>
+            <span>Tab: ${tabScore} Pts · Grand Total</span>
+            <span>${report.totalScore} Pts</span>
           `;
         }
         card.classList.remove(`hidden`);
@@ -6095,32 +6098,32 @@
         if (errEl) errEl.textContent = ``;
 
         if (!window.NamazAndroid) {
-          if (errEl) errEl.textContent = `PDF oluşturucu hazır değil.`;
+          if (errEl) errEl.textContent = `PDF generator is not ready.`;
           return;
         }
         if (pdfBtn) pdfBtn.disabled = true;
-        if (statusEl) statusEl.textContent = `PDF hazırlanıyor...`;
+        if (statusEl) statusEl.textContent = `Generating PDF...`;
         try {
           const code = eduState.report.profile.code;
-          const res = await callAndroidAsync(`exportStudentPdfAsync`, [code, `tr`], `exportStudentPdf`, [code, `tr`]);
+          const res = await callAndroidAsync(`exportStudentPdfAsync`, [code, `en`], `exportStudentPdf`, [code, `en`]);
           if (res && res.ok) {
-            if (statusEl) statusEl.textContent = res.message || `PDF raporu oluşturuldu.`;
+            if (statusEl) statusEl.textContent = res.message || `PDF report generated.`;
           } else {
             if (statusEl) statusEl.textContent = ``;
             if (errEl) {
               const errCode = res ? res.error : ``;
               if (errCode === `CLOUD_UNAVAILABLE` || errCode === `CLOUD_TIMEOUT` || errCode === `CLOUD_PERMISSION_DENIED`) {
-                errEl.textContent = `Bulut veritabanına ulaşılamadı. İnternet bağlantınızı kontrol edin.`;
+                errEl.textContent = `Could not reach cloud database. Please check your internet connection.`;
               } else if (errCode === `CODE_NOT_FOUND`) {
-                errEl.textContent = `Bu 10 haneli numaraya ait kullanıcı bulutta bulunamadı.`;
+                errEl.textContent = `No user found for this 10-digit code in cloud.`;
               } else {
-                errEl.textContent = errCode || `PDF oluşturulamadı.`;
+                errEl.textContent = errCode || `Could not generate PDF.`;
               }
             }
           }
         } catch (e) {
           if (statusEl) statusEl.textContent = ``;
-          if (errEl) errEl.textContent = `PDF oluşturulurken hata oluştu.`;
+          if (errEl) errEl.textContent = `An error occurred while generating PDF.`;
         } finally {
           if (pdfBtn) pdfBtn.disabled = false;
         }
