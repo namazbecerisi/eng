@@ -2455,7 +2455,7 @@
 
         <section id="settingsView" class="view hidden" aria-label="Settings">
           <div class="info-box">
-            <span class="setting-label">APPLICATION LANGUAGE / LANGUAGE</span>
+            <span class="setting-label">APPLICATION LANGUAGE / DİL SEÇİMİ</span>
             <p>Select the application language. You stay on your current page when switching.</p>
             <div class="pill-row" id="langRow"></div>
           </div>
@@ -2562,10 +2562,11 @@
       'use strict';
 
       const CURRENT_LANG = `en`;
-      // Additional languages can be added here easily (e.g. fr -> fr.html, de -> de.html, ru -> ru.html, zh -> zh.html)
+      // Additional languages can be added here easily (e.g. fr -> fr.html, de -> de.html, ru -> rus.html, zh -> zh.html)
       const SUPPORTED_LANGUAGES = [
         { code: `tr`, label: `Türkçe`, file: `index.html` },
-        { code: `en`, label: `English`, file: `eng.html` }
+        { code: `en`, label: `English`, file: `eng.html` },
+        { code: `ru`, label: `Русский`, file: `rus.html` }
       ];
 
       const TEXTS = {
@@ -4292,33 +4293,95 @@
         }
       }
 
+      const DEFAULT_ROOT_LANG = `tr`;
+      const CANONICAL_LANG_FILES = { tr: `tr.html`, en: `eng.html`, ru: `rus.html` };
+      let cachedPackageRootLang = null;
+
+      function isAndroidAssetEnv() {
+        return window.location.protocol === `file:` && (window.location.pathname || ``).indexOf(`/android_asset/`) !== -1;
+      }
+
+      function isRunningAsIndexPage() {
+        const pathPart = (window.location.pathname || ``).toLowerCase();
+        const fileName = pathPart.split(`/`).pop() || ``;
+        return fileName === `` || fileName === `index.html` || fileName === `index.htm`;
+      }
+
+      function getRootLangStorageKey() {
+        const pathPart = window.location.pathname || `/`;
+        const dirPath = pathPart.slice(0, pathPart.lastIndexOf(`/`) + 1);
+        return `namaz_root_lang:` + dirPath;
+      }
+
+      function isSupportedLangCode(code) {
+        return SUPPORTED_LANGUAGES.some(function (l) { return l.code === code; });
+      }
+
+      function getPackageRootLang() {
+        if (isAndroidAssetEnv()) return `tr`;
+        const storageKey = getRootLangStorageKey();
+        if (isRunningAsIndexPage()) {
+          cachedPackageRootLang = CURRENT_LANG;
+          try { sessionStorage.setItem(storageKey, CURRENT_LANG); } catch (e) {}
+          return CURRENT_LANG;
+        }
+        try {
+          const urlLang = new URLSearchParams(window.location.search).get(`rootLang`);
+          if (urlLang && isSupportedLangCode(urlLang)) {
+            cachedPackageRootLang = urlLang;
+            sessionStorage.setItem(storageKey, urlLang);
+            return urlLang;
+          }
+        } catch (e) {}
+        if (cachedPackageRootLang && isSupportedLangCode(cachedPackageRootLang)) {
+          return cachedPackageRootLang;
+        }
+        try {
+          const saved = sessionStorage.getItem(storageKey);
+          if (saved && isSupportedLangCode(saved)) {
+            cachedPackageRootLang = saved;
+            return saved;
+          }
+        } catch (e) {}
+        return DEFAULT_ROOT_LANG;
+      }
+
       function renderLanguageSelector() {
+        getPackageRootLang();
         const langRow = el(`langRow`);
         if (!langRow) return;
         langRow.innerHTML = ``;
+        const select = document.createElement(`select`);
+        select.id = `langSelect`;
+        select.className = `form-select`;
+        select.setAttribute(`aria-label`, `Application Language / Dil Seçimi / Язык`);
         SUPPORTED_LANGUAGES.forEach(function (lang) {
-          const btn = document.createElement(`button`);
-          btn.type = `button`;
-          btn.className = lang.code === CURRENT_LANG ? `pill-btn active` : `pill-btn`;
-          btn.setAttribute(`data-lang`, lang.code);
-          btn.setAttribute(`aria-pressed`, String(lang.code === CURRENT_LANG));
-          btn.textContent = lang.label;
-          btn.addEventListener(`click`, function () {
-            switchLanguageByCode(lang.code);
-          });
-          langRow.appendChild(btn);
+          const opt = document.createElement(`option`);
+          opt.value = lang.code;
+          opt.textContent = lang.label;
+          if (lang.code === CURRENT_LANG) opt.selected = true;
+          select.appendChild(opt);
         });
+        select.addEventListener(`change`, function () {
+          switchLanguageByCode(select.value);
+        });
+        langRow.appendChild(select);
       }
 
       function resolveLanguageTargetFile(langCode) {
         const entry = SUPPORTED_LANGUAGES.find(function (l) { return l.code === langCode; });
         if (!entry) return null;
-        return entry.file || entry.webFile || entry.androidFile || `${entry.code}.html`;
+        const rootLang = getPackageRootLang();
+        if (entry.code === rootLang) {
+          return `index.html`;
+        }
+        return CANONICAL_LANG_FILES[entry.code] || `${entry.code}.html`;
       }
 
       function switchLanguageByCode(langCode) {
         const entry = SUPPORTED_LANGUAGES.find(function (l) { return l.code === langCode; });
         if (!entry || entry.code === CURRENT_LANG) return;
+        const rootLang = getPackageRootLang();
         const targetFile = resolveLanguageTargetFile(entry.code);
         if (!targetFile) return;
 
@@ -4349,7 +4412,8 @@
           eduCode: eduCodeVal,
           eduTab: (typeof eduState !== `undefined` && eduState.activeTab) ? eduState.activeTab : `all`,
           eduPage: (typeof eduState !== `undefined` && typeof eduState.pageIndex === `number`) ? eduState.pageIndex : 0,
-          vakitSearch: el(`vakitSearchInput`) ? el(`vakitSearchInput`).value : ``
+          vakitSearch: el(`vakitSearchInput`) ? el(`vakitSearchInput`).value : ``,
+          rootLang: rootLang
         };
         try {
           sessionStorage.setItem(`namaz_nav_state`, JSON.stringify(navState));
@@ -4368,10 +4432,13 @@
 
       function switchLanguage(targetFile) {
         const normalized = String(targetFile || ``).trim();
+        const rootLang = getPackageRootLang();
         const entry = SUPPORTED_LANGUAGES.find(function (l) {
-          return l.file === normalized || l.androidFile === normalized || l.webFile === normalized || l.code === normalized ||
-            (normalized === `index.html` && l.code === `tr`) ||
-            ((normalized === `indexeng.html` || normalized === `indexeng.htm`) && l.code === `en`);
+          return l.code === normalized ||
+            (normalized === `index.html` && l.code === rootLang) ||
+            (normalized === `tr.html` && l.code === `tr`) ||
+            (normalized === `eng.html` && l.code === `en`) ||
+            ((normalized === `rus.html` || normalized === `ru.html`) && l.code === `ru`);
         });
         if (entry) {
           switchLanguageByCode(entry.code);
