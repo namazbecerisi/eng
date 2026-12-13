@@ -164,6 +164,30 @@
     return /^[a-z]{2,5}(-[a-z]{2,4})?$/.test(candidate) ? candidate : 'tr';
   }
 
+  function normalizeRetiredCodes(rawArr, legacyArr) {
+    var seen = {};
+    var out = [];
+    if (Array.isArray(rawArr)) {
+      for (var i = 0; i < rawArr.length; i += 1) {
+        var c = String(rawArr[i] || '').trim();
+        if (/^\d{10}$/.test(c) && !seen[c]) {
+          seen[c] = true;
+          out.push(c);
+        }
+      }
+    }
+    if (Array.isArray(legacyArr)) {
+      for (var j = 0; j < legacyArr.length; j += 1) {
+        var lc = legacyArr[j] && legacyArr[j].code ? String(legacyArr[j].code).trim() : '';
+        if (/^\d{10}$/.test(lc) && !seen[lc]) {
+          seen[lc] = true;
+          out.push(lc);
+        }
+      }
+    }
+    return out;
+  }
+
   function loadStore() {
     try {
       var raw = localStorage.getItem(STORE_KEY);
@@ -179,7 +203,7 @@
             profiles: Array.isArray(parsed.profiles) ? parsed.profiles : [],
             records: Array.isArray(parsed.records) ? parsed.records : [],
             pendingDeletes: Array.isArray(parsed.pendingDeletes) ? parsed.pendingDeletes : [],
-            pendingUserDeletes: Array.isArray(parsed.pendingUserDeletes) ? parsed.pendingUserDeletes : []
+            locallyDeletedCodes: normalizeRetiredCodes(parsed.locallyDeletedCodes, parsed.pendingUserDeletes)
           };
         }
       }
@@ -191,7 +215,7 @@
       profiles: [],
       records: [],
       pendingDeletes: [],
-      pendingUserDeletes: []
+      locallyDeletedCodes: []
     };
   }
 
@@ -662,9 +686,9 @@
     for (var i = 0; i < existingProfiles.length; i += 1) {
       existing[existingProfiles[i].code] = true;
     }
-    var pendingUsers = loadStore().pendingUserDeletes || [];
-    for (var u = 0; u < pendingUsers.length; u += 1) {
-      if (pendingUsers[u] && pendingUsers[u].code) existing[pendingUsers[u].code] = true;
+    var retired = loadStore().locallyDeletedCodes || [];
+    for (var u = 0; u < retired.length; u += 1) {
+      if (retired[u]) existing[retired[u]] = true;
     }
     function nextDigit(max) {
       if (window.crypto && window.crypto.getRandomValues) {
@@ -755,8 +779,7 @@
       if (s.records[j].synced === false) rCount += 1;
     }
     var dCount = Array.isArray(s.pendingDeletes) ? s.pendingDeletes.length : 0;
-    var udCount = Array.isArray(s.pendingUserDeletes) ? s.pendingUserDeletes.length : 0;
-    return pCount + rCount + dCount + udCount;
+    return pCount + rCount + dCount;
   }
 
   function findLocalProfile(codeRaw) {
@@ -770,9 +793,6 @@
 
   function saveLocalProfile(profile) {
     var store = loadStore();
-    if (Array.isArray(store.pendingUserDeletes)) {
-      store.pendingUserDeletes = store.pendingUserDeletes.filter(function (d) { return d.code !== profile.code; });
-    }
     var found = false;
     for (var i = 0; i < store.profiles.length; i += 1) {
       if (store.profiles[i].code === profile.code) {
@@ -981,25 +1001,15 @@
     if (store.pendingDeletes.length !== before) saveStore(store);
   }
 
-  function isUserPendingDelete(codeRaw) {
-    var code = String(codeRaw || '').trim();
-    var store = loadStore();
-    return Array.isArray(store.pendingUserDeletes) && store.pendingUserDeletes.some(function (d) {
-      return d.code === code;
-    });
-  }
-
   function deleteLocalUserProfile(codeRaw) {
     var code = String(codeRaw || '').trim();
     if (!/^\d{10}$/.test(code)) {
       return { deleted: false, needsCloudDelete: false };
     }
     var store = loadStore();
-    var targetProfile = null;
     var keptProfiles = [];
     for (var i = 0; i < store.profiles.length; i += 1) {
-      if (store.profiles[i].code === code) targetProfile = store.profiles[i];
-      else keptProfiles.push(store.profiles[i]);
+      if (store.profiles[i].code !== code) keptProfiles.push(store.profiles[i]);
     }
     var beforeProfiles = store.profiles.length;
     var beforeRecords = store.records.length;
@@ -1011,34 +1021,25 @@
       store.pendingDeletes = store.pendingDeletes.filter(function (d) { return d.code !== code; });
     }
 
-    var needsCloudDelete = !targetProfile || targetProfile.synced !== false;
-    if (needsCloudDelete) {
-      if (!Array.isArray(store.pendingUserDeletes)) store.pendingUserDeletes = [];
-      var already = store.pendingUserDeletes.some(function (d) { return d.code === code; });
-      if (!already) {
-        store.pendingUserDeletes.push({ code: code, deletedAt: Date.now() });
+    var deletedLocally = (keptProfiles.length !== beforeProfiles) || (store.records.length !== beforeRecords);
+    var addedRetired = false;
+    if (deletedLocally) {
+      if (!Array.isArray(store.locallyDeletedCodes)) store.locallyDeletedCodes = [];
+      if (store.locallyDeletedCodes.indexOf(code) === -1) {
+        store.locallyDeletedCodes.push(code);
+        addedRetired = true;
       }
     }
 
-    var changed = (keptProfiles.length !== beforeProfiles) ||
-      (store.records.length !== beforeRecords) ||
+    var changed = deletedLocally ||
       ((Array.isArray(store.pendingDeletes) ? store.pendingDeletes.length : 0) !== beforeDeletes) ||
-      needsCloudDelete;
+      addedRetired;
     if (changed) saveStore(store);
 
     return {
-      deleted: (keptProfiles.length !== beforeProfiles) || (store.records.length !== beforeRecords) || needsCloudDelete,
-      needsCloudDelete: needsCloudDelete
+      deleted: deletedLocally,
+      needsCloudDelete: false
     };
-  }
-
-  function removePendingUserDelete(codeRaw) {
-    var code = String(codeRaw || '').trim();
-    var store = loadStore();
-    if (!Array.isArray(store.pendingUserDeletes)) return;
-    var before = store.pendingUserDeletes.length;
-    store.pendingUserDeletes = store.pendingUserDeletes.filter(function (d) { return d.code !== code; });
-    if (store.pendingUserDeletes.length !== before) saveStore(store);
   }
 
   function getLocalTotalScore(codeRaw) {
@@ -1305,37 +1306,6 @@
     });
   }
 
-  function deleteDocRefsInBatches(db, refs, startIndex) {
-    if (startIndex >= refs.length) return Promise.resolve();
-    var endIndex = Math.min(startIndex + 400, refs.length);
-    var batch = db.batch();
-    for (var i = startIndex; i < endIndex; i += 1) {
-      batch.delete(refs[i]);
-    }
-    return batch.commit().then(function () {
-      return deleteDocRefsInBatches(db, refs, endIndex);
-    });
-  }
-
-  function executeCloudUserDelete(db, code) {
-    var profileRef = db.collection('profiles').doc(code);
-    return profileRef.get({ source: 'server' }).then(function (profileSnap) {
-      if (!profileSnap.exists) {
-        removePendingUserDelete(code);
-        return;
-      }
-      return profileRef.collection('records').get({ source: 'server' }).then(function (recordsSnap) {
-        var refs = [];
-        recordsSnap.forEach(function (doc) { refs.push(doc.ref); });
-        return deleteDocRefsInBatches(db, refs, 0).then(function () {
-          return profileRef.delete().then(function () {
-            removePendingUserDelete(code);
-          });
-        });
-      });
-    });
-  }
-
   function runSyncPending(langRaw) {
     if (activeSyncPromise) return activeSyncPromise;
     var isEn = String(langRaw || '').toLowerCase() === 'en';
@@ -1346,7 +1316,6 @@
         syncedProfiles: 0,
         syncedRecords: 0,
         syncedDeletes: 0,
-        syncedUserDeletes: 0,
         remainingPending: getPendingSyncCountInternal(),
         online: isBrowserOnline()
       };
@@ -1354,30 +1323,29 @@
     }
 
     activeSyncPromise = (function () {
-      var syncedUserDeletes = 0;
       var syncedDeletes = 0;
       var syncedProfiles = 0;
       var syncedRecords = 0;
       var networkOk = true;
-      var store = loadStore();
-      var pendingUserDeletes = Array.isArray(store.pendingUserDeletes) ? store.pendingUserDeletes.slice() : [];
+      var currentStore = loadStore();
+      var pendingDeletes = Array.isArray(currentStore.pendingDeletes) ? currentStore.pendingDeletes.slice() : [];
 
-      var udChain = Promise.resolve();
-      pendingUserDeletes.forEach(function (uItem) {
-        udChain = udChain.then(function () {
+      var dChain = Promise.resolve();
+      pendingDeletes.forEach(function (delItem) {
+        dChain = dChain.then(function () {
           if (!networkOk || !isBrowserOnline()) {
             networkOk = false;
             return;
           }
           return withTimeout(
-            executeCloudUserDelete(db, uItem.code),
+            executeCloudDelete(db, delItem.code, delItem.recordId),
             6000,
             function () { return { __timeout: true }; }
           ).then(function (res) {
             if (res && res.__timeout) {
               networkOk = false;
             } else {
-              syncedUserDeletes += 1;
+              syncedDeletes += 1;
             }
           }).catch(function (err) {
             if (isTransientCloudError(err)) networkOk = false;
@@ -1385,34 +1353,7 @@
         });
       });
 
-      return udChain.then(function () {
-        if (!networkOk || !isBrowserOnline()) return;
-        var currentStore = loadStore();
-        var pendingDeletes = Array.isArray(currentStore.pendingDeletes) ? currentStore.pendingDeletes.slice() : [];
-        var dChain = Promise.resolve();
-        pendingDeletes.forEach(function (delItem) {
-          dChain = dChain.then(function () {
-            if (!networkOk || !isBrowserOnline()) {
-              networkOk = false;
-              return;
-            }
-            return withTimeout(
-              executeCloudDelete(db, delItem.code, delItem.recordId),
-              6000,
-              function () { return { __timeout: true }; }
-            ).then(function (res) {
-              if (res && res.__timeout) {
-                networkOk = false;
-              } else {
-                syncedDeletes += 1;
-              }
-            }).catch(function (err) {
-              if (isTransientCloudError(err)) networkOk = false;
-            });
-          });
-        });
-        return dChain;
-      }).then(function () {
+      return dChain.then(function () {
         if (!networkOk || !isBrowserOnline()) return;
         var currentStore = loadStore();
         var unsyncedProfiles = currentStore.profiles.filter(function (p) { return p.synced === false; });
@@ -1476,11 +1417,10 @@
           syncedProfiles: syncedProfiles,
           syncedRecords: syncedRecords,
           syncedDeletes: syncedDeletes,
-          syncedUserDeletes: syncedUserDeletes,
           remainingPending: getPendingSyncCountInternal(),
           online: networkOk && isBrowserOnline()
         };
-        if (syncedProfiles > 0 || syncedRecords > 0 || syncedDeletes > 0 || syncedUserDeletes > 0) {
+        if (syncedProfiles > 0 || syncedRecords > 0 || syncedDeletes > 0) {
           notifySyncCompletedListeners(result);
         }
         return result;
@@ -1493,13 +1433,10 @@
   }
 
   function fetchCloudReportOnce(db, code) {
-    if (isUserPendingDelete(code)) {
-      return Promise.reject(new Error('CODE_NOT_FOUND'));
-    }
     var profileRef = db.collection('profiles').doc(code);
     return withTimeout(
       profileRef.get({ source: 'server' }).then(function (profileSnap) {
-        if (!profileSnap.exists || isUserPendingDelete(code)) {
+        if (!profileSnap.exists) {
           var localProfile = findLocalProfile(code);
           if (localProfile && localProfile.synced === false) {
             var localFallback = buildReport(code);
@@ -2071,7 +2008,8 @@
       if (!res.deleted) return JSON.stringify({ ok: false, error: 'CODE_NOT_FOUND' });
       return JSON.stringify({
         ok: true,
-        synced: !res.needsCloudDelete,
+        localOnly: true,
+        synced: true,
         pendingSyncCount: getPendingSyncCountInternal()
       });
     },
@@ -2086,71 +2024,12 @@
         resolveWebCallback(callbackId, { ok: false, error: 'CODE_NOT_FOUND' });
         return;
       }
-      if (!res.needsCloudDelete) {
-        resolveWebCallback(callbackId, {
-          ok: true,
-          synced: true,
-          pendingSyncCount: getPendingSyncCountInternal()
-        });
-        return;
-      }
-      var db = getCloudDb();
-      if (!isBrowserOnline() || !db) {
-        resolveWebCallback(callbackId, {
-          ok: true,
-          synced: false,
-          pendingSyncCount: getPendingSyncCountInternal()
-        });
-        return;
-      }
-
-      var completed = false;
-      function finishUserDel(obj) {
-        if (completed) return;
-        completed = true;
-        resolveWebCallback(callbackId, obj);
-      }
-
-      var timer = setTimeout(function () {
-        finishUserDel({
-          ok: true,
-          synced: false,
-          pendingSyncCount: getPendingSyncCountInternal()
-        });
-      }, 6000);
-
-      executeCloudUserDelete(db, code)
-        .then(function () {
-          clearTimeout(timer);
-          var wasLate = completed;
-          finishUserDel({
-            ok: true,
-            synced: true,
-            pendingSyncCount: getPendingSyncCountInternal()
-          });
-          if (wasLate) {
-            notifySyncCompletedListeners({
-              syncedProfiles: 0,
-              syncedRecords: 0,
-              syncedDeletes: 0,
-              syncedUserDeletes: 1,
-              remainingPending: getPendingSyncCountInternal(),
-              online: isBrowserOnline()
-            });
-          }
-        })
-        .catch(function (err) {
-          clearTimeout(timer);
-          if (isTransientCloudError(err)) {
-            finishUserDel({
-              ok: true,
-              synced: false,
-              pendingSyncCount: getPendingSyncCountInternal()
-            });
-          } else {
-            finishUserDel({ ok: false, error: mapCloudErrorCode(err, 'DELETE_USER_ERROR') });
-          }
-        });
+      resolveWebCallback(callbackId, {
+        ok: true,
+        localOnly: true,
+        synced: true,
+        pendingSyncCount: getPendingSyncCountInternal()
+      });
     },
     createProfileAsync: function (fullNameRaw, birthDateRaw, callbackId) {
       var fullName = String(fullNameRaw || '').trim().replace(/\s+/g, ' ').slice(0, 80);
@@ -2267,7 +2146,7 @@
         return arr;
       }
 
-      if (!/^\d{10}$/.test(code) || isUserPendingDelete(code)) {
+      if (!/^\d{10}$/.test(code)) {
         resolveWebCallback(callbackId, {
           ok: true,
           todayIso: elig.todayIso,
@@ -2502,10 +2381,6 @@
 
       var db = getCloudDb();
       if (!isBrowserOnline() || !db) {
-        if (isUserPendingDelete(code)) {
-          resolveWebCallback(callbackId, { ok: false, error: 'CODE_NOT_FOUND' });
-          return;
-        }
         var localRep = buildReport(code);
         if (localRep) {
           resolveWebCallback(callbackId, Object.assign({
