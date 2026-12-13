@@ -2562,7 +2562,7 @@
       // Yeni diller kolayca eklenebilir (ör. fr -> fr.html, de -> de.html, ru -> rus.html, zh -> zh.html)
       const SUPPORTED_LANGUAGES = [
         { code: `tr`, label: `Türkçe`, file: `tr.html` },
-        { code: `en`, label: `English`, file: `index.html` },
+        { code: `en`, label: `English`, file: `eng.html` },
         { code: `ru`, label: `Русский`, file: `rus.html` }
       ];
 
@@ -3385,6 +3385,7 @@
         } else if (viewId === `settingsView`) {
           updateTopbar(`Tercihler`, `Görünüm ve Ses Ayarları`, true);
         }
+        persistNavState();
       }
 
       function renderSartlarCombined() {
@@ -3410,6 +3411,7 @@
         } else if (tab === `sartlar`) {
           renderSartlar();
         }
+        persistNavState();
       }
 
       function renderHomeState() {
@@ -3502,6 +3504,7 @@
         if (drawer) drawer.classList.toggle(`hidden`, !appState.drawerOpen);
         if (btn) btn.setAttribute(`aria-expanded`, String(appState.drawerOpen));
         if (appState.drawerOpen) renderStepDrawer();
+        persistNavState();
       }
 
       function renderPrayerStep(triggerAudio) {
@@ -3510,6 +3513,7 @@
 
         const idx = Math.max(0, Math.min(appState.stepIndex, steps.length - 1));
         appState.stepIndex = idx;
+        persistNavState();
         const st = steps[idx];
         const isLast = idx === steps.length - 1;
 
@@ -4290,61 +4294,7 @@
         }
       }
 
-      const DEFAULT_ROOT_LANG = `en`;
-      const CANONICAL_LANG_FILES = { tr: `tr.html`, en: `eng.html`, ru: `rus.html` };
-      let cachedPackageRootLang = null;
-
-      function isAndroidAssetEnv() {
-        return window.location.protocol === `file:` && (window.location.pathname || ``).indexOf(`/android_asset/`) !== -1;
-      }
-
-      function isRunningAsIndexPage() {
-        const pathPart = (window.location.pathname || ``).toLowerCase();
-        const fileName = pathPart.split(`/`).pop() || ``;
-        return fileName === `` || fileName === `index.html` || fileName === `index.htm`;
-      }
-
-      function getRootLangStorageKey() {
-        const pathPart = window.location.pathname || `/`;
-        const dirPath = pathPart.slice(0, pathPart.lastIndexOf(`/`) + 1);
-        return `namaz_root_lang:` + dirPath;
-      }
-
-      function isSupportedLangCode(code) {
-        return SUPPORTED_LANGUAGES.some(function (l) { return l.code === code; });
-      }
-
-      function getPackageRootLang() {
-        if (isAndroidAssetEnv()) return `tr`;
-        const storageKey = getRootLangStorageKey();
-        if (isRunningAsIndexPage()) {
-          cachedPackageRootLang = CURRENT_LANG;
-          try { sessionStorage.setItem(storageKey, CURRENT_LANG); } catch (e) {}
-          return CURRENT_LANG;
-        }
-        try {
-          const urlLang = new URLSearchParams(window.location.search).get(`rootLang`);
-          if (urlLang && isSupportedLangCode(urlLang)) {
-            cachedPackageRootLang = urlLang;
-            sessionStorage.setItem(storageKey, urlLang);
-            return urlLang;
-          }
-        } catch (e) {}
-        if (cachedPackageRootLang && isSupportedLangCode(cachedPackageRootLang)) {
-          return cachedPackageRootLang;
-        }
-        try {
-          const saved = sessionStorage.getItem(storageKey);
-          if (saved && isSupportedLangCode(saved)) {
-            cachedPackageRootLang = saved;
-            return saved;
-          }
-        } catch (e) {}
-        return DEFAULT_ROOT_LANG;
-      }
-
       function renderLanguageSelector() {
-        getPackageRootLang();
         const langRow = el(`langRow`);
         if (!langRow) return;
         langRow.innerHTML = ``;
@@ -4368,28 +4318,24 @@
       function resolveLanguageTargetFile(langCode) {
         const entry = SUPPORTED_LANGUAGES.find(function (l) { return l.code === langCode; });
         if (!entry) return null;
-        const rootLang = getPackageRootLang();
-        if (entry.code === rootLang) {
-          return `index.html`;
-        }
-        return CANONICAL_LANG_FILES[entry.code] || `${entry.code}.html`;
+        return entry.file || `${entry.code}.html`;
       }
 
-      function switchLanguageByCode(langCode) {
-        const entry = SUPPORTED_LANGUAGES.find(function (l) { return l.code === langCode; });
-        if (!entry || entry.code === CURRENT_LANG) return;
-        const rootLang = getPackageRootLang();
-        const targetFile = resolveLanguageTargetFile(entry.code);
-        if (!targetFile) return;
+      const PREFERRED_LANG_KEY = `namaz_preferred_lang`;
+      const NAV_STATE_KEY = `namaz_nav_state`;
+      let navStateReady = false;
 
-        if (window.NamazAndroid && typeof window.NamazAndroid.setPreferredLanguage === `function`) {
-          try {
-            window.NamazAndroid.setPreferredLanguage(entry.code);
-          } catch (e) {}
-        }
+      function savePreferredLanguageLocal(langCode) {
+        const code = String(langCode || ``).trim().toLowerCase();
+        if (!code) return;
+        try {
+          localStorage.setItem(PREFERRED_LANG_KEY, code);
+        } catch (e) {}
+      }
 
+      function buildCurrentNavState() {
         const eduCodeVal = el(`eduCodeInput`) ? el(`eduCodeInput`).value.trim() : ``;
-        const navState = {
+        return {
           view: appState.currentView || `homeView`,
           prevView: appState.prevView || `homeView`,
           vakit: appState.selectedVakit || ``,
@@ -4410,11 +4356,33 @@
           eduTab: (typeof eduState !== `undefined` && eduState.activeTab) ? eduState.activeTab : `all`,
           eduPage: (typeof eduState !== `undefined` && typeof eduState.pageIndex === `number`) ? eduState.pageIndex : 0,
           vakitSearch: el(`vakitSearchInput`) ? el(`vakitSearchInput`).value : ``,
-          rootLang: rootLang
+          ts: Date.now()
         };
+      }
+
+      function persistNavState(force) {
+        if (!navStateReady && !force) return null;
+        const navState = buildCurrentNavState();
         try {
-          sessionStorage.setItem(`namaz_nav_state`, JSON.stringify(navState));
+          sessionStorage.setItem(NAV_STATE_KEY, JSON.stringify(navState));
         } catch (e) {}
+        return navState;
+      }
+
+      function switchLanguageByCode(langCode) {
+        const entry = SUPPORTED_LANGUAGES.find(function (l) { return l.code === langCode; });
+        if (!entry || entry.code === CURRENT_LANG) return;
+        const targetFile = resolveLanguageTargetFile(entry.code);
+        if (!targetFile) return;
+
+        savePreferredLanguageLocal(entry.code);
+        if (window.NamazAndroid && typeof window.NamazAndroid.setPreferredLanguage === `function`) {
+          try {
+            window.NamazAndroid.setPreferredLanguage(entry.code);
+          } catch (e) {}
+        }
+
+        const navState = persistNavState(true);
 
         const params = new URLSearchParams();
         Object.keys(navState).forEach(function (k) {
@@ -4429,12 +4397,10 @@
 
       function switchLanguage(targetFile) {
         const normalized = String(targetFile || ``).trim();
-        const rootLang = getPackageRootLang();
         const entry = SUPPORTED_LANGUAGES.find(function (l) {
-          return l.code === normalized ||
-            (normalized === `index.html` && l.code === rootLang) ||
-            (normalized === `tr.html` && l.code === `tr`) ||
-            (normalized === `eng.html` && l.code === `en`) ||
+          return l.file === normalized || l.code === normalized ||
+            (normalized === `index.html` && l.code === `tr`) ||
+            ((normalized === `indexeng.html` || normalized === `indexeng.htm`) && l.code === `en`) ||
             ((normalized === `rus.html` || normalized === `ru.html`) && l.code === `ru`);
         });
         if (entry) {
@@ -4445,41 +4411,55 @@
       }
 
       function restoreNavState() {
-        let nav = null;
+        let sessionNav = null;
         try {
-          const raw = sessionStorage.getItem(`namaz_nav_state`);
+          const raw = sessionStorage.getItem(NAV_STATE_KEY);
           if (raw) {
-            sessionStorage.removeItem(`namaz_nav_state`);
-            nav = JSON.parse(raw);
+            sessionNav = JSON.parse(raw);
           }
         } catch (e) {}
 
-        if (!nav) {
+        let urlNav = null;
+        try {
+          const urlParams = new URLSearchParams(window.location.search);
+          if (urlParams.has(`view`)) {
+            urlNav = {
+              view: urlParams.get(`view`),
+              prevView: urlParams.get(`prevView`) || `homeView`,
+              vakit: urlParams.get(`vakit`) || ``,
+              rekat: urlParams.get(`rekat`) || ``,
+              step: parseInt(urlParams.get(`step`) || `0`, 10),
+              drawerOpen: urlParams.get(`drawerOpen`) || `0`,
+              abdestTab: urlParams.get(`abdestTab`) || `e`,
+              sartlarTab: urlParams.get(`sartlarTab`) || `e`,
+              sartTab: urlParams.get(`sartTab`) || `dis`,
+              sartlarMainTab: urlParams.get(`sartlarMainTab`) || `abdest`,
+              kayitVakit: urlParams.get(`kayitVakit`) || ``,
+              kayitTime: urlParams.get(`kayitTime`) || ``,
+              regFullName: urlParams.get(`regFullName`) || ``,
+              regBirthDay: urlParams.get(`regBirthDay`) || ``,
+              regBirthMonth: urlParams.get(`regBirthMonth`) || ``,
+              regBirthYear: urlParams.get(`regBirthYear`) || ``,
+              eduCode: urlParams.get(`eduCode`) || ``,
+              eduTab: urlParams.get(`eduTab`) || `all`,
+              eduPage: parseInt(urlParams.get(`eduPage`) || `0`, 10),
+              vakitSearch: urlParams.get(`vakitSearch`) || ``,
+              ts: parseInt(urlParams.get(`ts`) || `0`, 10)
+            };
+          }
+        } catch (e) {}
+
+        let nav = null;
+        if (urlNav && (!sessionNav || (urlNav.ts || 0) >= (sessionNav.ts || 0))) {
+          nav = urlNav;
+        } else {
+          nav = sessionNav || urlNav;
+        }
+
+        if (urlNav) {
           try {
-            const urlParams = new URLSearchParams(window.location.search);
-            if (urlParams.has(`view`)) {
-              nav = {
-                view: urlParams.get(`view`),
-                prevView: urlParams.get(`prevView`) || `homeView`,
-                vakit: urlParams.get(`vakit`) || ``,
-                rekat: urlParams.get(`rekat`) || ``,
-                step: parseInt(urlParams.get(`step`) || `0`, 10),
-                drawerOpen: urlParams.get(`drawerOpen`) || `0`,
-                abdestTab: urlParams.get(`abdestTab`) || `e`,
-                sartlarTab: urlParams.get(`sartlarTab`) || `e`,
-                sartTab: urlParams.get(`sartTab`) || `dis`,
-                sartlarMainTab: urlParams.get(`sartlarMainTab`) || `abdest`,
-                kayitVakit: urlParams.get(`kayitVakit`) || ``,
-                kayitTime: urlParams.get(`kayitTime`) || ``,
-                regFullName: urlParams.get(`regFullName`) || ``,
-                regBirthDay: urlParams.get(`regBirthDay`) || ``,
-                regBirthMonth: urlParams.get(`regBirthMonth`) || ``,
-                regBirthYear: urlParams.get(`regBirthYear`) || ``,
-                eduCode: urlParams.get(`eduCode`) || ``,
-                eduTab: urlParams.get(`eduTab`) || `all`,
-                eduPage: parseInt(urlParams.get(`eduPage`) || `0`, 10),
-                vakitSearch: urlParams.get(`vakitSearch`) || ``
-              };
+            if (window.history && typeof window.history.replaceState === `function`) {
+              window.history.replaceState(null, ``, window.location.pathname + (window.location.hash || ``));
             }
           } catch (e) {}
         }
@@ -4550,6 +4530,7 @@
           if (nav.kayitTime && el(`kayitTimeInput`)) el(`kayitTimeInput`).value = nav.kayitTime;
           return true;
         } else if (nav.view === `settingsView`) {
+          appState.prevView = (nav.prevView && nav.prevView !== `settingsView`) ? nav.prevView : `homeView`;
           showView(`settingsView`);
           appState.prevView = (nav.prevView && nav.prevView !== `settingsView`) ? nav.prevView : `homeView`;
           return true;
@@ -6127,6 +6108,7 @@
       }
 
       function initApp() {
+        savePreferredLanguageLocal(CURRENT_LANG);
         restoreState();
         applyTheme(appState.darkMode);
         applyGender(appState.gender);
@@ -6144,10 +6126,18 @@
             refreshKayitEligibility();
           }
         });
+        window.addEventListener(`beforeunload`, function () {
+          persistNavState(true);
+        });
+        window.addEventListener(`pagehide`, function () {
+          persistNavState(true);
+        });
         triggerBackgroundSync();
         if (!restoreNavState()) {
           showView(`homeView`);
         }
+        navStateReady = true;
+        persistNavState(true);
       }
 
       if (document.readyState === `loading`) {
