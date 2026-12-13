@@ -80,7 +80,7 @@
   }
 
   var CALC_METHODS = [
-    { id: 'DIYANET', labelTr: 'Diyanet İşleri Başkanlığı', labelEn: 'Diyanet (Turkey / Europe)', fajrAngle: 18.0, ishaAngle: 17.0, ishaOffsetMinutes: null, dhuhrTemkinMin: 3.0, maghribTemkinMin: 3.0 },
+    { id: 'DIYANET', labelTr: 'Diyanet İşleri Başkanlığı', labelEn: 'Diyanet (Turkey / Europe)', fajrAngle: 18.0, ishaAngle: 17.0, ishaOffsetMinutes: null, dhuhrTemkinMin: 5.0, maghribTemkinMin: 7.0, sunriseTemkinMin: -7.0, asrTemkinMin: 4.0 },
     { id: 'MWL', labelTr: 'Dünya İslam Birliği (MWL)', labelEn: 'Muslim World League (MWL)', fajrAngle: 18.0, ishaAngle: 17.0, ishaOffsetMinutes: null, dhuhrTemkinMin: 1.0, maghribTemkinMin: 1.0 },
     { id: 'ISNA', labelTr: 'ISNA (Kuzey Amerika)', labelEn: 'ISNA (North America)', fajrAngle: 15.0, ishaAngle: 15.0, ishaOffsetMinutes: null, dhuhrTemkinMin: 1.0, maghribTemkinMin: 1.0 },
     { id: 'UMM_AL_QURA', labelTr: "Ümmü'l-Kura (Mekke)", labelEn: 'Umm al-Qura (Makkah)', fajrAngle: 18.5, ishaAngle: 0.0, ishaOffsetMinutes: 90, dhuhrTemkinMin: 1.0, maghribTemkinMin: 1.0 },
@@ -328,6 +328,14 @@
     return approxUtc - offset2 * 60000;
   }
 
+  function toMethodMinutes(hourDecimal, method) {
+    if (method && method.id === 'DIYANET') {
+      var dMins = Math.floor(hourDecimal * 60.0 + 21.0 / 60.0);
+      return ((dMins % 1440) + 1440) % 1440;
+    }
+    return toRoundedMinutes(hourDecimal);
+  }
+
   function toRoundedMinutes(hourDecimal) {
     var mins = Math.round(hourDecimal * 60.0);
     return ((mins % 1440) + 1440) % 1440;
@@ -400,9 +408,9 @@
 
     var tzLngShift = tzHours - lng / 15.0;
     var imsakHour = fixHour(imsakT * 24.0 + tzLngShift);
-    var gunesHour = fixHour(gunesT * 24.0 + tzLngShift);
+    var gunesHour = fixHour(gunesT * 24.0 + tzLngShift + (method.sunriseTemkinMin || 0) / 60.0);
     var ogleHour = fixHour(ogleT * 24.0 + tzLngShift + method.dhuhrTemkinMin / 60.0);
-    var ikindiHour = fixHour(ikindiT * 24.0 + tzLngShift);
+    var ikindiHour = fixHour(ikindiT * 24.0 + tzLngShift + (method.asrTemkinMin || 0) / 60.0);
     var aksamHour = fixHour(aksamT * 24.0 + tzLngShift + method.maghribTemkinMin / 60.0);
     var yatsiHour = method.ishaOffsetMinutes !== null
       ? fixHour(aksamHour + method.ishaOffsetMinutes / 60.0)
@@ -416,12 +424,12 @@
       yatsiHour = fixHour(aksamHour + (method.ishaAngle / 60.0) * nightHours);
     }
 
-    var imsakMin = toRoundedMinutes(imsakHour);
-    var gunesMin = toRoundedMinutes(gunesHour);
-    var ogleMin = toRoundedMinutes(ogleHour);
-    var ikindiMin = toRoundedMinutes(ikindiHour);
-    var aksamMin = toRoundedMinutes(aksamHour);
-    var yatsiMin = toRoundedMinutes(yatsiHour);
+    var imsakMin = toMethodMinutes(imsakHour, method);
+    var gunesMin = toMethodMinutes(gunesHour, method);
+    var ogleMin = toMethodMinutes(ogleHour, method);
+    var ikindiMin = toMethodMinutes(ikindiHour, method);
+    var aksamMin = toMethodMinutes(aksamHour, method);
+    var yatsiMin = toMethodMinutes(yatsiHour, method);
     var yatsiOffsetMin = yatsiMin < aksamMin ? yatsiMin + 1440 : yatsiMin;
 
     return {
