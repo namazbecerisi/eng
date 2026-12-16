@@ -2616,8 +2616,17 @@
         createdAt: createdAtVal
       };
 
-      withTimeout(db.collection('feedback').add(payload), CLOUD_OP_TIMEOUT_MS)
+      var feedbackTimeoutMs = 12000;
+      withTimeout(
+        db.collection('feedback').add(payload),
+        feedbackTimeoutMs,
+        function () { return { __timeout: true }; }
+      )
         .then(function (docRef) {
+          if (docRef && docRef.__timeout) {
+            resolveWebCallback(callbackId, { ok: false, error: 'CLOUD_TIMEOUT' });
+            return;
+          }
           resolveWebCallback(callbackId, { ok: true, id: docRef && docRef.id ? docRef.id : '' });
         })
         .catch(function (err) {
