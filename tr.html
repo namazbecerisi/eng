@@ -1538,6 +1538,85 @@
 
     .danger-btn.is-armed { background-color: var(--error); color: var(--on-error); }
 
+    .feedback-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .feedback-toggle-btn {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .feedback-toggle-btn:active {
+      background-color: var(--surface-container-high, var(--surface-container));
+    }
+
+    .feedback-toggle-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .feedback-chevron {
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+      color: var(--on-surface-variant);
+    }
+
+    .feedback-toggle-btn[aria-expanded="true"] .feedback-chevron {
+      transform: rotate(180deg);
+    }
+
+    .feedback-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      transition: grid-template-rows 0.28s ease, opacity 0.24s ease, margin-top 0.28s ease;
+    }
+
+    .feedback-collapse.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: var(--space-sm);
+    }
+
+    .feedback-collapse-inner {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .feedback-textarea {
+      width: 100%;
+      min-height: 104px;
+      resize: vertical;
+      padding: var(--space-sm) var(--space-md);
+      line-height: 1.5;
+      font-family: inherit;
+    }
+
+    .feedback-send-btn {
+      width: 100%;
+      min-height: 44px;
+    }
+
     .status-toast {
       font-size: var(--label-size);
       color: var(--positive);
@@ -1745,6 +1824,77 @@
       display: flex;
       gap: var(--space-xs);
       align-items: center;
+    }
+
+    .edu-code-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .edu-recent-dropdown {
+      position: absolute;
+      top: calc(100% + 4px);
+      inset-inline-start: 0;
+      inset-inline-end: 0;
+      z-index: 60;
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-md);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+      max-height: 230px;
+      overflow-y: auto;
+      padding: 4px 0;
+    }
+
+    .edu-recent-dropdown.hidden {
+      display: none;
+    }
+
+    .edu-recent-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 0;
+      background: transparent;
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      text-align: start;
+      cursor: pointer;
+    }
+
+    .edu-recent-item:hover,
+    .edu-recent-item:active {
+      background-color: var(--surface-container-low);
+    }
+
+    .edu-recent-icon {
+      flex-shrink: 0;
+      width: 15px;
+      height: 15px;
+      color: var(--on-surface-variant);
+      opacity: 0.85;
+    }
+
+    .edu-recent-code {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      direction: ltr;
+      unicode-bidi: isolate;
+      flex-shrink: 0;
+    }
+
+    .edu-recent-name {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1 1 auto;
+      min-width: 0;
     }
 
     .records-action-bar {
@@ -2558,9 +2708,9 @@
             </div>
             <div id="kayitRecordStatus" class="status-toast" style="margin-top:0;margin-bottom:4px;" aria-live="polite"></div>
             <div id="kayitRecordError" class="error-toast" style="margin-top:0;margin-bottom:4px;min-height:0;" aria-live="polite"></div>
+            <div id="kayitTotalScoreBar" class="total-score-bar" style="margin-top:0;margin-bottom:10px;"></div>
             <div id="kayitRecordsList" class="record-list"></div>
             <div id="kayitPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="Kişisel kayıt sayfaları" style="margin-top:8px;margin-bottom:4px;flex-wrap:wrap;"></div>
-            <div id="kayitTotalScoreBar" class="total-score-bar"></div>
           </div>
         </section>
 
@@ -2645,6 +2795,24 @@
             <button id="resetProgressBtn" class="danger-btn" type="button">İlerlemeyi Sıfırla</button>
             <div id="resetStatus" class="status-toast" aria-live="polite"></div>
           </div>
+
+          <div class="info-box feedback-box">
+            <button id="feedbackToggleBtn" class="feedback-toggle-btn" type="button" aria-expanded="false" aria-controls="feedbackBody">
+              <span class="feedback-toggle-main">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span>Görüş ve Öneri</span>
+              </span>
+              <svg class="feedback-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="feedbackBody" class="feedback-collapse" aria-hidden="true">
+              <div class="feedback-collapse-inner">
+                <textarea id="feedbackInput" class="form-input feedback-textarea" rows="4" maxlength="2000" aria-label="Görüş ve Öneri" placeholder="Görüş, öneri veya karşılaştığınız bir durumu buraya yazabilirsiniz..."></textarea>
+                <button id="feedbackSendBtn" class="btn-primary feedback-send-btn" type="button">Gönder</button>
+                <div id="feedbackError" class="error-toast" aria-live="polite"></div>
+              </div>
+            </div>
+            <div id="feedbackStatus" class="status-toast" aria-live="polite"></div>
+          </div>
         </section>
       </main>
 
@@ -2697,35 +2865,35 @@
           arabic: `اَللّٰهُ اَكْبَرُ`,
           trans: `Allâhü Ekber`,
           meaning: `Allah en büyüktür.`,
-          audio: [`ses/tekbir_giris.mp3`]
+          audio: [`ses/ses_e/tekbir_giris.mp3`]
         },
         subhanekeParts: [
           {
             arabic: `سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ`,
             trans: `Sübhânekellâhümme ve bi hamdik`,
             meaning: `Allah'ım! Sen eksik sıfatlardan münezzehsin, seni hamdinle tesbih ederim.`,
-            audio: [`ses/subhaneke_1.mp3`],
+            audio: [`ses/ses_e/subhaneke_1.mp3`],
             duration: 3500
           },
           {
             arabic: `وَتَبَارَكَ اسْمُكَ`,
             trans: `Ve tebârakesmük`,
             meaning: `Senin adın mübarektir.`,
-            audio: [`ses/subhaneke_2.mp3`],
+            audio: [`ses/ses_e/subhaneke_2.mp3`],
             duration: 2000
           },
           {
             arabic: `وَتَعَالٰى جَدُّكَ`,
             trans: `Ve teâlâ ceddük`,
             meaning: `Senin şanın yücedir.`,
-            audio: [`ses/subhaneke_3.mp3`],
+            audio: [`ses/ses_e/subhaneke_3.mp3`],
             duration: 2000
           },
           {
             arabic: `وَلَا اِلٰهَ غَيْرُكَ`,
             trans: `Ve lâ ilâhe ğayrük`,
             meaning: `Senden başka ilâh yoktur.`,
-            audio: [`ses/subhaneke_4.mp3`],
+            audio: [`ses/ses_e/subhaneke_4.mp3`],
             duration: 2500
           }
         ],
@@ -2733,14 +2901,14 @@
           arabic: `أَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيمِ`,
           trans: `Eûzü billâhi mineş-şeytânirracîm`,
           meaning: `Kovulmuş şeytandan Allah'a sığınırım.`,
-          audio: [`ses/euzu.mp3`],
+          audio: [`ses/ses_e/euzu.mp3`],
           duration: 4500
         },
         besmele: {
           arabic: `بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ`,
           trans: `Bismillâhirrahmânirrahîm`,
           meaning: `Rahmân ve Rahîm olan Allah'ın adıyla.`,
-          audio: [`ses/besmele.mp3`],
+          audio: [`ses/ses_e/besmele.mp3`],
           duration: 3500
         },
         fatihaParts: [
@@ -2748,56 +2916,56 @@
             arabic: `اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ`,
             trans: `Elhamdü lillâhi rabbil-âlemîn`,
             meaning: `Hamd, âlemlerin Rabbi Allah'a mahsustur.`,
-            audio: [`ses/fatiha_1.mp3`],
+            audio: [`ses/ses_e/fatiha_1.mp3`],
             duration: 3500
           },
           {
             arabic: `اَلرَّحْمٰنِ الرَّحِيمِ`,
             trans: `Errahmânirrahîm`,
             meaning: `O, Rahmân ve Rahîm'dir.`,
-            audio: [`ses/fatiha_2.mp3`],
+            audio: [`ses/ses_e/fatiha_2.mp3`],
             duration: 2500
           },
           {
             arabic: `مَالِكِ يَوْمِ الدِّينِ`,
             trans: `Mâliki yevmiddîn`,
             meaning: `Hesap ve ceza gününün sahibidir.`,
-            audio: [`ses/fatiha_3.mp3`],
+            audio: [`ses/ses_e/fatiha_3.mp3`],
             duration: 3500
           },
           {
             arabic: `اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِينُ`,
             trans: `İyyâke na'büdü ve iyyâke nestaîn`,
             meaning: `Yalnız sana ibadet eder ve yalnız senden yardım dileriz.`,
-            audio: [`ses/fatiha_4.mp3`],
+            audio: [`ses/ses_e/fatiha_4.mp3`],
             duration: 4500
           },
           {
             arabic: `اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ`,
             trans: `İhdinessırâtal-müstakîm`,
             meaning: `Bizi dosdoğru yola ilet;`,
-            audio: [`ses/fatiha_5.mp3`],
+            audio: [`ses/ses_e/fatiha_5.mp3`],
             duration: 3500
           },
           {
             arabic: `صِرَاطَ الَّذِينَ اَنْعَمْتَ عَلَيْهِمْ`,
             trans: `Sırâtallezîne en'amte aleyhim`,
             meaning: `Kendilerine nimet verdiklerinin yoluna;`,
-            audio: [`ses/fatiha_6.mp3`],
+            audio: [`ses/ses_e/fatiha_6.mp3`],
             duration: 4500
           },
           {
             arabic: `غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ`,
             trans: `Ğayril-mağdûbi aleyhim ve leddâllîn`,
             meaning: `Gazaba uğrayanların ve sapıtanların yoluna değil.`,
-            audio: [`ses/fatiha_7.mp3`],
+            audio: [`ses/ses_e/fatiha_7.mp3`],
             duration: 10500
           },
           {
             arabic: `اٰمِينَ`,
             trans: `Âmîn`,
             meaning: `Rabbimiz, duamızı kabul buyur.`,
-            audio: [`ses/fatiha_8.mp3`],
+            audio: [`ses/ses_e/fatiha_8.mp3`],
             duration: 1800
           }
         ],
@@ -2806,21 +2974,21 @@
             arabic: `اِنَّا اَعْطَيْنَاكَ الْكَوْثَرَ`,
             trans: `İnnâ a'taynâkel-kevser`,
             meaning: `Şüphesiz biz sana Kevser'i verdik.`,
-            audio: [`ses/kevser_1.mp3`],
+            audio: [`ses/ses_e/kevser_1.mp3`],
             duration: 4500
           },
           {
             arabic: `فَصَلِّ لِرَبِّكَ وَانْحَرْ`,
             trans: `Fesalli lirabbike venhar`,
             meaning: `Öyleyse Rabbin için namaz kıl ve kurban kes.`,
-            audio: [`ses/kevser_2.mp3`],
+            audio: [`ses/ses_e/kevser_2.mp3`],
             duration: 2500
           },
           {
             arabic: `اِنَّ شَانِئَكَ هُوَ الْاَبْتَرُ`,
             trans: `İnne şânieke hüvel-ebter`,
             meaning: `Asıl sonu kesik olan, sana kin besleyendir.`,
-            audio: [`ses/kevser_3.mp3`],
+            audio: [`ses/ses_e/kevser_3.mp3`],
             duration: 4500
           }
         ],
@@ -2829,28 +2997,28 @@
             arabic: `قُلْ هُوَ اللّٰهُ اَحَدٌ`,
             trans: `Kul hüvellâhü ehad`,
             meaning: `De ki: O, Allah'tır, tektir.`,
-            audio: [`ses/ihlas_1.mp3`],
+            audio: [`ses/ses_e/ihlas_1.mp3`],
             duration: 2500
           },
           {
             arabic: `اَللّٰهُ الصَّمَدُ`,
             trans: `Allâhüssamed`,
             meaning: `Allah Samed'dir (her şey O'na muhtaçtır).`,
-            audio: [`ses/ihlas_2.mp3`],
+            audio: [`ses/ses_e/ihlas_2.mp3`],
             duration: 2500
           },
           {
             arabic: `لَمْ يَلِدْ وَلَمْ يُولَدْ`,
             trans: `Lem yelid ve lem yûled`,
             meaning: `Doğurmamış ve doğrulmamıştır.`,
-            audio: [`ses/ihlas_3.mp3`],
+            audio: [`ses/ses_e/ihlas_3.mp3`],
             duration: 3500
           },
           {
             arabic: `وَلَمْ يَكُنْ لَهُ كُفُوًا اَحَدٌ`,
             trans: `Ve lem yekün lehû küfüven ehad`,
             meaning: `Hiçbir şey O'na denk değildir.`,
-            audio: [`ses/ihlas_4.mp3`],
+            audio: [`ses/ses_e/ihlas_4.mp3`],
             duration: 3500
           }
         ],
@@ -2858,60 +3026,60 @@
           arabic: `سُبْحَانَ رَبِّيَ الْعَظِيمِ`,
           trans: `Sübhâne Rabbiye'l-Azîm (3 kez)`,
           meaning: `Yüce Rabbim her türlü eksiklikten münezzehtir.`,
-          audio: [`ses/ruku_1.mp3`, `ses/ruku_2.mp3`, `ses/ruku_3.mp3`]
+          audio: [`ses/ses_e/ruku_1.mp3`, `ses/ses_e/ruku_2.mp3`, `ses/ses_e/ruku_3.mp3`]
         },
         kavme: {
           arabic: `سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ ۝ رَبَّنَا لَكَ الْحَمْدُ`,
           trans: `Semiallâhü limen hamideh. Rabbenâ lekel-hamd.`,
           meaning: `Allah, kendisine hamd edeni işitir. Rabbimiz, hamd sanadır.`,
-          audio: [`ses/semiallahu.mp3`, `ses/rabbenalekelhamd.mp3`]
+          audio: [`ses/ses_e/semiallahu.mp3`, `ses/ses_e/rabbenalekelhamd.mp3`]
         },
         secde: {
           arabic: `سُبْحَانَ رَبِّيَ الْاَعْلٰى`,
           trans: `Sübhâne Rabbiye'l-A'lâ (3 kez)`,
           meaning: `En yüce olan Rabbim her türlü eksiklikten münezzehtir.`,
-          audio: [`ses/subhanerabbiyelala_1.mp3`, `ses/subhanerabbiyelala_2.mp3`, `ses/subhanerabbiyelala_3.mp3`]
+          audio: [`ses/ses_e/subhanerabbiyelala_1.mp3`, `ses/ses_e/subhanerabbiyelala_2.mp3`, `ses/ses_e/subhanerabbiyelala_3.mp3`]
         },
         celse: {
           arabic: `اَللّٰهُ اَكْبَرُ`,
           trans: `Allâhü Ekber (İki secde arası kısa oturuş)`,
           meaning: `Secdeden doğrulup bir tesbih miktarı oturulur, ardından ikinci secdeye gidilir.`,
-          audio: [`ses/tekbir_genel.mp3`]
+          audio: [`ses/ses_e/tekbir_genel.mp3`]
         },
         tahiyyatParts: [
           {
             arabic: `اَلتَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ`,
             trans: `Ettehiyyâtü lillâhi vessalevâtü vettayyibât`,
             meaning: `Bütün sözlü, bedensel ve malî ibadetler Allah'a mahsustur.`,
-            audio: [`ses/tahiyyat_1.mp3`],
+            audio: [`ses/ses_e/tahiyyat_1.mp3`],
             duration: 4500
           },
           {
             arabic: `اَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ`,
             trans: `Esselâmü aleyke eyyühen-nebiyyü ve rahmetullâhi ve berekâtüh`,
             meaning: `Ey Peygamber, Allah'ın selamı, rahmeti ve bereketi üzerine olsun.`,
-            audio: [`ses/tahiyyat_2.mp3`],
+            audio: [`ses/ses_e/tahiyyat_2.mp3`],
             duration: 5500
           },
           {
             arabic: `اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِينَ`,
             trans: `Esselâmü aleynâ ve alâ ibâdillâhis-sâlihîn`,
             meaning: `Selam bizim ve Allah'ın salih kullarının üzerine olsun.`,
-            audio: [`ses/tahiyyat_3.mp3`],
+            audio: [`ses/ses_e/tahiyyat_3.mp3`],
             duration: 5500
           },
           {
             arabic: `اَشْهَدُ اَنْ لَا اِلٰهَ اِلَّا اللّٰهُ`,
             trans: `Eşhedü en lâ ilâhe illallâh`,
             meaning: `Şahitlik ederim ki Allah'tan başka ilâh yoktur.`,
-            audio: [`ses/tahiyyat_4.mp3`],
+            audio: [`ses/ses_e/tahiyyat_4.mp3`],
             duration: 3500
           },
           {
             arabic: `وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ`,
             trans: `Ve eşhedü enne Muhammeden abdühû ve rasûlüh`,
             meaning: `Ve yine şahitlik ederim ki Muhammed O'nun kulu ve elçisidir.`,
-            audio: [`ses/tahiyyat_5.mp3`],
+            audio: [`ses/ses_e/tahiyyat_5.mp3`],
             duration: 4500
           }
         ],
@@ -2920,21 +3088,21 @@
             arabic: `اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰى اٰلِ مُحَمَّدٍ`,
             trans: `Allâhümme salli alâ Muhammedin ve alâ âli Muhammed`,
             meaning: `Allah'ım! Muhammed'e ve Muhammed'in ümmetine rahmet eyle.`,
-            audio: [`ses/salli_1.mp3`],
+            audio: [`ses/ses_e/salli_1.mp3`],
             duration: 6500
           },
           {
             arabic: `كَمَا صَلَّيْتَ عَلٰى اِبْرَاهِيمَ وَعَلٰى اٰلِ اِبْرَاهِيمَ`,
             trans: `Kemâ salleyte alâ İbrâhîme ve alâ âli İbrâhîm`,
             meaning: `İbrahim'e ve İbrahim'in ümmetine rahmet ettiğin gibi.`,
-            audio: [`ses/salli_2.mp3`],
+            audio: [`ses/ses_e/salli_2.mp3`],
             duration: 5500
           },
           {
             arabic: `اِنَّكَ حَمِيدٌ مَجِيدٌ`,
             trans: `İnneke hamîdün mecîd`,
             meaning: `Şüphesiz sen övülmeye layık ve şanı yücesin.`,
-            audio: [`ses/salli_3.mp3`],
+            audio: [`ses/ses_e/salli_3.mp3`],
             duration: 3500
           }
         ],
@@ -2943,21 +3111,21 @@
             arabic: `اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَعَلٰى اٰلِ مُحَمَّدٍ`,
             trans: `Allâhümme bârik alâ Muhammedin ve alâ âli Muhammed`,
             meaning: `Allah'ım! Muhammed'i ve Muhammed'in ümmetini mübarek kıl.`,
-            audio: [`ses/barik_1.mp3`],
+            audio: [`ses/ses_e/barik_1.mp3`],
             duration: 6500
           },
           {
             arabic: `كَمَا بَارَكْتَ عَلٰى اِبْرَاهِيمَ وَعَلٰى اٰلِ اِبْرَاهِيمَ`,
             trans: `Kemâ bârekte alâ İbrâhîme ve alâ âli İbrâhîm`,
             meaning: `İbrahim'i ve İbrahim'in ümmetini mübarek kıldığın gibi.`,
-            audio: [`ses/barik_2.mp3`],
+            audio: [`ses/ses_e/barik_2.mp3`],
             duration: 6500
           },
           {
             arabic: `اِنَّكَ حَمِيدٌ مَجِيدٌ`,
             trans: `İnneke hamîdün mecîd`,
             meaning: `Şüphesiz sen övülmeye layık ve şanı yücesin.`,
-            audio: [`ses/barik_3.mp3`],
+            audio: [`ses/ses_e/barik_3.mp3`],
             duration: 3500
           }
         ],
@@ -2965,14 +3133,14 @@
           arabic: `اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ`,
           trans: `Esselâmü aleyküm ve rahmetullâh (Sağa)`,
           meaning: `Baş sağ omuza çevrilerek selam verilir: Allah'ın selamı ve rahmeti üzerinize olsun.`,
-          audio: [`ses/salam_1.mp3`],
+          audio: [`ses/ses_e/salam_1.mp3`],
           duration: 3500
         },
         selamSol: {
           arabic: `اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ`,
           trans: `Esselâmü aleyküm ve rahmetullâh (Sola)`,
           meaning: `Baş sol omuza çevrilerek selam verilir: Allah'ın selamı ve rahmeti üzerinize olsun.`,
-          audio: [`ses/salam_2.mp3`],
+          audio: [`ses/ses_e/salam_2.mp3`],
           duration: 4500
         }
       };
@@ -3130,10 +3298,10 @@
       function buildPrayerSteps(vakitKey, rekatObj) {
         const steps = [];
         const total = rekatObj.count;
-        const NIYET_AUDIO = [`ses/niyet.mp3`];
-        const TEKBIR_GIRIS = [`ses/tekbir_giris.mp3`];
-        const TEKBIR_TAHIYYAT = [`ses/tekbir_tahiyyat.mp3`];
-        const TEKBIR_GENEL = [`ses/tekbir_genel.mp3`];
+        const NIYET_AUDIO = [`ses/ses_e/niyet.mp3`];
+        const TEKBIR_GIRIS = [`ses/ses_e/tekbir_giris.mp3`];
+        const TEKBIR_TAHIYYAT = [`ses/ses_e/tekbir_tahiyyat.mp3`];
+        const TEKBIR_GENEL = [`ses/ses_e/tekbir_genel.mp3`];
 
         steps.push({ pose: `niyet`, rekatLabel: `Hazırlık`, banner: `Niyet Söylenir`, arabic: ``, trans: rekatObj.niyet, meaning: `Kıbleye dönülür ve kılınacak namaza kalben niyet edilir.`, audio: NIYET_AUDIO, duration: 8100 });
         steps.push({ pose: `tekbir`, rekatLabel: `Başlangıç`, banner: `İftitah Tekbiri`, arabic: TEXTS.tekbir.arabic, trans: TEXTS.tekbir.trans, meaning: TEXTS.tekbir.meaning, audio: TEKBIR_GIRIS, duration: 5500 });
@@ -3277,6 +3445,13 @@
         } catch (err) {}
       }
 
+      function resolveAudioSrc(rawPath, forceMale) {
+        const p = String(rawPath || ``).trim();
+        if (!p) return ``;
+        const targetDir = (!forceMale && appState.gender === `k`) ? `ses/ses_k/` : `ses/ses_e/`;
+        return p.replace(/ses\/(?:ses_[ek]\/)?/, targetDir);
+      }
+
       function speakStep(step, onComplete) {
         stopSpeech();
         if (appState.audioMode !== `voice`) return false;
@@ -3286,14 +3461,27 @@
           const files = step.audio.slice();
           let fileIdx = 0;
 
-          function playNextFile() {
+          function clearSharedPlayer(audio) {
+            if (!audio) return;
+            try {
+              audio.onended = null;
+              audio.onerror = null;
+              audio.ontimeupdate = null;
+              audio.pause();
+              audio.removeAttribute(`src`);
+              audio.load();
+            } catch (e) {}
+          }
+
+          function playFileAt(rawPath, allowMaleFallback) {
             if (token !== audioQueueToken || appState.audioMode !== `voice`) return;
-            if (fileIdx >= files.length) {
-              if (typeof onComplete === `function`) onComplete();
+            const resolved = resolveAudioSrc(rawPath, !allowMaleFallback);
+            if (!resolved) {
+              playNextFile();
               return;
             }
-            const src = encodeURI(files[fileIdx]);
-            fileIdx += 1;
+            const src = encodeURI(resolved);
+            let fallbackTried = !allowMaleFallback;
 
             try {
               const audio = getSharedAudioPlayer();
@@ -3322,20 +3510,52 @@
 
               audio.onerror = function () {
                 if (token !== audioQueueToken) return;
+                if (!fallbackTried && appState.gender === `k`) {
+                  const maleFallback = resolveAudioSrc(rawPath, true);
+                  if (maleFallback && maleFallback !== resolved) {
+                    fallbackTried = true;
+                    clearSharedPlayer(audio);
+                    playFileAt(rawPath, false);
+                    return;
+                  }
+                }
+                clearSharedPlayer(audio);
                 playNextFile();
               };
 
               const playPromise = audio.play();
               if (playPromise && typeof playPromise.catch === `function`) {
                 playPromise.catch(function () {
-                  if (token === audioQueueToken && typeof onComplete === `function`) {
+                  if (token !== audioQueueToken) return;
+                  if (!fallbackTried && appState.gender === `k`) {
+                    const maleFallback = resolveAudioSrc(rawPath, true);
+                    if (maleFallback && maleFallback !== resolved) {
+                      fallbackTried = true;
+                      clearSharedPlayer(audio);
+                      playFileAt(rawPath, false);
+                      return;
+                    }
+                  }
+                  if (typeof onComplete === `function`) {
                     onComplete();
                   }
                 });
               }
             } catch (err) {
+              clearSharedPlayer(activeAudio);
               playNextFile();
             }
+          }
+
+          function playNextFile() {
+            if (token !== audioQueueToken || appState.audioMode !== `voice`) return;
+            if (fileIdx >= files.length) {
+              if (typeof onComplete === `function`) onComplete();
+              return;
+            }
+            const rawPath = files[fileIdx];
+            fileIdx += 1;
+            playFileAt(rawPath, true);
           }
 
           playNextFile();
@@ -3408,11 +3628,19 @@
       }
 
       function applyGender(gender) {
-        appState.gender = gender === `k` ? `k` : `e`;
+        const nextGender = gender === `k` ? `k` : `e`;
+        const changed = appState.gender !== nextGender;
+        appState.gender = nextGender;
         document.documentElement.classList.toggle(`theme-female`, appState.gender === `k`);
         document.querySelectorAll(`#genderRow .pill-btn`).forEach(function (btn) {
           btn.classList.toggle(`active`, btn.getAttribute(`data-gender`) === appState.gender);
         });
+        if (changed) {
+          stopSpeech();
+          if (appState.currentView === `prayerView`) {
+            renderPrayerStep(appState.isPlaying);
+          }
+        }
         if (appState.currentView === `abdestView` || appState.currentView === `sartlarView`) renderSartlarCombined();
       }
 
@@ -3519,10 +3747,7 @@
           renderSartlarCombined();
         } else if (viewId === `egitimciView`) {
           updateTopbar(`Rehberlik ve Takip`, `Eğitimci Sayfası`, true);
-          const eduIn = el(`eduCodeInput`);
-          if (eduIn && /^\d{10}$/.test(eduIn.value.trim())) {
-            queryEducatorReport(true);
-          }
+          hideEduRecentDropdown();
         } else if (viewId === `vakitlerView`) {
           updateTopbar(`Konum ve Saat Dilimi`, `Namaz Vakitleri`, true);
           initVakitlerView();
@@ -4390,16 +4615,40 @@
         const eduSearchBtn = el(`eduSearchBtn`);
         if (eduSearchBtn) {
           eduSearchBtn.addEventListener(`click`, function () {
+            hideEduRecentDropdown();
             queryEducatorReport(false);
           });
         }
 
         const eduCodeInput = el(`eduCodeInput`);
         if (eduCodeInput) {
+          ensureEduRecentDropdown();
+          eduCodeInput.addEventListener(`focus`, function () {
+            renderEduRecentDropdown(eduCodeInput.value);
+          });
+          eduCodeInput.addEventListener(`click`, function () {
+            renderEduRecentDropdown(eduCodeInput.value);
+          });
           eduCodeInput.addEventListener(`input`, function () {
             const digits = eduCodeInput.value.replace(/\D/g, ``).slice(0, 10);
             if (eduCodeInput.value !== digits) eduCodeInput.value = digits;
-            if (digits.length === 10) queryEducatorReport(true);
+            if (digits.length >= 10) {
+              hideEduRecentDropdown();
+            } else {
+              renderEduRecentDropdown(digits);
+            }
+          });
+          eduCodeInput.addEventListener(`keydown`, function (ev) {
+            if (ev.key === `Escape`) hideEduRecentDropdown();
+          });
+          eduCodeInput.addEventListener(`blur`, function () {
+            setTimeout(hideEduRecentDropdown, 150);
+          });
+          document.addEventListener(`click`, function (ev) {
+            const wrap = eduCodeInput.closest(`.edu-code-wrap`);
+            if (wrap && !wrap.contains(ev.target)) {
+              hideEduRecentDropdown();
+            }
           });
         }
 
@@ -4493,6 +4742,83 @@
             resetDailyProgress(true);
           });
         }
+
+        initFeedbackSection();
+      }
+
+      function initFeedbackSection() {
+        const toggleBtn = el(`feedbackToggleBtn`);
+        const bodyEl = el(`feedbackBody`);
+        const inputEl = el(`feedbackInput`);
+        const sendBtn = el(`feedbackSendBtn`);
+        const errEl = el(`feedbackError`);
+        const statusEl = el(`feedbackStatus`);
+        if (!toggleBtn || !bodyEl || !inputEl || !sendBtn) return;
+
+        function setOpen(open) {
+          toggleBtn.setAttribute(`aria-expanded`, open ? `true` : `false`);
+          bodyEl.classList.toggle(`is-open`, open);
+          bodyEl.setAttribute(`aria-hidden`, open ? `false` : `true`);
+        }
+
+        toggleBtn.addEventListener(`click`, function () {
+          const nextOpen = toggleBtn.getAttribute(`aria-expanded`) !== `true`;
+          setOpen(nextOpen);
+          if (nextOpen) {
+            if (errEl) errEl.textContent = ``;
+            if (statusEl) statusEl.textContent = ``;
+            setTimeout(function () {
+              try { inputEl.focus(); } catch (e) {}
+            }, 160);
+          }
+        });
+
+        sendBtn.addEventListener(`click`, async function () {
+          if (errEl) errEl.textContent = ``;
+          if (statusEl) statusEl.textContent = ``;
+          const msg = (inputEl.value || ``).trim();
+          if (!msg) {
+            if (errEl) errEl.textContent = `Lütfen göndermeden önce bir mesaj yazınız.`;
+            try { inputEl.focus(); } catch (e) {}
+            return;
+          }
+
+          if (!window.NamazAndroid || typeof window.NamazAndroid.submitFeedbackAsync !== `function`) {
+            if (errEl) errEl.textContent = `İnternet bağlantısı kurulamadı. Lütfen bağlantınızı kontrol edip tekrar deneyin.`;
+            return;
+          }
+
+          const activeCode = (typeof kayitState !== `undefined` && kayitState && kayitState.activeUserCode)
+            ? String(kayitState.activeUserCode)
+            : (el(`kayitCodeSelect`) ? String(el(`kayitCodeSelect`).value || ``).trim() : ``);
+
+          sendBtn.disabled = true;
+          inputEl.disabled = true;
+          sendBtn.textContent = `Gönderiliyor...`;
+          try {
+            const res = await callAndroidAsync(`submitFeedbackAsync`, [msg, `tr`, `settings:tr.html`, activeCode], null, null);
+            if (res && res.ok) {
+              inputEl.value = ``;
+              setOpen(false);
+              if (statusEl) statusEl.textContent = `Görüş ve öneriniz başarıyla gönderildi. Teşekkür ederiz.`;
+            } else {
+              const errCode = res ? res.error : ``;
+              if (errCode === `EMPTY_MESSAGE`) {
+                if (errEl) errEl.textContent = `Lütfen göndermeden önce bir mesaj yazınız.`;
+              } else if (errCode === `CLOUD_UNAVAILABLE` || errCode === `CLOUD_TIMEOUT`) {
+                if (errEl) errEl.textContent = `İnternet bağlantısı kurulamadı. Lütfen bağlantınızı kontrol edip tekrar deneyin.`;
+              } else {
+                if (errEl) errEl.textContent = `Mesaj gönderilemedi. Lütfen daha sonra tekrar deneyin.`;
+              }
+            }
+          } catch (e) {
+            if (errEl) errEl.textContent = `Mesaj gönderilemedi. Lütfen daha sonra tekrar deneyin.`;
+          } finally {
+            sendBtn.disabled = false;
+            inputEl.disabled = false;
+            sendBtn.textContent = `Gönder`;
+          }
+        });
       }
 
       function renderLanguageSelector() {
@@ -5497,10 +5823,46 @@
         } catch (e) {}
       }
 
+      let __kayitTimeUserEdited = false;
+
+      function getDeviceLocalDateIso(d) {
+        const now = d || new Date();
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, `0`)}-${String(now.getDate()).padStart(2, `0`)}`;
+      }
+
+      function getDeviceLocalTimeHm(d) {
+        const now = d || new Date();
+        return `${String(now.getHours()).padStart(2, `0`)}:${String(now.getMinutes()).padStart(2, `0`)}`;
+      }
+
+      function syncKayitClockInputsToDeviceNow(force) {
+        const dInput = el(`kayitDateInput`);
+        const tInput = el(`kayitTimeInput`);
+        if (tInput && tInput.dataset.clockBound !== `1`) {
+          tInput.dataset.clockBound = `1`;
+          tInput.addEventListener(`input`, function () { __kayitTimeUserEdited = true; });
+          tInput.addEventListener(`change`, function () { __kayitTimeUserEdited = true; });
+        }
+        const now = new Date();
+        const iso = getDeviceLocalDateIso(now);
+        const hm = getDeviceLocalTimeHm(now);
+        if (dInput) {
+          dInput.min = iso;
+          dInput.max = iso;
+          dInput.value = iso;
+        }
+        if (force) __kayitTimeUserEdited = false;
+        if (tInput && (force || !__kayitTimeUserEdited || !tInput.value)) {
+          tInput.value = hm;
+        }
+        return { dateIso: iso, timeHm: hm };
+      }
+
       function ensureKayitEligibilityWatcher() {
         if (__kayitEligibilityTimer) return;
         __kayitEligibilityTimer = setInterval(function () {
           if (appState.currentView === `namazKayitView`) {
+            syncKayitClockInputsToDeviceNow(false);
             refreshKayitEligibility();
           }
         }, 20000);
@@ -5543,25 +5905,7 @@
           badge.textContent = `Seçili Konum: ${loc.province} / ${loc.district} (${loc.tz})`;
         }
 
-        const tzId = (loc && loc.tz) ? loc.tz : `Europe/Istanbul`;
-        const now = new Date();
-        try {
-          const isoParts = new Intl.DateTimeFormat(`en-CA`, {
-            timeZone: tzId,
-            year: `numeric`,
-            month: `2-digit`,
-            day: `2-digit`
-          }).format(now);
-          const hmParts = formatTimeH23(now, tzId);
-          const dInput = el(`kayitDateInput`);
-          const tInput = el(`kayitTimeInput`);
-          if (dInput) {
-            dInput.min = isoParts;
-            dInput.max = isoParts;
-            dInput.value = isoParts;
-          }
-          if (tInput) tInput.value = hmParts;
-        } catch (e) {}
+        syncKayitClockInputsToDeviceNow(true);
 
         refreshKayitEligibility();
       }
@@ -5702,8 +6046,9 @@
 
         const code = codeSel ? codeSel.value.trim() : ``;
         const vakitKey = vakitSel ? vakitSel.value : `sabah`;
-        const dateIso = dateIn ? dateIn.value : ``;
-        const timeHm = timeIn ? timeIn.value : ``;
+        const liveClock = syncKayitClockInputsToDeviceNow(!__kayitTimeUserEdited);
+        const dateIso = liveClock.dateIso;
+        const timeHm = (__kayitTimeUserEdited && timeIn && timeIn.value) ? timeIn.value : liveClock.timeHm;
 
         if (!/^\d{10}$/.test(code)) {
           if (errEl) errEl.textContent = `Lütfen önce açılır menüden 10 haneli kişisel numaranızı seçiniz.`;
@@ -5761,25 +6106,26 @@
           const isSynced = res.synced !== false && rec.synced !== false;
           if (statusEl) {
             statusEl.textContent = isSynced
-              ? `${vLabel} namazı kaydedildi ve buluta aktarıldı (${sLabel}: +${rec.score} puan). Toplam Puan: ${res.totalScore}`
-              : `${vLabel} namazı yerel hafızaya kaydedildi (${sLabel}: +${rec.score} puan). Toplam Puan: ${res.totalScore}. İnternet geldiğinde otomatik olarak buluta gönderilecektir.`;
+              ? `${vLabel} namazı kaydedildi ve buluta aktarıldı (${sLabel}: +${rec.score} puan).`
+              : `${vLabel} namazı yerel hafızaya kaydedildi (${sLabel}: +${rec.score} puan). İnternet geldiğinde otomatik olarak buluta gönderilecektir.`;
           }
           if (codeSel) {
-            codeSel.value = ``;
-            codeSel.selectedIndex = 0;
+            codeSel.value = code;
+            const selOpt = codeSel.options[codeSel.selectedIndex];
+            kayitState.activeUserCode = code;
+            if (selOpt && selOpt.value === code) {
+              kayitState.activeUserLabel = selOpt.textContent;
+            }
           }
           hideKayitUserDeleteConfirm();
           hideKayitDeleteConfirm();
           clearKayitRecordFeedback();
-          kayitState.activeUserCode = ``;
-          kayitState.activeUserLabel = ``;
-          updateKayitUserDeleteButtonState();
-          kayitState.report = null;
           kayitState.selectedKey = ``;
           kayitState.pageIndex = 0;
-          if (card) card.classList.add(`hidden`);
+          updateKayitUserDeleteButtonState();
+          syncKayitClockInputsToDeviceNow(true);
           updatePendingSyncBadge(res.pendingSyncCount, 0, 0, isSynced);
-          refreshKayitEligibility();
+          await loadKayitProfileAndRecords(true);
         } catch (e) {
           if (statusEl) statusEl.textContent = ``;
           if (errEl) errEl.textContent = `Kayıt sırasında hata oluştu.`;
@@ -6108,12 +6454,138 @@
         pageSize: 8
       };
 
+      const EDU_RECENT_CODES_KEY = `namaz_edu_recent_codes_v1`;
+      const EDU_RECENT_CODES_MAX = 15;
+      let __eduRecentDropdown = null;
+
+      function loadEduRecentCodes() {
+        try {
+          const raw = localStorage.getItem(EDU_RECENT_CODES_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          const seen = {};
+          const out = [];
+          for (let i = 0; i < parsed.length; i++) {
+            const entry = parsed[i];
+            const code = typeof entry === `string`
+              ? entry.replace(/\D/g, ``).trim()
+              : (entry && entry.code ? String(entry.code).replace(/\D/g, ``).trim() : ``);
+            if (!/^\d{10}$/.test(code) || seen[code]) continue;
+            seen[code] = true;
+            const name = (entry && typeof entry === `object` && entry.name) ? String(entry.name).trim() : ``;
+            out.push({ code: code, name: name });
+            if (out.length >= EDU_RECENT_CODES_MAX) break;
+          }
+          return out;
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveEduRecentCode(codeRaw, nameRaw) {
+        const code = String(codeRaw || ``).replace(/\D/g, ``).trim();
+        if (!/^\d{10}$/.test(code)) return;
+        const incomingName = String(nameRaw || ``).trim();
+        const list = loadEduRecentCodes();
+        let existingName = ``;
+        const filtered = [];
+        for (let i = 0; i < list.length; i++) {
+          if (list[i].code === code) {
+            if (list[i].name) existingName = list[i].name;
+          } else {
+            filtered.push(list[i]);
+          }
+        }
+        filtered.unshift({ code: code, name: incomingName || existingName });
+        if (filtered.length > EDU_RECENT_CODES_MAX) filtered.length = EDU_RECENT_CODES_MAX;
+        try {
+          localStorage.setItem(EDU_RECENT_CODES_KEY, JSON.stringify(filtered));
+        } catch (e) {}
+      }
+
+      function ensureEduRecentDropdown() {
+        const input = el(`eduCodeInput`);
+        if (!input) return null;
+        if (__eduRecentDropdown && document.body.contains(__eduRecentDropdown)) {
+          return __eduRecentDropdown;
+        }
+        input.setAttribute(`autocomplete`, `off`);
+        let wrap = input.parentElement;
+        if (!wrap || !wrap.classList.contains(`edu-code-wrap`)) {
+          const parent = input.parentElement;
+          wrap = document.createElement(`div`);
+          wrap.className = `edu-code-wrap`;
+          if (parent) {
+            parent.insertBefore(wrap, input);
+            wrap.appendChild(input);
+          }
+        }
+        const dd = document.createElement(`div`);
+        dd.id = `eduRecentDropdown`;
+        dd.className = `edu-recent-dropdown hidden`;
+        dd.setAttribute(`role`, `listbox`);
+        wrap.appendChild(dd);
+        __eduRecentDropdown = dd;
+        return dd;
+      }
+
+      function hideEduRecentDropdown() {
+        const dd = __eduRecentDropdown || el(`eduRecentDropdown`);
+        if (dd) dd.classList.add(`hidden`);
+      }
+
+      function renderEduRecentDropdown(filterDigits) {
+        const input = el(`eduCodeInput`);
+        const dd = ensureEduRecentDropdown();
+        if (!input || !dd) return;
+        const all = loadEduRecentCodes();
+        if (!all.length) {
+          dd.innerHTML = ``;
+          dd.classList.add(`hidden`);
+          return;
+        }
+        const q = String(filterDigits || ``).replace(/\D/g, ``);
+        const items = (q.length > 0 && q.length < 10)
+          ? all.filter(function (it) { return it.code.indexOf(q) !== -1; })
+          : all;
+        if (!items.length) {
+          dd.innerHTML = ``;
+          dd.classList.add(`hidden`);
+          return;
+        }
+        dd.innerHTML = ``;
+        items.forEach(function (item) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `edu-recent-item`;
+          btn.setAttribute(`role`, `option`);
+          btn.innerHTML =
+            `<svg class="edu-recent-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">` +
+            `<circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>` +
+            `<span class="edu-recent-code">` + escapeHtml(item.code) + `</span>` +
+            (item.name ? `<span class="edu-recent-name">` + escapeHtml(item.name) + `</span>` : ``);
+          const pickItem = function (ev) {
+            if (ev) ev.preventDefault();
+            input.value = item.code;
+            hideEduRecentDropdown();
+            const errEl = el(`eduError`);
+            if (errEl) errEl.textContent = ``;
+          };
+          btn.addEventListener(`mousedown`, pickItem);
+          btn.addEventListener(`click`, pickItem);
+          dd.appendChild(btn);
+        });
+        dd.classList.remove(`hidden`);
+      }
+
       async function queryEducatorReport(silent) {
         const input = el(`eduCodeInput`);
         const errEl = el(`eduError`);
         const pdfStatus = el(`eduPdfStatus`);
         const card = el(`eduReportCard`);
         const searchBtn = el(`eduSearchBtn`);
+        hideEduRecentDropdown();
         if (errEl) errEl.textContent = ``;
         if (pdfStatus) pdfStatus.textContent = ``;
 
@@ -6140,6 +6612,9 @@
           if (!res || !res.ok) {
             const errCode = res ? res.error : ``;
             if (errCode === `CLOUD_UNAVAILABLE` || errCode === `CLOUD_TIMEOUT` || errCode === `CLOUD_PERMISSION_DENIED`) {
+              if (!silent && (errCode === `CLOUD_UNAVAILABLE` || errCode === `CLOUD_TIMEOUT`)) {
+                saveEduRecentCode(code, ``);
+              }
               if (errEl) errEl.textContent = `Bulut veritabanına ulaşılamadı. İnternet bağlantınızı kontrol edin.`;
             } else if (!silent && errEl) {
               errEl.textContent = `Bu 10 haneli numaraya ait kullanıcı bulunamadı.`;
@@ -6147,6 +6622,9 @@
             if (card) card.classList.add(`hidden`);
             eduState.report = null;
             return;
+          }
+          if (!silent) {
+            saveEduRecentCode(code, res.profile && res.profile.fullName ? res.profile.fullName : ``);
           }
           eduState.report = res;
           eduState.activeTab = `all`;

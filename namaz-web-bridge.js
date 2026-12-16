@@ -1982,10 +1982,16 @@
       var store = loadStore();
       var loc = store.selectedLocation;
       var effective = getEffectiveCalcMethod(store);
+      var nowObj = new Date();
+      var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
+      var devDateIso = nowObj.getFullYear() + '-' + pad2(nowObj.getMonth() + 1) + '-' + pad2(nowObj.getDate());
+      var devTimeHm = pad2(nowObj.getHours()) + ':' + pad2(nowObj.getMinutes());
       var dateIso = (!dateIsoRaw || !String(dateIsoRaw).trim())
-        ? todayIsoInTimeZone(loc.tz)
+        ? devDateIso
         : String(dateIsoRaw).trim();
-      var timeHm = String(timeHmRaw || '').trim();
+      var timeHm = (!timeHmRaw || !String(timeHmRaw).trim())
+        ? devTimeHm
+        : String(timeHmRaw).trim();
 
       if (!/^\d{10}$/.test(code)) return JSON.stringify({ ok: false, error: 'INVALID_CODE_FORMAT' });
       if (['sabah', 'ogle', 'ikindi', 'aksam', 'yatsi'].indexOf(vakitKey) === -1) {
@@ -2368,10 +2374,16 @@
       var store = loadStore();
       var loc = store.selectedLocation;
       var effective = getEffectiveCalcMethod(store);
+      var nowObj = new Date();
+      var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
+      var devDateIso = nowObj.getFullYear() + '-' + pad2(nowObj.getMonth() + 1) + '-' + pad2(nowObj.getDate());
+      var devTimeHm = pad2(nowObj.getHours()) + ':' + pad2(nowObj.getMinutes());
       var dateIso = (!dateIsoRaw || !String(dateIsoRaw).trim())
-        ? todayIsoInTimeZone(loc.tz)
+        ? devDateIso
         : String(dateIsoRaw).trim();
-      var timeHm = String(timeHmRaw || '').trim();
+      var timeHm = (!timeHmRaw || !String(timeHmRaw).trim())
+        ? devTimeHm
+        : String(timeHmRaw).trim();
       var isEn = String(langRaw || '').toLowerCase() === 'en';
 
       if (!/^\d{10}$/.test(code)) {
@@ -2564,6 +2576,54 @@
           resolveWebCallback(callbackId, { ok: false, error: mapCloudErrorCode(err, 'CLOUD_UNAVAILABLE') });
         });
     },
+    submitFeedbackAsync: function (messageRaw, langRaw, sourceRaw, userCodeRaw, callbackId) {
+      var msg = String(messageRaw || '').trim();
+      if (!msg) {
+        resolveWebCallback(callbackId, { ok: false, error: 'EMPTY_MESSAGE' });
+        return;
+      }
+      if (msg.length > 2000) msg = msg.slice(0, 2000);
+
+      var db = getCloudDb();
+      if (!isBrowserOnline() || !db) {
+        resolveWebCallback(callbackId, { ok: false, error: 'CLOUD_UNAVAILABLE' });
+        return;
+      }
+
+      var store = loadStore();
+      var lang = String(langRaw || store.preferredLanguage || 'tr').trim().toLowerCase().slice(0, 12) || 'tr';
+      var source = String(sourceRaw || 'settings_view').trim().slice(0, 60) || 'settings_view';
+      var explicitCode = String(userCodeRaw || '').trim();
+      var userCode = /^\d{10}$/.test(explicitCode)
+        ? explicitCode
+        : ((store.profiles && store.profiles[0] && /^\d{10}$/.test(store.profiles[0].code)) ? store.profiles[0].code : '');
+      var ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? String(navigator.userAgent) : '';
+      var platform = /iphone|ipad|ipod/i.test(ua) ? 'ios' : 'web';
+      var deviceInfo = ua.trim().slice(0, 160);
+
+      var createdAtVal = (window.firebase && window.firebase.firestore && window.firebase.firestore.FieldValue && window.firebase.firestore.FieldValue.serverTimestamp)
+        ? window.firebase.firestore.FieldValue.serverTimestamp()
+        : new Date();
+
+      var payload = {
+        message: msg,
+        lang: lang,
+        source: source,
+        platform: platform,
+        userCode: userCode,
+        deviceInfo: deviceInfo,
+        clientTimestamp: Date.now(),
+        createdAt: createdAtVal
+      };
+
+      withTimeout(db.collection('feedback').add(payload), CLOUD_OP_TIMEOUT_MS)
+        .then(function (docRef) {
+          resolveWebCallback(callbackId, { ok: true, id: docRef && docRef.id ? docRef.id : '' });
+        })
+        .catch(function (err) {
+          resolveWebCallback(callbackId, { ok: false, error: mapCloudErrorCode(err, 'CLOUD_UNAVAILABLE') });
+        });
+    },
     exportStudentPdfAsync: function (codeRaw, langRaw, callbackId) {
       var self = this;
       var code = String(codeRaw || '').trim();
@@ -2598,58 +2658,308 @@
       return JSON.stringify(this._printReportObj(report, langRaw));
     },
     _printReportObj: function (report, langRaw) {
-      var isEn = String(langRaw || '').toLowerCase() === 'en';
-      var vakitMap = isEn
-        ? { sabah: 'Fajr', ogle: 'Dhuhr', ikindi: 'Asr', aksam: 'Maghrib', yatsi: 'Isha' }
-        : { sabah: 'Sabah', ogle: 'Öğle', ikindi: 'İkindi', aksam: 'Akşam', yatsi: 'Yatsı' };
-      var statusMap = isEn
-        ? { on_time_30: 'On Time (100)', in_time: 'In Window (80)', qada: 'Qada (50)' }
-        : { on_time_30: 'İlk 30 dk (Vaktinde)', in_time: 'Vakit İçinde (30dk+)', qada: 'Vakit Dışı (Kaza)' };
+      var normalizePdfLang = function (raw) {
+        var s = String(raw || '').trim().toLowerCase();
+        if (!s) {
+          try { s = String(loadStore().preferredLanguage || '').trim().toLowerCase(); } catch (e) {}
+        }
+        if (!s && typeof document !== 'undefined' && document.documentElement) {
+          s = String(document.documentElement.lang || '').trim().toLowerCase();
+        }
+        var base = s.split('-')[0].split('_')[0];
+        var aliasMap = {
+          tr: 'tr', tur: 'tr',
+          en: 'en', eng: 'en',
+          ru: 'ru', rus: 'ru',
+          ar: 'ar', ara: 'ar',
+          de: 'de', deu: 'de', ger: 'de',
+          fr: 'fr', fra: 'fr', fre: 'fr',
+          es: 'es', spa: 'es',
+          pt: 'pt', por: 'pt',
+          zh: 'zh', zho: 'zh', chi: 'zh',
+          ku: 'ku', kur: 'ku', kmr: 'ku',
+          hi: 'hi', hin: 'hi',
+          ur: 'ur', urd: 'ur',
+          bn: 'bn', ben: 'bn',
+          id: 'id', ind: 'id', 'in': 'id',
+          ko: 'ko', kor: 'ko'
+        };
+        return aliasMap[base] || 'tr';
+      };
+
+      var PDF_I18N = {
+        tr: {
+          localeTag: 'tr-TR', isRtl: false,
+          appTitle: 'Namaz Becerisi - Namaz Takip Raporu',
+          generatedPrefix: 'Oluşturulma Tarihi: ',
+          labelName: 'Ad Soyad: ', labelBirth: 'Doğum Tarihi: ', labelCode: '10 Haneli Kod: ',
+          labelCount: 'Kayıtlı Namaz: ', labelTotal: 'Toplam Puan: ',
+          colDate: 'Tarih', colPrayer: 'Namaz', colTime: 'Saat', colLocation: 'Konum', colStatus: 'Durum', colScore: 'Puan',
+          emptyRecords: 'Henüz namaz kaydı bulunmuyor.',
+          totalLeft: function (n) { return 'TOPLAM PUAN (' + n + ' Namaz)'; },
+          totalRight: function (s) { return s + ' Puan'; },
+          printOpenedMsg: 'Yazdırma / PDF olarak kaydetme penceresi açıldı.',
+          vakit: { sabah: 'Sabah', ogle: 'Öğle', ikindi: 'İkindi', aksam: 'Akşam', yatsi: 'Yatsı' },
+          status: { on_time_30: 'İlk 30 dk (100)', in_time: 'Vakit İçinde (80)', qada: 'Vakit Dışı (50)' }
+        },
+        en: {
+          localeTag: 'en-US', isRtl: false,
+          appTitle: 'Salah Guide - Prayer Tracking Report',
+          generatedPrefix: 'Generated: ',
+          labelName: 'Full Name: ', labelBirth: 'Date of Birth: ', labelCode: '10-Digit Code: ',
+          labelCount: 'Recorded Prayers: ', labelTotal: 'Total Score: ',
+          colDate: 'Date', colPrayer: 'Prayer', colTime: 'Time', colLocation: 'Location', colStatus: 'Status', colScore: 'Score',
+          emptyRecords: 'No prayer records found.',
+          totalLeft: function (n) { return 'TOTAL SCORE (' + n + ' Prayers)'; },
+          totalRight: function (s) { return s + ' Pts'; },
+          printOpenedMsg: 'Print / Save as PDF dialog opened.',
+          vakit: { sabah: 'Fajr', ogle: 'Dhuhr', ikindi: 'Asr', aksam: 'Maghrib', yatsi: 'Isha' },
+          status: { on_time_30: 'On Time (100)', in_time: 'In Window (80)', qada: 'Qada (50)' }
+        },
+        ru: {
+          localeTag: 'ru-RU', isRtl: false,
+          appTitle: 'Навык Намаза — Отчёт по намазам',
+          generatedPrefix: 'Дата создания: ',
+          labelName: 'Имя и фамилия: ', labelBirth: 'Дата рождения: ', labelCode: '10-значный код: ',
+          labelCount: 'Записей намаза: ', labelTotal: 'Всего баллов: ',
+          colDate: 'Дата', colPrayer: 'Намаз', colTime: 'Время', colLocation: 'Местоположение', colStatus: 'Статус', colScore: 'Баллы',
+          emptyRecords: 'Записей о намазах пока нет.',
+          totalLeft: function (n) { return 'ИТОГО БАЛЛОВ (' + n + ' намазов)'; },
+          totalRight: function (s) { return s + ' б.'; },
+          printOpenedMsg: 'Открыто окно печати / сохранения в PDF.',
+          vakit: { sabah: 'Утренний', ogle: 'Полуденный', ikindi: 'Послеполуденный', aksam: 'Вечерний', yatsi: 'Ночной' },
+          status: { on_time_30: 'Вовремя (100)', in_time: '30 мин+ (80)', qada: 'Каза (50)' }
+        },
+        ar: {
+          localeTag: 'ar', isRtl: true,
+          appTitle: 'مهارة الصلاة - تقرير متابعة الصلاة',
+          generatedPrefix: 'تاريخ الإنشاء: ',
+          labelName: 'الاسم الكامل: ', labelBirth: 'تاريخ الميلاد: ', labelCode: 'الرقم الشخصي: ',
+          labelCount: 'الصلوات المسجلة: ', labelTotal: 'مجموع النقاط: ',
+          colDate: 'التاريخ', colPrayer: 'الصلاة', colTime: 'الوقت', colLocation: 'الموقع', colStatus: 'الحالة', colScore: 'النقاط',
+          emptyRecords: 'لا توجد سجلات صلاة بعد.',
+          totalLeft: function (n) { return 'مجموع النقاط (' + n + ' صلاة)'; },
+          totalRight: function (s) { return s + ' نقطة'; },
+          printOpenedMsg: 'تم فتح نافذة الطباعة / الحفظ كملف PDF.',
+          vakit: { sabah: 'الفجر', ogle: 'الظهر', ikindi: 'العصر', aksam: 'المغرب', yatsi: 'العشاء' },
+          status: { on_time_30: 'في وقتها (100)', in_time: 'بعد 30 د+ (80)', qada: 'قضاء (50)' }
+        },
+        de: {
+          localeTag: 'de-DE', isRtl: false,
+          appTitle: 'Gebetspraxis – Gebets-Verlaufsbericht',
+          generatedPrefix: 'Erstellt am: ',
+          labelName: 'Vor- und Nachname: ', labelBirth: 'Geburtsdatum: ', labelCode: '10-stelliger Code: ',
+          labelCount: 'Erfasste Gebete: ', labelTotal: 'Gesamtpunktzahl: ',
+          colDate: 'Datum', colPrayer: 'Gebet', colTime: 'Uhrzeit', colLocation: 'Standort', colStatus: 'Status', colScore: 'Punkte',
+          emptyRecords: 'Noch keine Gebetseinträge vorhanden.',
+          totalLeft: function (n) { return 'GESAMTPUNKTZAHL (' + n + ' Gebete)'; },
+          totalRight: function (s) { return s + ' Punkte'; },
+          printOpenedMsg: 'Dialog zum Drucken / Speichern als PDF geöffnet.',
+          vakit: { sabah: 'Fadschr', ogle: 'Dhuhr', ikindi: 'Asr', aksam: 'Maghrib', yatsi: 'Ischa' },
+          status: { on_time_30: 'Rechtzeitig (100)', in_time: '30 Min.+ (80)', qada: 'Qada (50)' }
+        },
+        fr: {
+          localeTag: 'fr-FR', isRtl: false,
+          appTitle: 'Maîtrise de la Prière — Rapport de suivi',
+          generatedPrefix: 'Généré le : ',
+          labelName: 'Nom et prénom : ', labelBirth: 'Date de naissance : ', labelCode: 'Code à 10 chiffres : ',
+          labelCount: 'Prières enregistrées : ', labelTotal: 'Score total : ',
+          colDate: 'Date', colPrayer: 'Prière', colTime: 'Heure', colLocation: 'Lieu', colStatus: 'Statut', colScore: 'Points',
+          emptyRecords: 'Aucun enregistrement de prière pour le moment.',
+          totalLeft: function (n) { return 'SCORE TOTAL (' + n + ' Prières)'; },
+          totalRight: function (s) { return s + ' Points'; },
+          printOpenedMsg: 'Fenêtre d\'impression / d\'enregistrement PDF ouverte.',
+          vakit: { sabah: 'Fajr', ogle: 'Dhuhr', ikindi: 'Asr', aksam: 'Maghrib', yatsi: 'Isha' },
+          status: { on_time_30: 'À l\'heure (100)', in_time: '30 min+ (80)', qada: 'Qada (50)' }
+        },
+        es: {
+          localeTag: 'es-ES', isRtl: false,
+          appTitle: 'Práctica de la Oración — Informe de seguimiento',
+          generatedPrefix: 'Fecha de creación: ',
+          labelName: 'Nombre completo: ', labelBirth: 'Fecha de nacimiento: ', labelCode: 'Código de 10 dígitos: ',
+          labelCount: 'Oraciones registradas: ', labelTotal: 'Puntuación total: ',
+          colDate: 'Fecha', colPrayer: 'Oración', colTime: 'Hora', colLocation: 'Ubicación', colStatus: 'Estado', colScore: 'Puntos',
+          emptyRecords: 'Aún no hay registros de oraciones.',
+          totalLeft: function (n) { return 'PUNTUACIÓN TOTAL (' + n + ' oraciones)'; },
+          totalRight: function (s) { return s + ' puntos'; },
+          printOpenedMsg: 'Se abrió el diálogo de impresión / guardar como PDF.',
+          vakit: { sabah: 'Fayr', ogle: 'Duhr', ikindi: 'Asr', aksam: 'Magrib', yatsi: 'Isha' },
+          status: { on_time_30: 'A tiempo (100)', in_time: '30 min+ (80)', qada: 'Qada (50)' }
+        },
+        pt: {
+          localeTag: 'pt-BR', isRtl: false,
+          appTitle: 'Prática da Oração — Relatório de Acompanhamento',
+          generatedPrefix: 'Gerado em: ',
+          labelName: 'Nome completo: ', labelBirth: 'Data de nascimento: ', labelCode: 'Código de 10 dígitos: ',
+          labelCount: 'Orações registradas: ', labelTotal: 'Pontuação total: ',
+          colDate: 'Data', colPrayer: 'Oração', colTime: 'Hora', colLocation: 'Localização', colStatus: 'Status', colScore: 'Pontos',
+          emptyRecords: 'Nenhum registro de oração encontrado.',
+          totalLeft: function (n) { return 'PONTUAÇÃO TOTAL (' + n + ' Orações)'; },
+          totalRight: function (s) { return s + ' Pontos'; },
+          printOpenedMsg: 'Janela de impressão / salvar como PDF aberta.',
+          vakit: { sabah: 'Fajr', ogle: 'Dhuhr', ikindi: 'Asr', aksam: 'Maghrib', yatsi: 'Isha' },
+          status: { on_time_30: 'No horário (100)', in_time: '30min+ (80)', qada: 'Qada (50)' }
+        },
+        zh: {
+          localeTag: 'zh-CN', isRtl: false,
+          appTitle: '礼拜技能 — 礼拜追踪报告',
+          generatedPrefix: '生成日期：',
+          labelName: '姓名：', labelBirth: '出生日期：', labelCode: '10位个人编号：',
+          labelCount: '已记录礼拜：', labelTotal: '总分：',
+          colDate: '日期', colPrayer: '礼拜', colTime: '时间', colLocation: '位置', colStatus: '状态', colScore: '分数',
+          emptyRecords: '暂无礼拜记录。',
+          totalLeft: function (n) { return '总分（共 ' + n + ' 次礼拜）'; },
+          totalRight: function (s) { return s + ' 分'; },
+          printOpenedMsg: '已打开打印 / 另存为 PDF 窗口。',
+          vakit: { sabah: '晨礼', ogle: '晌礼', ikindi: '晡礼', aksam: '昏礼', yatsi: '宵礼' },
+          status: { on_time_30: '准时 (100)', in_time: '30分钟+ (80)', qada: '补拜 (50)' }
+        },
+        ku: {
+          localeTag: 'ku', isRtl: false,
+          appTitle: 'Jêhatîbûna Nimêjê — Rapora Şopandina Nimêjê',
+          generatedPrefix: 'Dîroka Çêkirinê: ',
+          labelName: 'Nav û Paşnav: ', labelBirth: 'Dîroka Jidayikbûnê: ', labelCode: 'Koda 10-reqemî: ',
+          labelCount: 'Nimêjên Tomarkirî: ', labelTotal: 'Giştiya Xalan: ',
+          colDate: 'Dîrok', colPrayer: 'Nimêj', colTime: 'Dem', colLocation: 'Cih', colStatus: 'Rewş', colScore: 'Xal',
+          emptyRecords: 'Hîn tomara nimêjê tune ye.',
+          totalLeft: function (n) { return 'GIŞTIYA XALAN (' + n + ' Nimêj)'; },
+          totalRight: function (s) { return s + ' Xal'; },
+          printOpenedMsg: 'Pencereya çapkirinê / tomarkirina PDF vebû.',
+          vakit: { sabah: 'Sibeh', ogle: 'Nîvro', ikindi: 'Esir', aksam: 'Êvar', yatsi: 'Eşa' },
+          status: { on_time_30: 'Di Demê de (100)', in_time: '30dq+ (80)', qada: 'Qeza (50)' }
+        },
+        hi: {
+          localeTag: 'hi-IN', isRtl: false,
+          appTitle: 'नमाज़ कौशल — नमाज़ ट्रैकिंग रिपोर्ट',
+          generatedPrefix: 'निर्माण तिथि: ',
+          labelName: 'पूरा नाम: ', labelBirth: 'जन्म तिथि: ', labelCode: '10-अंकीय कोड: ',
+          labelCount: 'दर्ज नमाज़ें: ', labelTotal: 'कुल अंक: ',
+          colDate: 'तिथि', colPrayer: 'नमाज़', colTime: 'समय', colLocation: 'स्थान', colStatus: 'स्थिति', colScore: 'अंक',
+          emptyRecords: 'अभी तक कोई नमाज़ रिकॉर्ड नहीं है।',
+          totalLeft: function (n) { return 'कुल अंक (' + n + ' नमाज़ें)'; },
+          totalRight: function (s) { return s + ' अंक'; },
+          printOpenedMsg: 'प्रिंट / PDF के रूप में सहेजें संवाद खुल गया है।',
+          vakit: { sabah: 'फ़ज्र', ogle: 'ज़ुहर', ikindi: 'अस्र', aksam: 'मग़रिब', yatsi: 'ईशा' },
+          status: { on_time_30: 'समय पर (100)', in_time: '30 मि.+ (80)', qada: 'क़ज़ा (50)' }
+        },
+        ur: {
+          localeTag: 'ur-PK', isRtl: true,
+          appTitle: 'نماز کی مہارت — نماز ٹریکنگ رپورٹ',
+          generatedPrefix: 'تیاری کی تاریخ: ',
+          labelName: 'پورا نام: ', labelBirth: 'تاریخ پیدائش: ', labelCode: '10 ہندسوں کا کوڈ: ',
+          labelCount: 'درج شدہ نمازیں: ', labelTotal: 'کل اسکور: ',
+          colDate: 'تاریخ', colPrayer: 'نماز', colTime: 'وقت', colLocation: 'مقام', colStatus: 'حالت', colScore: 'اسکور',
+          emptyRecords: 'ابھی تک کوئی نماز ریکارڈ موجود نہیں ہے۔',
+          totalLeft: function (n) { return 'کل اسکور (' + n + ' نمازیں)'; },
+          totalRight: function (s) { return s + ' پوائنٹس'; },
+          printOpenedMsg: 'پرنٹ / PDF کے طور پر محفوظ کرنے کی ونڈو کھل گئی ہے۔',
+          vakit: { sabah: 'فجر', ogle: 'ظہر', ikindi: 'عصر', aksam: 'مغرب', yatsi: 'عشاء' },
+          status: { on_time_30: 'وقت پر (100)', in_time: '30 منٹ+ (80)', qada: 'قضا (50)' }
+        },
+        bn: {
+          localeTag: 'bn-BD', isRtl: false,
+          appTitle: 'নামাজ শিক্ষা — নামাজ ট্র্যাকিং রিপোর্ট',
+          generatedPrefix: 'তৈরির তারিখ: ',
+          labelName: 'পূর্ণ নাম: ', labelBirth: 'জন্ম তারিখ: ', labelCode: '১০-অঙ্কের কোড: ',
+          labelCount: 'সংরক্ষিত নামাজ: ', labelTotal: 'মোট পয়েন্ট: ',
+          colDate: 'তারিখ', colPrayer: 'নামাজ', colTime: 'সময়', colLocation: 'অবস্থান', colStatus: 'অবস্থা', colScore: 'পয়েন্ট',
+          emptyRecords: 'এখনও কোনো নামাজের রেকর্ড নেই।',
+          totalLeft: function (n) { return 'মোট পয়েন্ট (' + n + ' নামাজ)'; },
+          totalRight: function (s) { return s + ' পয়েন্ট'; },
+          printOpenedMsg: 'প্রিন্ট / PDF হিসেবে সংরক্ষণের উইন্ডো খোলা হয়েছে।',
+          vakit: { sabah: 'ফজর', ogle: 'জোহর', ikindi: 'আসর', aksam: 'মাগরিব', yatsi: 'এশা' },
+          status: { on_time_30: 'সময়মতো (100)', in_time: '৩০মি.+ (80)', qada: 'কাজা (50)' }
+        },
+        id: {
+          localeTag: 'id-ID', isRtl: false,
+          appTitle: 'Keterampilan Salat — Laporan Pencatatan Salat',
+          generatedPrefix: 'Tanggal Dibuat: ',
+          labelName: 'Nama Lengkap: ', labelBirth: 'Tanggal Lahir: ', labelCode: 'Kode 10 Digit: ',
+          labelCount: 'Salat Tercatat: ', labelTotal: 'Total Poin: ',
+          colDate: 'Tanggal', colPrayer: 'Salat', colTime: 'Waktu', colLocation: 'Lokasi', colStatus: 'Status', colScore: 'Poin',
+          emptyRecords: 'Belum ada catatan salat.',
+          totalLeft: function (n) { return 'TOTAL POIN (' + n + ' Salat)'; },
+          totalRight: function (s) { return s + ' Poin'; },
+          printOpenedMsg: 'Dialog cetak / simpan sebagai PDF dibuka.',
+          vakit: { sabah: 'Subuh', ogle: 'Zuhur', ikindi: 'Asar', aksam: 'Magrib', yatsi: 'Isya' },
+          status: { on_time_30: 'Tepat Waktu (100)', in_time: '30 mnt+ (80)', qada: 'Qada (50)' }
+        },
+        ko: {
+          localeTag: 'ko-KR', isRtl: false,
+          appTitle: '예배 배우기 — 예배 기록 보고서',
+          generatedPrefix: '생성 일시: ',
+          labelName: '성명: ', labelBirth: '생년월일: ', labelCode: '10자리 코드: ',
+          labelCount: '기록된 예배: ', labelTotal: '총점: ',
+          colDate: '날짜', colPrayer: '예배', colTime: '시간', colLocation: '위치', colStatus: '상태', colScore: '점수',
+          emptyRecords: '기록된 예배가 아직 없습니다.',
+          totalLeft: function (n) { return '총점 (예배 ' + n + '회)'; },
+          totalRight: function (s) { return s + '점'; },
+          printOpenedMsg: '인쇄 / PDF 저장 창이 열렸습니다.',
+          vakit: { sabah: '파즈르', ogle: '주흐르', ikindi: '아스르', aksam: '마그립', yatsi: '이샤' },
+          status: { on_time_30: '정시 (100)', in_time: '30분+ (80)', qada: '카다 (50)' }
+        }
+      };
+
+      var langCode = normalizePdfLang(langRaw);
+      var L = PDF_I18N[langCode] || PDF_I18N.tr;
+      var vakitMap = L.vakit;
+      var statusMap = L.status;
 
       var rowsHtml = '';
       if (!report.records.length) {
         rowsHtml = '<tr><td colspan="6" style="text-align:center;padding:12px;">' +
-          (isEn ? 'No prayer records found.' : 'Henüz namaz kaydı bulunmuyor.') + '</td></tr>';
+          escapeHtml(L.emptyRecords) + '</td></tr>';
       } else {
         for (var i = 0; i < report.records.length; i += 1) {
           var r = report.records[i];
           var dFmt = String(r.prayerDate || '').split('-').reverse().join('.');
           rowsHtml += '<tr>' +
-            '<td>' + escapeHtml(dFmt) + '</td>' +
+            '<td><span class="ltr-num">' + escapeHtml(dFmt) + '</span></td>' +
             '<td>' + escapeHtml(vakitMap[r.vakitKey] || r.vakitKey) + '</td>' +
-            '<td>' + escapeHtml(r.prayerTime) + '</td>' +
+            '<td><span class="ltr-num">' + escapeHtml(r.prayerTime) + '</span></td>' +
             '<td>' + escapeHtml(r.locationLabel || '-') + '</td>' +
             '<td>' + escapeHtml(statusMap[r.statusKey] || r.statusKey) + '</td>' +
-            '<td style="font-weight:700;text-align:right;">' + r.score + '</td>' +
+            '<td class="score-cell"><span class="ltr-num">' + r.score + '</span></td>' +
             '</tr>';
         }
       }
 
-      var nowStr = new Date().toLocaleString(isEn ? 'en-US' : 'tr-TR');
-      var htmlDoc = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>' +
+      var nowStr = '';
+      try {
+        nowStr = new Date().toLocaleString(L.localeTag);
+      } catch (dtErr) {
+        nowStr = new Date().toLocaleString();
+      }
+      var dirAttr = L.isRtl ? 'rtl' : 'ltr';
+      var htmlDoc = '<!DOCTYPE html><html lang="' + escapeHtml(L.localeTag) + '" dir="' + dirAttr + '"><head><meta charset="UTF-8"><title>' +
         escapeHtml(report.profile.fullName) + ' - PDF</title><style>' +
-        '@page{size:A4;margin:14mm;}body{font-family:Arial,sans-serif;color:#1d1d1f;margin:0;}' +
+        '@page{size:A4;margin:14mm;}' +
+        'body{font-family:"Noto Sans","Segoe UI","Roboto","Noto Sans Arabic","Noto Naskh Arabic","Noto Nastaliq Urdu","Noto Sans Devanagari","Noto Sans Bengali","Noto Sans SC","Microsoft YaHei","PingFang SC","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",Arial,sans-serif;color:#1d1d1f;margin:0;direction:' + dirAttr + ';-webkit-print-color-adjust:exact;print-color-adjust:exact;}' +
+        '.ltr-num{direction:ltr;unicode-bidi:isolate;display:inline-block;}' +
         '.banner{background:#006bd6;color:#fff;padding:14px 18px;border-radius:8px;margin-bottom:14px;}' +
-        '.banner h1{margin:0;font-size:18px;}.banner p{margin:4px 0 0;font-size:11px;opacity:.9;}' +
-        '.card{background:#f4f7fc;border:1px solid #d2dce9;border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between;margin-bottom:14px;font-size:12px;}' +
+        '.banner h1{margin:0;font-size:18px;line-height:1.35;}.banner p{margin:4px 0 0;font-size:11px;opacity:.92;}' +
+        '.card{background:#f4f7fc;border:1px solid #d2dce9;border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between;gap:12px;margin-bottom:14px;font-size:12px;line-height:1.6;}' +
+        '.card-end{text-align:end;}' +
         'table{width:100%;border-collapse:collapse;font-size:11.5px;}' +
-        'th{background:#1e3a5f;color:#fff;text-align:left;padding:7px 8px;}' +
-        'td{padding:6px 8px;border-bottom:1px solid #e1e4ea;}tr:nth-child(even) td{background:#f8fafd;}' +
-        '.total{margin-top:12px;background:#e8f1fd;color:#0058b0;padding:10px 14px;border-radius:8px;display:flex;justify-content:space-between;font-weight:700;font-size:13px;}' +
+        'th{background:#1e3a5f;color:#fff;text-align:start;padding:7px 8px;}' +
+        'td{padding:6px 8px;border-bottom:1px solid #e1e4ea;text-align:start;vertical-align:middle;}' +
+        'th.score-cell,td.score-cell{text-align:end;font-weight:700;}' +
+        'tr:nth-child(even) td{background:#f8fafd;}' +
+        '.total{margin-top:12px;background:#e8f1fd;color:#0058b0;padding:10px 14px;border-radius:8px;display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:13px;}' +
         '</style></head><body>' +
-        '<div class="banner"><h1>' + (isEn ? 'Salah Guide - Prayer Tracking Report' : 'Namaz Becerisi - Namaz Takip Raporu') +
-        '</h1><p>' + (isEn ? 'Generated: ' : 'Oluşturulma Tarihi: ') + escapeHtml(nowStr) + '</p></div>' +
-        '<div class="card"><div><b>' + (isEn ? 'Full Name: ' : 'Ad Soyad: ') + '</b>' + escapeHtml(report.profile.fullName) +
-        '<br><b>' + (isEn ? 'Date of Birth: ' : 'Doğum Tarihi: ') + '</b>' + escapeHtml(report.profile.birthDate) +
-        '<br><b>' + (isEn ? '10-Digit Code: ' : '10 Haneli Kod: ') + '</b>' + escapeHtml(report.profile.code) + '</div>' +
-        '<div style="text-align:right;"><b>' + (isEn ? 'Recorded Prayers: ' : 'Kayıtlı Namaz: ') + '</b>' + report.records.length +
-        '<br><b style="color:#006bd6;font-size:14px;">' + (isEn ? 'Total Score: ' : 'Toplam Puan: ') + report.totalScore + '</b></div></div>' +
-        '<table><thead><tr><th>' + (isEn ? 'Date' : 'Tarih') + '</th><th>' + (isEn ? 'Prayer' : 'Namaz') +
-        '</th><th>' + (isEn ? 'Time' : 'Saat') + '</th><th>' + (isEn ? 'Location' : 'Konum') +
-        '</th><th>' + (isEn ? 'Status' : 'Durum') + '</th><th style="text-align:right;">' + (isEn ? 'Score' : 'Puan') +
+        '<div class="banner"><h1>' + escapeHtml(L.appTitle) +
+        '</h1><p>' + escapeHtml(L.generatedPrefix) + '<span class="ltr-num">' + escapeHtml(nowStr) + '</span></p></div>' +
+        '<div class="card"><div><b>' + escapeHtml(L.labelName) + '</b>' + escapeHtml(report.profile.fullName) +
+        '<br><b>' + escapeHtml(L.labelBirth) + '</b><span class="ltr-num">' + escapeHtml(report.profile.birthDate) + '</span>' +
+        '<br><b>' + escapeHtml(L.labelCode) + '</b><span class="ltr-num">' + escapeHtml(report.profile.code) + '</span></div>' +
+        '<div class="card-end"><b>' + escapeHtml(L.labelCount) + '</b><span class="ltr-num">' + report.records.length + '</span>' +
+        '<br><b style="color:#006bd6;font-size:14px;">' + escapeHtml(L.labelTotal) + '<span class="ltr-num">' + report.totalScore + '</span></b></div></div>' +
+        '<table><thead><tr><th>' + escapeHtml(L.colDate) + '</th><th>' + escapeHtml(L.colPrayer) +
+        '</th><th>' + escapeHtml(L.colTime) + '</th><th>' + escapeHtml(L.colLocation) +
+        '</th><th>' + escapeHtml(L.colStatus) + '</th><th class="score-cell">' + escapeHtml(L.colScore) +
         '</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
-        '<div class="total"><span>' + (isEn ? 'TOTAL SCORE (' + report.records.length + ' Prayers)' : 'TOPLAM PUAN (' + report.records.length + ' Namaz)') +
-        '</span><span>' + report.totalScore + (isEn ? ' Pts' : ' Puan') + '</span></div>' +
+        '<div class="total"><span>' + escapeHtml(L.totalLeft(report.records.length)) +
+        '</span><span>' + escapeHtml(L.totalRight(report.totalScore)) + '</span></div>' +
         '</body></html>';
 
       try {
@@ -2683,7 +2993,7 @@
         }, 120);
         return {
           ok: true,
-          message: isEn ? 'Print / Save as PDF dialog opened.' : 'Yazdırma / PDF olarak kaydetme penceresi açıldı.'
+          message: L.printOpenedMsg
         };
       } catch (e) {
         return { ok: false, error: 'PDF_PRINT_ERROR' };
