@@ -226,83 +226,83 @@
   const T = I18N.texts || {};
   const TEXTS = {
     tekbir: mergeSingle(
-      { arabic: 'اَللّٰهُ اَكْبَرُ', audio: ['ses/tekbir_giris.mp3'] },
+      { arabic: 'اَللّٰهُ اَكْبَرُ', audio: ['ses/ses_e/tekbir_giris.mp3'] },
       T.tekbir
     ),
     subhanekeParts: mergeParts([
-      { arabic: 'سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ', audio: ['ses/subhaneke_1.mp3'], duration: 3500 },
-      { arabic: 'وَتَبَارَكَ اسْمُكَ', audio: ['ses/subhaneke_2.mp3'], duration: 2000 },
-      { arabic: 'وَتَعَالٰى جَدُّكَ', audio: ['ses/subhaneke_3.mp3'], duration: 2000 },
-      { arabic: 'وَلَا اِلٰهَ غَيْرُكَ', audio: ['ses/subhaneke_4.mp3'], duration: 2500 }
+      { arabic: 'سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ', audio: ['ses/ses_e/subhaneke_1.mp3'], duration: 3500 },
+      { arabic: 'وَتَبَارَكَ اسْمُكَ', audio: ['ses/ses_e/subhaneke_2.mp3'], duration: 2000 },
+      { arabic: 'وَتَعَالٰى جَدُّكَ', audio: ['ses/ses_e/subhaneke_3.mp3'], duration: 2000 },
+      { arabic: 'وَلَا اِلٰهَ غَيْرُكَ', audio: ['ses/ses_e/subhaneke_4.mp3'], duration: 2500 }
     ], T.subhanekeParts),
     euzu: mergeSingle(
-      { arabic: 'أَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيمِ', audio: ['ses/euzu.mp3'], duration: 4500 },
+      { arabic: 'أَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيمِ', audio: ['ses/ses_e/euzu.mp3'], duration: 4500 },
       T.euzu
     ),
     besmele: mergeSingle(
-      { arabic: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ', audio: ['ses/besmele.mp3'], duration: 3500 },
+      { arabic: 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ', audio: ['ses/ses_e/besmele.mp3'], duration: 3500 },
       T.besmele
     ),
     fatihaParts: mergeParts([
-      { arabic: 'اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ', audio: ['ses/fatiha_1.mp3'], duration: 3500 },
-      { arabic: 'اَلرَّحْمٰنِ الرَّحِيمِ', audio: ['ses/fatiha_2.mp3'], duration: 2500 },
-      { arabic: 'مَالِكِ يَوْمِ الدِّينِ', audio: ['ses/fatiha_3.mp3'], duration: 3500 },
-      { arabic: 'اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِينُ', audio: ['ses/fatiha_4.mp3'], duration: 4500 },
-      { arabic: 'اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ', audio: ['ses/fatiha_5.mp3'], duration: 3500 },
-      { arabic: 'صِرَاطَ الَّذِينَ اَنْعَمْتَ عَلَيْهِمْ', audio: ['ses/fatiha_6.mp3'], duration: 4500 },
-      { arabic: 'غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ', audio: ['ses/fatiha_7.mp3'], duration: 10500 },
-      { arabic: 'اٰمِينَ', audio: ['ses/fatiha_8.mp3'], duration: 1800 }
+      { arabic: 'اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ', audio: ['ses/ses_e/fatiha_1.mp3'], duration: 3500 },
+      { arabic: 'اَلرَّحْمٰنِ الرَّحِيمِ', audio: ['ses/ses_e/fatiha_2.mp3'], duration: 2500 },
+      { arabic: 'مَالِكِ يَوْمِ الدِّينِ', audio: ['ses/ses_e/fatiha_3.mp3'], duration: 3500 },
+      { arabic: 'اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِينُ', audio: ['ses/ses_e/fatiha_4.mp3'], duration: 4500 },
+      { arabic: 'اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ', audio: ['ses/ses_e/fatiha_5.mp3'], duration: 3500 },
+      { arabic: 'صِرَاطَ الَّذِينَ اَنْعَمْتَ عَلَيْهِمْ', audio: ['ses/ses_e/fatiha_6.mp3'], duration: 4500 },
+      { arabic: 'غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ', audio: ['ses/ses_e/fatiha_7.mp3'], duration: 10500 },
+      { arabic: 'اٰمِينَ', audio: ['ses/ses_e/fatiha_8.mp3'], duration: 1800 }
     ], T.fatihaParts),
     kevserParts: mergeParts([
-      { arabic: 'اِنَّا اَعْطَيْنَاكَ الْكَوْثَرَ', audio: ['ses/kevser_1.mp3'], duration: 4500 },
-      { arabic: 'فَصَلِّ لِرَبِّكَ وَانْحَرْ', audio: ['ses/kevser_2.mp3'], duration: 2500 },
-      { arabic: 'اِنَّ شَانِئَكَ هُوَ الْاَبْتَرُ', audio: ['ses/kevser_3.mp3'], duration: 4500 }
+      { arabic: 'اِنَّا اَعْطَيْنَاكَ الْكَوْثَرَ', audio: ['ses/ses_e/kevser_1.mp3'], duration: 4500 },
+      { arabic: 'فَصَلِّ لِرَبِّكَ وَانْحَرْ', audio: ['ses/ses_e/kevser_2.mp3'], duration: 2500 },
+      { arabic: 'اِنَّ شَانِئَكَ هُوَ الْاَبْتَرُ', audio: ['ses/ses_e/kevser_3.mp3'], duration: 4500 }
     ], T.kevserParts),
     ihlasParts: mergeParts([
-      { arabic: 'قُلْ هُوَ اللّٰهُ اَحَدٌ', audio: ['ses/ihlas_1.mp3'], duration: 2500 },
-      { arabic: 'اَللّٰهُ الصَّمَدُ', audio: ['ses/ihlas_2.mp3'], duration: 2500 },
-      { arabic: 'لَمْ يَلِدْ وَلَمْ يُولَدْ', audio: ['ses/ihlas_3.mp3'], duration: 3500 },
-      { arabic: 'وَلَمْ يَكُنْ لَهُ كُفُوًا اَحَدٌ', audio: ['ses/ihlas_4.mp3'], duration: 3500 }
+      { arabic: 'قُلْ هُوَ اللّٰهُ اَحَدٌ', audio: ['ses/ses_e/ihlas_1.mp3'], duration: 2500 },
+      { arabic: 'اَللّٰهُ الصَّمَدُ', audio: ['ses/ses_e/ihlas_2.mp3'], duration: 2500 },
+      { arabic: 'لَمْ يَلِدْ وَلَمْ يُولَدْ', audio: ['ses/ses_e/ihlas_3.mp3'], duration: 3500 },
+      { arabic: 'وَلَمْ يَكُنْ لَهُ كُفُوًا اَحَدٌ', audio: ['ses/ses_e/ihlas_4.mp3'], duration: 3500 }
     ], T.ihlasParts),
     ruku: mergeSingle(
-      { arabic: 'سُبْحَانَ رَبِّيَ الْعَظِيمِ', audio: ['ses/ruku_1.mp3', 'ses/ruku_2.mp3', 'ses/ruku_3.mp3'] },
+      { arabic: 'سُبْحَانَ رَبِّيَ الْعَظِيمِ', audio: ['ses/ses_e/ruku_1.mp3', 'ses/ses_e/ruku_2.mp3', 'ses/ses_e/ruku_3.mp3'] },
       T.ruku
     ),
     kavme: mergeSingle(
-      { arabic: 'سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ ۝ رَبَّنَا لَكَ الْحَمْدُ', audio: ['ses/semiallahu.mp3', 'ses/rabbenalekelhamd.mp3'] },
+      { arabic: 'سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ ۝ رَبَّنَا لَكَ الْحَمْدُ', audio: ['ses/ses_e/semiallahu.mp3', 'ses/ses_e/rabbenalekelhamd.mp3'] },
       T.kavme
     ),
     secde: mergeSingle(
-      { arabic: 'سُبْحَانَ رَبِّيَ الْاَعْلٰى', audio: ['ses/subhanerabbiyelala_1.mp3', 'ses/subhanerabbiyelala_2.mp3', 'ses/subhanerabbiyelala_3.mp3'] },
+      { arabic: 'سُبْحَانَ رَبِّيَ الْاَعْلٰى', audio: ['ses/ses_e/subhanerabbiyelala_1.mp3', 'ses/ses_e/subhanerabbiyelala_2.mp3', 'ses/ses_e/subhanerabbiyelala_3.mp3'] },
       T.secde
     ),
     celse: mergeSingle(
-      { arabic: 'اَللّٰهُ اَكْبَرُ', audio: ['ses/tekbir_genel.mp3'] },
+      { arabic: 'اَللّٰهُ اَكْبَرُ', audio: ['ses/ses_e/tekbir_genel.mp3'] },
       T.celse
     ),
     tahiyyatParts: mergeParts([
-      { arabic: 'اَلتَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ', audio: ['ses/tahiyyat_1.mp3'], duration: 4500 },
-      { arabic: 'اَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ', audio: ['ses/tahiyyat_2.mp3'], duration: 5500 },
-      { arabic: 'اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِينَ', audio: ['ses/tahiyyat_3.mp3'], duration: 5500 },
-      { arabic: 'اَشْهَدُ اَنْ لَا اِلٰهَ اِلَّا اللّٰهُ', audio: ['ses/tahiyyat_4.mp3'], duration: 3500 },
-      { arabic: 'وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ', audio: ['ses/tahiyyat_5.mp3'], duration: 4500 }
+      { arabic: 'اَلتَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ', audio: ['ses/ses_e/tahiyyat_1.mp3'], duration: 4500 },
+      { arabic: 'اَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ', audio: ['ses/ses_e/tahiyyat_2.mp3'], duration: 5500 },
+      { arabic: 'اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِينَ', audio: ['ses/ses_e/tahiyyat_3.mp3'], duration: 5500 },
+      { arabic: 'اَشْهَدُ اَنْ لَا اِلٰهَ اِلَّا اللّٰهُ', audio: ['ses/ses_e/tahiyyat_4.mp3'], duration: 3500 },
+      { arabic: 'وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ', audio: ['ses/ses_e/tahiyyat_5.mp3'], duration: 4500 }
     ], T.tahiyyatParts),
     salliParts: mergeParts([
-      { arabic: 'اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰى اٰلِ مُحَمَّدٍ', audio: ['ses/salli_1.mp3'], duration: 6500 },
-      { arabic: 'كَمَا صَلَّيْتَ عَلٰى اِبْرَاهِيمَ وَعَلٰى اٰلِ اِبْرَاهِيمَ', audio: ['ses/salli_2.mp3'], duration: 5500 },
-      { arabic: 'اِنَّكَ حَمِيدٌ مَجِيدٌ', audio: ['ses/salli_3.mp3'], duration: 3500 }
+      { arabic: 'اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰى اٰلِ مُحَمَّدٍ', audio: ['ses/ses_e/salli_1.mp3'], duration: 6500 },
+      { arabic: 'كَمَا صَلَّيْتَ عَلٰى اِبْرَاهِيمَ وَعَلٰى اٰلِ اِبْرَاهِيمَ', audio: ['ses/ses_e/salli_2.mp3'], duration: 5500 },
+      { arabic: 'اِنَّكَ حَمِيدٌ مَجِيدٌ', audio: ['ses/ses_e/salli_3.mp3'], duration: 3500 }
     ], T.salliParts),
     barikParts: mergeParts([
-      { arabic: 'اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَعَلٰى اٰلِ مُحَمَّدٍ', audio: ['ses/barik_1.mp3'], duration: 6500 },
-      { arabic: 'كَمَا بَارَكْتَ عَلٰى اِبْرَاهِيمَ وَعَلٰى اٰلِ اِبْرَاهِيمَ', audio: ['ses/barik_2.mp3'], duration: 6500 },
-      { arabic: 'اِنَّكَ حَمِيدٌ مَجِيدٌ', audio: ['ses/barik_3.mp3'], duration: 3500 }
+      { arabic: 'اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَعَلٰى اٰلِ مُحَمَّدٍ', audio: ['ses/ses_e/barik_1.mp3'], duration: 6500 },
+      { arabic: 'كَمَا بَارَكْتَ عَلٰى اِبْرَاهِيمَ وَعَلٰى اٰلِ اِبْرَاهِيمَ', audio: ['ses/ses_e/barik_2.mp3'], duration: 6500 },
+      { arabic: 'اِنَّكَ حَمِيدٌ مَجِيدٌ', audio: ['ses/ses_e/barik_3.mp3'], duration: 3500 }
     ], T.barikParts),
     selamSag: mergeSingle(
-      { arabic: 'اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ', audio: ['ses/salam_1.mp3'], duration: 4500 },
+      { arabic: 'اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ', audio: ['ses/ses_e/salam_1.mp3'], duration: 4500 },
       T.selamSag
     ),
     selamSol: mergeSingle(
-      { arabic: 'اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ', audio: ['ses/salam_2.mp3'], duration: 4500 },
+      { arabic: 'اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ', audio: ['ses/ses_e/salam_2.mp3'], duration: 4500 },
       T.selamSol
     )
   };
@@ -412,10 +412,10 @@
     const ST = I18N.steps || {};
     const steps = [];
     const total = rekatObj.count;
-    const NIYET_AUDIO = [ASSET_BASE + 'ses/niyet.mp3'];
-    const TEKBIR_GIRIS = [ASSET_BASE + 'ses/tekbir_giris.mp3'];
-    const TEKBIR_TAHIYYAT = [ASSET_BASE + 'ses/tekbir_tahiyyat.mp3'];
-    const TEKBIR_GENEL = [ASSET_BASE + 'ses/tekbir_genel.mp3'];
+    const NIYET_AUDIO = [ASSET_BASE + 'ses/ses_e/niyet.mp3'];
+    const TEKBIR_GIRIS = [ASSET_BASE + 'ses/ses_e/tekbir_giris.mp3'];
+    const TEKBIR_TAHIYYAT = [ASSET_BASE + 'ses/ses_e/tekbir_tahiyyat.mp3'];
+    const TEKBIR_GENEL = [ASSET_BASE + 'ses/ses_e/tekbir_genel.mp3'];
 
     steps.push({ pose: 'niyet', rekatLabel: ST.prepLabel, banner: ST.niyetBanner, arabic: '', trans: rekatObj.niyet, meaning: ST.niyetMeaning, audio: NIYET_AUDIO, duration: 8100 });
     steps.push({ pose: 'tekbir', rekatLabel: ST.startLabel, banner: ST.iftitahBanner, arabic: TEXTS.tekbir.arabic, trans: TEXTS.tekbir.trans, meaning: TEXTS.tekbir.meaning, audio: TEKBIR_GIRIS, duration: 5500 });
@@ -559,6 +559,13 @@
     } catch (err) {}
   }
 
+  function resolveAudioSrc(rawPath, forceMale) {
+    const p = String(rawPath || '').trim();
+    if (!p) return '';
+    const targetDir = (!forceMale && appState.gender === 'k') ? 'ses/ses_k/' : 'ses/ses_e/';
+    return p.replace(/ses\/(?:ses_[ek]\/)?/, targetDir);
+  }
+
   function speakStep(step, onComplete) {
     stopSpeech();
     if (appState.audioMode !== 'voice') return false;
@@ -568,14 +575,27 @@
       const files = step.audio.slice();
       let fileIdx = 0;
 
-      function playNextFile() {
+      function clearSharedPlayer(audio) {
+        if (!audio) return;
+        try {
+          audio.onended = null;
+          audio.onerror = null;
+          audio.ontimeupdate = null;
+          audio.pause();
+          audio.removeAttribute('src');
+          audio.load();
+        } catch (e) {}
+      }
+
+      function playFileAt(rawPath, allowMaleFallback) {
         if (token !== audioQueueToken || appState.audioMode !== 'voice') return;
-        if (fileIdx >= files.length) {
-          if (typeof onComplete === 'function') onComplete();
+        const resolved = resolveAudioSrc(rawPath, !allowMaleFallback);
+        if (!resolved) {
+          playNextFile();
           return;
         }
-        const src = encodeURI(files[fileIdx]);
-        fileIdx += 1;
+        const src = encodeURI(resolved);
+        let fallbackTried = !allowMaleFallback;
 
         try {
           const audio = getSharedAudioPlayer();
@@ -604,20 +624,52 @@
 
           audio.onerror = function () {
             if (token !== audioQueueToken) return;
+            if (!fallbackTried && appState.gender === 'k') {
+              const maleFallback = resolveAudioSrc(rawPath, true);
+              if (maleFallback && maleFallback !== resolved) {
+                fallbackTried = true;
+                clearSharedPlayer(audio);
+                playFileAt(rawPath, false);
+                return;
+              }
+            }
+            clearSharedPlayer(audio);
             playNextFile();
           };
 
           const playPromise = audio.play();
           if (playPromise && typeof playPromise.catch === 'function') {
             playPromise.catch(function () {
-              if (token === audioQueueToken && typeof onComplete === 'function') {
+              if (token !== audioQueueToken) return;
+              if (!fallbackTried && appState.gender === 'k') {
+                const maleFallback = resolveAudioSrc(rawPath, true);
+                if (maleFallback && maleFallback !== resolved) {
+                  fallbackTried = true;
+                  clearSharedPlayer(audio);
+                  playFileAt(rawPath, false);
+                  return;
+                }
+              }
+              if (typeof onComplete === 'function') {
                 onComplete();
               }
             });
           }
         } catch (err) {
+          clearSharedPlayer(activeAudio);
           playNextFile();
         }
+      }
+
+      function playNextFile() {
+        if (token !== audioQueueToken || appState.audioMode !== 'voice') return;
+        if (fileIdx >= files.length) {
+          if (typeof onComplete === 'function') onComplete();
+          return;
+        }
+        const rawPath = files[fileIdx];
+        fileIdx += 1;
+        playFileAt(rawPath, true);
       }
 
       playNextFile();
@@ -690,11 +742,19 @@
   }
 
   function applyGender(gender) {
-    appState.gender = gender === 'k' ? 'k' : 'e';
+    const nextGender = gender === 'k' ? 'k' : 'e';
+    const changed = appState.gender !== nextGender;
+    appState.gender = nextGender;
     document.documentElement.classList.toggle('theme-female', appState.gender === 'k');
     document.querySelectorAll('#genderRow .pill-btn').forEach(function (btn) {
       btn.classList.toggle('active', btn.getAttribute('data-gender') === appState.gender);
     });
+    if (changed) {
+      stopSpeech();
+      if (appState.currentView === 'prayerView') {
+        renderPrayerStep(appState.isPlaying);
+      }
+    }
     if (appState.currentView === 'abdestView' || appState.currentView === 'sartlarView') renderSartlarCombined();
   }
 
@@ -803,10 +863,7 @@
       renderSartlarCombined();
     } else if (viewId === 'egitimciView') {
       updateTopbar(TB.egitimciEyebrow, TB.egitimciTitle, true);
-      const eduIn = el('eduCodeInput');
-      if (eduIn && /^\d{10}$/.test(eduIn.value.trim())) {
-        queryEducatorReport(true);
-      }
+      hideEduRecentDropdown();
     } else if (viewId === 'vakitlerView') {
       updateTopbar(TB.vakitlerEyebrow, TB.vakitlerTitle, true);
       initVakitlerView();
@@ -1677,16 +1734,40 @@
     const eduSearchBtn = el('eduSearchBtn');
     if (eduSearchBtn) {
       eduSearchBtn.addEventListener('click', function () {
+        hideEduRecentDropdown();
         queryEducatorReport(false);
       });
     }
 
     const eduCodeInput = el('eduCodeInput');
     if (eduCodeInput) {
+      ensureEduRecentDropdown();
+      eduCodeInput.addEventListener('focus', function () {
+        renderEduRecentDropdown(eduCodeInput.value);
+      });
+      eduCodeInput.addEventListener('click', function () {
+        renderEduRecentDropdown(eduCodeInput.value);
+      });
       eduCodeInput.addEventListener('input', function () {
         const digits = eduCodeInput.value.replace(/\D/g, '').slice(0, 10);
         if (eduCodeInput.value !== digits) eduCodeInput.value = digits;
-        if (digits.length === 10) queryEducatorReport(true);
+        if (digits.length >= 10) {
+          hideEduRecentDropdown();
+        } else {
+          renderEduRecentDropdown(digits);
+        }
+      });
+      eduCodeInput.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') hideEduRecentDropdown();
+      });
+      eduCodeInput.addEventListener('blur', function () {
+        setTimeout(hideEduRecentDropdown, 150);
+      });
+      document.addEventListener('click', function (ev) {
+        const wrap = eduCodeInput.closest('.edu-code-wrap');
+        if (wrap && !wrap.contains(ev.target)) {
+          hideEduRecentDropdown();
+        }
       });
     }
 
@@ -1780,6 +1861,275 @@
         resetDailyProgress(true);
       });
     }
+
+    initFeedbackSection();
+  }
+
+  const FEEDBACK_I18N = {
+    tr: {
+      title: 'Görüş ve Öneri',
+      placeholder: 'Görüş, öneri veya karşılaştığınız bir durumu buraya yazabilirsiniz...',
+      send: 'Gönder',
+      sending: 'Gönderiliyor...',
+      emptyErr: 'Lütfen göndermeden önce bir mesaj yazınız.',
+      success: 'Görüş ve öneriniz başarıyla gönderildi. Teşekkür ederiz.',
+      errOffline: 'İnternet bağlantısı kurulamadı. Lütfen bağlantınızı kontrol edip tekrar deneyin.',
+      errGeneric: 'Mesaj gönderilemedi. Lütfen daha sonra tekrar deneyin.'
+    },
+    en: {
+      title: 'Feedback & Suggestions',
+      placeholder: 'Write your feedback, suggestions, or any issue you noticed here...',
+      send: 'Send',
+      sending: 'Sending...',
+      emptyErr: 'Please enter a message before sending.',
+      success: 'Your feedback has been sent successfully. Thank you.',
+      errOffline: 'Could not connect to the internet. Please check your connection and try again.',
+      errGeneric: 'Could not send your message. Please try again later.'
+    },
+    ru: {
+      title: 'Отзывы и предложения',
+      placeholder: 'Напишите здесь свой отзыв, предложение или сообщите о проблеме...',
+      send: 'Отправить',
+      sending: 'Отправка...',
+      emptyErr: 'Пожалуйста, введите сообщение перед отправкой.',
+      success: 'Ваш отзыв успешно отправлен. Спасибо!',
+      errOffline: 'Нет подключения к интернету. Проверьте соединение и попробуйте снова.',
+      errGeneric: 'Не удалось отправить сообщение. Пожалуйста, попробуйте позже.'
+    },
+    ar: {
+      title: 'الآراء والمقترحات',
+      placeholder: 'يمكنك كتابة رأيك أو اقتراحك أو أي ملاحظة هنا...',
+      send: 'إرسال',
+      sending: 'جارٍ الإرسال...',
+      emptyErr: 'يرجى كتابة رسالة قبل الإرسال.',
+      success: 'تم إرسال رأيك واقتراحك بنجاح. شكرًا لك.',
+      errOffline: 'تعذر الاتصال بالإنترنت. يرجى التحقق من اتصالك والمحاولة مرة أخرى.',
+      errGeneric: 'تعذر إرسال الرسالة. يرجى المحاولة لاحقًا.'
+    },
+    de: {
+      title: 'Feedback & Vorschläge',
+      placeholder: 'Schreiben Sie hier Ihr Feedback, Ihre Vorschläge oder eine Rückmeldung...',
+      send: 'Senden',
+      sending: 'Wird gesendet...',
+      emptyErr: 'Bitte geben Sie vor dem Senden eine Nachricht ein.',
+      success: 'Ihr Feedback wurde erfolgreich gesendet. Vielen Dank.',
+      errOffline: 'Keine Internetverbindung. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut.',
+      errGeneric: 'Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.'
+    },
+    fr: {
+      title: 'Avis et suggestions',
+      placeholder: 'Écrivez ici votre avis, vos suggestions ou tout problème rencontré...',
+      send: 'Envoyer',
+      sending: 'Envoi en cours...',
+      emptyErr: 'Veuillez saisir un message avant d\'envoyer.',
+      success: 'Votre avis a bien été envoyé. Merci beaucoup.',
+      errOffline: 'Connexion Internet impossible. Vérifiez votre connexion et réessayez.',
+      errGeneric: 'Impossible d\'envoyer le message. Veuillez réessayayer plus tard.'
+    },
+    es: {
+      title: 'Comentarios y sugerencias',
+      placeholder: 'Escribe aquí tus comentarios, sugerencias o cualquier inconveniente...',
+      send: 'Enviar',
+      sending: 'Enviando...',
+      emptyErr: 'Por favor, escribe un mensaje antes de enviar.',
+      success: 'Tu comentario se ha enviado correctamente. ¡Gracias!',
+      errOffline: 'No se pudo conectar a internet. Comprueba tu conexión e inténtalo de nuevo.',
+      errGeneric: 'No se pudo enviar el mensaje. Inténtalo de nuevo más tarde.'
+    },
+    pt: {
+      title: 'Opiniões e Sugestões',
+      placeholder: 'Escreva aqui sua opinião, sugestão ou qualquer observação...',
+      send: 'Enviar',
+      sending: 'Enviando...',
+      emptyErr: 'Por favor, escreva uma mensagem antes de enviar.',
+      success: 'Sua mensagem foi enviada com sucesso. Obrigado!',
+      errOffline: 'Não foi possível conectar à internet. Verifique sua conexão e tente novamente.',
+      errGeneric: 'Não foi possível enviar a mensagem. Tente novamente mais tarde.'
+    },
+    zh: {
+      title: '意见与建议',
+      placeholder: '请在此填写您的意见、建议或遇到的问题...',
+      send: '发送',
+      sending: '正在发送...',
+      emptyErr: '发送前请先输入内容。',
+      success: '您的意见与建议已成功发送，非常感谢！',
+      errOffline: '无法连接网络，请检查网络连接后重试。',
+      errGeneric: '发送失败，请稍后再试。'
+    },
+    ku: {
+      title: 'Nêrîn û Pêşniyar',
+      placeholder: 'Hûn dikarin nêrîn, pêşniyar an jî pirsgirêkekê li vir binivîsin...',
+      send: 'Bişîne',
+      sending: 'Tê şandin...',
+      emptyErr: 'Ji kerema xwe berî şandinê peyamekê binivîsin.',
+      success: 'Nêrîn û pêşniyara we bi serkeftî hat şandin. Spas dikin.',
+      errOffline: 'Girêdana înternetê çênebû. Ji kerema xwe girêdana xwe kontrol bikin û dîsa biceribînin.',
+      errGeneric: 'Peyam nehat şandin. Ji kerema xwe paşê dîsa biceribînin.'
+    },
+    hi: {
+      title: 'सुझाव और प्रतिक्रिया',
+      placeholder: 'अपनी राय, सुझाव या कोई समस्या यहाँ लिखें...',
+      send: 'भेजें',
+      sending: 'भेजा जा रहा है...',
+      emptyErr: 'कृपया भेजने से पहले संदेश लिखें।',
+      success: 'आपका सुझाव सफलतापूर्वक भेज दिया गया है। धन्यवाद।',
+      errOffline: 'इंटरनेट से कनेक्ट नहीं हो सका। कृपया अपना कनेक्शन जाँचें और पुनः प्रयास करें।',
+      errGeneric: 'संदेश भेजा नहीं जा सका। कृपया बाद में पुनः प्रयास करें।'
+    },
+    ur: {
+      title: 'آراء اور تجاویز',
+      placeholder: 'اپنی رائے، تجویز یا کوئی مسئلہ یہاں تحریر کریں...',
+      send: 'بھیجیں',
+      sending: 'بھیجا جا رہا ہے...',
+      emptyErr: 'براہِ کرم بھیجنے سے پہلے پیغام تحریر کریں۔',
+      success: 'آپ کی رائے اور تجویز کامیابی سے بھیج دی گئی ہے۔ شکریہ۔',
+      errOffline: 'انٹرنیٹ سے رابطہ نہیں ہو سکا۔ براہِ کرم کنکشن چیک کر کے دوبارہ کوشش کریں۔',
+      errGeneric: 'پیغام نہیں بھیجا جا سکا۔ براہِ کرم بعد میں دوبارہ کوشش کریں۔'
+    },
+    bn: {
+      title: 'মতামত ও পরামর্শ',
+      placeholder: 'আপনার মতামত, পরামর্শ বা যেকোনো সমস্যার কথা এখানে লিখুন...',
+      send: 'পাঠান',
+      sending: 'পাঠানো হচ্ছে...',
+      emptyErr: 'পাঠানোর আগে অনুগ্রহ করে একটি বার্তা লিখুন।',
+      success: 'আপনার মতামত ও পরামর্শ সফলভাবে পাঠানো হয়েছে। ধন্যবাদ।',
+      errOffline: 'ইন্টারনেট সংযোগ পাওয়া যায়নি। অনুগ্রহ করে সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।',
+      errGeneric: 'বার্তা পাঠানো যায়নি। অনুগ্রহ করে পরে আবার চেষ্টা করুন।'
+    },
+    id: {
+      title: 'Saran dan Masukan',
+      placeholder: 'Tulis saran, masukan, atau kendala yang Anda temui di sini...',
+      send: 'Kirim',
+      sending: 'Mengirim...',
+      emptyErr: 'Harap tulis pesan terlebih dahulu sebelum mengirim.',
+      success: 'Saran dan masukan Anda berhasil dikirim. Terima kasih.',
+      errOffline: 'Tidak dapat terhubung ke internet. Periksa koneksi Anda lalu coba lagi.',
+      errGeneric: 'Pesan gagal dikirim. Silakan coba lagi nanti.'
+    },
+    ko: {
+      title: '의견 및 제안',
+      placeholder: '의견, 제안 또는 불편한 점을 여기에 입력해 주세요...',
+      send: '보내기',
+      sending: '전송 중...',
+      emptyErr: '보내기 전에 메시지를 입력해 주세요.',
+      success: '의견 및 제안이 성공적으로 전송되었습니다. 감사합니다.',
+      errOffline: '인터넷에 연결할 수 없습니다. 연결을 확인한 후 다시 시도해 주세요.',
+      errGeneric: '메시지를 전송하지 못했습니다. 잠시 후 다시 시도해 주세요.'
+    }
+  };
+
+  function initFeedbackSection() {
+    const settingsView = el('settingsView');
+    if (!settingsView) return;
+    const fb = FEEDBACK_I18N[CURRENT_LANG] || FEEDBACK_I18N.tr;
+
+    if (!el('feedbackToggleBtn')) {
+      const box = document.createElement('div');
+      box.className = 'info-box feedback-box';
+      box.innerHTML =
+        '<button id="feedbackToggleBtn" class="feedback-toggle-btn" type="button" aria-expanded="false" aria-controls="feedbackBody">' +
+          '<span class="feedback-toggle-main">' +
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>' +
+            '</svg>' +
+            '<span>' + escapeHtml(fb.title) + '</span>' +
+          '</span>' +
+          '<svg class="feedback-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<polyline points="6 9 12 15 18 9"></polyline>' +
+          '</svg>' +
+        '</button>' +
+        '<div id="feedbackBody" class="feedback-collapse" aria-hidden="true">' +
+          '<div class="feedback-collapse-inner">' +
+            '<textarea id="feedbackInput" class="form-input feedback-textarea" rows="4" maxlength="2000" aria-label="' + escapeHtml(fb.title) + '" placeholder="' + escapeHtml(fb.placeholder) + '"></textarea>' +
+            '<button id="feedbackSendBtn" class="btn-primary feedback-send-btn" type="button">' + escapeHtml(fb.send) + '</button>' +
+            '<div id="feedbackError" class="error-toast" aria-live="polite"></div>' +
+          '</div>' +
+        '</div>' +
+        '<div id="feedbackStatus" class="status-toast" aria-live="polite"></div>';
+      const resetBox = el('resetProgressBtn') ? el('resetProgressBtn').closest('.info-box') : null;
+      if (resetBox && resetBox.parentNode) {
+        resetBox.parentNode.insertBefore(box, resetBox.nextSibling);
+      } else {
+        settingsView.appendChild(box);
+      }
+    }
+
+    const toggleBtn = el('feedbackToggleBtn');
+    const bodyEl = el('feedbackBody');
+    const inputEl = el('feedbackInput');
+    const sendBtn = el('feedbackSendBtn');
+    const errEl = el('feedbackError');
+    const statusEl = el('feedbackStatus');
+    if (!toggleBtn || !bodyEl || !inputEl || !sendBtn) return;
+
+    function setOpen(open) {
+      toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      bodyEl.classList.toggle('is-open', open);
+      bodyEl.setAttribute('aria-hidden', open ? 'false' : 'true');
+    }
+
+    toggleBtn.addEventListener('click', function () {
+      const nextOpen = toggleBtn.getAttribute('aria-expanded') !== 'true';
+      setOpen(nextOpen);
+      if (nextOpen) {
+        if (errEl) errEl.textContent = '';
+        if (statusEl) statusEl.textContent = '';
+        setTimeout(function () {
+          try { inputEl.focus(); } catch (e) {}
+        }, 160);
+      }
+    });
+
+    sendBtn.addEventListener('click', async function () {
+      if (errEl) errEl.textContent = '';
+      if (statusEl) statusEl.textContent = '';
+      const msg = (inputEl.value || '').trim();
+      if (!msg) {
+        if (errEl) errEl.textContent = fb.emptyErr;
+        try { inputEl.focus(); } catch (e) {}
+        return;
+      }
+
+      if (!window.NamazAndroid || typeof window.NamazAndroid.submitFeedbackAsync !== 'function') {
+        if (errEl) errEl.textContent = fb.errOffline;
+        return;
+      }
+
+      const activeCode = (typeof kayitState !== 'undefined' && kayitState && kayitState.activeUserCode)
+        ? String(kayitState.activeUserCode)
+        : (el('kayitCodeSelect') ? String(el('kayitCodeSelect').value || '').trim() : '');
+      const pageFile = (window.location && window.location.pathname)
+        ? window.location.pathname.split('/').slice(-2).join('/')
+        : ('langs/' + CURRENT_LANG + '.html');
+      const sourceLabel = ('settings:' + pageFile).slice(0, 60);
+
+      sendBtn.disabled = true;
+      inputEl.disabled = true;
+      sendBtn.textContent = fb.sending;
+      try {
+        const res = await callAndroidAsync('submitFeedbackAsync', [msg, CURRENT_LANG, sourceLabel, activeCode], null, null);
+        if (res && res.ok) {
+          inputEl.value = '';
+          setOpen(false);
+          if (statusEl) statusEl.textContent = fb.success;
+        } else {
+          const errCode = res ? res.error : '';
+          if (errCode === 'EMPTY_MESSAGE') {
+            if (errEl) errEl.textContent = fb.emptyErr;
+          } else if (errCode === 'CLOUD_UNAVAILABLE' || errCode === 'CLOUD_TIMEOUT') {
+            if (errEl) errEl.textContent = fb.errOffline;
+          } else {
+            if (errEl) errEl.textContent = fb.errGeneric;
+          }
+        }
+      } catch (e) {
+        if (errEl) errEl.textContent = fb.errGeneric;
+      } finally {
+        sendBtn.disabled = false;
+        inputEl.disabled = false;
+        sendBtn.textContent = fb.send;
+      }
+    });
   }
 
   function renderLanguageSelector() {
@@ -2753,10 +3103,49 @@
     } catch (e) {}
   }
 
+  let __kayitTimeUserEdited = false;
+
+  function getDeviceLocalDateIso(d) {
+    const now = d || new Date();
+    return String(now.getFullYear()) + '-' +
+      String(now.getMonth() + 1).padStart(2, '0') + '-' +
+      String(now.getDate()).padStart(2, '0');
+  }
+
+  function getDeviceLocalTimeHm(d) {
+    const now = d || new Date();
+    return String(now.getHours()).padStart(2, '0') + ':' +
+      String(now.getMinutes()).padStart(2, '0');
+  }
+
+  function syncKayitClockInputsToDeviceNow(force) {
+    const dInput = el('kayitDateInput');
+    const tInput = el('kayitTimeInput');
+    if (tInput && tInput.dataset.clockBound !== '1') {
+      tInput.dataset.clockBound = '1';
+      tInput.addEventListener('input', function () { __kayitTimeUserEdited = true; });
+      tInput.addEventListener('change', function () { __kayitTimeUserEdited = true; });
+    }
+    const now = new Date();
+    const iso = getDeviceLocalDateIso(now);
+    const hm = getDeviceLocalTimeHm(now);
+    if (dInput) {
+      dInput.min = iso;
+      dInput.max = iso;
+      dInput.value = iso;
+    }
+    if (force) __kayitTimeUserEdited = false;
+    if (tInput && (force || !__kayitTimeUserEdited || !tInput.value)) {
+      tInput.value = hm;
+    }
+    return { dateIso: iso, timeHm: hm };
+  }
+
   function ensureKayitEligibilityWatcher() {
     if (__kayitEligibilityTimer) return;
     __kayitEligibilityTimer = setInterval(function () {
       if (appState.currentView === 'namazKayitView') {
+        syncKayitClockInputsToDeviceNow(false);
         refreshKayitEligibility();
       }
     }, 20000);
@@ -2800,25 +3189,7 @@
       badge.textContent = fmt(UI.kayitLocBadgeTpl, { prov: loc.province, dist: loc.district, tz: loc.tz });
     }
 
-    const tzId = (loc && loc.tz) ? loc.tz : 'Europe/Istanbul';
-    const now = new Date();
-    try {
-      const isoParts = new Intl.DateTimeFormat('en-CA', {
-        timeZone: tzId,
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit'
-      }).format(now);
-      const hmParts = formatTimeH23(now, tzId);
-      const dInput = el('kayitDateInput');
-      const tInput = el('kayitTimeInput');
-      if (dInput) {
-        dInput.min = isoParts;
-        dInput.max = isoParts;
-        dInput.value = isoParts;
-      }
-      if (tInput) tInput.value = hmParts;
-    } catch (e) {}
+    syncKayitClockInputsToDeviceNow(true);
 
     refreshKayitEligibility();
   }
@@ -2958,8 +3329,9 @@
 
     const code = codeSel ? codeSel.value.trim() : '';
     const vakitKey = vakitSel ? vakitSel.value : 'sabah';
-    const dateIso = dateIn ? dateIn.value : '';
-    const timeHm = timeIn ? timeIn.value : '';
+    const liveClock = syncKayitClockInputsToDeviceNow(!__kayitTimeUserEdited);
+    const dateIso = liveClock.dateIso;
+    const timeHm = (__kayitTimeUserEdited && timeIn && timeIn.value) ? timeIn.value : liveClock.timeHm;
 
     if (!/^\d{10}$/.test(code)) {
       if (errEl) errEl.textContent = UI.errSelectCodeFirst;
@@ -3005,25 +3377,26 @@
       const isSynced = res.synced !== false && rec.synced !== false;
       if (statusEl) {
         statusEl.textContent = isSynced
-          ? fmt(UI.savedCloudTpl, { vakit: vLabel, status: sLabel, score: rec.score, total: res.totalScore })
-          : fmt(UI.savedLocalTpl, { vakit: vLabel, status: sLabel, score: rec.score, total: res.totalScore });
+          ? fmt(UI.savedCloudTpl, { vakit: vLabel, status: sLabel, score: rec.score })
+          : fmt(UI.savedLocalTpl, { vakit: vLabel, status: sLabel, score: rec.score });
       }
       if (codeSel) {
-        codeSel.value = '';
-        codeSel.selectedIndex = 0;
+        codeSel.value = code;
+        const selOpt = codeSel.options[codeSel.selectedIndex];
+        kayitState.activeUserCode = code;
+        if (selOpt && selOpt.value === code) {
+          kayitState.activeUserLabel = selOpt.textContent;
+        }
       }
       hideKayitUserDeleteConfirm();
       hideKayitDeleteConfirm();
       clearKayitRecordFeedback();
-      kayitState.activeUserCode = '';
-      kayitState.activeUserLabel = '';
-      updateKayitUserDeleteButtonState();
-      kayitState.report = null;
       kayitState.selectedKey = '';
       kayitState.pageIndex = 0;
-      if (card) card.classList.add('hidden');
+      updateKayitUserDeleteButtonState();
+      syncKayitClockInputsToDeviceNow(true);
       updatePendingSyncBadge(res.pendingSyncCount, 0, 0, isSynced);
-      refreshKayitEligibility();
+      await loadKayitProfileAndRecords(true);
     } catch (e) {
       if (statusEl) statusEl.textContent = '';
       if (errEl) errEl.textContent = UI.errSaveException;
@@ -3335,6 +3708,131 @@
     pageSize: 8
   };
 
+  const EDU_RECENT_CODES_KEY = 'namaz_edu_recent_codes_v1';
+  const EDU_RECENT_CODES_MAX = 15;
+  let __eduRecentDropdown = null;
+
+  function loadEduRecentCodes() {
+    try {
+      const raw = localStorage.getItem(EDU_RECENT_CODES_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      const seen = {};
+      const out = [];
+      for (let i = 0; i < parsed.length; i++) {
+        const entry = parsed[i];
+        const code = typeof entry === 'string'
+          ? entry.replace(/\D/g, '').trim()
+          : (entry && entry.code ? String(entry.code).replace(/\D/g, '').trim() : '');
+        if (!/^\d{10}$/.test(code) || seen[code]) continue;
+        seen[code] = true;
+        const name = (entry && typeof entry === 'object' && entry.name) ? String(entry.name).trim() : '';
+        out.push({ code: code, name: name });
+        if (out.length >= EDU_RECENT_CODES_MAX) break;
+      }
+      return out;
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveEduRecentCode(codeRaw, nameRaw) {
+    const code = String(codeRaw || '').replace(/\D/g, '').trim();
+    if (!/^\d{10}$/.test(code)) return;
+    const incomingName = String(nameRaw || '').trim();
+    const list = loadEduRecentCodes();
+    let existingName = '';
+    const filtered = [];
+    for (let i = 0; i < list.length; i++) {
+      if (list[i].code === code) {
+        if (list[i].name) existingName = list[i].name;
+      } else {
+        filtered.push(list[i]);
+      }
+    }
+    filtered.unshift({ code: code, name: incomingName || existingName });
+    if (filtered.length > EDU_RECENT_CODES_MAX) filtered.length = EDU_RECENT_CODES_MAX;
+    try {
+      localStorage.setItem(EDU_RECENT_CODES_KEY, JSON.stringify(filtered));
+    } catch (e) {}
+  }
+
+  function ensureEduRecentDropdown() {
+    const input = el('eduCodeInput');
+    if (!input) return null;
+    if (__eduRecentDropdown && document.body.contains(__eduRecentDropdown)) {
+      return __eduRecentDropdown;
+    }
+    input.setAttribute('autocomplete', 'off');
+    let wrap = input.parentElement;
+    if (!wrap || !wrap.classList.contains('edu-code-wrap')) {
+      const parent = input.parentElement;
+      wrap = document.createElement('div');
+      wrap.className = 'edu-code-wrap';
+      if (parent) {
+        parent.insertBefore(wrap, input);
+        wrap.appendChild(input);
+      }
+    }
+    const dd = document.createElement('div');
+    dd.id = 'eduRecentDropdown';
+    dd.className = 'edu-recent-dropdown hidden';
+    dd.setAttribute('role', 'listbox');
+    wrap.appendChild(dd);
+    __eduRecentDropdown = dd;
+    return dd;
+  }
+
+  function hideEduRecentDropdown() {
+    const dd = __eduRecentDropdown || el('eduRecentDropdown');
+    if (dd) dd.classList.add('hidden');
+  }
+
+  function renderEduRecentDropdown(filterDigits) {
+    const input = el('eduCodeInput');
+    const dd = ensureEduRecentDropdown();
+    if (!input || !dd) return;
+    const all = loadEduRecentCodes();
+    if (!all.length) {
+      dd.innerHTML = '';
+      dd.classList.add('hidden');
+      return;
+    }
+    const q = String(filterDigits || '').replace(/\D/g, '');
+    const items = (q.length > 0 && q.length < 10)
+      ? all.filter(function (it) { return it.code.indexOf(q) !== -1; })
+      : all;
+    if (!items.length) {
+      dd.innerHTML = '';
+      dd.classList.add('hidden');
+      return;
+    }
+    dd.innerHTML = '';
+    items.forEach(function (item) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'edu-recent-item';
+      btn.setAttribute('role', 'option');
+      btn.innerHTML =
+        '<svg class="edu-recent-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>' +
+        '<span class="edu-recent-code">' + escapeHtml(item.code) + '</span>' +
+        (item.name ? '<span class="edu-recent-name">' + escapeHtml(item.name) + '</span>' : '');
+      const pickItem = function (ev) {
+        if (ev) ev.preventDefault();
+        input.value = item.code;
+        hideEduRecentDropdown();
+        const errEl = el('eduError');
+        if (errEl) errEl.textContent = '';
+      };
+      btn.addEventListener('mousedown', pickItem);
+      btn.addEventListener('click', pickItem);
+      dd.appendChild(btn);
+    });
+    dd.classList.remove('hidden');
+  }
+
   async function queryEducatorReport(silent) {
     const UI = I18N.ui || {};
     const input = el('eduCodeInput');
@@ -3342,6 +3840,7 @@
     const pdfStatus = el('eduPdfStatus');
     const card = el('eduReportCard');
     const searchBtn = el('eduSearchBtn');
+    hideEduRecentDropdown();
     if (errEl) errEl.textContent = '';
     if (pdfStatus) pdfStatus.textContent = '';
 
@@ -3368,6 +3867,9 @@
       if (!res || !res.ok) {
         const errCode = res ? res.error : '';
         if (errCode === 'CLOUD_UNAVAILABLE' || errCode === 'CLOUD_TIMEOUT' || errCode === 'CLOUD_PERMISSION_DENIED') {
+          if (!silent && (errCode === 'CLOUD_UNAVAILABLE' || errCode === 'CLOUD_TIMEOUT')) {
+            saveEduRecentCode(code, '');
+          }
           if (errEl) errEl.textContent = UI.errCloudUnavailable;
         } else if (!silent && errEl) {
           errEl.textContent = UI.errUserNotFound;
@@ -3375,6 +3877,9 @@
         if (card) card.classList.add('hidden');
         eduState.report = null;
         return;
+      }
+      if (!silent) {
+        saveEduRecentCode(code, res.profile && res.profile.fullName ? res.profile.fullName : '');
       }
       eduState.report = res;
       eduState.activeTab = 'all';
