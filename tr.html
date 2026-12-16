@@ -413,7 +413,12 @@
     }
 
     .vakit-card.is-done {
-      box-shadow: inset 0 0 0 3px #10b981, 0 4px 14px rgba(16, 185, 129, 0.22);
+      background-color: #ffffff;
+      box-shadow: inset 0 0 0 2.5px #10b981, 0 4px 14px rgba(16, 185, 129, 0.22);
+    }
+
+    :root.theme-dark .vakit-card.is-done {
+      background-color: var(--surface-container-low);
     }
 
     .vakit-card.is-done .vakit-icon-wrap {
@@ -436,6 +441,115 @@
       background-size: 14px 14px;
       box-shadow: 0 2px 7px rgba(16, 185, 129, 0.35);
       pointer-events: none;
+    }
+
+    .vakit-card.is-current-vakit {
+      background-color: #ffffff;
+      padding-top: 14px;
+      padding-bottom: 12px;
+      box-shadow: inset 0 0 0 2.5px #f97316, 0 0 0 3px rgba(251, 146, 60, 0.16), 0 8px 22px rgba(249, 115, 22, 0.24);
+    }
+
+    :root.theme-dark .vakit-card.is-current-vakit {
+      background-color: var(--surface-container-low);
+      box-shadow: inset 0 0 0 2.5px #fb923c, 0 0 0 3px rgba(251, 146, 60, 0.22), 0 8px 22px rgba(249, 115, 22, 0.30);
+    }
+
+    .vakit-card.is-current-vakit .vakit-icon-wrap {
+      width: 88px;
+      height: 88px;
+      border-color: #f97316;
+      box-shadow: 0 0 0 2px rgba(251, 146, 60, 0.28);
+    }
+
+    .vakit-active-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px 4px 7px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      line-height: 1;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(249, 115, 22, 0.36);
+      pointer-events: none;
+    }
+
+    .vakit-active-badge svg {
+      width: 11px;
+      height: 11px;
+      flex-shrink: 0;
+    }
+
+    .vakit-active-dot {
+      position: absolute;
+      top: -3px;
+      right: -2px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: #ef4444;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(239, 68, 68, 0.55);
+    }
+
+    .vakit-pending-pill {
+      margin-top: 8px;
+      width: 100%;
+      max-width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background-color: #fff3e6;
+      border: 1px solid rgba(249, 115, 22, 0.20);
+      color: #b45309;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.15;
+      pointer-events: none;
+    }
+
+    .vakit-card.yatsi.is-current-vakit .vakit-pending-pill {
+      width: auto;
+      padding: 5px 14px;
+    }
+
+    :root.theme-dark .vakit-pending-pill {
+      background-color: rgba(249, 115, 22, 0.18);
+      border-color: rgba(251, 146, 60, 0.36);
+      color: #fdba74;
+    }
+
+    .vakit-pending-pill svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      color: #f97316;
+    }
+
+    .vakit-pending-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .vakit-pending-arrow {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      opacity: 0.72;
+      flex-shrink: 0;
     }
 
     .vakit-info {
@@ -3447,6 +3561,52 @@
         persistNavState();
       }
 
+      const ACTIVE_CLOCK_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><polyline points="12 9 12 13 14.8 14.6"></polyline><path d="M5 3L2 6"></path><path d="M22 6L19 3"></path></svg>`;
+      const ACTIVE_MOSQUE_SVG = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 5.5L5.5 2.5L6.5 5.5V20H4.5V5.5ZM13.5 6.5C15.8 8.2 17.5 10.2 17.5 12.6V20H9.5V12.6C9.5 10.2 11.2 8.2 13.5 6.5ZM13.5 4.2C13.8 4.8 14.2 5.3 14.2 5.9C14.2 6.3 13.9 6.6 13.5 6.6C13.1 6.6 12.8 6.3 12.8 5.9C12.8 5.3 13.2 4.8 13.5 4.2ZM19 11.5L19.8 9.2L20.6 11.5V20H19V11.5ZM3 19.5H21.5V21H3V19.5Z"/></svg>`;
+
+      function getCurrentActiveVakitKey() {
+        if (!window.NamazAndroid || typeof window.NamazAndroid.getPrayerTimesForDate !== `function`) return ``;
+        try {
+          const res = JSON.parse(window.NamazAndroid.getPrayerTimesForDate(``));
+          if (!res || !res.ok || !res.times || !res.times.timeZoneId) return ``;
+          const t = res.times;
+          const nowHm = formatTimeH23(new Date(), t.timeZoneId);
+          if (!nowHm || !/^\d{2}:\d{2}$/.test(nowHm)) return ``;
+          if (t.imsak && t.gunes && nowHm >= t.imsak && nowHm < t.gunes) return `sabah`;
+          if (t.ogle && t.ikindi && nowHm >= t.ogle && nowHm < t.ikindi) return `ogle`;
+          if (t.ikindi && t.aksam && nowHm >= t.ikindi && nowHm < t.aksam) return `ikindi`;
+          if (t.aksam && t.yatsi && nowHm >= t.aksam && nowHm < t.yatsi) return `aksam`;
+          if ((t.yatsi && nowHm >= t.yatsi) || (t.imsak && nowHm < t.imsak)) return `yatsi`;
+          return ``;
+        } catch (e) {
+          return ``;
+        }
+      }
+
+      function syncCardActiveIndicators(card, isCurrentPending) {
+        let badge = card.querySelector(`.vakit-active-badge`);
+        let pill = card.querySelector(`.vakit-pending-pill`);
+        if (isCurrentPending) {
+          if (!badge) {
+            badge = document.createElement(`span`);
+            badge.className = `vakit-active-badge`;
+            badge.setAttribute(`aria-hidden`, `true`);
+            badge.innerHTML = ACTIVE_CLOCK_SVG + `<span>VAKİT GİRDİ</span><span class="vakit-active-dot"></span>`;
+            card.insertBefore(badge, card.firstChild);
+          }
+          if (!pill) {
+            pill = document.createElement(`div`);
+            pill.className = `vakit-pending-pill`;
+            pill.setAttribute(`aria-hidden`, `true`);
+            pill.innerHTML = ACTIVE_MOSQUE_SVG + `<span class="vakit-pending-text">Kılınmayı Bekliyor</span><span class="vakit-pending-arrow">&rsaquo;</span>`;
+            card.appendChild(pill);
+          }
+        } else {
+          if (badge && badge.parentNode) badge.parentNode.removeChild(badge);
+          if (pill && pill.parentNode) pill.parentNode.removeChild(pill);
+        }
+      }
+
       function renderHomeState() {
         const vakitKeys = Object.keys(VAKITLER);
         const totalRekatSections = vakitKeys.length;
@@ -3458,6 +3618,7 @@
         const pill = el(`homeProgressPill`);
         if (pill) pill.textContent = `${doneCount} / ${totalRekatSections} farz`;
 
+        const activeVakitKey = getCurrentActiveVakitKey();
         vakitKeys.forEach(function (key) {
           const v = VAKITLER[key];
           const card = document.querySelector(`.vakit-card[data-vakit="${key}"]`);
@@ -3465,7 +3626,10 @@
           const allDone = v.rekats.every(function (r) {
             return appState.completedRekats.indexOf(`${key}:${r.id}`) !== -1;
           });
+          const isCurrentPending = !allDone && activeVakitKey === key;
           card.classList.toggle(`is-done`, allDone);
+          card.classList.toggle(`is-current-vakit`, isCurrentPending);
+          syncCardActiveIndicators(card, isCurrentPending);
         });
 
         const resumeBanner = el(`resumeBanner`);
@@ -3843,6 +4007,10 @@
       }
 
       function handleBackNavigation() {
+        if (isLocationPromptOpen()) {
+          closeLocationPromptModal();
+          return true;
+        }
         if (appState.currentView === `settingsView`) {
           showView(appState.prevView || `homeView`);
           return true;
@@ -4095,7 +4263,9 @@
         const openNamazKayitBtn = el(`openNamazKayitBtn`);
         if (openNamazKayitBtn) {
           openNamazKayitBtn.addEventListener(`click`, function () {
-            showView(`namazKayitView`);
+            ensureLocationConfiguredBeforeAction(function () {
+              showView(`namazKayitView`);
+            });
           });
         }
 
@@ -4175,7 +4345,10 @@
         const kayitSaveBtn = el(`kayitSaveBtn`);
         if (kayitSaveBtn) {
           kayitSaveBtn.addEventListener(`click`, function () {
-            submitPrayerRecord();
+            ensureLocationConfiguredBeforeAction(function () {
+              refreshKayitLocationBadge();
+              submitPrayerRecord();
+            });
           });
         }
 
@@ -4317,12 +4490,7 @@
             resetProgressBtn.dataset.armed = `false`;
             resetProgressBtn.classList.remove(`is-armed`);
             resetProgressBtn.textContent = `İlerlemeyi Sıfırla`;
-            appState.completedRekats = [];
-            appState.abdestChecked = [];
-            appState.lastPrayer = null;
-            persistState();
-            renderHomeState();
-            if (statusEl) statusEl.textContent = `Tüm kayıtlı ilerleme sıfırlandı.`;
+            resetDailyProgress(true);
           });
         }
       }
@@ -6140,6 +6308,271 @@
         }
       }
 
+      const FAJR_RESET_KEY = `namaz_last_fajr_reset_key_v1`;
+      const LOCATION_CONFIGURED_KEY = `namaz_location_configured_v1`;
+      let __fajrAutoResetTimer = null;
+      let __locPromptOnConfirm = null;
+
+      function resetDailyProgress(showManualStatus) {
+        appState.completedRekats = [];
+        appState.abdestChecked = [];
+        appState.lastPrayer = null;
+        persistState();
+        renderHomeState();
+        if (appState.currentView === `abdestView` || appState.currentView === `sartlarView`) {
+          try { renderAbdest(); } catch (e) {}
+        }
+        if (showManualStatus) {
+          const statusEl = el(`resetStatus`);
+          if (statusEl) statusEl.textContent = `Tüm kayıtlı ilerleme sıfırlandı.`;
+          const info = getTodayFajrInfo();
+          if (info && info.nowHm >= info.imsak) {
+            try { localStorage.setItem(FAJR_RESET_KEY, info.dateIso); } catch (e) {}
+          }
+        }
+      }
+
+      function getTodayFajrInfo() {
+        if (!window.NamazAndroid || typeof window.NamazAndroid.getPrayerTimesForDate !== `function`) return null;
+        try {
+          const res = JSON.parse(window.NamazAndroid.getPrayerTimesForDate(``));
+          if (!res || !res.ok || !res.times || !res.times.dateIso || !res.times.imsak || !res.times.timeZoneId) return null;
+          const nowHm = formatTimeH23(new Date(), res.times.timeZoneId);
+          if (!nowHm || !/^\d{2}:\d{2}$/.test(nowHm)) return null;
+          return {
+            dateIso: String(res.times.dateIso),
+            imsak: String(res.times.imsak),
+            nowHm: nowHm
+          };
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function checkAndTriggerFajrAutoReset() {
+        const info = getTodayFajrInfo();
+        if (!info) return;
+        let lastKey = ``;
+        try { lastKey = localStorage.getItem(FAJR_RESET_KEY) || ``; } catch (e) {}
+        if (info.nowHm >= info.imsak && lastKey !== info.dateIso) {
+          const hasAnyProgress =
+            (Array.isArray(appState.completedRekats) && appState.completedRekats.length > 0) ||
+            (Array.isArray(appState.abdestChecked) && appState.abdestChecked.length > 0) ||
+            Boolean(appState.lastPrayer);
+          if (hasAnyProgress) {
+            resetDailyProgress(false);
+          }
+          try { localStorage.setItem(FAJR_RESET_KEY, info.dateIso); } catch (e) {}
+        }
+      }
+
+      function ensureFajrAutoResetWatcher() {
+        if (__fajrAutoResetTimer) return;
+        __fajrAutoResetTimer = setInterval(function () {
+          checkAndTriggerFajrAutoReset();
+          if (appState.currentView === `homeView`) renderHomeState();
+        }, 30000);
+      }
+
+      function isLocationConfigured() {
+        if (window.NamazAndroid && typeof window.NamazAndroid.isLocationConfigured === `function`) {
+          try {
+            return Boolean(window.NamazAndroid.isLocationConfigured());
+          } catch (e) {}
+        }
+        if (window.NamazAndroid && typeof window.NamazAndroid.getSelectedLocationJson === `function`) {
+          try {
+            const loc = JSON.parse(window.NamazAndroid.getSelectedLocationJson());
+            if (loc && typeof loc.locationConfigured === `boolean`) return loc.locationConfigured;
+          } catch (e) {}
+        }
+        try {
+          return localStorage.getItem(LOCATION_CONFIGURED_KEY) === `1`;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function isLocationPromptOpen() {
+        const overlay = el(`locPromptOverlay`);
+        return Boolean(overlay && !overlay.classList.contains(`hidden`));
+      }
+
+      function closeLocationPromptModal() {
+        const overlay = el(`locPromptOverlay`);
+        if (overlay) overlay.classList.add(`hidden`);
+        __locPromptOnConfirm = null;
+      }
+
+      function refreshKayitLocationBadge() {
+        const badge = el(`kayitLocationBadge`);
+        if (!badge) return;
+        let loc = null;
+        if (window.NamazAndroid && typeof window.NamazAndroid.getSelectedLocationJson === `function`) {
+          try { loc = JSON.parse(window.NamazAndroid.getSelectedLocationJson()); } catch (e) {}
+        }
+        if (loc) {
+          badge.textContent = `Seçili Konum: ${loc.province} / ${loc.district} (${loc.tz})`;
+        }
+      }
+
+      function ensureLocationPromptModalDom() {
+        let overlay = el(`locPromptOverlay`);
+        if (overlay) return overlay;
+        overlay = document.createElement(`div`);
+        overlay.id = `locPromptOverlay`;
+        overlay.className = `hidden`;
+        overlay.setAttribute(`role`, `dialog`);
+        overlay.setAttribute(`aria-modal`, `true`);
+        overlay.style.cssText = `position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.58);display:flex;align-items:center;justify-content:center;padding:16px;`;
+        overlay.innerHTML =
+          `<div style="width:100%;max-width:440px;max-height:90vh;overflow-y:auto;background:var(--surface,#fff);color:var(--on-surface,#1e293b);border:1px solid var(--outline-variant,rgba(0,0,0,0.12));border-radius:20px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,0.28);display:flex;flex-direction:column;gap:12px;">` +
+            `<h3 id="locPromptTitle" style="margin:0;font-size:1.1rem;font-weight:700;">Konum ve Saat Dilimi Seçimi</h3>` +
+            `<p id="locPromptDesc" style="margin:0;font-size:0.9rem;line-height:1.45;color:var(--on-surface-variant,#475569);">Doğru namaz vakitleri ve puanlama için lütfen önce konumunuzu ve vakit hesaplama standardınızı seçin. Seçiminiz kalıcı olarak kaydedilecek ve ardından Namazımı Kaydet işlemine devam edilecektir.</p>` +
+            `<div style="display:flex;flex-direction:column;gap:10px;">` +
+              `<div><label class="form-label" for="locPromptCountrySelect">Ülke</label><select id="locPromptCountrySelect" class="form-select"></select></div>` +
+              `<div><label class="form-label" for="locPromptProvinceSelect">İl / Bölge</label><select id="locPromptProvinceSelect" class="form-select"></select></div>` +
+              `<div><label class="form-label" for="locPromptDistrictSelect">İlçe / Şehir</label><select id="locPromptDistrictSelect" class="form-select"></select></div>` +
+              `<div><label class="form-label" for="locPromptMethodSelect">Vakit Hesaplama Standardı</label><select id="locPromptMethodSelect" class="form-select"></select></div>` +
+            `</div>` +
+            `<div id="locPromptError" style="min-height:18px;font-size:0.85rem;color:#dc2626;"></div>` +
+            `<div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px;">` +
+              `<button id="locPromptCancelBtn" type="button" class="btn-secondary" style="flex:1;min-width:110px;">İptal</button>` +
+              `<button id="locPromptConfirmBtn" type="button" class="btn-primary" style="flex:1.4;min-width:140px;">Kaydet ve Devam Et</button>` +
+            `</div>` +
+          `</div>`;
+        document.body.appendChild(overlay);
+
+        const countrySel = el(`locPromptCountrySelect`);
+        const provSel = el(`locPromptProvinceSelect`);
+        const distSel = el(`locPromptDistrictSelect`);
+        const cancelBtn = el(`locPromptCancelBtn`);
+        const confirmBtn = el(`locPromptConfirmBtn`);
+
+        if (countrySel) {
+          countrySel.addEventListener(`change`, function () {
+            const catalog = getLocationsCatalog();
+            const countryObj = (catalog.countries || []).find(function (c) { return c.code === countrySel.value; });
+            if (!countryObj) return;
+            const provinces = countryObj.provinces || [];
+            const firstProv = provinces[0];
+            const districts = (firstProv && firstProv.districts) ? firstProv.districts : [];
+            populateSelect(provSel, provinces.map(function (p) { return { value: p.name, label: p.name }; }), firstProv ? firstProv.name : ``);
+            populateSelect(distSel, districts.map(function (d) { return { value: d.name, label: d.name }; }), districts[0] ? districts[0].name : ``);
+          });
+        }
+        if (provSel) {
+          provSel.addEventListener(`change`, function () {
+            const catalog = getLocationsCatalog();
+            const countryObj = (catalog.countries || []).find(function (c) { return c.code === (countrySel ? countrySel.value : ``); });
+            if (!countryObj) return;
+            const provObj = (countryObj.provinces || []).find(function (p) { return p.name === provSel.value; });
+            const districts = (provObj && provObj.districts) ? provObj.districts : [];
+            populateSelect(distSel, districts.map(function (d) { return { value: d.name, label: d.name }; }), districts[0] ? districts[0].name : ``);
+          });
+        }
+        if (cancelBtn) cancelBtn.addEventListener(`click`, closeLocationPromptModal);
+        overlay.addEventListener(`click`, function (ev) {
+          if (ev.target === overlay) closeLocationPromptModal();
+        });
+        if (confirmBtn) {
+          confirmBtn.addEventListener(`click`, function () {
+            const cVal = countrySel ? countrySel.value.trim() : ``;
+            const pVal = provSel ? provSel.value.trim() : ``;
+            const dVal = distSel ? distSel.value.trim() : ``;
+            const mSel = el(`locPromptMethodSelect`);
+            const mVal = mSel ? mSel.value.trim() : ``;
+            const errEl = el(`locPromptError`);
+            const hasDistOptions = Boolean(distSel && distSel.options && distSel.options.length > 0);
+            if (!cVal || !pVal || !mVal || (hasDistOptions && !dVal)) {
+              if (errEl) errEl.textContent = `Lütfen ülke, il/bölge, ilçe/şehir ve vakit hesaplama standardını seçin.`;
+              return;
+            }
+            if (errEl) errEl.textContent = ``;
+            if (window.NamazAndroid && typeof window.NamazAndroid.setSelectedLocation === `function`) {
+              try { window.NamazAndroid.setSelectedLocation(cVal, pVal, dVal); } catch (e) {}
+            }
+            if (window.NamazAndroid && typeof window.NamazAndroid.setCalcMethodMode === `function`) {
+              try { window.NamazAndroid.setCalcMethodMode(mVal); } catch (e) {}
+            }
+            try { localStorage.setItem(LOCATION_CONFIGURED_KEY, `1`); } catch (e) {}
+            try { initVakitlerView(); } catch (e) {}
+            const nextAction = __locPromptOnConfirm;
+            closeLocationPromptModal();
+            if (typeof nextAction === `function`) nextAction();
+          });
+        }
+        return overlay;
+      }
+
+      function openLocationPromptModal(onConfirm) {
+        const overlay = ensureLocationPromptModalDom();
+        __locPromptOnConfirm = onConfirm;
+        const errEl = el(`locPromptError`);
+        if (errEl) errEl.textContent = ``;
+
+        const catalog = getLocationsCatalog();
+        const countries = getSortedCountriesTr(catalog.countries || []);
+        let savedLoc = null;
+        if (window.NamazAndroid && typeof window.NamazAndroid.getSelectedLocationJson === `function`) {
+          try { savedLoc = JSON.parse(window.NamazAndroid.getSelectedLocationJson()); } catch (e) {}
+        }
+        if (countries.length > 0) {
+          const cCode = (savedLoc && savedLoc.countryCode) ? savedLoc.countryCode : countries[0].code;
+          const countryObj = countries.find(function (c) { return c.code === cCode; }) || countries[0];
+          const provinces = countryObj.provinces || [];
+          const pName = (savedLoc && savedLoc.province) ? savedLoc.province : (provinces[0] ? provinces[0].name : ``);
+          const provinceObj = provinces.find(function (p) { return p.name === pName; }) || provinces[0];
+          const districts = (provinceObj && provinceObj.districts) ? provinceObj.districts : [];
+          const dName = (savedLoc && savedLoc.district) ? savedLoc.district : (districts[0] ? districts[0].name : ``);
+
+          populateSelect(el(`locPromptCountrySelect`), countries.map(function (c) { return { value: c.code, label: c.nameTr }; }), countryObj.code);
+          populateSelect(el(`locPromptProvinceSelect`), provinces.map(function (p) { return { value: p.name, label: p.name }; }), provinceObj ? provinceObj.name : ``);
+          populateSelect(el(`locPromptDistrictSelect`), districts.map(function (d) { return { value: d.name, label: d.name }; }), dName);
+        }
+
+        let mode = `AUTO`;
+        let methods = [
+          { id: `DIYANET`, labelTr: `Diyanet İşleri Başkanlığı` },
+          { id: `MWL`, labelTr: `Dünya İslam Birliği (MWL)` },
+          { id: `ISNA`, labelTr: `ISNA (Kuzey Amerika)` },
+          { id: `UMM_AL_QURA`, labelTr: `Ümmü'l-Kura (Mekke)` },
+          { id: `EGYPTIAN`, labelTr: `Mısır Genel Kurumu` },
+          { id: `KARACHI`, labelTr: `Karachi İslam Bilimleri` },
+          { id: `SINGAPORE`, labelTr: `Singapur / Malezya (MUIS)` },
+          { id: `DUBAI`, labelTr: `Dubai / BAE` },
+          { id: `KUWAIT`, labelTr: `Kuveyt` },
+          { id: `QATAR`, labelTr: `Katar` },
+          { id: `TEHRAN`, labelTr: `Tahran` }
+        ];
+        if (window.NamazAndroid && typeof window.NamazAndroid.getCalcMethodsJson === `function`) {
+          try {
+            const data = JSON.parse(window.NamazAndroid.getCalcMethodsJson());
+            if (data && data.mode) mode = data.mode;
+            if (data && Array.isArray(data.methods) && data.methods.length) methods = data.methods;
+          } catch (e) {}
+        }
+        const items = [{ value: `AUTO`, label: `Otomatik (Bölgeye Göre)` }].concat(
+          methods.map(function (m) { return { value: m.id, label: m.labelTr || m.id }; })
+        );
+        populateSelect(el(`locPromptMethodSelect`), items, mode);
+
+        overlay.classList.remove(`hidden`);
+      }
+
+      function ensureLocationConfiguredBeforeAction(onReady) {
+        if (isLocationConfigured()) {
+          if (typeof onReady === `function`) onReady();
+          return;
+        }
+        const catalog = getLocationsCatalog();
+        if (!catalog || !Array.isArray(catalog.countries) || !catalog.countries.length) {
+          if (typeof onReady === `function`) onReady();
+          return;
+        }
+        openLocationPromptModal(onReady);
+      }
+
       function initApp() {
         savePreferredLanguageLocal(CURRENT_LANG);
         restoreState();
@@ -6150,19 +6583,30 @@
         applySpeed(appState.speed);
         applyLayerToggles();
         bindEvents();
+        checkAndTriggerFajrAutoReset();
+        ensureFajrAutoResetWatcher();
         window.addEventListener(`online`, triggerBackgroundSync);
         window.addEventListener(`focus`, function () {
+          checkAndTriggerFajrAutoReset();
+          if (appState.currentView === `homeView`) renderHomeState();
           if (appState.currentView === `namazKayitView`) refreshKayitEligibility();
         });
         document.addEventListener(`visibilitychange`, function () {
-          if (document.visibilityState === `visible` && appState.currentView === `namazKayitView`) {
-            refreshKayitEligibility();
+          if (document.visibilityState === `visible`) {
+            checkAndTriggerFajrAutoReset();
+            if (appState.currentView === `homeView`) renderHomeState();
+            if (appState.currentView === `namazKayitView`) refreshKayitEligibility();
           }
         });
         function cleanupOnUnload() {
           try { persistNavState(true); } catch (e) {}
           try { clearPlaybackTimers(); } catch (e) {}
           try { stopSpeech(); } catch (e) {}
+          closeLocationPromptModal();
+          if (__fajrAutoResetTimer) {
+            clearInterval(__fajrAutoResetTimer);
+            __fajrAutoResetTimer = null;
+          }
           if (__kayitEligibilityTimer) {
             clearInterval(__kayitEligibilityTimer);
             __kayitEligibilityTimer = null;

@@ -203,10 +203,18 @@
         if (parsed && typeof parsed === 'object') {
           var loc = parsed.selectedLocation || defaultLocation();
           if (!loc.calcMethod) loc.calcMethod = resolveCalcMethodForCountry(loc.countryCode);
+          var defLoc = defaultLocation();
+          var calcMode = parsed.calcMethodMode ? String(parsed.calcMethodMode).toUpperCase() : 'AUTO';
+          var inferredConfigured = loc.isCustom === true ||
+            calcMode !== 'AUTO' ||
+            loc.countryCode !== defLoc.countryCode ||
+            loc.province !== defLoc.province ||
+            loc.district !== defLoc.district;
           var loadedStore = {
             preferredLanguage: normalizeLangCode(parsed.preferredLanguage || 'tr'),
-            calcMethodMode: parsed.calcMethodMode ? String(parsed.calcMethodMode).toUpperCase() : 'AUTO',
+            calcMethodMode: calcMode,
             selectedLocation: loc,
+            locationConfigured: typeof parsed.locationConfigured === 'boolean' ? parsed.locationConfigured : inferredConfigured,
             profiles: Array.isArray(parsed.profiles) ? parsed.profiles : [],
             records: Array.isArray(parsed.records) ? parsed.records : [],
             pendingDeletes: Array.isArray(parsed.pendingDeletes) ? parsed.pendingDeletes : [],
@@ -239,6 +247,7 @@
       preferredLanguage: 'tr',
       calcMethodMode: 'AUTO',
       selectedLocation: defaultLocation(),
+      locationConfigured: false,
       profiles: [],
       records: [],
       pendingDeletes: [],
@@ -1643,6 +1652,7 @@
       var store = loadStore();
       var trimmed = String(modeRaw || '').trim().toUpperCase();
       store.calcMethodMode = trimmed === 'AUTO' ? 'AUTO' : methodFromId(trimmed).id;
+      store.locationConfigured = true;
       saveStore(store);
       var loc = store.selectedLocation;
       var effective = getEffectiveCalcMethod(store);
@@ -1656,8 +1666,15 @@
         times: timesSummaryObj(times)
       });
     },
+    isLocationConfigured: function () {
+      return loadStore().locationConfigured === true;
+    },
     getSelectedLocationJson: function () {
-      return JSON.stringify(loadStore().selectedLocation);
+      var store = loadStore();
+      var out = Object.assign({}, store.selectedLocation, {
+        locationConfigured: store.locationConfigured === true
+      });
+      return JSON.stringify(out);
     },
     setSelectedLocation: function (countryCode, provinceName, districtName) {
       var store = loadStore();
@@ -1698,6 +1715,7 @@
                 calcMethod: countryCalc,
                 isCustom: false
               };
+              store.locationConfigured = true;
               saveStore(store);
               var effective = getEffectiveCalcMethod(store);
               var todayIso = todayIsoInTimeZone(tz);
@@ -1735,6 +1753,7 @@
         calcMethod: countryCalc,
         isCustom: true
       };
+      store.locationConfigured = true;
       saveStore(store);
       var effective = getEffectiveCalcMethod(store);
       var todayIso = todayIsoInTimeZone(resolvedTz);
