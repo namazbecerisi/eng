@@ -40,6 +40,156 @@
     ko: { tr: '튀르키예어', en: '영어', ru: '러시아어', ar: '아랍어', de: '독일어', fr: '프랑스어', es: '스페인어', pt: '포르투갈어', zh: '중국어', ku: '쿠르드어 (쿠르만지어)', hi: '힌디어', ur: '우르두어', bn: '벵골어', id: '인도네시아어', ko: '한국어' }
   };
 
+  const LOCATION_PROMPT_I18N = {
+    ar: {
+      title: 'تحديد الموقع والمنطقة الزمنية',
+      desc: 'لحساب مواقيت الصلاة والنقاط بدقة، يرجى اختيار موقعك ومعيار حساب المواقيت أولاً. سيتم حفظ اختيارك بشكل دائم ثم المتابعة تلقائياً إلى حفظ الصلاة.',
+      country: 'الدولة',
+      province: 'المحافظة / المنطقة',
+      district: 'المديرية / المدينة',
+      method: 'معيار حساب المواقيت',
+      confirm: 'حفظ والمتابعة',
+      cancel: 'إلغاء',
+      errIncomplete: 'يرجى اختيار الدولة والمحافظة/المنطقة والمديرية/المدينة ومعيار حساب المواقيت.'
+    },
+    de: {
+      title: 'Standort & Zeitzone wählen',
+      desc: 'Für genaue Gebetszeiten und Punkte wählen Sie bitte zuerst Ihren Standort und den Berechnungsstandard aus. Ihre Auswahl wird dauerhaft gespeichert und danach automatisch mit dem Speichern des Gebets fortgefahren.',
+      country: 'Land',
+      province: 'Provinz / Region',
+      district: 'Bezirk / Stadt',
+      method: 'Berechnungsstandard',
+      confirm: 'Speichern & Fortfahren',
+      cancel: 'Abbrechen',
+      errIncomplete: 'Bitte wählen Sie Land, Provinz/Region, Bezirk/Stadt und Berechnungsstandard aus.'
+    },
+    fr: {
+      title: 'Emplacement et fuseau horaire',
+      desc: 'Pour des horaires de prière et un score exacts, veuillez d\'abord choisir votre emplacement et votre méthode de calcul. Votre choix sera enregistré de façon permanente, puis l\'enregistrement de la prière continuera automatiquement.',
+      country: 'Pays',
+      province: 'Province / Région',
+      district: 'District / Ville',
+      method: 'Méthode de calcul',
+      confirm: 'Enregistrer et continuer',
+      cancel: 'Annuler',
+      errIncomplete: 'Veuillez sélectionner le pays, la province/région, le district/ville et la méthode de calcul.'
+    },
+    es: {
+      title: 'Ubicación y zona horaria',
+      desc: 'Para obtener horarios de oración y puntuación precisos, seleccione primero su ubicación y el método de cálculo. Su selección se guardará de forma permanente y continuará automáticamente con el registro de la oración.',
+      country: 'País',
+      province: 'Provincia / Región',
+      district: 'Distrito / Ciudad',
+      method: 'Método de cálculo',
+      confirm: 'Guardar y continuar',
+      cancel: 'Cancelar',
+      errIncomplete: 'Por favor, seleccione país, provincia/región, distrito/ciudad y método de cálculo.'
+    },
+    pt: {
+      title: 'Localização e fuso horário',
+      desc: 'Para horários de oração e pontuação precisos, selecione primeiro sua localização e o padrão de cálculo. Sua escolha será salva permanentemente e o registro da oração continuará automaticamente.',
+      country: 'País',
+      province: 'Estado / Região',
+      district: 'Distrito / Cidade',
+      method: 'Padrão de cálculo',
+      confirm: 'Salvar e continuar',
+      cancel: 'Cancelar',
+      errIncomplete: 'Por favor, selecione país, estado/região, distrito/cidade e padrão de cálculo.'
+    },
+    zh: {
+      title: '位置与时区设置',
+      desc: '为了准确计算礼拜时间和积分，请先选择您所在的位置和礼拜时间计算标准。您的选择将被永久保存，并自动继续记录礼拜。',
+      country: '国家',
+      province: '省 / 地区',
+      district: '市 / 区县',
+      method: '礼拜时间计算标准',
+      confirm: '保存并继续',
+      cancel: '取消',
+      errIncomplete: '请选择国家、省/地区、市/区县以及礼拜时间计算标准。'
+    },
+    ku: {
+      title: 'Hilbijartina Cih û Demê',
+      desc: 'Ji bo demên nimêjê û xalên rast, ji kerema xwe pêşî cihê xwe û standarda hesabkirina deman hilbijêrin. Hilbijartina we dê bi domdarî were tomarkirin û dû re tomarkirina nimêjê bixweber bidome.',
+      country: 'Welat',
+      province: 'Parêzgeh / Herêm',
+      district: 'Navçe / Bajar',
+      method: 'Standarda Hesabkirina Deman',
+      confirm: 'Tomar Bike û Bidome',
+      cancel: 'Betal Bike',
+      errIncomplete: 'Ji kerema xwe welat, parêzgeh/herêm, navçe/bajar û standarda hesabkirina deman hilbijêrin.'
+    },
+    hi: {
+      title: 'स्थान और समय क्षेत्र चुनें',
+      desc: 'सटीक नमाज़ के समय और अंकों के लिए कृपया पहले अपना स्थान और गणना मानक चुनें। आपका चयन स्थायी रूप से सहेजा जाएगा और फिर नमाज़ दर्ज करने की प्रक्रिया अपने आप आगे बढ़ेगी।',
+      country: 'देश',
+      province: 'राज्य / क्षेत्र',
+      district: 'ज़िला / शहर',
+      method: 'समय गणना मानक',
+      confirm: 'सहेजें और आगे बढ़ें',
+      cancel: 'रद्द करें',
+      errIncomplete: 'कृपया देश, राज्य/क्षेत्र, ज़िला/शहर और समय गणना मानक चुनें।'
+    },
+    ur: {
+      title: 'مقام اور ٹائم زون کا انتخاب',
+      desc: 'درست اوقاتِ نماز اور پوائنٹس کے لیے براہِ کرم پہلے اپنا مقام اور اوقاتِ نماز کا حسابی معیار منتخب کریں۔ آپ کا انتخاب مستقل محفوظ ہو جائے گا اور پھر نماز محفوظ کرنے کا عمل خودکار طور پر جاری رہے گا۔',
+      country: 'ملک',
+      province: 'صوبہ / علاقہ',
+      district: 'ضلع / شہر',
+      method: 'اوقاتِ نماز کا حسابی معیار',
+      confirm: 'محفوظ کریں اور آگے بڑھیں',
+      cancel: 'منسوخ کریں',
+      errIncomplete: 'براہِ کرم ملک، صوبہ/علاقہ، ضلع/شہر اور حسابی معیار منتخب کریں۔'
+    },
+    bn: {
+      title: 'অবস্থান ও সময় অঞ্চল নির্বাচন',
+      desc: 'সঠিক নামাজের সময় এবং পয়েন্টের জন্য অনুগ্রহ করে প্রথমে আপনার অবস্থান ও সময় গণনার মানদণ্ড নির্বাচন করুন। আপনার নির্বাচন স্থায়ীভাবে সংরক্ষিত হবে এবং এরপর স্বয়ংক্রিয়ভাবে নামাজ সংরক্ষণ চালিয়ে যাওয়া হবে।',
+      country: 'দেশ',
+      province: 'বিভাগ / অঞ্চল',
+      district: 'জেলা / শহর',
+      method: 'সময় গণনার মানদণ্ড',
+      confirm: 'সংরক্ষণ করুন ও এগিয়ে যান',
+      cancel: 'বাতিল করুন',
+      errIncomplete: 'অনুগ্রহ করে দেশ, বিভাগ/অঞ্চল, জেলা/শহর এবং সময় গণনার মানদণ্ড নির্বাচন করুন।'
+    },
+    id: {
+      title: 'Pilih Lokasi & Zona Waktu',
+      desc: 'Untuk jadwal shalat dan poin yang akurat, silakan pilih lokasi dan standar perhitungan waktu shalat terlebih dahulu. Pilihan Anda akan disimpan permanen lalu proses pencatatan shalat dilanjutkan otomatis.',
+      country: 'Negara',
+      province: 'Provinsi / Wilayah',
+      district: 'Kabupaten / Kota',
+      method: 'Standar Perhitungan Waktu',
+      confirm: 'Simpan & Lanjutkan',
+      cancel: 'Batal',
+      errIncomplete: 'Silakan pilih negara, provinsi/wilayah, kabupaten/kota, dan standar perhitungan waktu.'
+    },
+    ko: {
+      title: '위치 및 시간대 설정',
+      desc: '정확한 예배 시간과 점수 계산을 위해 먼저 위치와 예배 시간 계산 기준을 선택해 주세요. 선택 사항은 영구 저장되며 이후 예배 기록 단계로 자동 진행됩니다.',
+      country: '국가',
+      province: '주 / 지역',
+      district: '시 / 군 / 구',
+      method: '예배 시간 계산 기준',
+      confirm: '저장하고 계속하기',
+      cancel: '취소',
+      errIncomplete: '국가, 주/지역, 시/군/구 및 예배 시간 계산 기준을 모두 선택해 주세요.'
+    }
+  };
+
+  const VAKIT_ACTIVE_I18N = {
+    ar: { badge: 'دخل الوقت', pending: 'بانتظار الصلاة' },
+    de: { badge: 'ZEIT BEGONNEN', pending: 'Wartet auf Gebet' },
+    fr: { badge: 'HEURE ENTRÉE', pending: 'En attente de prière' },
+    es: { badge: 'HORA ACTUAL', pending: 'Pendiente de rezar' },
+    pt: { badge: 'HORA ATUAL', pending: 'Aguardando oração' },
+    zh: { badge: '时间已到', pending: '等待礼拜' },
+    ku: { badge: 'DEM HAT', pending: 'Li benda nimêjê' },
+    hi: { badge: 'वक़्त हो गया', pending: 'नमाज़ बाकी है' },
+    ur: { badge: 'وقت ہو گیا', pending: 'نماز کا انتظار' },
+    bn: { badge: 'ওয়াক্ত হয়েছে', pending: 'নামাজের অপেক্ষায়' },
+    id: { badge: 'WAKTU TIBA', pending: 'Menunggu Shalat' },
+    ko: { badge: '예배 시간', pending: '예배 대기 중' }
+  };
+
   function fmt(tpl, vars) {
     let out = String(tpl || '');
     if (!vars) return out;
@@ -695,6 +845,53 @@
     persistNavState();
   }
 
+  const ACTIVE_CLOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><polyline points="12 9 12 13 14.8 14.6"></polyline><path d="M5 3L2 6"></path><path d="M22 6L19 3"></path></svg>';
+  const ACTIVE_MOSQUE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 5.5L5.5 2.5L6.5 5.5V20H4.5V5.5ZM13.5 6.5C15.8 8.2 17.5 10.2 17.5 12.6V20H9.5V12.6C9.5 10.2 11.2 8.2 13.5 6.5ZM13.5 4.2C13.8 4.8 14.2 5.3 14.2 5.9C14.2 6.3 13.9 6.6 13.5 6.6C13.1 6.6 12.8 6.3 12.8 5.9C12.8 5.3 13.2 4.8 13.5 4.2ZM19 11.5L19.8 9.2L20.6 11.5V20H19V11.5ZM3 19.5H21.5V21H3V19.5Z"/></svg>';
+
+  function getCurrentActiveVakitKey() {
+    if (!window.NamazAndroid || typeof window.NamazAndroid.getPrayerTimesForDate !== 'function') return '';
+    try {
+      const res = JSON.parse(window.NamazAndroid.getPrayerTimesForDate(''));
+      if (!res || !res.ok || !res.times || !res.times.timeZoneId) return '';
+      const t = res.times;
+      const nowHm = formatTimeH23(new Date(), t.timeZoneId);
+      if (!nowHm || !/^\d{2}:\d{2}$/.test(nowHm)) return '';
+      if (t.imsak && t.gunes && nowHm >= t.imsak && nowHm < t.gunes) return 'sabah';
+      if (t.ogle && t.ikindi && nowHm >= t.ogle && nowHm < t.ikindi) return 'ogle';
+      if (t.ikindi && t.aksam && nowHm >= t.ikindi && nowHm < t.aksam) return 'ikindi';
+      if (t.aksam && t.yatsi && nowHm >= t.aksam && nowHm < t.yatsi) return 'aksam';
+      if ((t.yatsi && nowHm >= t.yatsi) || (t.imsak && nowHm < t.imsak)) return 'yatsi';
+      return '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function syncCardActiveIndicators(card, isCurrentPending) {
+    let badge = card.querySelector('.vakit-active-badge');
+    let pill = card.querySelector('.vakit-pending-pill');
+    if (isCurrentPending) {
+      const labels = VAKIT_ACTIVE_I18N[CURRENT_LANG] || VAKIT_ACTIVE_I18N.de;
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'vakit-active-badge';
+        badge.setAttribute('aria-hidden', 'true');
+        badge.innerHTML = ACTIVE_CLOCK_SVG + '<span>' + escapeHtml(labels.badge) + '</span><span class="vakit-active-dot"></span>';
+        card.insertBefore(badge, card.firstChild);
+      }
+      if (!pill) {
+        pill = document.createElement('div');
+        pill.className = 'vakit-pending-pill';
+        pill.setAttribute('aria-hidden', 'true');
+        pill.innerHTML = ACTIVE_MOSQUE_SVG + '<span class="vakit-pending-text">' + escapeHtml(labels.pending) + '</span><span class="vakit-pending-arrow">&rsaquo;</span>';
+        card.appendChild(pill);
+      }
+    } else {
+      if (badge && badge.parentNode) badge.parentNode.removeChild(badge);
+      if (pill && pill.parentNode) pill.parentNode.removeChild(pill);
+    }
+  }
+
   function renderHomeState() {
     const UI = I18N.ui || {};
     const vakitKeys = Object.keys(VAKITLER);
@@ -707,6 +904,7 @@
     const pill = el('homeProgressPill');
     if (pill) pill.textContent = fmt(UI.progressPillTpl, { done: doneCount, total: totalRekatSections });
 
+    const activeVakitKey = getCurrentActiveVakitKey();
     vakitKeys.forEach(function (key) {
       const v = VAKITLER[key];
       const card = document.querySelector('.vakit-card[data-vakit="' + key + '"]');
@@ -714,7 +912,10 @@
       const allDone = v.rekats.every(function (r) {
         return appState.completedRekats.indexOf(key + ':' + r.id) !== -1;
       });
+      const isCurrentPending = !allDone && activeVakitKey === key;
       card.classList.toggle('is-done', allDone);
+      card.classList.toggle('is-current-vakit', isCurrentPending);
+      syncCardActiveIndicators(card, isCurrentPending);
     });
 
     const resumeBanner = el('resumeBanner');
@@ -1092,6 +1293,10 @@
   }
 
   function handleBackNavigation() {
+    if (isLocationPromptOpen()) {
+      closeLocationPromptModal();
+      return true;
+    }
     if (appState.currentView === 'settingsView') {
       showView(appState.prevView || 'homeView');
       return true;
@@ -1345,7 +1550,9 @@
     const openNamazKayitBtn = el('openNamazKayitBtn');
     if (openNamazKayitBtn) {
       openNamazKayitBtn.addEventListener('click', function () {
-        showView('namazKayitView');
+        ensureLocationConfiguredBeforeAction(function () {
+          showView('namazKayitView');
+        });
       });
     }
 
@@ -1425,7 +1632,10 @@
     const kayitSaveBtn = el('kayitSaveBtn');
     if (kayitSaveBtn) {
       kayitSaveBtn.addEventListener('click', function () {
-        submitPrayerRecord();
+        ensureLocationConfiguredBeforeAction(function () {
+          refreshKayitLocationBadge();
+          submitPrayerRecord();
+        });
       });
     }
 
@@ -1567,12 +1777,7 @@
         resetProgressBtn.dataset.armed = 'false';
         resetProgressBtn.classList.remove('is-armed');
         resetProgressBtn.textContent = UI.resetBtn;
-        appState.completedRekats = [];
-        appState.abdestChecked = [];
-        appState.lastPrayer = null;
-        persistState();
-        renderHomeState();
-        if (statusEl) statusEl.textContent = UI.resetDone;
+        resetDailyProgress(true);
       });
     }
   }
@@ -3329,6 +3534,281 @@
     }
   }
 
+  const FAJR_RESET_KEY = 'namaz_last_fajr_reset_key_v1';
+  const LOCATION_CONFIGURED_KEY = 'namaz_location_configured_v1';
+  let __fajrAutoResetTimer = null;
+  let __locPromptOnConfirm = null;
+
+  function resetDailyProgress(showManualStatus) {
+    const UI = I18N.ui || {};
+    appState.completedRekats = [];
+    appState.abdestChecked = [];
+    appState.lastPrayer = null;
+    persistState();
+    renderHomeState();
+    if (appState.currentView === 'abdestView' || appState.currentView === 'sartlarView') {
+      try { renderAbdest(); } catch (e) {}
+    }
+    if (showManualStatus) {
+      const statusEl = el('resetStatus');
+      if (statusEl) statusEl.textContent = UI.resetDone || '';
+      const info = getTodayFajrInfo();
+      if (info && info.nowHm >= info.imsak) {
+        try { localStorage.setItem(FAJR_RESET_KEY, info.dateIso); } catch (e) {}
+      }
+    }
+  }
+
+  function getTodayFajrInfo() {
+    if (!window.NamazAndroid || typeof window.NamazAndroid.getPrayerTimesForDate !== 'function') return null;
+    try {
+      const res = JSON.parse(window.NamazAndroid.getPrayerTimesForDate(''));
+      if (!res || !res.ok || !res.times || !res.times.dateIso || !res.times.imsak || !res.times.timeZoneId) return null;
+      const nowHm = formatTimeH23(new Date(), res.times.timeZoneId);
+      if (!nowHm || !/^\d{2}:\d{2}$/.test(nowHm)) return null;
+      return {
+        dateIso: String(res.times.dateIso),
+        imsak: String(res.times.imsak),
+        nowHm: nowHm
+      };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function checkAndTriggerFajrAutoReset() {
+    const info = getTodayFajrInfo();
+    if (!info) return;
+    let lastKey = '';
+    try { lastKey = localStorage.getItem(FAJR_RESET_KEY) || ''; } catch (e) {}
+    if (info.nowHm >= info.imsak && lastKey !== info.dateIso) {
+      const hasAnyProgress =
+        (Array.isArray(appState.completedRekats) && appState.completedRekats.length > 0) ||
+        (Array.isArray(appState.abdestChecked) && appState.abdestChecked.length > 0) ||
+        Boolean(appState.lastPrayer);
+      if (hasAnyProgress) {
+        resetDailyProgress(false);
+      }
+      try { localStorage.setItem(FAJR_RESET_KEY, info.dateIso); } catch (e) {}
+    }
+  }
+
+  function ensureFajrAutoResetWatcher() {
+    if (__fajrAutoResetTimer) return;
+    __fajrAutoResetTimer = setInterval(function () {
+      checkAndTriggerFajrAutoReset();
+      if (appState.currentView === 'homeView') renderHomeState();
+    }, 30000);
+  }
+
+  function isLocationConfigured() {
+    if (window.NamazAndroid && typeof window.NamazAndroid.isLocationConfigured === 'function') {
+      try {
+        return Boolean(window.NamazAndroid.isLocationConfigured());
+      } catch (e) {}
+    }
+    if (window.NamazAndroid && typeof window.NamazAndroid.getSelectedLocationJson === 'function') {
+      try {
+        const loc = JSON.parse(window.NamazAndroid.getSelectedLocationJson());
+        if (loc && typeof loc.locationConfigured === 'boolean') return loc.locationConfigured;
+      } catch (e) {}
+    }
+    try {
+      return localStorage.getItem(LOCATION_CONFIGURED_KEY) === '1';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function isLocationPromptOpen() {
+    const overlay = el('locPromptOverlay');
+    return Boolean(overlay && !overlay.classList.contains('hidden'));
+  }
+
+  function closeLocationPromptModal() {
+    const overlay = el('locPromptOverlay');
+    if (overlay) overlay.classList.add('hidden');
+    __locPromptOnConfirm = null;
+  }
+
+  function refreshKayitLocationBadge() {
+    const UI = I18N.ui || {};
+    const badge = el('kayitLocationBadge');
+    if (!badge) return;
+    let loc = null;
+    if (window.NamazAndroid && typeof window.NamazAndroid.getSelectedLocationJson === 'function') {
+      try { loc = JSON.parse(window.NamazAndroid.getSelectedLocationJson()); } catch (e) {}
+    }
+    if (loc) {
+      badge.textContent = fmt(UI.kayitLocBadgeTpl, { prov: loc.province, dist: loc.district, tz: loc.tz });
+    }
+  }
+
+  function ensureLocationPromptModalDom() {
+    let overlay = el('locPromptOverlay');
+    if (overlay) return overlay;
+    const L = LOCATION_PROMPT_I18N[CURRENT_LANG] || LOCATION_PROMPT_I18N.de;
+    overlay = document.createElement('div');
+    overlay.id = 'locPromptOverlay';
+    overlay.className = 'hidden';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.58);display:flex;align-items:center;justify-content:center;padding:16px;';
+    overlay.innerHTML =
+      '<div style="width:100%;max-width:440px;max-height:90vh;overflow-y:auto;background:var(--surface,#fff);color:var(--on-surface,#1e293b);border:1px solid var(--outline-variant,rgba(0,0,0,0.12));border-radius:20px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,0.28);display:flex;flex-direction:column;gap:12px;">' +
+        '<h3 id="locPromptTitle" style="margin:0;font-size:1.1rem;font-weight:700;">' + escapeHtml(L.title) + '</h3>' +
+        '<p id="locPromptDesc" style="margin:0;font-size:0.9rem;line-height:1.45;color:var(--on-surface-variant,#475569);">' + escapeHtml(L.desc) + '</p>' +
+        '<div style="display:flex;flex-direction:column;gap:10px;">' +
+          '<div><label class="form-label" for="locPromptCountrySelect">' + escapeHtml(L.country) + '</label><select id="locPromptCountrySelect" class="form-select"></select></div>' +
+          '<div><label class="form-label" for="locPromptProvinceSelect">' + escapeHtml(L.province) + '</label><select id="locPromptProvinceSelect" class="form-select"></select></div>' +
+          '<div><label class="form-label" for="locPromptDistrictSelect">' + escapeHtml(L.district) + '</label><select id="locPromptDistrictSelect" class="form-select"></select></div>' +
+          '<div><label class="form-label" for="locPromptMethodSelect">' + escapeHtml(L.method) + '</label><select id="locPromptMethodSelect" class="form-select"></select></div>' +
+        '</div>' +
+        '<div id="locPromptError" style="min-height:18px;font-size:0.85rem;color:#dc2626;"></div>' +
+        '<div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px;">' +
+          '<button id="locPromptCancelBtn" type="button" class="btn-secondary" style="flex:1;min-width:110px;">' + escapeHtml(L.cancel) + '</button>' +
+          '<button id="locPromptConfirmBtn" type="button" class="btn-primary" style="flex:1.4;min-width:140px;">' + escapeHtml(L.confirm) + '</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(overlay);
+
+    const countrySel = el('locPromptCountrySelect');
+    const provSel = el('locPromptProvinceSelect');
+    const distSel = el('locPromptDistrictSelect');
+    const cancelBtn = el('locPromptCancelBtn');
+    const confirmBtn = el('locPromptConfirmBtn');
+
+    if (countrySel) {
+      countrySel.addEventListener('change', function () {
+        const catalog = getLocationsCatalog();
+        const countryObj = (catalog.countries || []).find(function (c) { return c.code === countrySel.value; });
+        if (!countryObj) return;
+        const provinces = countryObj.provinces || [];
+        const firstProv = provinces[0];
+        const districts = (firstProv && firstProv.districts) ? firstProv.districts : [];
+        populateSelect(provSel, provinces.map(function (p) { return { value: p.name, label: p.name }; }), firstProv ? firstProv.name : '');
+        populateSelect(distSel, districts.map(function (d) { return { value: d.name, label: d.name }; }), districts[0] ? districts[0].name : '');
+      });
+    }
+    if (provSel) {
+      provSel.addEventListener('change', function () {
+        const catalog = getLocationsCatalog();
+        const countryObj = (catalog.countries || []).find(function (c) { return c.code === (countrySel ? countrySel.value : ''); });
+        if (!countryObj) return;
+        const provObj = (countryObj.provinces || []).find(function (p) { return p.name === provSel.value; });
+        const districts = (provObj && provObj.districts) ? provObj.districts : [];
+        populateSelect(distSel, districts.map(function (d) { return { value: d.name, label: d.name }; }), districts[0] ? districts[0].name : '');
+      });
+    }
+    if (cancelBtn) {
+      cancelBtn.addEventListener('click', closeLocationPromptModal);
+    }
+    overlay.addEventListener('click', function (ev) {
+      if (ev.target === overlay) closeLocationPromptModal();
+    });
+    if (confirmBtn) {
+      confirmBtn.addEventListener('click', function () {
+        const cVal = countrySel ? countrySel.value.trim() : '';
+        const pVal = provSel ? provSel.value.trim() : '';
+        const dVal = distSel ? distSel.value.trim() : '';
+        const mSel = el('locPromptMethodSelect');
+        const mVal = mSel ? mSel.value.trim() : '';
+        const errEl = el('locPromptError');
+        const hasDistOptions = Boolean(distSel && distSel.options && distSel.options.length > 0);
+        if (!cVal || !pVal || !mVal || (hasDistOptions && !dVal)) {
+          if (errEl) errEl.textContent = L.errIncomplete;
+          return;
+        }
+        if (errEl) errEl.textContent = '';
+        if (window.NamazAndroid && typeof window.NamazAndroid.setSelectedLocation === 'function') {
+          try { window.NamazAndroid.setSelectedLocation(cVal, pVal, dVal); } catch (e) {}
+        }
+        if (window.NamazAndroid && typeof window.NamazAndroid.setCalcMethodMode === 'function') {
+          try { window.NamazAndroid.setCalcMethodMode(mVal); } catch (e) {}
+        }
+        try { localStorage.setItem(LOCATION_CONFIGURED_KEY, '1'); } catch (e) {}
+        try { initVakitlerView(); } catch (e) {}
+        const nextAction = __locPromptOnConfirm;
+        closeLocationPromptModal();
+        if (typeof nextAction === 'function') {
+          nextAction();
+        }
+      });
+    }
+    return overlay;
+  }
+
+  function openLocationPromptModal(onConfirm) {
+    const overlay = ensureLocationPromptModalDom();
+    __locPromptOnConfirm = onConfirm;
+    const errEl = el('locPromptError');
+    if (errEl) errEl.textContent = '';
+
+    const catalog = getLocationsCatalog();
+    const rawCountries = catalog.countries || [];
+    const countries = getSortedCountries(rawCountries);
+    let savedLoc = null;
+    if (window.NamazAndroid && typeof window.NamazAndroid.getSelectedLocationJson === 'function') {
+      try { savedLoc = JSON.parse(window.NamazAndroid.getSelectedLocationJson()); } catch (e) {}
+    }
+    if (countries.length > 0) {
+      const cCode = (savedLoc && savedLoc.countryCode) ? savedLoc.countryCode : countries[0].code;
+      const countryObj = countries.find(function (c) { return c.code === cCode; }) || countries[0];
+      const provinces = countryObj.provinces || [];
+      const pName = (savedLoc && savedLoc.province) ? savedLoc.province : (provinces[0] ? provinces[0].name : '');
+      const provinceObj = provinces.find(function (p) { return p.name === pName; }) || provinces[0];
+      const districts = (provinceObj && provinceObj.districts) ? provinceObj.districts : [];
+      const dName = (savedLoc && savedLoc.district) ? savedLoc.district : (districts[0] ? districts[0].name : '');
+
+      populateSelect(
+        el('locPromptCountrySelect'),
+        countries.map(function (c) { return { value: c.code, label: getCountryLabel(c.code, c.nameEn, c.nameTr) }; }),
+        countryObj.code
+      );
+      populateSelect(
+        el('locPromptProvinceSelect'),
+        provinces.map(function (p) { return { value: p.name, label: p.name }; }),
+        provinceObj ? provinceObj.name : ''
+      );
+      populateSelect(
+        el('locPromptDistrictSelect'),
+        districts.map(function (d) { return { value: d.name, label: d.name }; }),
+        dName
+      );
+    }
+
+    let mode = 'AUTO';
+    let methods = DEFAULT_METHOD_IDS.map(function (id) { return { id: id }; });
+    if (window.NamazAndroid && typeof window.NamazAndroid.getCalcMethodsJson === 'function') {
+      try {
+        const data = JSON.parse(window.NamazAndroid.getCalcMethodsJson());
+        if (data && data.mode) mode = data.mode;
+        if (data && Array.isArray(data.methods) && data.methods.length) methods = data.methods;
+      } catch (e) {}
+    }
+    const methodItems = [{ value: 'AUTO', label: METHOD_FULL.AUTO || 'AUTO' }].concat(
+      methods.map(function (m) {
+        return { value: m.id, label: METHOD_FULL[m.id] || m.labelEn || m.labelTr || m.id };
+      })
+    );
+    populateSelect(el('locPromptMethodSelect'), methodItems, mode);
+
+    overlay.classList.remove('hidden');
+  }
+
+  function ensureLocationConfiguredBeforeAction(onReady) {
+    if (isLocationConfigured()) {
+      if (typeof onReady === 'function') onReady();
+      return;
+    }
+    const catalog = getLocationsCatalog();
+    if (!catalog || !Array.isArray(catalog.countries) || !catalog.countries.length) {
+      if (typeof onReady === 'function') onReady();
+      return;
+    }
+    openLocationPromptModal(onReady);
+  }
+
   function initApp() {
     savePreferredLanguageLocal(CURRENT_LANG);
     restoreState();
@@ -3339,19 +3819,30 @@
     applySpeed(appState.speed);
     applyLayerToggles();
     bindEvents();
+    checkAndTriggerFajrAutoReset();
+    ensureFajrAutoResetWatcher();
     window.addEventListener('online', triggerBackgroundSync);
     window.addEventListener('focus', function () {
+      checkAndTriggerFajrAutoReset();
+      if (appState.currentView === 'homeView') renderHomeState();
       if (appState.currentView === 'namazKayitView') refreshKayitEligibility();
     });
     document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState === 'visible' && appState.currentView === 'namazKayitView') {
-        refreshKayitEligibility();
+      if (document.visibilityState === 'visible') {
+        checkAndTriggerFajrAutoReset();
+        if (appState.currentView === 'homeView') renderHomeState();
+        if (appState.currentView === 'namazKayitView') refreshKayitEligibility();
       }
     });
     function cleanupOnUnload() {
       try { persistNavState(true); } catch (e) {}
       try { clearPlaybackTimers(); } catch (e) {}
       try { stopSpeech(); } catch (e) {}
+      closeLocationPromptModal();
+      if (__fajrAutoResetTimer) {
+        clearInterval(__fajrAutoResetTimer);
+        __fajrAutoResetTimer = null;
+      }
       if (__kayitEligibilityTimer) {
         clearInterval(__kayitEligibilityTimer);
         __kayitEligibilityTimer = null;
