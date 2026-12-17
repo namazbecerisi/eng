@@ -1699,7 +1699,7 @@
     const regCreateBtn = el('regCreateBtn');
     if (regCreateBtn) {
       regCreateBtn.addEventListener('click', function () {
-        createNewPersonalProfile();
+        handleRegCreateBtnClick();
       });
     }
 
@@ -1777,6 +1777,8 @@
         exportEducatorPdf();
       });
     }
+
+    ensureBatchEducatorSection();
 
     renderLanguageSelector();
 
@@ -2445,7 +2447,7 @@
   function initMethodSelector() {
     const methodSel = el('vakitMethodSelect');
     if (!methodSel) return;
-    let mode = 'AUTO';
+    let mode = 'DIYANET';
     let methods = DEFAULT_METHOD_IDS.map(function (id) { return { id: id }; });
     if (window.NamazAndroid && typeof window.NamazAndroid.getCalcMethodsJson === 'function') {
       try {
@@ -2454,12 +2456,11 @@
         if (data && Array.isArray(data.methods) && data.methods.length) methods = data.methods;
       } catch (e) {}
     }
-    const items = [{ value: 'AUTO', label: METHOD_FULL.AUTO || 'AUTO' }].concat(
-      methods.map(function (m) {
-        return { value: m.id, label: METHOD_FULL[m.id] || m.labelEn || m.labelTr || m.id };
-      })
-    );
-    populateSelect(methodSel, items, mode);
+    const items = methods.map(function (m) {
+      return { value: m.id, label: METHOD_FULL[m.id] || m.labelEn || m.labelTr || m.id };
+    }).concat([{ value: 'AUTO', label: METHOD_FULL.AUTO || 'AUTO' }]);
+    methodSel.disabled = false;
+    populateSelect(methodSel, items, mode || 'DIYANET');
   }
 
   function onCalcMethodChanged(mode) {
@@ -2779,7 +2780,254 @@
   }
 
   const VAKIT_LABELS = I18N.vakitLabels || {};
-  const STATUS_LABELS = I18N.statusLabels || {};
+
+  const STATUS_LABELS_15 = {
+    tr: { on_time_30: 'İlk 30 dk', in_time: '31-60 dk', after_60: '60 dk+' },
+    en: { on_time_30: '0-30 min', in_time: '31-60 min', after_60: '60 min+' },
+    ru: { on_time_30: '0–30 мин', in_time: '31–60 мин', after_60: '60 мин+' },
+    ar: { on_time_30: 'أول 30 د', in_time: '31–60 د', after_60: 'بعد 60 د' },
+    de: { on_time_30: '0–30 Min.', in_time: '31–60 Min.', after_60: '60 Min.+' },
+    fr: { on_time_30: '0–30 min', in_time: '31–60 min', after_60: '60 min+' },
+    es: { on_time_30: '0–30 min', in_time: '31–60 min', after_60: '60 min+' },
+    pt: { on_time_30: '0–30 min', in_time: '31–60 min', after_60: '60 min+' },
+    zh: { on_time_30: '前30分钟', in_time: '31-60分钟', after_60: '60分钟+' },
+    ku: { on_time_30: '0–30 dq', in_time: '31–60 dq', after_60: '60 dq+' },
+    hi: { on_time_30: '0-30 मि.', in_time: '31-60 मि.', after_60: '60 मि.+' },
+    ur: { on_time_30: '0–30 منٹ', in_time: '31–60 منٹ', after_60: '60 منٹ+' },
+    bn: { on_time_30: '০-৩০ মি.', in_time: '৩১-৬০ মি.', after_60: '৬০ মি.+' },
+    id: { on_time_30: '0-30 mnt', in_time: '31-60 mnt', after_60: '60 mnt+' },
+    ko: { on_time_30: '0~30분', in_time: '31~60분', after_60: '60분+' }
+  };
+
+  const _curStatusMap = STATUS_LABELS_15[CURRENT_LANG] || STATUS_LABELS_15.tr;
+  const STATUS_LABELS = {
+    on_time_30: _curStatusMap.on_time_30,
+    in_time: _curStatusMap.in_time,
+    after_60: _curStatusMap.after_60,
+    qada: _curStatusMap.after_60
+  };
+
+  const SCORING_RULES_I18N = {
+    tr: {
+      noActiveVakit: 'Şu an aktif bir namaz vakti içinde değilsiniz; yalnızca vakti giren namaz kaydedilebilir.',
+      activeRuleTpl: 'Aktif vakit: {vakit}. Yalnızca vakti giren namaz puanlanır (İlk 30 dk: 100 · 31–60 dk: 80 · 60 dk+: 50 puan); geçmiş veya gelecek vakitler kaydedilmez.',
+      errExpired: 'Bu namazın vakti geçmiştir; yalnızca içinde bulunulan aktif vakit kaydedilebilir.'
+    },
+    en: {
+      noActiveVakit: 'You are not currently inside an active prayer time; only the current prayer can be recorded.',
+      activeRuleTpl: 'Active prayer: {vakit}. Only on-time prayers earn points (0–30 min: 100 · 31–60 min: 80 · 60+ min: 50 pts); past or future prayers are not accepted.',
+      errExpired: 'This prayer time has already passed; only the current active prayer can be recorded.'
+    },
+    ru: {
+      noActiveVakit: 'Сейчас нет активного времени намаза; можно записать только текущий наступивший намаз.',
+      activeRuleTpl: 'Текущий намаз: {vakit}. Баллы начисляются только в своё время (0–30 мин: 100 · 31–60 мин: 80 · 60+ мин: 50); прошедшие и будущие намазы не принимаются.',
+      errExpired: 'Время этого намаза уже прошло; можно записать только текущий активный намаз.'
+    },
+    ar: {
+      noActiveVakit: 'لا يوجد وقت صلاة نشط حاليًا؛ لا يمكن تسجيل إلا الصلاة التي دخل وقتها.',
+      activeRuleTpl: 'الوقت النشط: {vakit}. تُحتسب النقاط للصلاة في وقتها فقط (أول 30 د: 100 · 31–60 د: 80 · بعد 60 د: 50 نقطة)؛ لا تُقبل الصلوات الفائتة أو القادمة.',
+      errExpired: 'انتهى وقت هذه الصلاة؛ يمكن تسجيل الوقت النشط الحالي فقط.'
+    },
+    de: {
+      noActiveVakit: 'Derzeit liegt keine aktive Gebetszeit vor; es kann nur das aktuelle Gebet erfasst werden.',
+      activeRuleTpl: 'Aktive Gebetszeit: {vakit}. Punkte gibt es nur innerhalb der Gebetszeit (0–30 Min.: 100 · 31–60 Min.: 80 · ab 60 Min.: 50 Punkte); vergangene oder zukünftige Gebete werden nicht akzeptiert.',
+      errExpired: 'Diese Gebetszeit ist bereits abgelaufen; es kann nur das aktuell aktive Gebet gespeichert werden.'
+    },
+    fr: {
+      noActiveVakit: 'Aucun horaire de prière actif pour le moment ; seule la prière en cours peut être enregistrée.',
+      activeRuleTpl: 'Prière active : {vakit}. Seules les prières accomplies dans leur horaire rapportent des points (0–30 min : 100 · 31–60 min : 80 · 60+ min : 50 pts) ; les prières passées ou futures ne sont pas acceptées.',
+      errExpired: 'L\'horaire de cette prière est dépassé ; seule la prière actuellement active peut être enregistrée.'
+    },
+    es: {
+      noActiveVakit: 'Actualmente no hay un horario de oración activo; solo se puede registrar la oración en curso.',
+      activeRuleTpl: 'Oración activa: {vakit}. Solo puntúan las oraciones en su horario (0–30 min: 100 · 31–60 min: 80 · 60+ min: 50 pts); no se admiten oraciones pasadas ni futuras.',
+      errExpired: 'El horario de esta oración ya ha finalizado; solo se puede registrar la oración activa actual.'
+    },
+    pt: {
+      noActiveVakit: 'No momento não há um horário de oração ativo; somente a oração atual pode ser registrada.',
+      activeRuleTpl: 'Oração ativa: {vakit}. Somente orações no horário pontuam (0–30 min: 100 · 31–60 min: 80 · 60+ min: 50 pts); orações passadas ou futuras não são aceitas.',
+      errExpired: 'O horário desta oração já passou; apenas a oração ativa no momento pode ser registrada.'
+    },
+    zh: {
+      noActiveVakit: '当前不在礼拜有效时段内，仅可记录当前已进入时段的礼拜。',
+      activeRuleTpl: '当前时段：{vakit}。仅按时礼拜计分（前30分钟：100分 · 31-60分钟：80分 · 60分钟后：50分）；不接受已过或未到时段的礼拜。',
+      errExpired: '该礼拜时段已过，仅可记录当前进行中的礼拜。'
+    },
+    ku: {
+      noActiveVakit: 'Niha dema tu nimêjekê ne çalak e; tenê nimêja ku dema wê hatiye dikare were tomarkirin.',
+      activeRuleTpl: 'Dema çalak: {vakit}. Tenê nimêja di dema xwe de xal digire (0–30 dq: 100 · 31–60 dq: 80 · 60+ dq: 50 xal); demên borî an bê nayên qebûlkirin.',
+      errExpired: 'Dema vê nimêjê derbas bûye; tenê nimêja çalak a niha dikare were tomarkirin.'
+    },
+    hi: {
+      noActiveVakit: 'इस समय कोई सक्रिय नमाज़ का समय नहीं है; केवल वर्तमान सक्रिय नमाज़ ही दर्ज की जा सकती है।',
+      activeRuleTpl: 'सक्रिय समय: {vakit}। केवल समय पर पढ़ी गई नमाज़ को अंक मिलते हैं (0–30 मि.: 100 · 31–60 मि.: 80 · 60+ मि.: 50 अंक); बीती या आगामी नमाज़ स्वीकार नहीं है।',
+      errExpired: 'इस नमाज़ का समय समाप्त हो चुका है; केवल वर्तमान सक्रिय नमाज़ ही दर्ज की जा सकती है।'
+    },
+    ur: {
+      noActiveVakit: 'اس وقت کوئی فعال نماز کا وقت نہیں ہے؛ صرف موجودہ وقت کی نماز ہی درج کی جا سکتی ہے۔',
+      activeRuleTpl: 'فعال وقت: {vakit}۔ صرف وقت پر ادا کی گئی نماز پر پوائنٹس ملتے ہیں (0–30 منٹ: 100 · 31–60 منٹ: 80 · 60+ منٹ: 50 پوائنٹس)؛ گزشتہ یا آئندہ اوقات قابل قبول نہیں۔',
+      errExpired: 'اس نماز کا وقت گزر چکا ہے؛ صرف موجودہ فعال نماز ہی درج کی جا سکتی ہے۔'
+    },
+    bn: {
+      noActiveVakit: 'বর্তমানে কোনো সক্রিয় নামাজের ওয়াক্ত চলছে না; শুধুমাত্র চলমান ওয়াক্তের নামাজই সংরক্ষণ করা যাবে।',
+      activeRuleTpl: 'সক্রিয় ওয়াক্ত: {vakit}। শুধুমাত্র ওয়াক্তের মধ্যে আদায় করা নামাজে পয়েন্ট দেওয়া হয় (০–৩০ মি.: 100 · ৩১–৬০ মি.: 80 · ৬০+ মি.: 50 পয়েন্ট); অতীত বা ভবিষ্যতের ওয়াক্ত গ্রহণযোগ্য নয়।',
+      errExpired: 'এই নামাজের ওয়াক্ত শেষ হয়ে গেছে; শুধুমাত্র বর্তমান সক্রিয় ওয়াক্তই সংরক্ষণ করা যাবে।'
+    },
+    id: {
+      noActiveVakit: 'Saat ini belum masuk waktu salat aktif; hanya salat pada waktu berjalan yang dapat dicatat.',
+      activeRuleTpl: 'Waktu aktif: {vakit}. Poin hanya diberikan untuk salat tepat pada waktunya (0–30 mnt: 100 · 31–60 mnt: 80 · 60+ mnt: 50 poin); waktu lampau atau mendatang tidak diterima.',
+      errExpired: 'Waktu salat ini telah berlalu; hanya waktu salat aktif saat ini yang dapat dicatat.'
+    },
+    ko: {
+      noActiveVakit: '현재 활성화된 예배 시간이 아닙니다. 현재 진행 중인 예배만 기록할 수 있습니다.',
+      activeRuleTpl: '현재 예배: {vakit}. 제시간 예배에만 점수가 부여됩니다 (0~30분: 100 · 31~60분: 80 · 60분+: 50점). 지난 시간이나 미래 시간은 기록되지 않습니다.',
+      errExpired: '이 예배의 시간이 지났습니다. 현재 활성화된 예배만 기록할 수 있습니다.'
+    }
+  };
+
+  const REG_REPEAT_WARN_I18N = {
+    tr: {
+      title: 'Bilgilendirme',
+      message: 'Yukarıdaki "Seçiniz" menüsünde kayıtlı kullanıcı adınız varsa yeni numara oluşturmayınız; listeden seçiniz.',
+      okBtn: 'Tamam'
+    },
+    en: {
+      title: 'Notice',
+      message: 'If your registered user name is already in the "Select" menu above, do not create a new number; please select it from the list.',
+      okBtn: 'OK'
+    },
+    ru: {
+      title: 'Внимание',
+      message: 'Если ваше зарегистрированное имя уже есть в меню «Выберите» выше, не создавайте новый номер — выберите его из списка.',
+      okBtn: 'Понятно'
+    },
+    ar: {
+      title: 'تنبيه',
+      message: 'إذا كان اسم المستخدم المسجل لديك موجودًا في قائمة «اختر» أعلاه، فلا تنشئ رقمًا جديدًا؛ يرجى اختياره من القائمة.',
+      okBtn: 'حسنًا'
+    },
+    de: {
+      title: 'Hinweis',
+      message: 'Wenn Ihr registrierter Benutzername bereits oben im Menü „Auswählen“ steht, erstellen Sie bitte keine neue Nummer, sondern wählen Sie ihn aus der Liste aus.',
+      okBtn: 'OK'
+    },
+    fr: {
+      title: 'Information',
+      message: 'Si votre nom d\'utilisateur enregistré figure déjà dans le menu « Sélectionner » ci-dessus, ne créez pas de nouveau numéro ; sélectionnez-le dans la liste.',
+      okBtn: 'OK'
+    },
+    es: {
+      title: 'Aviso',
+      message: 'Si tu nombre de usuario registrado ya aparece en el menú «Seleccionar» de arriba, no crees un número nuevo; selecciónalo de la lista.',
+      okBtn: 'Entendido'
+    },
+    pt: {
+      title: 'Aviso',
+      message: 'Se o seu nome de usuário cadastrado já estiver no menu «Selecione» acima, não crie um novo número; selecione-o na lista.',
+      okBtn: 'OK'
+    },
+    zh: {
+      title: '提示',
+      message: '如果上方“请选择”菜单中已有您已注册的用户名，请勿重复创建新编号，请直接从列表中选择。',
+      okBtn: '知道了'
+    },
+    ku: {
+      title: 'Agahdarî',
+      message: 'Heke navê bikarhênerê we yê tomarkirî di lîsteya «Hilbijêre» ya jorîn de hebe, hejmareke nû çênekin; ji lîsteyê hilbijêrin.',
+      okBtn: 'Baş e'
+    },
+    hi: {
+      title: 'सूचना',
+      message: 'यदि ऊपर "चुनें" मेनू में आपका पंजीकृत उपयोगकर्ता नाम पहले से मौजूद है, तो नया नंबर न बनाएं; कृपया सूची से चुनें।',
+      okBtn: 'ठीक है'
+    },
+    ur: {
+      title: 'اطلاع',
+      message: 'اگر اوپر «منتخب کریں» مینو میں آپ کا رجسٹرڈ صارف نام پہلے سے موجود ہے، تو نیا نمبر نہ بنائیں؛ فہرست سے منتخب کریں۔',
+      okBtn: 'ٹھیک ہے'
+    },
+    bn: {
+      title: 'বিজ্ঞপ্তি',
+      message: 'উপরের "নির্বাচন করুন" মেনুতে আপনার নিবন্ধিত ব্যবহারকারীর নাম আগে থেকেই থাকলে নতুন নম্বর তৈরি করবেন না; তালিকা থেকে নির্বাচন করুন।',
+      okBtn: 'ঠিক আছে'
+    },
+    id: {
+      title: 'Pemberitahuan',
+      message: 'Jika nama pengguna terdaftar Anda sudah ada di menu "Pilih" di atas, jangan membuat nomor baru; silakan pilih dari daftar.',
+      okBtn: 'Oke'
+    },
+    ko: {
+      title: '안내',
+      message: '위의 "선택하세요" 메뉴에 이미 등록된 사용자 이름이 있다면 새 번호를 만들지 말고 목록에서 선택해 주세요.',
+      okBtn: '확인'
+    }
+  };
+
+  let __regRepeatWarnDismissed = false;
+
+  function hasSavedRegisteredUsers() {
+    const sel = el('kayitCodeSelect');
+    if (sel && sel.options) {
+      for (let i = 0; i < sel.options.length; i += 1) {
+        if (/^\d{10}$/.test(String(sel.options[i].value || '').trim())) return true;
+      }
+    }
+    if (window.NamazAndroid && typeof window.NamazAndroid.getProfilesJson === 'function') {
+      try {
+        const list = JSON.parse(window.NamazAndroid.getProfilesJson());
+        if (Array.isArray(list) && list.length > 0) return true;
+      } catch (e) {}
+    }
+    return false;
+  }
+
+  function showRegRepeatWarningModal() {
+    const W = REG_REPEAT_WARN_I18N[CURRENT_LANG] || REG_REPEAT_WARN_I18N.tr;
+    let modal = el('regRepeatWarnModal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'regRepeatWarnModal';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.style.cssText = 'position:fixed;inset:0;z-index:10010;background:rgba(15,23,42,0.58);display:flex;align-items:center;justify-content:center;padding:16px;';
+      modal.innerHTML =
+        '<div style="width:100%;max-width:400px;background:var(--surface,#fff);color:var(--on-surface,#1d1d1f);border-radius:16px;padding:20px;box-shadow:0 16px 40px rgba(0,0,0,0.28);display:flex;flex-direction:column;gap:12px;">' +
+          '<h3 id="regRepeatWarnTitle" style="margin:0;font-size:1.08rem;font-weight:700;">' + escapeHtml(W.title) + '</h3>' +
+          '<p id="regRepeatWarnMsg" style="margin:0;font-size:0.95rem;line-height:1.5;color:var(--on-surface-variant,#475569);">' + escapeHtml(W.message) + '</p>' +
+          '<div style="display:flex;justify-content:flex-end;margin-top:4px;">' +
+            '<button id="regRepeatWarnOkBtn" type="button" class="btn-primary" style="min-width:110px;">' + escapeHtml(W.okBtn) + '</button>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(modal);
+      const closeModal = function () {
+        __regRepeatWarnDismissed = true;
+        modal.classList.add('hidden');
+        modal.style.display = 'none';
+      };
+      const okBtn = el('regRepeatWarnOkBtn');
+      if (okBtn) okBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (ev) {
+        if (ev.target === modal) closeModal();
+      });
+    } else {
+      const tEl = el('regRepeatWarnTitle');
+      const mEl = el('regRepeatWarnMsg');
+      const bEl = el('regRepeatWarnOkBtn');
+      if (tEl) tEl.textContent = W.title;
+      if (mEl) mEl.textContent = W.message;
+      if (bEl) bEl.textContent = W.okBtn;
+      modal.classList.remove('hidden');
+      modal.style.display = 'flex';
+    }
+  }
+
+  function handleRegCreateBtnClick() {
+    if (hasSavedRegisteredUsers() && !__regRepeatWarnDismissed) {
+      showRegRepeatWarningModal();
+      return;
+    }
+    createNewPersonalProfile();
+  }
 
   function getScoreBadgeClass(score) {
     if (score >= 100) return 'score-100';
@@ -2803,7 +3051,7 @@
     }
   };
 
-  function callAndroidAsync(asyncMethod, args, fallbackSyncMethod, fallbackArgs) {
+  function callAndroidAsync(asyncMethod, args, fallbackSyncMethod, fallbackArgs, timeoutMs) {
     return new Promise(function (resolve) {
       if (window.NamazAndroid && typeof window.NamazAndroid[asyncMethod] === 'function') {
         __namazCallbackSeq += 1;
@@ -2813,7 +3061,7 @@
             delete __namazPendingCallbacks[cbId];
             resolve({ ok: false, error: 'CLOUD_TIMEOUT' });
           }
-        }, 25000);
+        }, timeoutMs || 25000);
         __namazPendingCallbacks[cbId] = { resolve: resolve, timer: timer };
         try {
           const callArgs = Array.isArray(args) ? args.slice() : [];
@@ -3030,8 +3278,6 @@
           opt.textContent = fmt(UI.optLoggedTpl, { base: baseLabel });
         } else if (key === elig.currentVakit) {
           opt.textContent = fmt(UI.optActiveTpl, { base: baseLabel });
-        } else if (key === elig.previousQadaVakit) {
-          opt.textContent = fmt(UI.optQadaTpl, { base: baseLabel });
         } else {
           opt.textContent = fmt(UI.optClosedTpl, { base: baseLabel });
         }
@@ -3040,9 +3286,8 @@
       const currentOpt = vakitSel.options[vakitSel.selectedIndex];
       if (!currentOpt || currentOpt.disabled) {
         const preferredOrder = [];
-        if (appState.selectedVakit) preferredOrder.push(appState.selectedVakit);
         if (elig.currentVakit) preferredOrder.push(elig.currentVakit);
-        if (elig.previousQadaVakit) preferredOrder.push(elig.previousQadaVakit);
+        if (appState.selectedVakit) preferredOrder.push(appState.selectedVakit);
         let picked = '';
         for (let i = 0; i < preferredOrder.length; i += 1) {
           const candidate = preferredOrder[i];
@@ -3061,17 +3306,11 @@
     }
 
     if (hintEl) {
-      if (!allowed.length) {
-        hintEl.textContent = UI.eligBeforeFajr;
+      const R = SCORING_RULES_I18N[CURRENT_LANG] || SCORING_RULES_I18N.tr;
+      if (!allowed.length || !elig.currentVakit) {
+        hintEl.textContent = R.noActiveVakit;
       } else {
-        const parts = [];
-        if (elig.currentVakit) {
-          parts.push(fmt(UI.eligActivePartTpl, { vakit: VAKIT_LABELS[elig.currentVakit] || elig.currentVakit }));
-        }
-        if (elig.previousQadaVakit) {
-          parts.push(fmt(UI.eligQadaPartTpl, { vakit: VAKIT_LABELS[elig.previousQadaVakit] || elig.previousQadaVakit }));
-        }
-        let msg = fmt(UI.eligRuleSuffixTpl, { parts: parts.join(' · ') });
+        let msg = fmt(R.activeRuleTpl, { vakit: VAKIT_LABELS[elig.currentVakit] || elig.currentVakit });
         if (logged.length) {
           const loggedLabels = logged.map(function (k) { return VAKIT_LABELS[k] || k; }).join(', ');
           msg += fmt(UI.eligLoggedTodayTpl, { list: loggedLabels });
@@ -3189,6 +3428,7 @@
       badge.textContent = fmt(UI.kayitLocBadgeTpl, { prov: loc.province, dist: loc.district, tz: loc.tz });
     }
 
+    __regRepeatWarnDismissed = false;
     syncKayitClockInputsToDeviceNow(true);
 
     refreshKayitEligibility();
@@ -3246,6 +3486,7 @@
         }
         return;
       }
+      __regRepeatWarnDismissed = false;
       const code = res.profile.code;
       if (codeOut) codeOut.textContent = code;
       if (resBox) resBox.classList.remove('hidden');
@@ -3362,7 +3603,7 @@
           else if (errCode === 'FUTURE_DATE_NOT_ALLOWED') errEl.textContent = UI.errFutureDate;
           else if (errCode === 'FUTURE_TIME_NOT_ALLOWED') errEl.textContent = UI.errFutureTime;
           else if (errCode === 'FUTURE_PRAYER_NOT_ALLOWED') errEl.textContent = UI.errFuturePrayer;
-          else if (errCode === 'OLD_QADA_NOT_ALLOWED') errEl.textContent = UI.errOldQada;
+          else if (errCode === 'VAKIT_EXPIRED_NOT_ALLOWED' || errCode === 'OLD_QADA_NOT_ALLOWED') errEl.textContent = (SCORING_RULES_I18N[CURRENT_LANG] || SCORING_RULES_I18N.tr).errExpired;
           else if (errCode === 'TIME_BEFORE_VAKIT_START') errEl.textContent = UI.errBeforeStart;
           else if (errCode === 'INVALID_DATE' || errCode === 'INVALID_TIME') errEl.textContent = UI.errInvalidDateTime;
           else if (errCode === 'CLOUD_UNAVAILABLE' || errCode === 'CLOUD_TIMEOUT' || errCode === 'CLOUD_PERMISSION_DENIED') errEl.textContent = UI.errCloudConnect;
@@ -4039,6 +4280,421 @@
     }
   }
 
+  const BATCH_EDU_I18N = {
+    tr: {
+      title: 'Eğitmenler için Toplu Sorgulama',
+      desc: '10 haneli kişisel numaraları aralarına virgül (,) koyarak yazınız. Tüm öğrenciler tek PDF dosyasında, her biri yeni sayfadan başlayacak şekilde hazırlanır.',
+      placeholder: 'Örn: 4829103756, 1928374650, 7391048265',
+      btn: 'Toplu Sorgula',
+      preparing: 'Toplu PDF hazırlanıyor ({n} numara)...',
+      noValid: 'Lütfen en az bir geçerli 10 haneli sayısal numara giriniz.',
+      limitExceeded: 'Tek seferde en fazla {max} numara sorgulanabilir.',
+      noneFound: 'Girilen numaralara ait kayıtlı öğrenci bulunamadı.',
+      cloudErr: 'Bulut veritabanına ulaşılamadı. İnternet bağlantınızı kontrol edin.',
+      createdTpl: 'Toplu PDF oluşturuldu ({n} öğrenci).',
+      invalidPrefix: 'Geçersiz kodlar: ',
+      notFoundPrefix: 'Bulunamayan kodlar: ',
+      failedPrefix: 'Sorgulanamayan kodlar: ',
+      pdfNotReady: 'PDF oluşturucu hazır değil.',
+      errGeneric: 'Toplu PDF oluşturulurken hata oluştu.'
+    },
+    en: {
+      title: 'Batch Query for Educators',
+      desc: 'Enter 10-digit personal codes separated by commas (,). All students are combined into a single PDF, with each student starting on a new page.',
+      placeholder: 'e.g. 4829103756, 1928374650, 7391048265',
+      btn: 'Batch Query',
+      preparing: 'Preparing batch PDF ({n} codes)...',
+      noValid: 'Please enter at least one valid 10-digit numeric code.',
+      limitExceeded: 'A maximum of {max} codes can be queried at once.',
+      noneFound: 'No registered students were found for the entered codes.',
+      cloudErr: 'Could not reach cloud database. Please check your internet connection.',
+      createdTpl: 'Batch PDF generated ({n} students).',
+      invalidPrefix: 'Invalid codes: ',
+      notFoundPrefix: 'Not found: ',
+      failedPrefix: 'Failed to query: ',
+      pdfNotReady: 'PDF generator is not ready.',
+      errGeneric: 'An error occurred while generating the batch PDF.'
+    },
+    ru: {
+      title: 'Массовый запрос для наставников',
+      desc: 'Введите 10-значные личные номера через запятую (,). Отчёты всех учеников объединяются в один PDF, каждый ученик начинается с новой страницы.',
+      placeholder: 'Напр.: 4829103756, 1928374650, 7391048265',
+      btn: 'Массовый запрос',
+      preparing: 'Подготовка общего PDF ({n} номеров)...',
+      noValid: 'Введите хотя бы один корректный 10-значный числовой номер.',
+      limitExceeded: 'За один раз можно запросить не более {max} номеров.',
+      noneFound: 'По введённым номерам зарегистрированные ученики не найдены.',
+      cloudErr: 'Не удалось подключиться к облачной базе данных. Проверьте интернет-соединение.',
+      createdTpl: 'Общий PDF создан ({n} учеников).',
+      invalidPrefix: 'Некорректные номера: ',
+      notFoundPrefix: 'Не найдено: ',
+      failedPrefix: 'Ошибка запроса: ',
+      pdfNotReady: 'Генератор PDF не готов.',
+      errGeneric: 'Произошла ошибка при создании общего PDF.'
+    },
+    ar: {
+      title: 'الاستعلام الجماعي للمربين',
+      desc: 'أدخل الأرقام الشخصية المكوّنة من 10 أرقام مفصولة بفاصلة (,). تُدمج تقارير جميع الطلاب في ملف PDF واحد بحيث يبدأ كل طالب في صفحة جديدة.',
+      placeholder: 'مثال: 4829103756, 1928374650, 7391048265',
+      btn: 'استعلام جماعي',
+      preparing: 'جارٍ إعداد ملف PDF الجماعي ({n} رقم)...',
+      noValid: 'يرجى إدخال رقم واحد صحيح على الأقل مكوّن من 10 أرقام.',
+      limitExceeded: 'يمكن الاستعلام عن {max} رقم كحد أقصى في المرة الواحدة.',
+      noneFound: 'لم يتم العثور على طلاب مسجلين للأرقام المدخلة.',
+      cloudErr: 'تعذّر الاتصال بقاعدة البيانات السحابية. يرجى التحقق من اتصال الإنترنت.',
+      createdTpl: 'تم إنشاء ملف PDF الجماعي ({n} طالب).',
+      invalidPrefix: 'أرقام غير صالحة: ',
+      notFoundPrefix: 'أرقام غير موجودة: ',
+      failedPrefix: 'تعذّر الاستعلام عن: ',
+      pdfNotReady: 'مولّد PDF غير جاهز.',
+      errGeneric: 'حدث خطأ أثناء إنشاء ملف PDF الجماعي.'
+    },
+    de: {
+      title: 'Sammelabfrage für Lehrkräfte',
+      desc: 'Geben Sie 10-stellige persönliche Nummern durch Kommas (,) getrennt ein. Alle Schülerberichte werden in einer PDF-Datei zusammengeführt, wobei jeder Schüler auf einer neuen Seite beginnt.',
+      placeholder: 'z. B. 4829103756, 1928374650, 7391048265',
+      btn: 'Sammelabfrage',
+      preparing: 'Sammel-PDF wird erstellt ({n} Nummern)...',
+      noValid: 'Bitte geben Sie mindestens eine gültige 10-stellige Ziffernnummer ein.',
+      limitExceeded: 'Es können maximal {max} Nummern gleichzeitig abgefragt werden.',
+      noneFound: 'Für die eingegebenen Nummern wurden keine registrierten Schüler gefunden.',
+      cloudErr: 'Cloud-Datenbank nicht erreichbar. Bitte prüfen Sie Ihre Internetverbindung.',
+      createdTpl: 'Sammel-PDF erstellt ({n} Schüler).',
+      invalidPrefix: 'Ungültige Nummern: ',
+      notFoundPrefix: 'Nicht gefunden: ',
+      failedPrefix: 'Abfrage fehlgeschlagen: ',
+      pdfNotReady: 'PDF-Generator ist nicht bereit.',
+      errGeneric: 'Fehler beim Erstellen des Sammel-PDFs.'
+    },
+    fr: {
+      title: 'Recherche groupée pour les éducateurs',
+      desc: 'Saisissez les numéros personnels à 10 chiffres séparés par des virgules (,). Tous les élèves sont réunis dans un seul PDF, chacun commençant sur une nouvelle page.',
+      placeholder: 'Ex. : 4829103756, 1928374650, 7391048265',
+      btn: 'Recherche groupée',
+      preparing: 'Préparation du PDF groupé ({n} numéros)...',
+      noValid: 'Veuillez saisir au moins un numéro valide à 10 chiffres.',
+      limitExceeded: 'Vous pouvez interroger au maximum {max} numéros à la fois.',
+      noneFound: 'Aucun élève enregistré trouvé pour les numéros saisis.',
+      cloudErr: 'Impossible de joindre la base cloud. Vérifiez votre connexion Internet.',
+      createdTpl: 'PDF groupé créé ({n} élèves).',
+      invalidPrefix: 'Codes invalides : ',
+      notFoundPrefix: 'Introuvables : ',
+      failedPrefix: 'Échec de requête : ',
+      pdfNotReady: 'Le générateur PDF n\'est pas prêt.',
+      errGeneric: 'Une erreur est survenue lors de la création du PDF groupé.'
+    },
+    es: {
+      title: 'Consulta masiva para educadores',
+      desc: 'Introduce números personales de 10 dígitos separados por comas (,). Todos los alumnos se combinan en un solo PDF, comenzando cada alumno en una página nueva.',
+      placeholder: 'Ej.: 4829103756, 1928374650, 7391048265',
+      btn: 'Consulta masiva',
+      preparing: 'Preparando PDF masivo ({n} números)...',
+      noValid: 'Introduce al menos un número válido de 10 dígitos.',
+      limitExceeded: 'Se pueden consultar un máximo de {max} números a la vez.',
+      noneFound: 'No se encontraron alumnos registrados para los números introducidos.',
+      cloudErr: 'No se pudo conectar a la base de datos en la nube. Revisa tu conexión a Internet.',
+      createdTpl: 'PDF masivo generado ({n} alumnos).',
+      invalidPrefix: 'Códigos inválidos: ',
+      notFoundPrefix: 'No encontrados: ',
+      failedPrefix: 'Error al consultar: ',
+      pdfNotReady: 'El generador de PDF no está listo.',
+      errGeneric: 'Ocurrió un error al generar el PDF masivo.'
+    },
+    pt: {
+      title: 'Consulta em lote para educadores',
+      desc: 'Digite os códigos pessoais de 10 dígitos separados por vírgulas (,). Todos os alunos são reunidos em um único PDF, cada um começando em uma nova página.',
+      placeholder: 'Ex.: 4829103756, 1928374650, 7391048265',
+      btn: 'Consulta em lote',
+      preparing: 'Preparando PDF em lote ({n} códigos)...',
+      noValid: 'Digite pelo menos um código numérico válido de 10 dígitos.',
+      limitExceeded: 'É possível consultar no máximo {max} códigos por vez.',
+      noneFound: 'Nenhum aluno cadastrado foi encontrado para os códigos informados.',
+      cloudErr: 'Não foi possível conectar ao banco na nuvem. Verifique sua conexão com a internet.',
+      createdTpl: 'PDF em lote gerado ({n} alunos).',
+      invalidPrefix: 'Códigos inválidos: ',
+      notFoundPrefix: 'Não encontrados: ',
+      failedPrefix: 'Falha na consulta: ',
+      pdfNotReady: 'O gerador de PDF não está pronto.',
+      errGeneric: 'Ocorreu um erro ao gerar o PDF em lote.'
+    },
+    zh: {
+      title: '教师批量查询',
+      desc: '请输入10位个人编号，多个编号用逗号（,）分隔。所有学生的记录将合并为一个PDF文件，每位学生单独从新的一页开始。',
+      placeholder: '例如：4829103756, 1928374650, 7391048265',
+      btn: '批量查询',
+      preparing: '正在生成批量PDF（共 {n} 个编号）...',
+      noValid: '请至少输入一个有效的10位数字编号。',
+      limitExceeded: '单次最多可查询 {max} 个编号。',
+      noneFound: '未找到所输入编号对应的已注册学生。',
+      cloudErr: '无法连接云端数据库，请检查网络连接。',
+      createdTpl: '已生成批量PDF（共 {n} 位学生）。',
+      invalidPrefix: '无效编号：',
+      notFoundPrefix: '未找到编号：',
+      failedPrefix: '查询失败：',
+      pdfNotReady: 'PDF生成器尚未就绪。',
+      errGeneric: '生成批量PDF时发生错误。'
+    },
+    ku: {
+      title: 'Lêpirsîna Komî ji bo Perwerdekaran',
+      desc: 'Hejmarên kesane yên 10-reqemî bi bêhnokê (,) ji hev veqetînin û binivîsin. Hemû xwendekar di yek pelê PDF de, her yek ji rûpeleke nû ve têne amadekirin.',
+      placeholder: 'Mînak: 4829103756, 1928374650, 7391048265',
+      btn: 'Lêpirsîna Komî',
+      preparing: 'PDF ya komî tê amadekirin ({n} hejmar)...',
+      noValid: 'Ji kerema xwe herî kêm hejmareke dirust a 10-reqemî binivîsin.',
+      limitExceeded: 'Di carekê de herî zêde {max} hejmar dikarin bên lêpirsîn.',
+      noneFound: 'Ji bo hejmarên nivîsandî tu xwendekarê tomarkirî nehat dîtin.',
+      cloudErr: 'Gihîştina databasa ewr pêk nehat. Girêdana înternetê kontrol bikin.',
+      createdTpl: 'PDF ya komî hat çêkirin ({n} xwendekar).',
+      invalidPrefix: 'Kodên nederbasdar: ',
+      notFoundPrefix: 'Kodên nehatin dîtin: ',
+      failedPrefix: 'Lêpirsîn bi ser neket: ',
+      pdfNotReady: 'Çêkerê PDF ne amade ye.',
+      errGeneric: 'Di dema çêkirina PDF ya komî de çewtî çêbû.'
+    },
+    hi: {
+      title: 'शिक्षकों के लिए सामूहिक खोज',
+      desc: '10 अंकों के व्यक्तिगत नंबर अल्पविराम (,) से अलग करके लिखें। सभी छात्रों की रिपोर्ट एक ही PDF में बनेगी और प्रत्येक छात्र नए पृष्ठ से शुरू होगा।',
+      placeholder: 'उदा.: 4829103756, 1928374650, 7391048265',
+      btn: 'सामूहिक खोज',
+      preparing: 'सामूहिक PDF तैयार हो रहा है ({n} नंबर)...',
+      noValid: 'कृपया कम से कम एक मान्य 10 अंकों का संख्यात्मक कोड दर्ज करें।',
+      limitExceeded: 'एक बार में अधिकतम {max} नंबर ही खोजे जा सकते हैं।',
+      noneFound: 'दर्ज किए गए नंबरों के लिए कोई पंजीकृत छात्र नहीं मिला।',
+      cloudErr: 'क्लाउड डेटाबेस से कनेक्ट नहीं हो सका। कृपया इंटरनेट कनेक्शन जांचें।',
+      createdTpl: 'सामूहिक PDF तैयार हो गया ({n} छात्र)।',
+      invalidPrefix: 'अमान्य कोड: ',
+      notFoundPrefix: 'नहीं मिले: ',
+      failedPrefix: 'खोज विफल: ',
+      pdfNotReady: 'PDF जनरेटर तैयार नहीं है।',
+      errGeneric: 'सामूहिक PDF बनाते समय त्रुटि हुई।'
+    },
+    ur: {
+      title: 'اساتذہ کے لیے اجتماعی استفسار',
+      desc: '10 ہندسوں کے ذاتی نمبرز درمیان میں کوما (,) لگا کر درج کریں۔ تمام طلبہ کی رپورٹس ایک ہی PDF میں تیار ہوں گی اور ہر طالب علم نئے صفحے سے شروع ہوگا۔',
+      placeholder: 'مثال: 4829103756, 1928374650, 7391048265',
+      btn: 'اجتماعی استفسار',
+      preparing: 'اجتماعی PDF تیار کی جا رہی ہے ({n} نمبرز)...',
+      noValid: 'براہ کرم کم از کم ایک درست 10 ہندسوں کا عددی کوڈ درج کریں۔',
+      limitExceeded: 'ایک مرتبہ میں زیادہ سے زیادہ {max} نمبرز تلاش کیے جا سکتے ہیں۔',
+      noneFound: 'درج کیے گئے نمبرز کے لیے کوئی رجسٹرڈ طالب علم نہیں ملا۔',
+      cloudErr: 'کلاؤڈ ڈیٹا بیس سے رابطہ نہ ہو سکا۔ براہ کرم انٹرنیٹ کنکشن چیک کریں۔',
+      createdTpl: 'اجتماعی PDF تیار ہو گئی ({n} طلبہ)۔',
+      invalidPrefix: 'غلط کوڈز: ',
+      notFoundPrefix: 'نہیں ملے: ',
+      failedPrefix: 'استفسار ناکام: ',
+      pdfNotReady: 'PDF جنریٹر تیار نہیں ہے۔',
+      errGeneric: 'اجتماعی PDF بناتے وقت خرابی پیش آئی۔'
+    },
+    bn: {
+      title: 'শিক্ষকদের জন্য সম্মিলিত অনুসন্ধান',
+      desc: '১০ অঙ্কের ব্যক্তিগত নম্বরগুলো কমা (,) দিয়ে আলাদা করে লিখুন। সব শিক্ষার্থীর রিপোর্ট একটি PDF ফাইলে তৈরি হবে এবং প্রতিটি শিক্ষার্থী নতুন পৃষ্ঠা থেকে শুরু হবে।',
+      placeholder: 'যেমন: 4829103756, 1928374650, 7391048265',
+      btn: 'সম্মিলিত অনুসন্ধান',
+      preparing: 'সম্মিলিত PDF তৈরি হচ্ছে ({n}টি নম্বর)...',
+      noValid: 'অনুগ্রহ করে অন্তত একটি বৈধ ১০ অঙ্কের সংখ্যা কোড লিখুন।',
+      limitExceeded: 'একবারে সর্বোচ্চ {max}টি নম্বর অনুসন্ধান করা যাবে।',
+      noneFound: 'প্রদত্ত নম্বরগুলোর জন্য কোনো নিবন্ধিত শিক্ষার্থী পাওয়া যায়নি।',
+      cloudErr: 'ক্লাউড ডেটাবেসে সংযোগ করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।',
+      createdTpl: 'সম্মিলিত PDF তৈরি হয়েছে ({n} জন শিক্ষার্থী)।',
+      invalidPrefix: 'অবৈধ কোড: ',
+      notFoundPrefix: 'পাওয়া যায়নি: ',
+      failedPrefix: 'অনুসন্ধান ব্যর্থ: ',
+      pdfNotReady: 'PDF জেনারেটর প্রস্তুত নয়।',
+      errGeneric: 'সম্মিলিত PDF তৈরি করতে ত্রুটি হয়েছে।'
+    },
+    id: {
+      title: 'Pencarian Massal untuk Pendidik',
+      desc: 'Masukkan nomor pribadi 10 digit dipisahkan koma (,). Semua laporan siswa digabungkan dalam satu file PDF dengan setiap siswa dimulai pada halaman baru.',
+      placeholder: 'Contoh: 4829103756, 1928374650, 7391048265',
+      btn: 'Cari Massal',
+      preparing: 'Menyiapkan PDF massal ({n} nomor)...',
+      noValid: 'Masukkan minimal satu kode angka 10 digit yang valid.',
+      limitExceeded: 'Maksimal {max} nomor dapat dicari sekaligus.',
+      noneFound: 'Tidak ditemukan siswa terdaftar untuk nomor yang dimasukkan.',
+      cloudErr: 'Tidak dapat terhubung ke database cloud. Periksa koneksi internet Anda.',
+      createdTpl: 'PDF massal berhasil dibuat ({n} siswa).',
+      invalidPrefix: 'Kode tidak valid: ',
+      notFoundPrefix: 'Tidak ditemukan: ',
+      failedPrefix: 'Gagal mencari: ',
+      pdfNotReady: 'Pembuat PDF belum siap.',
+      errGeneric: 'Terjadi kesalahan saat membuat PDF massal.'
+    },
+    ko: {
+      title: '교육자용 일괄 조회',
+      desc: '10자리 개인 번호를 쉼표(,)로 구분하여 입력하세요. 모든 학생의 보고서가 하나의 PDF로 생성되며 각 학생은 새 페이지에서 시작합니다.',
+      placeholder: '예: 4829103756, 1928374650, 7391048265',
+      btn: '일괄 조회',
+      preparing: '일괄 PDF 준비 중 ({n}개 번호)...',
+      noValid: '유효한 10자리 숫자 번호를 하나 이상 입력해 주세요.',
+      limitExceeded: '한 번에 최대 {max}개의 번호까지 조회할 수 있습니다.',
+      noneFound: '입력한 번호에 해당하는 등록된 학생을 찾을 수 없습니다.',
+      cloudErr: '클라우드 데이터베이스에 연결할 수 없습니다. 인터넷 연결을 확인하세요.',
+      createdTpl: '일괄 PDF가 생성되었습니다 ({n}명).',
+      invalidPrefix: '유효하지 않은 코드: ',
+      notFoundPrefix: '찾을 수 없음: ',
+      failedPrefix: '조회 실패: ',
+      pdfNotReady: 'PDF 생성기가 준비되지 않았습니다.',
+      errGeneric: '일괄 PDF를 생성하는 중 오류가 발생했습니다.'
+    }
+  };
+
+  function parseBatchCodesInput(rawText) {
+    const tokens = String(rawText || '').split(/[,;\s]+/);
+    const validCodes = [];
+    const invalidCodes = [];
+    const seenValid = {};
+    const seenInvalid = {};
+    for (let i = 0; i < tokens.length; i += 1) {
+      const t = String(tokens[i] || '').trim();
+      if (!t) continue;
+      if (/^\d{10}$/.test(t)) {
+        if (!seenValid[t]) {
+          seenValid[t] = true;
+          validCodes.push(t);
+        }
+      } else if (!seenInvalid[t]) {
+        seenInvalid[t] = true;
+        invalidCodes.push(t);
+      }
+    }
+    return { validCodes: validCodes, invalidCodes: invalidCodes };
+  }
+
+  function ensureBatchEducatorSection() {
+    if (el('eduBatchSection')) return;
+    const eduErr = el('eduError');
+    const eduSearchBtn = el('eduSearchBtn');
+    const hostCard = (eduErr && eduErr.parentNode) || (eduSearchBtn && eduSearchBtn.closest('.info-box'));
+    if (!hostCard) return;
+
+    const B = BATCH_EDU_I18N[CURRENT_LANG] || BATCH_EDU_I18N.tr;
+    const section = document.createElement('div');
+    section.id = 'eduBatchSection';
+    section.style.cssText = 'margin-top:14px;padding-top:14px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px;';
+
+    const heading = document.createElement('span');
+    heading.className = 'setting-label';
+    heading.style.marginBottom = '0';
+    heading.textContent = B.title;
+
+    const desc = document.createElement('p');
+    desc.style.cssText = 'margin:0;font-size:var(--label-size);color:var(--on-surface-variant);line-height:1.45;';
+    desc.textContent = B.desc;
+
+    const textarea = document.createElement('textarea');
+    textarea.id = 'eduBatchCodesInput';
+    textarea.className = 'form-input';
+    textarea.rows = 3;
+    textarea.placeholder = B.placeholder;
+    textarea.setAttribute('aria-label', B.title);
+    textarea.style.cssText = 'width:100%;min-height:76px;padding:10px 12px;resize:vertical;font-family:inherit;line-height:1.45;box-sizing:border-box;';
+
+    const btn = document.createElement('button');
+    btn.id = 'eduBatchSearchBtn';
+    btn.type = 'button';
+    btn.className = 'btn-primary';
+    btn.style.cssText = 'width:100%;';
+    btn.textContent = B.btn;
+
+    const statusDiv = document.createElement('div');
+    statusDiv.id = 'eduBatchStatus';
+    statusDiv.className = 'status-toast';
+    statusDiv.style.cssText = 'margin-top:0;min-height:0;';
+    statusDiv.setAttribute('aria-live', 'polite');
+
+    const errDiv = document.createElement('div');
+    errDiv.id = 'eduBatchError';
+    errDiv.className = 'error-toast';
+    errDiv.style.cssText = 'margin-top:0;min-height:0;';
+    errDiv.setAttribute('aria-live', 'polite');
+
+    section.appendChild(heading);
+    section.appendChild(desc);
+    section.appendChild(textarea);
+    section.appendChild(btn);
+    section.appendChild(statusDiv);
+    section.appendChild(errDiv);
+    hostCard.appendChild(section);
+
+    btn.addEventListener('click', function () {
+      exportBatchEducatorPdf();
+    });
+  }
+
+  async function exportBatchEducatorPdf() {
+    const B = BATCH_EDU_I18N[CURRENT_LANG] || BATCH_EDU_I18N.tr;
+    const inputEl = el('eduBatchCodesInput');
+    const btnEl = el('eduBatchSearchBtn');
+    const statusEl = el('eduBatchStatus');
+    const errEl = el('eduBatchError');
+    if (statusEl) statusEl.textContent = '';
+    if (errEl) errEl.textContent = '';
+
+    const rawText = inputEl ? inputEl.value : '';
+    const parsed = parseBatchCodesInput(rawText);
+    if (!parsed.validCodes.length) {
+      if (errEl) {
+        let msg = B.noValid;
+        if (parsed.invalidCodes.length) {
+          msg += ' ' + B.invalidPrefix + parsed.invalidCodes.join(', ');
+        }
+        errEl.textContent = msg;
+      }
+      return;
+    }
+    if (parsed.validCodes.length > 50) {
+      if (errEl) errEl.textContent = fmt(B.limitExceeded, { max: 50 });
+      return;
+    }
+    if (!window.NamazAndroid) {
+      if (errEl) errEl.textContent = B.pdfNotReady;
+      return;
+    }
+
+    if (btnEl) btnEl.disabled = true;
+    if (statusEl) statusEl.textContent = fmt(B.preparing, { n: parsed.validCodes.length });
+    try {
+      const csv = parsed.validCodes.join(',');
+      const res = await callAndroidAsync(
+        'exportBatchStudentPdfAsync',
+        [csv, CURRENT_LANG],
+        'exportBatchStudentPdf',
+        [csv, CURRENT_LANG],
+        120000
+      );
+      const invalidList = parsed.invalidCodes;
+      const notFoundList = (res && Array.isArray(res.notFoundCodes)) ? res.notFoundCodes : [];
+      const failedList = (res && Array.isArray(res.failedCodes)) ? res.failedCodes : [];
+      const warnParts = [];
+      if (invalidList.length) warnParts.push(B.invalidPrefix + invalidList.join(', '));
+      if (notFoundList.length) warnParts.push(B.notFoundPrefix + notFoundList.join(', '));
+      if (failedList.length) warnParts.push(B.failedPrefix + failedList.join(', '));
+
+      if (res && res.ok) {
+        const count = res.foundCount || parsed.validCodes.length;
+        const baseMsg = res.message || fmt(B.createdTpl, { n: count });
+        if (statusEl) statusEl.textContent = fmt(B.createdTpl, { n: count }) + (baseMsg && baseMsg !== fmt(B.createdTpl, { n: count }) ? ' ' + baseMsg : '');
+        if (errEl && warnParts.length) errEl.textContent = warnParts.join(' · ');
+      } else {
+        if (statusEl) statusEl.textContent = '';
+        if (errEl) {
+          const errCode = res ? res.error : '';
+          let mainErr = B.errGeneric;
+          if (errCode === 'NO_VALID_CODES') mainErr = B.noValid;
+          else if (errCode === 'BATCH_LIMIT_EXCEEDED') mainErr = fmt(B.limitExceeded, { max: (res && res.maxBatch) || 50 });
+          else if (errCode === 'NO_REPORTS_FOUND') mainErr = B.noneFound;
+          else if (errCode === 'CLOUD_UNAVAILABLE' || errCode === 'CLOUD_TIMEOUT' || errCode === 'CLOUD_PERMISSION_DENIED') mainErr = B.cloudErr;
+          errEl.textContent = warnParts.length ? (mainErr + ' ' + warnParts.join(' · ')) : mainErr;
+        }
+      }
+    } catch (e) {
+      if (statusEl) statusEl.textContent = '';
+      if (errEl) errEl.textContent = B.errGeneric;
+    } finally {
+      if (btnEl) btnEl.disabled = false;
+    }
+  }
+
   const FAJR_RESET_KEY = 'namaz_last_fajr_reset_key_v1';
   const LOCATION_CONFIGURED_KEY = 'namaz_location_configured_v1';
   let __fajrAutoResetTimer = null;
@@ -4282,7 +4938,7 @@
       );
     }
 
-    let mode = 'AUTO';
+    let mode = 'DIYANET';
     let methods = DEFAULT_METHOD_IDS.map(function (id) { return { id: id }; });
     if (window.NamazAndroid && typeof window.NamazAndroid.getCalcMethodsJson === 'function') {
       try {
@@ -4291,12 +4947,12 @@
         if (data && Array.isArray(data.methods) && data.methods.length) methods = data.methods;
       } catch (e) {}
     }
-    const methodItems = [{ value: 'AUTO', label: METHOD_FULL.AUTO || 'AUTO' }].concat(
-      methods.map(function (m) {
-        return { value: m.id, label: METHOD_FULL[m.id] || m.labelEn || m.labelTr || m.id };
-      })
-    );
-    populateSelect(el('locPromptMethodSelect'), methodItems, mode);
+    const methodItems = methods.map(function (m) {
+      return { value: m.id, label: METHOD_FULL[m.id] || m.labelEn || m.labelTr || m.id };
+    }).concat([{ value: 'AUTO', label: METHOD_FULL.AUTO || 'AUTO' }]);
+    const mEl = el('locPromptMethodSelect');
+    if (mEl) mEl.disabled = false;
+    populateSelect(mEl, methodItems, mode || 'DIYANET');
 
     overlay.classList.remove('hidden');
   }
