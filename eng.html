@@ -2484,6 +2484,69 @@
                   <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Unlike men, women during ruku (bowing) and sujud (prostration) should not spread their elbows outward, but keep them close to their body.</p>
                 </div>
               </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">4</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">In ruku (bowing), sujud (prostration), and sitting postures, one should remain still for at least the duration of saying "Subhanallah".</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">5</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">The opening takbir "Allahu Akbar" should be pronounced while standing completely upright, not while bending into ruku.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">6</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Takbirs, surahs, and supplications should not be recited silently in the mind alone; the lips should move so that the person can hear themselves.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">7</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Throughout sujud (prostration), care should be taken not to lift both feet off the ground at the same time.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">8</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">The place of prostration should not be excessively higher than the level of the feet and knees.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">9</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Unnecessary and repeated consecutive movements should be avoided during prayer.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">10</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">During prayer, the chest and torso should not be turned away from the direction of the Qibla.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">11</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Speaking, laughing aloud, and eating or drinking anything during prayer invalidates the prayer.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">12</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">In the final sitting, one must remain seated for at least the time it takes to recite "At-Tahiyyat" (Ettehiyyatü) and conclude the prayer by giving salam.</p>
+                </div>
+              </div>
             </div>
 
             <div class="info-warning-box">
@@ -2535,6 +2598,14 @@
               </div>
             </div>
             <div id="eduError" class="error-toast" aria-live="polite"></div>
+            <div id="eduBatchSection" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px;">
+              <span class="setting-label" style="margin-bottom:0;">Batch Query for Educators</span>
+              <p style="margin:0;font-size:var(--label-size);color:var(--on-surface-variant);line-height:1.45;">Enter 10-digit personal codes separated by commas (,). All students are combined into a single PDF, with each student starting on a new page.</p>
+              <textarea id="eduBatchCodesInput" class="form-input" rows="3" placeholder="e.g. 4829103756, 1928374650, 7391048265" aria-label="Batch Query for Educators" style="width:100%;min-height:76px;padding:10px 12px;resize:vertical;font-family:inherit;line-height:1.45;box-sizing:border-box;"></textarea>
+              <button id="eduBatchSearchBtn" class="btn-primary" type="button" style="width:100%;">Batch Query</button>
+              <div id="eduBatchStatus" class="status-toast" style="margin-top:0;min-height:0;" aria-live="polite"></div>
+              <div id="eduBatchError" class="error-toast" style="margin-top:0;min-height:0;" aria-live="polite"></div>
+            </div>
           </div>
 
           <div id="eduReportCard" class="info-box hidden">
@@ -4583,7 +4654,7 @@
         const regCreateBtn = el(`regCreateBtn`);
         if (regCreateBtn) {
           regCreateBtn.addEventListener(`click`, function () {
-            createNewPersonalProfile();
+            handleRegCreateBtnClick();
           });
         }
 
@@ -4659,6 +4730,13 @@
         if (eduPdfBtn) {
           eduPdfBtn.addEventListener(`click`, function () {
             exportEducatorPdf();
+          });
+        }
+
+        const eduBatchSearchBtn = el(`eduBatchSearchBtn`);
+        if (eduBatchSearchBtn) {
+          eduBatchSearchBtn.addEventListener(`click`, function () {
+            exportBatchEducatorPdf();
           });
         }
 
@@ -5145,9 +5223,9 @@
       function initMethodSelector() {
         const methodSel = el(`vakitMethodSelect`);
         if (!methodSel) return;
-        let mode = `AUTO`;
+        let mode = `DIYANET`;
         let methods = [
-          { id: `DIYANET`, labelEn: `Diyanet (Turkey / Europe)` },
+          { id: `DIYANET`, labelEn: `Presidency of Religious Affairs (Diyanet)` },
           { id: `MWL`, labelEn: `Muslim World League (MWL)` },
           { id: `ISNA`, labelEn: `ISNA (North America)` },
           { id: `UMM_AL_QURA`, labelEn: `Umm al-Qura (Makkah)` },
@@ -5166,10 +5244,12 @@
             if (data && Array.isArray(data.methods) && data.methods.length) methods = data.methods;
           } catch (e) {}
         }
-        const items = [{ value: `AUTO`, label: `Auto (By Region)` }].concat(
-          methods.map(function (m) { return { value: m.id, label: m.labelEn || m.id }; })
-        );
-        populateSelect(methodSel, items, mode);
+        const items = methods.map(function (m) {
+          const lbl = m.id === `DIYANET` ? `Presidency of Religious Affairs (Diyanet)` : (m.labelEn || m.id);
+          return { value: m.id, label: lbl };
+        }).concat([{ value: `AUTO`, label: `Auto (By Region)` }]);
+        methodSel.disabled = false;
+        populateSelect(methodSel, items, mode || `DIYANET`);
       }
 
       function onCalcMethodChanged(mode) {
@@ -5496,10 +5576,84 @@
       };
 
       const STATUS_LABELS_EN = {
-        on_time_30: `On Time`,
-        in_time: `30m+`,
-        qada: `Qada`
+        on_time_30: `0-30 min`,
+        in_time: `31-60 min`,
+        after_60: `60 min+`,
+        qada: `60 min+`
       };
+
+      let __regRepeatWarnDismissed = false;
+
+      function hasSavedRegisteredUsers() {
+        const sel = el(`kayitCodeSelect`);
+        if (sel && sel.options) {
+          for (let i = 0; i < sel.options.length; i += 1) {
+            if (/^\d{10}$/.test(String(sel.options[i].value || ``).trim())) return true;
+          }
+        }
+        if (window.NamazAndroid && typeof window.NamazAndroid.getProfilesJson === `function`) {
+          try {
+            const list = JSON.parse(window.NamazAndroid.getProfilesJson());
+            if (Array.isArray(list) && list.length > 0) return true;
+          } catch (e) {}
+        }
+        return false;
+      }
+
+      function showRegRepeatWarningModal() {
+        let modal = el(`regRepeatWarnModal`);
+        if (!modal) {
+          modal = document.createElement(`div`);
+          modal.id = `regRepeatWarnModal`;
+          modal.setAttribute(`role`, `dialog`);
+          modal.setAttribute(`aria-modal`, `true`);
+          modal.style.cssText = `position:fixed;inset:0;z-index:10010;background:rgba(15,23,42,0.58);display:flex;align-items:center;justify-content:center;padding:16px;`;
+          const card = document.createElement(`div`);
+          card.style.cssText = `width:100%;max-width:400px;background:var(--surface,#fff);color:var(--on-surface,#1d1d1f);border-radius:16px;padding:20px;box-shadow:0 16px 40px rgba(0,0,0,0.28);display:flex;flex-direction:column;gap:12px;`;
+          const h3 = document.createElement(`h3`);
+          h3.id = `regRepeatWarnTitle`;
+          h3.style.cssText = `margin:0;font-size:1.08rem;font-weight:700;`;
+          h3.textContent = `Notice`;
+          const p = document.createElement(`p`);
+          p.id = `regRepeatWarnMsg`;
+          p.style.cssText = `margin:0;font-size:0.95rem;line-height:1.5;color:var(--on-surface-variant,#475569);`;
+          p.textContent = `If your registered user name is already in the "Select" menu above, do not create a new number; please select it from the list.`;
+          const actions = document.createElement(`div`);
+          actions.style.cssText = `display:flex;justify-content:flex-end;margin-top:4px;`;
+          const okBtn = document.createElement(`button`);
+          okBtn.id = `regRepeatWarnOkBtn`;
+          okBtn.type = `button`;
+          okBtn.className = `btn-primary`;
+          okBtn.style.cssText = `min-width:110px;`;
+          okBtn.textContent = `OK`;
+          actions.appendChild(okBtn);
+          card.appendChild(h3);
+          card.appendChild(p);
+          card.appendChild(actions);
+          modal.appendChild(card);
+          document.body.appendChild(modal);
+          const closeModal = function () {
+            __regRepeatWarnDismissed = true;
+            modal.classList.add(`hidden`);
+            modal.style.display = `none`;
+          };
+          okBtn.addEventListener(`click`, closeModal);
+          modal.addEventListener(`click`, function (ev) {
+            if (ev.target === modal) closeModal();
+          });
+        } else {
+          modal.classList.remove(`hidden`);
+          modal.style.display = `flex`;
+        }
+      }
+
+      function handleRegCreateBtnClick() {
+        if (hasSavedRegisteredUsers() && !__regRepeatWarnDismissed) {
+          showRegRepeatWarningModal();
+          return;
+        }
+        createNewPersonalProfile();
+      }
 
       function getScoreBadgeClass(score) {
         if (score >= 100) return `score-100`;
@@ -5523,7 +5677,7 @@
         }
       };
 
-      function callAndroidAsync(asyncMethod, args, fallbackSyncMethod, fallbackArgs) {
+      function callAndroidAsync(asyncMethod, args, fallbackSyncMethod, fallbackArgs, timeoutMs) {
         return new Promise(function (resolve) {
           if (window.NamazAndroid && typeof window.NamazAndroid[asyncMethod] === `function`) {
             __namazCallbackSeq += 1;
@@ -5533,7 +5687,7 @@
                 delete __namazPendingCallbacks[cbId];
                 resolve({ ok: false, error: `CLOUD_TIMEOUT` });
               }
-            }, 25000);
+            }, timeoutMs || 25000);
             __namazPendingCallbacks[cbId] = { resolve: resolve, timer: timer };
             try {
               const callArgs = Array.isArray(args) ? args.slice() : [];
@@ -5752,8 +5906,6 @@
               opt.textContent = `${baseLabel} (Already logged today)`;
             } else if (key === elig.currentVakit) {
               opt.textContent = `${baseLabel} (Active)`;
-            } else if (key === elig.previousQadaVakit) {
-              opt.textContent = `${baseLabel} (Qada · Previous)`;
             } else {
               opt.textContent = `${baseLabel} (Locked)`;
             }
@@ -5764,7 +5916,6 @@
             const preferredOrder = [];
             if (appState.selectedVakit) preferredOrder.push(appState.selectedVakit);
             if (elig.currentVakit) preferredOrder.push(elig.currentVakit);
-            if (elig.previousQadaVakit) preferredOrder.push(elig.previousQadaVakit);
             let picked = ``;
             for (let i = 0; i < preferredOrder.length; i += 1) {
               const candidate = preferredOrder[i];
@@ -5783,17 +5934,10 @@
         }
 
         if (hintEl) {
-          if (!allowed.length) {
-            hintEl.textContent = `Today's prayers have not started before Fajr (Imsak); past/future days and future prayers cannot be logged.`;
+          if (!allowed.length || !elig.currentVakit) {
+            hintEl.textContent = `No active prayer window right now; only the currently active prayer can be logged.`;
           } else {
-            const parts = [];
-            if (elig.currentVakit) {
-              parts.push(`Active: ${VAKIT_LABELS_EN[elig.currentVakit] || elig.currentVakit}`);
-            }
-            if (elig.previousQadaVakit) {
-              parts.push(`Qada (previous only): ${VAKIT_LABELS_EN[elig.previousQadaVakit] || elig.previousQadaVakit}`);
-            }
-            let msg = `${parts.join(` · `)}. Past/future days and older/future prayers are not accepted; each prayer can only be logged once per day.`;
+            let msg = `Active prayer: ${VAKIT_LABELS_EN[elig.currentVakit] || elig.currentVakit}. Only on-time prayers earn points (0–30 min: 100 · 31–60 min: 80 · 60 min+: 50 pts); past or future prayers are not accepted.`;
             if (logged.length) {
               const loggedLabels = logged.map(function (k) { return VAKIT_LABELS_EN[k] || k; }).join(`, `);
               msg += ` Logged today: ${loggedLabels}.`;
@@ -5908,6 +6052,7 @@
           badge.textContent = `Location: ${loc.province} / ${loc.district} (${loc.tz})`;
         }
 
+        __regRepeatWarnDismissed = false;
         syncKayitClockInputsToDeviceNow(true);
 
         refreshKayitEligibility();
@@ -5986,6 +6131,7 @@
           if (mEl) mEl.value = ``;
           if (yEl) yEl.value = ``;
 
+          __regRepeatWarnDismissed = false;
           refreshKayitProfilesDropdown();
           updatePendingSyncBadge(res.pendingSyncCount);
           refreshKayitEligibility();
@@ -6088,8 +6234,8 @@
                 errEl.textContent = `Future times are not allowed.`;
               } else if (errCode === `FUTURE_PRAYER_NOT_ALLOWED`) {
                 errEl.textContent = `Upcoming prayers that have not started yet cannot be logged.`;
-              } else if (errCode === `OLD_QADA_NOT_ALLOWED`) {
-                errEl.textContent = `Qada is only allowed for the prayer immediately preceding the current prayer time; older prayers are not accepted.`;
+              } else if (errCode === `VAKIT_EXPIRED_NOT_ALLOWED` || errCode === `OLD_QADA_NOT_ALLOWED`) {
+                errEl.textContent = `This prayer time has passed; only the currently active prayer can be logged.`;
               } else if (errCode === `TIME_BEFORE_VAKIT_START`) {
                 errEl.textContent = `The selected time cannot be before the prayer's start time.`;
               } else if (errCode === `INVALID_DATE` || errCode === `INVALID_TIME`) {
@@ -6789,6 +6935,90 @@
         }
       }
 
+      function parseBatchCodesInput(rawText) {
+        const tokens = String(rawText || ``).split(/[,;\s]+/);
+        const validCodes = [];
+        const invalidCodes = [];
+        const seenValid = {};
+        const seenInvalid = {};
+        for (let i = 0; i < tokens.length; i += 1) {
+          const t = String(tokens[i] || ``).trim();
+          if (!t) continue;
+          if (/^\d{10}$/.test(t)) {
+            if (!seenValid[t]) {
+              seenValid[t] = true;
+              validCodes.push(t);
+            }
+          } else if (!seenInvalid[t]) {
+            seenInvalid[t] = true;
+            invalidCodes.push(t);
+          }
+        }
+        return { validCodes: validCodes, invalidCodes: invalidCodes };
+      }
+
+      async function exportBatchEducatorPdf() {
+        const inputEl = el(`eduBatchCodesInput`);
+        const btnEl = el(`eduBatchSearchBtn`);
+        const statusEl = el(`eduBatchStatus`);
+        const errEl = el(`eduBatchError`);
+        if (statusEl) statusEl.textContent = ``;
+        if (errEl) errEl.textContent = ``;
+
+        const parsed = parseBatchCodesInput(inputEl ? inputEl.value : ``);
+        if (!parsed.validCodes.length) {
+          if (errEl) {
+            errEl.textContent = `Please enter at least one valid 10-digit numeric code.` +
+              (parsed.invalidCodes.length ? ` Invalid codes: ${parsed.invalidCodes.join(`, `)}` : ``);
+          }
+          return;
+        }
+        if (parsed.validCodes.length > 50) {
+          if (errEl) errEl.textContent = `A maximum of 50 codes can be queried at once.`;
+          return;
+        }
+        if (!window.NamazAndroid) {
+          if (errEl) errEl.textContent = `PDF generator is not ready.`;
+          return;
+        }
+
+        if (btnEl) btnEl.disabled = true;
+        if (statusEl) statusEl.textContent = `Preparing batch PDF (${parsed.validCodes.length} codes)...`;
+        try {
+          const csv = parsed.validCodes.join(`,`);
+          const res = await callAndroidAsync(`exportBatchStudentPdfAsync`, [csv, `en`], `exportBatchStudentPdf`, [csv, `en`], 120000);
+          const notFoundList = (res && Array.isArray(res.notFoundCodes)) ? res.notFoundCodes : [];
+          const failedList = (res && Array.isArray(res.failedCodes)) ? res.failedCodes : [];
+          const warnParts = [];
+          if (parsed.invalidCodes.length) warnParts.push(`Invalid codes: ${parsed.invalidCodes.join(`, `)}`);
+          if (notFoundList.length) warnParts.push(`Not found: ${notFoundList.join(`, `)}`);
+          if (failedList.length) warnParts.push(`Failed to query: ${failedList.join(`, `)}`);
+
+          if (res && res.ok) {
+            const count = res.foundCount || parsed.validCodes.length;
+            const summary = `Batch PDF generated (${count} students).`;
+            if (statusEl) statusEl.textContent = res.message ? `${summary} ${res.message}` : summary;
+            if (errEl && warnParts.length) errEl.textContent = warnParts.join(` · `);
+          } else {
+            if (statusEl) statusEl.textContent = ``;
+            if (errEl) {
+              const errCode = res ? res.error : ``;
+              let mainErr = `An error occurred while generating the batch PDF.`;
+              if (errCode === `NO_VALID_CODES`) mainErr = `Please enter at least one valid 10-digit numeric code.`;
+              else if (errCode === `BATCH_LIMIT_EXCEEDED`) mainErr = `A maximum of ${(res && res.maxBatch) || 50} codes can be queried at once.`;
+              else if (errCode === `NO_REPORTS_FOUND`) mainErr = `No registered students were found for the entered codes.`;
+              else if (errCode === `CLOUD_UNAVAILABLE` || errCode === `CLOUD_TIMEOUT` || errCode === `CLOUD_PERMISSION_DENIED`) mainErr = `Could not reach cloud database. Please check your internet connection.`;
+              errEl.textContent = warnParts.length ? `${mainErr} ${warnParts.join(` · `)}` : mainErr;
+            }
+          }
+        } catch (e) {
+          if (statusEl) statusEl.textContent = ``;
+          if (errEl) errEl.textContent = `An error occurred while generating the batch PDF.`;
+        } finally {
+          if (btnEl) btnEl.disabled = false;
+        }
+      }
+
       const FAJR_RESET_KEY = `namaz_last_fajr_reset_key_v1`;
       const LOCATION_CONFIGURED_KEY = `namaz_location_configured_v1`;
       let __fajrAutoResetTimer = null;
@@ -7012,9 +7242,9 @@
           populateSelect(el(`locPromptDistrictSelect`), districts.map(function (d) { return { value: d.name, label: d.name }; }), dName);
         }
 
-        let mode = `AUTO`;
+        let mode = `DIYANET`;
         let methods = [
-          { id: `DIYANET`, labelEn: `Diyanet (Turkey / Europe)` },
+          { id: `DIYANET`, labelEn: `Presidency of Religious Affairs (Diyanet)` },
           { id: `MWL`, labelEn: `Muslim World League (MWL)` },
           { id: `ISNA`, labelEn: `ISNA (North America)` },
           { id: `UMM_AL_QURA`, labelEn: `Umm al-Qura (Makkah)` },
@@ -7033,10 +7263,13 @@
             if (data && Array.isArray(data.methods) && data.methods.length) methods = data.methods;
           } catch (e) {}
         }
-        const items = [{ value: `AUTO`, label: `Auto (By Region)` }].concat(
-          methods.map(function (m) { return { value: m.id, label: m.labelEn || m.id }; })
-        );
-        populateSelect(el(`locPromptMethodSelect`), items, mode);
+        const items = methods.map(function (m) {
+          const lbl = m.id === `DIYANET` ? `Presidency of Religious Affairs (Diyanet)` : (m.labelEn || m.id);
+          return { value: m.id, label: lbl };
+        }).concat([{ value: `AUTO`, label: `Auto (By Region)` }]);
+        const locMethodSel = el(`locPromptMethodSelect`);
+        if (locMethodSel) locMethodSel.disabled = false;
+        populateSelect(locMethodSel, items, mode || `DIYANET`);
 
         overlay.classList.remove(`hidden`);
       }

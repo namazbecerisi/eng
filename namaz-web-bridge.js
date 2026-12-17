@@ -80,14 +80,14 @@
   }
 
   function localizedStatusLabel(statusKey, isEn) {
-    if (statusKey === 'on_time_30') return isEn ? 'On Time (100)' : 'Vaktinde (İlk 30 dk)';
-    if (statusKey === 'in_time') return isEn ? 'In Window (80)' : 'Geç (Vakit İçinde)';
-    if (statusKey === 'qada') return isEn ? 'Qada (50)' : 'Kaza (Vakit Dışı)';
+    if (statusKey === 'on_time_30') return isEn ? 'First 30 min (100)' : 'İlk 30 dk (100)';
+    if (statusKey === 'in_time') return isEn ? '31-60 min (80)' : '31-60 dk (80)';
+    if (statusKey === 'after_60' || statusKey === 'qada') return isEn ? 'After 60 min (50)' : '60 dk+ (50)';
     return statusKey;
   }
 
   var CALC_METHODS = [
-    { id: 'DIYANET', labelTr: 'Diyanet İşleri Başkanlığı', labelEn: 'Diyanet (Turkey / Europe)', fajrAngle: 18.0, ishaAngle: 17.0, ishaOffsetMinutes: null, dhuhrTemkinMin: 5.0, maghribTemkinMin: 7.0, sunriseTemkinMin: -7.0, asrTemkinMin: 4.0 },
+    { id: 'DIYANET', labelTr: 'Diyanet İşleri Başkanlığı', labelEn: 'Presidency of Religious Affairs (Diyanet)', fajrAngle: 18.0, ishaAngle: 17.0, ishaOffsetMinutes: null, dhuhrTemkinMin: 5.0, maghribTemkinMin: 7.0, sunriseTemkinMin: -7.0, asrTemkinMin: 4.0 },
     { id: 'MWL', labelTr: 'Dünya İslam Birliği (MWL)', labelEn: 'Muslim World League (MWL)', fajrAngle: 18.0, ishaAngle: 17.0, ishaOffsetMinutes: null, dhuhrTemkinMin: 1.0, maghribTemkinMin: 1.0 },
     { id: 'ISNA', labelTr: 'ISNA (Kuzey Amerika)', labelEn: 'ISNA (North America)', fajrAngle: 15.0, ishaAngle: 15.0, ishaOffsetMinutes: null, dhuhrTemkinMin: 1.0, maghribTemkinMin: 1.0 },
     { id: 'UMM_AL_QURA', labelTr: "Ümmü'l-Kura (Mekke)", labelEn: 'Umm al-Qura (Makkah)', fajrAngle: 18.5, ishaAngle: 0.0, ishaOffsetMinutes: 90, dhuhrTemkinMin: 1.0, maghribTemkinMin: 1.0 },
@@ -204,15 +204,23 @@
           var loc = parsed.selectedLocation || defaultLocation();
           if (!loc.calcMethod) loc.calcMethod = resolveCalcMethodForCountry(loc.countryCode);
           var defLoc = defaultLocation();
-          var calcMode = parsed.calcMethodMode ? String(parsed.calcMethodMode).toUpperCase() : 'AUTO';
+          var calcMode = parsed.calcMethodMode ? String(parsed.calcMethodMode).toUpperCase() : 'DIYANET';
+          var diyanetMigrated = parsed.diyanetDefaultMigratedV1 === true;
+          var needsDiyanetSave = false;
+          if (!diyanetMigrated) {
+            if (calcMode === 'AUTO') calcMode = 'DIYANET';
+            diyanetMigrated = true;
+            needsDiyanetSave = true;
+          }
           var inferredConfigured = loc.isCustom === true ||
-            calcMode !== 'AUTO' ||
+            calcMode !== 'DIYANET' ||
             loc.countryCode !== defLoc.countryCode ||
             loc.province !== defLoc.province ||
             loc.district !== defLoc.district;
           var loadedStore = {
             preferredLanguage: normalizeLangCode(parsed.preferredLanguage || 'tr'),
             calcMethodMode: calcMode,
+            diyanetDefaultMigratedV1: diyanetMigrated,
             selectedLocation: loc,
             locationConfigured: typeof parsed.locationConfigured === 'boolean' ? parsed.locationConfigured : inferredConfigured,
             profiles: Array.isArray(parsed.profiles) ? parsed.profiles : [],
@@ -222,6 +230,7 @@
             locallyDeletedCodes: normalizeRetiredCodes(parsed.locallyDeletedCodes, parsed.pendingUserDeletes),
             stuckDeletesCleanedV1: parsed.stuckDeletesCleanedV1 === true
           };
+          var dirty = needsDiyanetSave || (!loadedStore.stuckDeletesCleanedV1);
           if (!loadedStore.stuckDeletesCleanedV1) {
             if (loadedStore.pendingDeletes.length > 0) {
               for (var sd = 0; sd < loadedStore.pendingDeletes.length; sd += 1) {
@@ -237,6 +246,8 @@
               loadedStore.pendingDeletes = [];
             }
             loadedStore.stuckDeletesCleanedV1 = true;
+          }
+          if (dirty) {
             try { localStorage.setItem(STORE_KEY, JSON.stringify(loadedStore)); } catch (e2) {}
           }
           return loadedStore;
@@ -245,7 +256,8 @@
     } catch (e) {}
     return {
       preferredLanguage: 'tr',
-      calcMethodMode: 'AUTO',
+      calcMethodMode: 'DIYANET',
+      diyanetDefaultMigratedV1: true,
       selectedLocation: defaultLocation(),
       locationConfigured: false,
       profiles: [],
@@ -546,13 +558,17 @@
     }
 
     var thirtyMinLater = startMillis + 30 * 60000;
-    if (performedMillis >= startMillis && performedMillis <= thirtyMinLater) {
+    var sixtyMinLater = startMillis + 60 * 60000;
+    if (performedMillis >= startMillis && performedMillis <= thirtyMinLater && performedMillis < endMillis) {
       return { score: 100, statusKey: 'on_time_30', vakitStartTime: startLabel, vakitEndTime: endLabel };
     }
-    if (performedMillis > thirtyMinLater && performedMillis < endMillis) {
+    if (performedMillis > thirtyMinLater && performedMillis <= sixtyMinLater && performedMillis < endMillis) {
       return { score: 80, statusKey: 'in_time', vakitStartTime: startLabel, vakitEndTime: endLabel };
     }
-    return { score: 50, statusKey: 'qada', vakitStartTime: startLabel, vakitEndTime: endLabel };
+    if (performedMillis > sixtyMinLater && performedMillis < endMillis) {
+      return { score: 50, statusKey: 'after_60', vakitStartTime: startLabel, vakitEndTime: endLabel };
+    }
+    return { score: 0, statusKey: 'outside_vakit', vakitStartTime: startLabel, vakitEndTime: endLabel };
   }
 
   function getEligibilityForNow(lat, lng, timeZoneId, calcMethodId, nowMillis) {
@@ -560,39 +576,29 @@
     var todayIso = todayIsoInTimeZone(timeZoneId, ms);
     var times = calculateForDate(todayIso, lat, lng, timeZoneId, calcMethodId);
     var currentVakit = null;
-    var previousQadaVakit = null;
 
     if (ms < times.imsakMillis) {
       currentVakit = null;
-      previousQadaVakit = null;
     } else if (ms < times.gunesMillis) {
       currentVakit = 'sabah';
-      previousQadaVakit = null;
     } else if (ms < times.ogleMillis) {
       currentVakit = null;
-      previousQadaVakit = 'sabah';
     } else if (ms < times.ikindiMillis) {
       currentVakit = 'ogle';
-      previousQadaVakit = 'sabah';
     } else if (ms < times.aksamMillis) {
       currentVakit = 'ikindi';
-      previousQadaVakit = 'ogle';
     } else if (ms < times.yatsiMillis) {
       currentVakit = 'aksam';
-      previousQadaVakit = 'ikindi';
     } else {
       currentVakit = 'yatsi';
-      previousQadaVakit = 'aksam';
     }
 
-    var allowed = [];
-    if (previousQadaVakit) allowed.push(previousQadaVakit);
-    if (currentVakit) allowed.push(currentVakit);
+    var allowed = currentVakit ? [currentVakit] : [];
 
     return {
       todayIso: todayIso,
       currentVakit: currentVakit,
-      previousQadaVakit: previousQadaVakit,
+      previousQadaVakit: null,
       allowedVakits: allowed
     };
   }
@@ -616,33 +622,37 @@
       return { ok: false, error: 'FUTURE_TIME_NOT_ALLOWED' };
     }
 
-    if (elig.allowedVakits.indexOf(vakitKey) === -1) {
-      var order = ['sabah', 'ogle', 'ikindi', 'aksam', 'yatsi'];
-      var targetIdx = order.indexOf(vakitKey);
-      var pivotIdx = elig.currentVakit
-        ? order.indexOf(elig.currentVakit)
-        : (elig.previousQadaVakit ? order.indexOf(elig.previousQadaVakit) : -1);
-      var errCode = (pivotIdx < 0 || targetIdx > pivotIdx)
-        ? 'FUTURE_PRAYER_NOT_ALLOWED'
-        : 'OLD_QADA_NOT_ALLOWED';
-      return { ok: false, error: errCode };
-    }
-
     var todayTimes = calculateForDate(prayerDateIso, lat, lng, timeZoneId, calcMethodId);
     var vakitStartMillis = vakitKey === 'sabah' ? todayTimes.imsakMillis
       : vakitKey === 'ogle' ? todayTimes.ogleMillis
       : vakitKey === 'ikindi' ? todayTimes.ikindiMillis
       : vakitKey === 'aksam' ? todayTimes.aksamMillis
       : todayTimes.yatsiMillis;
+    var vakitEndMillis = vakitKey === 'sabah' ? todayTimes.gunesMillis
+      : vakitKey === 'ogle' ? todayTimes.ikindiMillis
+      : vakitKey === 'ikindi' ? todayTimes.aksamMillis
+      : vakitKey === 'aksam' ? todayTimes.yatsiMillis
+      : calculateForDate(shiftDateIso(prayerDateIso, 1), lat, lng, timeZoneId, calcMethodId).imsakMillis;
+
+    if (elig.allowedVakits.indexOf(vakitKey) === -1) {
+      var errCode = (ms < vakitStartMillis)
+        ? 'FUTURE_PRAYER_NOT_ALLOWED'
+        : 'VAKIT_EXPIRED_NOT_ALLOWED';
+      return { ok: false, error: errCode };
+    }
 
     if (performedMillis < vakitStartMillis) {
       return { ok: false, error: 'TIME_BEFORE_VAKIT_START' };
     }
+    if (performedMillis >= vakitEndMillis) {
+      return { ok: false, error: 'VAKIT_EXPIRED_NOT_ALLOWED' };
+    }
 
-    return {
-      ok: true,
-      eval: evaluateScore(vakitKey, prayerDateIso, prayerTimeHm, lat, lng, timeZoneId, calcMethodId)
-    };
+    var ev = evaluateScore(vakitKey, prayerDateIso, prayerTimeHm, lat, lng, timeZoneId, calcMethodId);
+    if (!ev || ev.score <= 0) {
+      return { ok: false, error: 'VAKIT_EXPIRED_NOT_ALLOWED' };
+    }
+    return { ok: true, eval: ev };
   }
 
   function normalizeSearch(s) {
@@ -2666,7 +2676,158 @@
       if (!report) return JSON.stringify({ ok: false, error: 'CODE_NOT_FOUND' });
       return JSON.stringify(this._printReportObj(report, langRaw));
     },
+    _parseBatchCodes: function (rawText) {
+      var MAX_BATCH = 50;
+      var tokens = String(rawText || '').split(/[,;\s]+/);
+      var valid = [];
+      var invalid = [];
+      var seenValid = {};
+      var seenInvalid = {};
+      for (var i = 0; i < tokens.length; i += 1) {
+        var t = String(tokens[i] || '').trim();
+        if (!t) continue;
+        if (/^\d{10}$/.test(t)) {
+          if (!seenValid[t]) {
+            seenValid[t] = true;
+            valid.push(t);
+          }
+        } else if (!seenInvalid[t]) {
+          seenInvalid[t] = true;
+          invalid.push(t);
+        }
+      }
+      return { validCodes: valid, invalidCodes: invalid, maxBatch: MAX_BATCH };
+    },
+    exportBatchStudentPdfAsync: function (codesCsvRaw, langRaw, callbackId) {
+      var self = this;
+      var parsed = self._parseBatchCodes(codesCsvRaw);
+      if (!parsed.validCodes.length) {
+        resolveWebCallback(callbackId, {
+          ok: false,
+          error: 'NO_VALID_CODES',
+          invalidCodes: parsed.invalidCodes
+        });
+        return;
+      }
+      if (parsed.validCodes.length > parsed.maxBatch) {
+        resolveWebCallback(callbackId, {
+          ok: false,
+          error: 'BATCH_LIMIT_EXCEEDED',
+          maxBatch: parsed.maxBatch
+        });
+        return;
+      }
+
+      var db = getCloudDb();
+      if (!isBrowserOnline() || !db) {
+        var offlineReports = [];
+        var offlineNotFound = [];
+        for (var oi = 0; oi < parsed.validCodes.length; oi += 1) {
+          var oc = parsed.validCodes[oi];
+          var lrep = buildReport(oc);
+          if (lrep) offlineReports.push(lrep);
+          else offlineNotFound.push(oc);
+        }
+        if (!offlineReports.length) {
+          resolveWebCallback(callbackId, {
+            ok: false,
+            error: 'CLOUD_UNAVAILABLE',
+            invalidCodes: parsed.invalidCodes,
+            notFoundCodes: offlineNotFound,
+            failedCodes: []
+          });
+          return;
+        }
+        var offPrint = self._printBatchReportsObj(offlineReports, langRaw);
+        resolveWebCallback(callbackId, Object.assign({}, offPrint, {
+          foundCount: offlineReports.length,
+          invalidCodes: parsed.invalidCodes,
+          notFoundCodes: offlineNotFound,
+          failedCodes: []
+        }));
+        return;
+      }
+
+      var foundReports = [];
+      var notFoundCodes = [];
+      var failedCodes = [];
+
+      var runSequential = function (idx) {
+        if (idx >= parsed.validCodes.length) {
+          if (!foundReports.length) {
+            resolveWebCallback(callbackId, {
+              ok: false,
+              error: (failedCodes.length && !notFoundCodes.length) ? 'CLOUD_UNAVAILABLE' : 'NO_REPORTS_FOUND',
+              invalidCodes: parsed.invalidCodes,
+              notFoundCodes: notFoundCodes,
+              failedCodes: failedCodes
+            });
+            return;
+          }
+          var printRes = self._printBatchReportsObj(foundReports, langRaw);
+          resolveWebCallback(callbackId, Object.assign({}, printRes, {
+            foundCount: foundReports.length,
+            invalidCodes: parsed.invalidCodes,
+            notFoundCodes: notFoundCodes,
+            failedCodes: failedCodes
+          }));
+          return;
+        }
+        var code = parsed.validCodes[idx];
+        fetchCloudReportOnce(db, code)
+          .then(function (rep) {
+            if (rep) foundReports.push(rep);
+            else notFoundCodes.push(code);
+            runSequential(idx + 1);
+          })
+          .catch(function (err) {
+            var mapped = mapCloudErrorCode(err, 'CLOUD_UNAVAILABLE');
+            if (mapped === 'CODE_NOT_FOUND') {
+              notFoundCodes.push(code);
+            } else {
+              var localFallback = buildReport(code);
+              if (localFallback) foundReports.push(localFallback);
+              else failedCodes.push(code);
+            }
+            runSequential(idx + 1);
+          });
+      };
+
+      Promise.resolve(runSyncPending(langRaw))
+        .catch(function () {})
+        .then(function () { runSequential(0); });
+    },
+    exportBatchStudentPdf: function (codesCsvRaw, langRaw) {
+      var parsed = this._parseBatchCodes(codesCsvRaw);
+      if (!parsed.validCodes.length) {
+        return JSON.stringify({ ok: false, error: 'NO_VALID_CODES', invalidCodes: parsed.invalidCodes });
+      }
+      if (parsed.validCodes.length > parsed.maxBatch) {
+        return JSON.stringify({ ok: false, error: 'BATCH_LIMIT_EXCEEDED', maxBatch: parsed.maxBatch });
+      }
+      var reports = [];
+      var notFound = [];
+      for (var i = 0; i < parsed.validCodes.length; i += 1) {
+        var rep = buildReport(parsed.validCodes[i]);
+        if (rep) reports.push(rep);
+        else notFound.push(parsed.validCodes[i]);
+      }
+      if (!reports.length) {
+        return JSON.stringify({ ok: false, error: 'NO_REPORTS_FOUND', invalidCodes: parsed.invalidCodes, notFoundCodes: notFound });
+      }
+      var res = this._printBatchReportsObj(reports, langRaw);
+      return JSON.stringify(Object.assign({}, res, {
+        foundCount: reports.length,
+        invalidCodes: parsed.invalidCodes,
+        notFoundCodes: notFound
+      }));
+    },
     _printReportObj: function (report, langRaw) {
+      return this._printBatchReportsObj([report], langRaw);
+    },
+    _printBatchReportsObj: function (reportsList, langRaw) {
+      var reports = Array.isArray(reportsList) ? reportsList.filter(Boolean) : [];
+      if (!reports.length) return { ok: false, error: 'NO_REPORTS_FOUND' };
       var normalizePdfLang = function (raw) {
         var s = String(raw || '').trim().toLowerCase();
         if (!s) {
@@ -2709,7 +2870,7 @@
           totalRight: function (s) { return s + ' Puan'; },
           printOpenedMsg: 'Yazdırma / PDF olarak kaydetme penceresi açıldı.',
           vakit: { sabah: 'Sabah', ogle: 'Öğle', ikindi: 'İkindi', aksam: 'Akşam', yatsi: 'Yatsı' },
-          status: { on_time_30: 'İlk 30 dk (100)', in_time: 'Vakit İçinde (80)', qada: 'Vakit Dışı (50)' }
+          status: { on_time_30: 'İlk 30 dk (100)', in_time: '31-60 dk (80)', after_60: '60 dk+ (50)' }
         },
         en: {
           localeTag: 'en-US', isRtl: false,
@@ -2723,7 +2884,7 @@
           totalRight: function (s) { return s + ' Pts'; },
           printOpenedMsg: 'Print / Save as PDF dialog opened.',
           vakit: { sabah: 'Fajr', ogle: 'Dhuhr', ikindi: 'Asr', aksam: 'Maghrib', yatsi: 'Isha' },
-          status: { on_time_30: 'On Time (100)', in_time: 'In Window (80)', qada: 'Qada (50)' }
+          status: { on_time_30: 'First 30 min (100)', in_time: '31-60 min (80)', after_60: 'After 60 min (50)' }
         },
         ru: {
           localeTag: 'ru-RU', isRtl: false,
@@ -2737,7 +2898,7 @@
           totalRight: function (s) { return s + ' б.'; },
           printOpenedMsg: 'Открыто окно печати / сохранения в PDF.',
           vakit: { sabah: 'Утренний', ogle: 'Полуденный', ikindi: 'Послеполуденный', aksam: 'Вечерний', yatsi: 'Ночной' },
-          status: { on_time_30: 'Вовремя (100)', in_time: '30 мин+ (80)', qada: 'Каза (50)' }
+          status: { on_time_30: 'Первые 30 мин (100)', in_time: '31–60 мин (80)', after_60: 'После 60 мин (50)' }
         },
         ar: {
           localeTag: 'ar', isRtl: true,
@@ -2751,7 +2912,7 @@
           totalRight: function (s) { return s + ' نقطة'; },
           printOpenedMsg: 'تم فتح نافذة الطباعة / الحفظ كملف PDF.',
           vakit: { sabah: 'الفجر', ogle: 'الظهر', ikindi: 'العصر', aksam: 'المغرب', yatsi: 'العشاء' },
-          status: { on_time_30: 'في وقتها (100)', in_time: 'بعد 30 د+ (80)', qada: 'قضاء (50)' }
+          status: { on_time_30: 'أول 30 د (100)', in_time: '31–60 د (80)', after_60: 'بعد 60 د (50)' }
         },
         de: {
           localeTag: 'de-DE', isRtl: false,
@@ -2765,7 +2926,7 @@
           totalRight: function (s) { return s + ' Punkte'; },
           printOpenedMsg: 'Dialog zum Drucken / Speichern als PDF geöffnet.',
           vakit: { sabah: 'Fadschr', ogle: 'Dhuhr', ikindi: 'Asr', aksam: 'Maghrib', yatsi: 'Ischa' },
-          status: { on_time_30: 'Rechtzeitig (100)', in_time: '30 Min.+ (80)', qada: 'Qada (50)' }
+          status: { on_time_30: 'Erste 30 Min. (100)', in_time: '31–60 Min. (80)', after_60: 'Nach 60 Min. (50)' }
         },
         fr: {
           localeTag: 'fr-FR', isRtl: false,
@@ -2779,7 +2940,7 @@
           totalRight: function (s) { return s + ' Points'; },
           printOpenedMsg: 'Fenêtre d\'impression / d\'enregistrement PDF ouverte.',
           vakit: { sabah: 'Fajr', ogle: 'Dhuhr', ikindi: 'Asr', aksam: 'Maghrib', yatsi: 'Isha' },
-          status: { on_time_30: 'À l\'heure (100)', in_time: '30 min+ (80)', qada: 'Qada (50)' }
+          status: { on_time_30: '0–30 min (100)', in_time: '31–60 min (80)', after_60: 'Après 60 min (50)' }
         },
         es: {
           localeTag: 'es-ES', isRtl: false,
@@ -2793,7 +2954,7 @@
           totalRight: function (s) { return s + ' puntos'; },
           printOpenedMsg: 'Se abrió el diálogo de impresión / guardar como PDF.',
           vakit: { sabah: 'Fayr', ogle: 'Duhr', ikindi: 'Asr', aksam: 'Magrib', yatsi: 'Isha' },
-          status: { on_time_30: 'A tiempo (100)', in_time: '30 min+ (80)', qada: 'Qada (50)' }
+          status: { on_time_30: '0–30 min (100)', in_time: '31–60 min (80)', after_60: 'Más de 60 min (50)' }
         },
         pt: {
           localeTag: 'pt-BR', isRtl: false,
@@ -2807,7 +2968,7 @@
           totalRight: function (s) { return s + ' Pontos'; },
           printOpenedMsg: 'Janela de impressão / salvar como PDF aberta.',
           vakit: { sabah: 'Fajr', ogle: 'Dhuhr', ikindi: 'Asr', aksam: 'Maghrib', yatsi: 'Isha' },
-          status: { on_time_30: 'No horário (100)', in_time: '30min+ (80)', qada: 'Qada (50)' }
+          status: { on_time_30: '0–30 min (100)', in_time: '31–60 min (80)', after_60: 'Após 60 min (50)' }
         },
         zh: {
           localeTag: 'zh-CN', isRtl: false,
@@ -2821,7 +2982,7 @@
           totalRight: function (s) { return s + ' 分'; },
           printOpenedMsg: '已打开打印 / 另存为 PDF 窗口。',
           vakit: { sabah: '晨礼', ogle: '晌礼', ikindi: '晡礼', aksam: '昏礼', yatsi: '宵礼' },
-          status: { on_time_30: '准时 (100)', in_time: '30分钟+ (80)', qada: '补拜 (50)' }
+          status: { on_time_30: '前30分钟 (100)', in_time: '31-60分钟 (80)', after_60: '60分钟后 (50)' }
         },
         ku: {
           localeTag: 'ku', isRtl: false,
@@ -2835,7 +2996,7 @@
           totalRight: function (s) { return s + ' Xal'; },
           printOpenedMsg: 'Pencereya çapkirinê / tomarkirina PDF vebû.',
           vakit: { sabah: 'Sibeh', ogle: 'Nîvro', ikindi: 'Esir', aksam: 'Êvar', yatsi: 'Eşa' },
-          status: { on_time_30: 'Di Demê de (100)', in_time: '30dq+ (80)', qada: 'Qeza (50)' }
+          status: { on_time_30: '0–30 dq (100)', in_time: '31–60 dq (80)', after_60: 'Piştî 60 dq (50)' }
         },
         hi: {
           localeTag: 'hi-IN', isRtl: false,
@@ -2849,7 +3010,7 @@
           totalRight: function (s) { return s + ' अंक'; },
           printOpenedMsg: 'प्रिंट / PDF के रूप में सहेजें संवाद खुल गया है।',
           vakit: { sabah: 'फ़ज्र', ogle: 'ज़ुहर', ikindi: 'अस्र', aksam: 'मग़रिब', yatsi: 'ईशा' },
-          status: { on_time_30: 'समय पर (100)', in_time: '30 मि.+ (80)', qada: 'क़ज़ा (50)' }
+          status: { on_time_30: 'पहले 30 मि. (100)', in_time: '31-60 मि. (80)', after_60: '60 मि. बाद (50)' }
         },
         ur: {
           localeTag: 'ur-PK', isRtl: true,
@@ -2863,7 +3024,7 @@
           totalRight: function (s) { return s + ' پوائنٹس'; },
           printOpenedMsg: 'پرنٹ / PDF کے طور پر محفوظ کرنے کی ونڈو کھل گئی ہے۔',
           vakit: { sabah: 'فجر', ogle: 'ظہر', ikindi: 'عصر', aksam: 'مغرب', yatsi: 'عشاء' },
-          status: { on_time_30: 'وقت پر (100)', in_time: '30 منٹ+ (80)', qada: 'قضا (50)' }
+          status: { on_time_30: 'پہلے 30 منٹ (100)', in_time: '31–60 منٹ (80)', after_60: '60 منٹ بعد (50)' }
         },
         bn: {
           localeTag: 'bn-BD', isRtl: false,
@@ -2877,7 +3038,7 @@
           totalRight: function (s) { return s + ' পয়েন্ট'; },
           printOpenedMsg: 'প্রিন্ট / PDF হিসেবে সংরক্ষণের উইন্ডো খোলা হয়েছে।',
           vakit: { sabah: 'ফজর', ogle: 'জোহর', ikindi: 'আসর', aksam: 'মাগরিব', yatsi: 'এশা' },
-          status: { on_time_30: 'সময়মতো (100)', in_time: '৩০মি.+ (80)', qada: 'কাজা (50)' }
+          status: { on_time_30: 'প্রথম ৩০ মি. (100)', in_time: '৩১-৬০ মি. (80)', after_60: '৬০ মি. পর (50)' }
         },
         id: {
           localeTag: 'id-ID', isRtl: false,
@@ -2891,7 +3052,7 @@
           totalRight: function (s) { return s + ' Poin'; },
           printOpenedMsg: 'Dialog cetak / simpan sebagai PDF dibuka.',
           vakit: { sabah: 'Subuh', ogle: 'Zuhur', ikindi: 'Asar', aksam: 'Magrib', yatsi: 'Isya' },
-          status: { on_time_30: 'Tepat Waktu (100)', in_time: '30 mnt+ (80)', qada: 'Qada (50)' }
+          status: { on_time_30: '30 mnt pertama (100)', in_time: '31-60 mnt (80)', after_60: 'Setelah 60 mnt (50)' }
         },
         ko: {
           localeTag: 'ko-KR', isRtl: false,
@@ -2905,7 +3066,7 @@
           totalRight: function (s) { return s + '점'; },
           printOpenedMsg: '인쇄 / PDF 저장 창이 열렸습니다.',
           vakit: { sabah: '파즈르', ogle: '주흐르', ikindi: '아스르', aksam: '마그립', yatsi: '이샤' },
-          status: { on_time_30: '정시 (100)', in_time: '30분+ (80)', qada: '카다 (50)' }
+          status: { on_time_30: '처음 30분 (100)', in_time: '31~60분 (80)', after_60: '60분 이후 (50)' }
         }
       };
 
@@ -2914,25 +3075,6 @@
       var vakitMap = L.vakit;
       var statusMap = L.status;
 
-      var rowsHtml = '';
-      if (!report.records.length) {
-        rowsHtml = '<tr><td colspan="6" style="text-align:center;padding:12px;">' +
-          escapeHtml(L.emptyRecords) + '</td></tr>';
-      } else {
-        for (var i = 0; i < report.records.length; i += 1) {
-          var r = report.records[i];
-          var dFmt = String(r.prayerDate || '').split('-').reverse().join('.');
-          rowsHtml += '<tr>' +
-            '<td><span class="ltr-num">' + escapeHtml(dFmt) + '</span></td>' +
-            '<td>' + escapeHtml(vakitMap[r.vakitKey] || r.vakitKey) + '</td>' +
-            '<td><span class="ltr-num">' + escapeHtml(r.prayerTime) + '</span></td>' +
-            '<td>' + escapeHtml(r.locationLabel || '-') + '</td>' +
-            '<td>' + escapeHtml(statusMap[r.statusKey] || r.statusKey) + '</td>' +
-            '<td class="score-cell"><span class="ltr-num">' + r.score + '</span></td>' +
-            '</tr>';
-        }
-      }
-
       var nowStr = '';
       try {
         nowStr = new Date().toLocaleString(L.localeTag);
@@ -2940,35 +3082,75 @@
         nowStr = new Date().toLocaleString();
       }
       var dirAttr = L.isRtl ? 'rtl' : 'ltr';
+      var totalStudents = reports.length;
+      var docTitle = totalStudents === 1
+        ? (reports[0].profile.fullName + ' - PDF')
+        : (L.appTitle + ' (' + totalStudents + ')');
+
+      var sectionsHtml = '';
+      for (var sIdx = 0; sIdx < totalStudents; sIdx += 1) {
+        var report = reports[sIdx];
+        var rowsHtml = '';
+        if (!report.records.length) {
+          rowsHtml = '<tr><td colspan="6" style="text-align:center;padding:12px;">' +
+            escapeHtml(L.emptyRecords) + '</td></tr>';
+        } else {
+          for (var i = 0; i < report.records.length; i += 1) {
+            var r = report.records[i];
+            var dFmt = String(r.prayerDate || '').split('-').reverse().join('.');
+            rowsHtml += '<tr>' +
+              '<td><span class="ltr-num">' + escapeHtml(dFmt) + '</span></td>' +
+              '<td>' + escapeHtml(vakitMap[r.vakitKey] || r.vakitKey) + '</td>' +
+              '<td><span class="ltr-num">' + escapeHtml(r.prayerTime) + '</span></td>' +
+              '<td>' + escapeHtml(r.locationLabel || '-') + '</td>' +
+              '<td>' + escapeHtml(statusMap[r.statusKey] || statusMap.after_60 || r.statusKey) + '</td>' +
+              '<td class="score-cell"><span class="ltr-num">' + r.score + '</span></td>' +
+              '</tr>';
+          }
+        }
+        var breakClass = sIdx > 0 ? ' student-report student-page-break' : ' student-report';
+        var counterBadge = totalStudents > 1
+          ? '<span class="student-counter"><span class="ltr-num">' + (sIdx + 1) + ' / ' + totalStudents + '</span></span>'
+          : '';
+        sectionsHtml += '<section class="' + breakClass.trim() + '">' +
+          '<div class="banner"><div class="banner-top"><h1>' + escapeHtml(L.appTitle) + '</h1>' + counterBadge + '</div>' +
+          '<p>' + escapeHtml(L.generatedPrefix) + '<span class="ltr-num">' + escapeHtml(nowStr) + '</span></p></div>' +
+          '<div class="card"><div><b>' + escapeHtml(L.labelName) + '</b>' + escapeHtml(report.profile.fullName) +
+          '<br><b>' + escapeHtml(L.labelBirth) + '</b><span class="ltr-num">' + escapeHtml(report.profile.birthDate) + '</span>' +
+          '<br><b>' + escapeHtml(L.labelCode) + '</b><span class="ltr-num">' + escapeHtml(report.profile.code) + '</span></div>' +
+          '<div class="card-end"><b>' + escapeHtml(L.labelCount) + '</b><span class="ltr-num">' + report.records.length + '</span>' +
+          '<br><b style="color:#111827;font-size:14px;">' + escapeHtml(L.labelTotal) + '<span class="ltr-num">' + report.totalScore + '</span></b></div></div>' +
+          '<table><thead><tr><th>' + escapeHtml(L.colDate) + '</th><th>' + escapeHtml(L.colPrayer) +
+          '</th><th>' + escapeHtml(L.colTime) + '</th><th>' + escapeHtml(L.colLocation) +
+          '</th><th>' + escapeHtml(L.colStatus) + '</th><th class="score-cell">' + escapeHtml(L.colScore) +
+          '</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
+          '<div class="total"><span>' + escapeHtml(L.totalLeft(report.records.length)) +
+          '</span><span>' + escapeHtml(L.totalRight(report.totalScore)) + '</span></div>' +
+          '</section>';
+      }
+
       var htmlDoc = '<!DOCTYPE html><html lang="' + escapeHtml(L.localeTag) + '" dir="' + dirAttr + '"><head><meta charset="UTF-8"><title>' +
-        escapeHtml(report.profile.fullName) + ' - PDF</title><style>' +
+        escapeHtml(docTitle) + '</title><style>' +
         '@page{size:A4;margin:14mm;}' +
-        'body{font-family:"Noto Sans","Segoe UI","Roboto","Noto Sans Arabic","Noto Naskh Arabic","Noto Nastaliq Urdu","Noto Sans Devanagari","Noto Sans Bengali","Noto Sans SC","Microsoft YaHei","PingFang SC","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",Arial,sans-serif;color:#1d1d1f;margin:0;direction:' + dirAttr + ';-webkit-print-color-adjust:exact;print-color-adjust:exact;}' +
+        'body{font-family:"Noto Sans","Segoe UI","Roboto","Noto Sans Arabic","Noto Naskh Arabic","Noto Nastaliq Urdu","Noto Sans Devanagari","Noto Sans Bengali","Noto Sans SC","Microsoft YaHei","PingFang SC","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",Arial,sans-serif;background:#ffffff;color:#111827;margin:0;direction:' + dirAttr + ';}' +
         '.ltr-num{direction:ltr;unicode-bidi:isolate;display:inline-block;}' +
-        '.banner{background:#006bd6;color:#fff;padding:14px 18px;border-radius:8px;margin-bottom:14px;}' +
-        '.banner h1{margin:0;font-size:18px;line-height:1.35;}.banner p{margin:4px 0 0;font-size:11px;opacity:.92;}' +
-        '.card{background:#f4f7fc;border:1px solid #d2dce9;border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between;gap:12px;margin-bottom:14px;font-size:12px;line-height:1.6;}' +
-        '.card-end{text-align:end;}' +
-        'table{width:100%;border-collapse:collapse;font-size:11.5px;}' +
-        'th{background:#1e3a5f;color:#fff;text-align:start;padding:7px 8px;}' +
-        'td{padding:6px 8px;border-bottom:1px solid #e1e4ea;text-align:start;vertical-align:middle;}' +
-        'th.score-cell,td.score-cell{text-align:end;font-weight:700;}' +
-        'tr:nth-child(even) td{background:#f8fafd;}' +
-        '.total{margin-top:12px;background:#e8f1fd;color:#0058b0;padding:10px 14px;border-radius:8px;display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:13px;}' +
+        '.student-report{background:#ffffff;}' +
+        '.student-page-break{page-break-before:always;break-before:page;}' +
+        '.banner{background:#ffffff;color:#111827;padding:0 0 10px 0;border-bottom:1.5px solid #1f2937;margin-bottom:14px;}' +
+        '.banner-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;}' +
+        '.banner h1{margin:0;font-size:17px;line-height:1.35;color:#111827;}' +
+        '.banner p{margin:4px 0 0;font-size:11px;color:#374151;}' +
+        '.student-counter{font-size:11px;font-weight:600;color:#374151;white-space:nowrap;}' +
+        '.card{background:#ffffff;border:1px solid #9ca3af;border-radius:6px;padding:11px 14px;display:flex;justify-content:space-between;gap:12px;margin-bottom:14px;font-size:12px;line-height:1.65;color:#1f2937;}' +
+        '.card b{color:#111827;}' +
+        '.card-end{text-align:end;padding-inline-start:12px;border-inline-start:1px solid #d1d5db;}' +
+        'table{width:100%;border-collapse:collapse;font-size:11.5px;border:1px solid #9ca3af;background:#ffffff;}' +
+        'th{background:#ffffff;color:#111827;font-weight:700;text-align:start;padding:7px 8px;border-top:1.5px solid #1f2937;border-bottom:1.5px solid #1f2937;}' +
+        'td{background:#ffffff;color:#1f2937;padding:6px 8px;border-bottom:1px solid #d1d5db;text-align:start;vertical-align:middle;}' +
+        'th.score-cell,td.score-cell{text-align:end;font-weight:700;color:#111827;}' +
+        '.total{margin-top:12px;background:#ffffff;color:#111827;border:1.5px solid #1f2937;padding:9px 14px;border-radius:6px;display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:13px;}' +
         '</style></head><body>' +
-        '<div class="banner"><h1>' + escapeHtml(L.appTitle) +
-        '</h1><p>' + escapeHtml(L.generatedPrefix) + '<span class="ltr-num">' + escapeHtml(nowStr) + '</span></p></div>' +
-        '<div class="card"><div><b>' + escapeHtml(L.labelName) + '</b>' + escapeHtml(report.profile.fullName) +
-        '<br><b>' + escapeHtml(L.labelBirth) + '</b><span class="ltr-num">' + escapeHtml(report.profile.birthDate) + '</span>' +
-        '<br><b>' + escapeHtml(L.labelCode) + '</b><span class="ltr-num">' + escapeHtml(report.profile.code) + '</span></div>' +
-        '<div class="card-end"><b>' + escapeHtml(L.labelCount) + '</b><span class="ltr-num">' + report.records.length + '</span>' +
-        '<br><b style="color:#006bd6;font-size:14px;">' + escapeHtml(L.labelTotal) + '<span class="ltr-num">' + report.totalScore + '</span></b></div></div>' +
-        '<table><thead><tr><th>' + escapeHtml(L.colDate) + '</th><th>' + escapeHtml(L.colPrayer) +
-        '</th><th>' + escapeHtml(L.colTime) + '</th><th>' + escapeHtml(L.colLocation) +
-        '</th><th>' + escapeHtml(L.colStatus) + '</th><th class="score-cell">' + escapeHtml(L.colScore) +
-        '</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
-        '<div class="total"><span>' + escapeHtml(L.totalLeft(report.records.length)) +
-        '</span><span>' + escapeHtml(L.totalRight(report.totalScore)) + '</span></div>' +
+        sectionsHtml +
         '</body></html>';
 
       try {
