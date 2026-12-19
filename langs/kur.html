@@ -225,7 +225,7 @@
           <div class="prayer-top-strip">
             <span id="prayerContextChip" class="prayer-context-chip">Sibeh · 2 Rekat Sunet</span>
             <div class="prayer-quick-actions">
-              <button id="stepListToggleBtn" class="chip-action-btn" type="button" aria-expanded="false">Gav</button>
+              <button id="stepListToggleBtn" class="chip-action-btn" type="button" aria-expanded="false"><span class="step-check-dot" aria-hidden="true"></span><span>Gav</span></button>
               <span id="stepMeta" class="chip-action-btn" style="cursor:default;pointer-events:none;">Gav 1 / 1</span>
             </div>
           </div>
@@ -237,7 +237,10 @@
           <div id="stepDrawer" class="step-drawer hidden" aria-label="Lîsteya gavan">
             <div class="step-drawer-header">
               <span class="step-drawer-title">Gavên Nimêjê</span>
-              <button id="closeDrawerBtn" class="chip-action-btn" type="button">Bigire</button>
+              <div class="step-drawer-actions">
+                <button id="jumpToScoreStepBtn" class="step-score-pill-btn" type="button"><span class="step-check-dot" aria-hidden="true"></span><span>Xal</span></button>
+                <button id="closeDrawerBtn" class="chip-action-btn" type="button">Bigire</button>
+              </div>
             </div>
             <div id="stepDrawerList" style="display:flex;flex-direction:column;gap:var(--space-xs);"></div>
           </div>
@@ -536,6 +539,7 @@
             <p>Ji lîsteya vekirî hejmara xwe ya kesane ya 10-reqemî hilbijêrin û nimêja ku we kir tomar bikin. Xal li gorî demên nimêjê yên cihê we yê hilbijartî tên hesabkirin.</p>
             <div id="kayitLocationBadge" class="tz-meta-pill">Cihê Hilbijartî: -</div>
             <div id="kayitRuleHint" class="tz-meta-pill" style="margin-top:6px;display:block;line-height:1.45;">Rêzikên tomarkirinê tên barkirin...</div>
+            <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">Xalkirin: Di 30 deqeyên pêşî de 100 xal, di 30 deqeyên dûre de 80 xal, piştî 1 saetê 50 xal.</div>
             <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
             <div class="form-grid">
               <div class="form-field">
@@ -567,11 +571,11 @@
               <div class="two-col-row">
                 <div class="form-field">
                   <label class="form-label" for="kayitDateInput">Dîrok (Îro)</label>
-                  <input id="kayitDateInput" class="form-input" type="date" disabled aria-readonly="true" style="opacity:0.85;cursor:not-allowed;">
+                  <input id="kayitDateInput" class="form-input kayit-locked-input" type="date" readonly disabled aria-readonly="true" tabindex="-1">
                 </div>
                 <div class="form-field">
                   <label class="form-label" for="kayitTimeInput">Saet</label>
-                  <input id="kayitTimeInput" class="form-input" type="time">
+                  <input id="kayitTimeInput" class="form-input kayit-locked-input" type="time" readonly disabled aria-readonly="true" tabindex="-1">
                 </div>
               </div>
               <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">Nimêjê Tomar Bike û Xal Bide</button>
@@ -591,21 +595,54 @@
               <div class="form-field">
                 <label class="form-label">Dîroka Jidayikbûnê (Roj - Meh - Sal)</label>
                 <div class="birth-row">
-                  <input id="regBirthDay" class="form-input" type="text" inputmode="numeric" maxlength="2" placeholder="Roj" aria-label="Roja jidayikbûnê">
-                  <select id="regBirthMonth" class="form-select" aria-label="Meha jidayikbûnê">
-                    <option value="">Meh</option>
-                    <option value="01">01</option>
-                    <option value="02">02</option>
-                    <option value="03">03</option>
-                    <option value="04">04</option>
-                    <option value="05">05</option>
-                    <option value="06">06</option>
-                    <option value="07">07</option>
-                    <option value="08">08</option>
-                    <option value="09">09</option>
+                  <select id="regBirthDay" class="form-select" aria-label="Roja jidayikbûnê">
+                    <option value="">Roj</option>
+                    <option value="01">1</option>
+                    <option value="02">2</option>
+                    <option value="03">3</option>
+                    <option value="04">4</option>
+                    <option value="05">5</option>
+                    <option value="06">6</option>
+                    <option value="07">7</option>
+                    <option value="08">8</option>
+                    <option value="09">9</option>
                     <option value="10">10</option>
                     <option value="11">11</option>
                     <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                    <option value="21">21</option>
+                    <option value="22">22</option>
+                    <option value="23">23</option>
+                    <option value="24">24</option>
+                    <option value="25">25</option>
+                    <option value="26">26</option>
+                    <option value="27">27</option>
+                    <option value="28">28</option>
+                    <option value="29">29</option>
+                    <option value="30">30</option>
+                    <option value="31">31</option>
+                  </select>
+                  <select id="regBirthMonth" class="form-select" aria-label="Meha jidayikbûnê">
+                    <option value="">Meh</option>
+                    <option value="01">Çile</option>
+                    <option value="02">Sibat</option>
+                    <option value="03">Adar</option>
+                    <option value="04">Nîsan</option>
+                    <option value="05">Gulan</option>
+                    <option value="06">Hezîran</option>
+                    <option value="07">Tîrmeh</option>
+                    <option value="08">Tebax</option>
+                    <option value="09">Îlon</option>
+                    <option value="10">Cotmeh</option>
+                    <option value="11">Mijdar</option>
+                    <option value="12">Kanûn</option>
                   </select>
                   <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="Sal" aria-label="Sala jidayikbûnê">
                 </div>

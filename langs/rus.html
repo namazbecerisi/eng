@@ -21,8 +21,10 @@
       --primary: #006bd6;
       --primary-hover: #0058b0;
       --on-primary: #ffffff;
-      --primary-container: #e8f1fd;
-      --on-primary-container: #0058b0;
+      --primary-container: #dcebfa;
+      --primary-container-active: #cfe5fc;
+      --primary-container-border: #b8d7f6;
+      --on-primary-container: #004b99;
       --secondary: #bf4800;
       --tertiary: #1d1d1f;
       --error: #d70015;
@@ -132,21 +134,21 @@
       height: 100dvh;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      background-color: var(--surface-container-lowest, #121212);
+      align-items: stretch;
+      background-color: var(--background);
     }
 
     .app {
       width: 100%;
-      max-width: 600px;
+      max-width: 100%;
       height: 100dvh;
       background-color: var(--background);
       display: flex;
       flex-direction: column;
       overflow: hidden;
       position: relative;
-      margin: 0 auto;
-      box-shadow: 0 0 32px rgba(0, 0, 0, 0.25);
+      margin: 0;
+      box-shadow: none;
     }
 
     /* TOPBAR */
@@ -756,6 +758,24 @@
       color: var(--on-primary-container);
     }
 
+    :root:not(.theme-female):not(.theme-dark) .prayer-context-chip,
+    :root:not(.theme-female):not(.theme-dark) .step-banner,
+    :root:not(.theme-female):not(.theme-dark) .progress-pill,
+    :root:not(.theme-female):not(.theme-dark) .resume-banner,
+    :root:not(.theme-female):not(.theme-dark) .chip-action-btn.is-on,
+    :root:not(.theme-female):not(.theme-dark) .step-jump-item.is-current {
+      border: 1px solid var(--primary-container-border);
+    }
+
+    :root:not(.theme-female):not(.theme-dark) .chip-action-btn:hover,
+    :root:not(.theme-female):not(.theme-dark) .chip-action-btn:active,
+    :root:not(.theme-female):not(.theme-dark) .chip-action-btn.is-on:hover,
+    :root:not(.theme-female):not(.theme-dark) .chip-action-btn.is-on:active,
+    :root:not(.theme-female):not(.theme-dark) .resume-banner:active {
+      background-color: var(--primary-container-active);
+      color: var(--on-primary-container);
+    }
+
     .progress-strip {
       width: 100%;
       height: 6px;
@@ -815,7 +835,8 @@
     }
 
     .pose-info-col {
-      flex: 1;
+      flex: 0 1 auto;
+      max-width: 360px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
@@ -974,7 +995,67 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: var(--space-sm);
       margin-bottom: var(--space-xs);
+    }
+
+    .step-drawer-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-shrink: 0;
+    }
+
+    .step-check-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: #10b981;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 11px 11px;
+      box-shadow: 0 1px 4px rgba(16, 185, 129, 0.30);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    #stepListToggleBtn {
+      gap: 6px;
+    }
+
+    #stepListToggleBtn .step-check-dot {
+      border: 1.5px solid #1d1d1f;
+      box-sizing: border-box;
+    }
+
+    .step-score-pill-btn {
+      min-height: 34px;
+      padding-top: 4px;
+      padding-bottom: 4px;
+      padding-inline-start: 10px;
+      padding-inline-end: 13px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--primary-container-border, #b8d7f6);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) ease, transform var(--dur-micro) ease;
+    }
+
+    .step-score-pill-btn:hover,
+    .step-score-pill-btn:active {
+      background-color: var(--primary-container-active, var(--primary-container));
+    }
+
+    .step-score-pill-btn:active {
+      transform: scale(0.97);
     }
 
     .step-drawer-title {
@@ -1677,6 +1758,28 @@
       font-weight: 600;
     }
 
+    .kayit-score-info-pill {
+      margin-top: 6px;
+      display: block;
+      line-height: 1.45;
+      border-radius: var(--rounded-md);
+      padding: 7px 11px;
+    }
+
+    :root:not(.theme-female):not(.theme-dark) .kayit-score-info-pill {
+      border: 1px solid var(--primary-container-border, #b8d7f6);
+    }
+
+    .kayit-locked-input,
+    #kayitDateInput,
+    #kayitTimeInput {
+      opacity: 0.85;
+      cursor: not-allowed;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
     .vakit-search-wrap {
       margin: var(--space-sm) 0 var(--space-md) 0;
       display: flex;
@@ -1805,13 +1908,19 @@
     /* KAYIT & RAPOR SATIRLARI */
     .birth-row {
       display: grid;
-      grid-template-columns: 1fr 1.05fr 1.35fr;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr) minmax(0, 1fr);
       gap: var(--space-xs);
     }
 
+    .birth-row .form-select,
+    .birth-row .form-input {
+      min-width: 0;
+      width: 100%;
+    }
+
     .birth-row .form-select {
-      padding-left: 10px;
-      padding-right: 6px;
+      padding-inline-start: 10px;
+      padding-inline-end: 6px;
     }
 
     .two-col-row {
@@ -2139,6 +2248,121 @@
       }
     }
 
+    @media (min-width: 700px) {
+      .topbar {
+        padding: var(--space-sm) 24px;
+      }
+      .content {
+        padding: 20px 24px;
+      }
+      .vakit-grid {
+        gap: 14px;
+      }
+      .vakit-card {
+        min-height: 172px;
+        padding: 20px;
+      }
+      .rekat-summary {
+        max-width: 56ch;
+      }
+      .rekat-list {
+        max-width: 520px;
+      }
+      .pose-stage {
+        gap: 28px;
+        padding: 16px 24px;
+      }
+      .pose-svg-wrap {
+        width: 260px;
+        height: 260px;
+      }
+      .pose-info-col {
+        max-width: 420px;
+      }
+      .trans-text,
+      .meaning-text,
+      .arabic-text {
+        max-width: 68ch;
+      }
+    }
+
+    /* APP UPDATE MODAL */
+    .app-update-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10040;
+      background: rgba(15, 23, 42, 0.56);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      backdrop-filter: blur(2px);
+    }
+
+    .app-update-backdrop.hidden {
+      display: none !important;
+    }
+
+    .app-update-card {
+      width: 100%;
+      max-width: 390px;
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-xl);
+      padding: 22px 20px 18px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .app-update-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .app-update-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .app-update-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    .app-update-msg {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+    }
+
+    .app-update-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .app-update-actions .btn-primary,
+    .app-update-actions .btn-secondary {
+      width: 100%;
+      min-height: 44px;
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -2358,7 +2582,7 @@
           <div class="prayer-top-strip">
             <span id="prayerContextChip" class="prayer-context-chip">Утренний · 2 ракаата фард</span>
             <div class="prayer-quick-actions">
-              <button id="stepListToggleBtn" class="chip-action-btn" type="button" aria-expanded="false">Шаги</button>
+              <button id="stepListToggleBtn" class="chip-action-btn" type="button" aria-expanded="false"><span class="step-check-dot" aria-hidden="true"></span><span>Шаги</span></button>
               <span id="stepMeta" class="chip-action-btn" style="cursor:default;pointer-events:none;">Шаг 1 / 1</span>
             </div>
           </div>
@@ -2370,7 +2594,10 @@
           <div id="stepDrawer" class="step-drawer hidden" aria-label="Список шагов">
             <div class="step-drawer-header">
               <span class="step-drawer-title">Шаги намаза</span>
-              <button id="closeDrawerBtn" class="chip-action-btn" type="button">Закрыть</button>
+              <div class="step-drawer-actions">
+                <button id="jumpToScoreStepBtn" class="step-score-pill-btn" type="button"><span class="step-check-dot" aria-hidden="true"></span><span>Баллы</span></button>
+                <button id="closeDrawerBtn" class="chip-action-btn" type="button">Закрыть</button>
+              </div>
             </div>
             <div id="stepDrawerList" style="display:flex;flex-direction:column;gap:var(--space-xs);"></div>
           </div>
@@ -2677,6 +2904,7 @@
             <p>Выберите свой 10-значный личный номер из раскрывающегося списка и запишите совершённый намаз. Баллы рассчитываются по времени намазов для выбранного вами местоположения.</p>
             <div id="kayitLocationBadge" class="tz-meta-pill">Выбранное место: -</div>
             <div id="kayitRuleHint" class="tz-meta-pill" style="margin-top:6px;display:block;line-height:1.45;">Загрузка правил записи...</div>
+            <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">Оценка: 100 баллов в первые 30 минут, 80 баллов в следующие 30 минут, 50 баллов спустя 1 час.</div>
             <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
             <div class="form-grid">
               <div class="form-field">
@@ -2708,11 +2936,11 @@
               <div class="two-col-row">
                 <div class="form-field">
                   <label class="form-label" for="kayitDateInput">Дата (Сегодня)</label>
-                  <input id="kayitDateInput" class="form-input" type="date" disabled aria-readonly="true" style="opacity:0.85;cursor:not-allowed;">
+                  <input id="kayitDateInput" class="form-input kayit-locked-input" type="date" readonly disabled aria-readonly="true" tabindex="-1">
                 </div>
                 <div class="form-field">
                   <label class="form-label" for="kayitTimeInput">Время</label>
-                  <input id="kayitTimeInput" class="form-input" type="time">
+                  <input id="kayitTimeInput" class="form-input kayit-locked-input" type="time" readonly disabled aria-readonly="true" tabindex="-1">
                 </div>
               </div>
               <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">Сохранить намаз и начислить баллы</button>
@@ -2732,21 +2960,54 @@
               <div class="form-field">
                 <label class="form-label">Дата рождения (День - Месяц - Год)</label>
                 <div class="birth-row">
-                  <input id="regBirthDay" class="form-input" type="text" inputmode="numeric" maxlength="2" placeholder="День" aria-label="День рождения">
-                  <select id="regBirthMonth" class="form-select" aria-label="Месяц рождения">
-                    <option value="">Месяц</option>
-                    <option value="01">01</option>
-                    <option value="02">02</option>
-                    <option value="03">03</option>
-                    <option value="04">04</option>
-                    <option value="05">05</option>
-                    <option value="06">06</option>
-                    <option value="07">07</option>
-                    <option value="08">08</option>
-                    <option value="09">09</option>
+                  <select id="regBirthDay" class="form-select" aria-label="День рождения">
+                    <option value="">День</option>
+                    <option value="01">1</option>
+                    <option value="02">2</option>
+                    <option value="03">3</option>
+                    <option value="04">4</option>
+                    <option value="05">5</option>
+                    <option value="06">6</option>
+                    <option value="07">7</option>
+                    <option value="08">8</option>
+                    <option value="09">9</option>
                     <option value="10">10</option>
                     <option value="11">11</option>
                     <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                    <option value="21">21</option>
+                    <option value="22">22</option>
+                    <option value="23">23</option>
+                    <option value="24">24</option>
+                    <option value="25">25</option>
+                    <option value="26">26</option>
+                    <option value="27">27</option>
+                    <option value="28">28</option>
+                    <option value="29">29</option>
+                    <option value="30">30</option>
+                    <option value="31">31</option>
+                  </select>
+                  <select id="regBirthMonth" class="form-select" aria-label="Месяц рождения">
+                    <option value="">Месяц</option>
+                    <option value="01">Январь</option>
+                    <option value="02">Февраль</option>
+                    <option value="03">Март</option>
+                    <option value="04">Апрель</option>
+                    <option value="05">Май</option>
+                    <option value="06">Июнь</option>
+                    <option value="07">Июль</option>
+                    <option value="08">Август</option>
+                    <option value="09">Сентябрь</option>
+                    <option value="10">Октябрь</option>
+                    <option value="11">Ноябрь</option>
+                    <option value="12">Декабрь</option>
                   </select>
                   <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="Год" aria-label="Год рождения">
                 </div>
@@ -4000,6 +4261,14 @@
         persistNavState();
       }
 
+      function jumpToLastPrayerStep() {
+        if (!appState.steps || !appState.steps.length) return;
+        appState.stepIndex = appState.steps.length - 1;
+        toggleDrawer(false);
+        renderPrayerStep(appState.isPlaying);
+        if (appState.isPlaying) scheduleNextStep();
+      }
+
       function renderPrayerStep(triggerAudio) {
         const steps = appState.steps;
         if (!steps.length) return;
@@ -4543,6 +4812,9 @@
         const closeDrawerBtn = el(`closeDrawerBtn`);
         if (closeDrawerBtn) closeDrawerBtn.addEventListener(`click`, function () { toggleDrawer(false); });
 
+        const jumpToScoreStepBtn = el(`jumpToScoreStepBtn`);
+        if (jumpToScoreStepBtn) jumpToScoreStepBtn.addEventListener(`click`, function () { jumpToLastPrayerStep(); });
+
         const restartPrayerBtn = el(`restartPrayerBtn`);
         if (restartPrayerBtn) {
           restartPrayerBtn.addEventListener(`click`, function () {
@@ -5072,7 +5344,10 @@
         if (!nav || !nav.view) return false;
 
         if (nav.regFullName && el(`regFullNameInput`)) el(`regFullNameInput`).value = nav.regFullName;
-        if (nav.regBirthDay && el(`regBirthDay`)) el(`regBirthDay`).value = nav.regBirthDay;
+        if (nav.regBirthDay && el(`regBirthDay`)) {
+          const bd = String(nav.regBirthDay).trim();
+          el(`regBirthDay`).value = /^\d{1,2}$/.test(bd) ? bd.padStart(2, `0`) : bd;
+        }
         if (nav.regBirthMonth && el(`regBirthMonth`)) el(`regBirthMonth`).value = nav.regBirthMonth;
         if (nav.regBirthYear && el(`regBirthYear`)) el(`regBirthYear`).value = nav.regBirthYear;
         if (nav.eduCode && el(`eduCodeInput`)) el(`eduCodeInput`).value = nav.eduCode;
@@ -5132,7 +5407,7 @@
             const opt = Array.from(el(`kayitVakitSelect`).options).find(function (o) { return o.value === nav.kayitVakit && !o.disabled; });
             if (opt) el(`kayitVakitSelect`).value = nav.kayitVakit;
           }
-          if (nav.kayitTime && el(`kayitTimeInput`)) el(`kayitTimeInput`).value = nav.kayitTime;
+          syncKayitClockInputsToDeviceNow(true);
           return true;
         } else if (nav.view === `settingsView`) {
           appState.prevView = (nav.prevView && nav.prevView !== `settingsView`) ? nav.prevView : `homeView`;
@@ -5647,7 +5922,7 @@
           const p = document.createElement(`p`);
           p.id = `regRepeatWarnMsg`;
           p.style.cssText = `margin:0;font-size:0.95rem;line-height:1.5;color:var(--on-surface-variant,#475569);`;
-          p.textContent = `Если ваше зарегистрированное имя уже есть в меню «Выберите» выше, не создавайте новый номер — выберите его из списка.`;
+          p.textContent = `Если ваше зарегистрированное имя уже есть в меню «Выберите» выше, не создавайте новый номер — выберите его из списка. Если вы хотите добавить другого пользователя, нажмите кнопку «Создать» ещё раз.`;
           const actions = document.createElement(`div`);
           actions.style.cssText = `display:flex;justify-content:flex-end;margin-top:4px;`;
           const okBtn = document.createElement(`button`);
@@ -5968,6 +6243,9 @@
             hintEl.textContent = `Сейчас нет активного времени намаза; можно записать только текущий активный намаз.`;
           } else {
             let msg = `Текущий намаз: ${VAKIT_LABELS_RU[elig.currentVakit] || elig.currentVakit}. Баллы начисляются только вовремя (0–30 мин: 100 · 31–60 мин: 80 · 60+ мин: 50 б.); прошедшие и будущие намазы не принимаются.`;
+            if (elig.currentVakit === `yatsi`) {
+              msg += ` Время ночного намаза (Иша) открыто до наступления утреннего (Фаджр) следующего дня.`;
+            }
             if (logged.length) {
               const loggedLabels = logged.map(function (k) { return VAKIT_LABELS_RU[k] || k; }).join(`, `);
               msg += ` Записано сегодня: ${loggedLabels}.`;
@@ -6015,21 +6293,19 @@
       function syncKayitClockInputsToDeviceNow(force) {
         const dInput = el(`kayitDateInput`);
         const tInput = el(`kayitTimeInput`);
-        if (tInput && tInput.dataset.clockBound !== `1`) {
-          tInput.dataset.clockBound = `1`;
-          tInput.addEventListener(`input`, function () { __kayitTimeUserEdited = true; });
-          tInput.addEventListener(`change`, function () { __kayitTimeUserEdited = true; });
-        }
         const now = new Date();
         const iso = getDeviceLocalDateIso(now);
         const hm = getDeviceLocalTimeHm(now);
         if (dInput) {
+          dInput.readOnly = true;
+          dInput.disabled = true;
           dInput.min = iso;
           dInput.max = iso;
           dInput.value = iso;
         }
-        if (force) __kayitTimeUserEdited = false;
-        if (tInput && (force || !__kayitTimeUserEdited || !tInput.value)) {
+        if (tInput) {
+          tInput.readOnly = true;
+          tInput.disabled = true;
           tInput.value = hm;
         }
         return { dateIso: iso, timeHm: hm };
@@ -6225,9 +6501,9 @@
 
         const code = codeSel ? codeSel.value.trim() : ``;
         const vakitKey = vakitSel ? vakitSel.value : `sabah`;
-        const liveClock = syncKayitClockInputsToDeviceNow(!__kayitTimeUserEdited);
+        const liveClock = syncKayitClockInputsToDeviceNow(true);
         const dateIso = liveClock.dateIso;
-        const timeHm = (__kayitTimeUserEdited && timeIn && timeIn.value) ? timeIn.value : liveClock.timeHm;
+        const timeHm = liveClock.timeHm;
 
         if (!/^\d{10}$/.test(code)) {
           if (errEl) errEl.textContent = `Пожалуйста, сначала выберите свой 10-значный личный номер из списка.`;
@@ -6305,11 +6581,55 @@
           syncKayitClockInputsToDeviceNow(true);
           updatePendingSyncBadge(res.pendingSyncCount, 0, 0, isSynced);
           await loadKayitProfileAndRecords(true);
+          if (codeSel) {
+            const hasOpt = Array.from(codeSel.options).some(function (o) { return o.value === code; });
+            if (hasOpt) {
+              codeSel.value = code;
+              kayitState.activeUserCode = code;
+              const keepOpt = codeSel.options[codeSel.selectedIndex];
+              if (keepOpt && keepOpt.value === code) {
+                kayitState.activeUserLabel = keepOpt.textContent;
+              }
+              updateKayitUserDeleteButtonState();
+            }
+          }
+          scrollToKayitReportCard();
         } catch (e) {
           if (statusEl) statusEl.textContent = ``;
           if (errEl) errEl.textContent = `Произошла ошибка при сохранении.`;
         } finally {
           if (saveBtn) saveBtn.disabled = false;
+        }
+      }
+
+      function scrollToKayitReportCard() {
+        const card = el(`kayitReportCard`);
+        if (!card || card.classList.contains(`hidden`)) return;
+        const doScroll = function () {
+          try {
+            const container = el(`mainContent`);
+            if (container && container.scrollHeight > container.clientHeight) {
+              const cRect = container.getBoundingClientRect();
+              const cardRect = card.getBoundingClientRect();
+              const targetTop = Math.max(0, container.scrollTop + (cardRect.top - cRect.top) - 10);
+              if (typeof container.scrollTo === `function`) {
+                container.scrollTo({ top: targetTop, behavior: `smooth` });
+                return;
+              }
+            }
+            if (typeof card.scrollIntoView === `function`) {
+              card.scrollIntoView({ behavior: `smooth`, block: `start` });
+            }
+          } catch (e) {
+            try { card.scrollIntoView(); } catch (_) {}
+          }
+        };
+        if (typeof requestAnimationFrame === `function`) {
+          requestAnimationFrame(function () {
+            requestAnimationFrame(doScroll);
+          });
+        } else {
+          setTimeout(doScroll, 60);
         }
       }
 
@@ -7304,6 +7624,112 @@
         openLocationPromptModal(onReady);
       }
 
+      let __appUpdateTimer = null;
+
+      function openUpdateStoreUrl(url) {
+        const target = (url && String(url).trim()) || `https://play.google.com/store/apps/details?id=tr.com.namazbecerisi.app`;
+        try {
+          if (window.NamazAndroid && typeof window.NamazAndroid.openExternalUrl === `function`) {
+            if (window.NamazAndroid.openExternalUrl(target)) return;
+          }
+          const w = window.open(target, `_blank`, `noopener,noreferrer`);
+          if (!w) window.location.href = target;
+        } catch (e) {}
+      }
+
+      function showAppUpdateModal(cfg) {
+        if (!cfg || !cfg.available) return;
+        const forceUpdate = cfg.forceUpdate === true;
+        const latestCode = Number(cfg.latestVersionCode) || 0;
+        if (!forceUpdate) {
+          try {
+            if (sessionStorage.getItem(`namaz_update_dismissed_v`) === String(latestCode)) return;
+          } catch (e) {}
+        }
+
+        const titleText = (cfg.title && String(cfg.title).trim()) ? String(cfg.title).trim() : `Доступно обновление`;
+        const msgText = (cfg.message && String(cfg.message).trim()) ? String(cfg.message).trim() : `Пожалуйста, обновите приложение, чтобы получить новые функции и улучшения.`;
+        const storeUrl = (cfg.storeUrl && String(cfg.storeUrl).trim()) ? String(cfg.storeUrl).trim() : `https://play.google.com/store/apps/details?id=tr.com.namazbecerisi.app`;
+
+        let backdrop = el(`appUpdateModal`);
+        if (backdrop && backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
+
+        backdrop = document.createElement(`div`);
+        backdrop.id = `appUpdateModal`;
+        backdrop.className = `app-update-backdrop`;
+        backdrop.setAttribute(`role`, `dialog`);
+        backdrop.setAttribute(`aria-modal`, `true`);
+        backdrop.setAttribute(`aria-labelledby`, `appUpdateModalTitle`);
+
+        const card = document.createElement(`div`);
+        card.className = `app-update-card`;
+
+        const header = document.createElement(`div`);
+        header.className = `app-update-header`;
+        const icon = document.createElement(`div`);
+        icon.className = `app-update-icon`;
+        icon.setAttribute(`aria-hidden`, `true`);
+        icon.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>`;
+        const h3 = document.createElement(`h3`);
+        h3.id = `appUpdateModalTitle`;
+        h3.className = `app-update-title`;
+        h3.textContent = titleText;
+        header.appendChild(icon);
+        header.appendChild(h3);
+
+        const p = document.createElement(`p`);
+        p.className = `app-update-msg`;
+        p.textContent = msgText;
+
+        const actions = document.createElement(`div`);
+        actions.className = `app-update-actions`;
+
+        const updateBtn = document.createElement(`button`);
+        updateBtn.type = `button`;
+        updateBtn.className = `btn-primary`;
+        updateBtn.textContent = `Обновить`;
+        updateBtn.addEventListener(`click`, function () {
+          openUpdateStoreUrl(storeUrl);
+        });
+        actions.appendChild(updateBtn);
+
+        const closeUpdateModal = function () {
+          if (forceUpdate) return;
+          try { sessionStorage.setItem(`namaz_update_dismissed_v`, String(latestCode)); } catch (e) {}
+          backdrop.classList.add(`hidden`);
+          if (backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
+        };
+
+        if (!forceUpdate) {
+          const laterBtn = document.createElement(`button`);
+          laterBtn.type = `button`;
+          laterBtn.className = `btn-secondary`;
+          laterBtn.textContent = `Позже`;
+          laterBtn.addEventListener(`click`, closeUpdateModal);
+          actions.appendChild(laterBtn);
+
+          backdrop.addEventListener(`click`, function (ev) {
+            if (ev.target === backdrop) closeUpdateModal();
+          });
+        }
+
+        card.appendChild(header);
+        card.appendChild(p);
+        card.appendChild(actions);
+        backdrop.appendChild(card);
+        document.body.appendChild(backdrop);
+      }
+
+      async function checkForAppUpdate() {
+        try {
+          if (!window.NamazAndroid || typeof window.NamazAndroid.checkAppUpdateAsync !== `function`) return;
+          const res = await callAndroidAsync(`checkAppUpdateAsync`, [], null, []);
+          if (res && res.ok && res.available === true && res.enabled === true && Number(res.latestVersionCode) > Number(res.currentVersionCode)) {
+            showAppUpdateModal(res);
+          }
+        } catch (e) {}
+      }
+
       function initApp() {
         savePreferredLanguageLocal(CURRENT_LANG);
         restoreState();
@@ -7334,6 +7760,10 @@
           try { clearPlaybackTimers(); } catch (e) {}
           try { stopSpeech(); } catch (e) {}
           closeLocationPromptModal();
+          if (__appUpdateTimer) {
+            clearTimeout(__appUpdateTimer);
+            __appUpdateTimer = null;
+          }
           if (__fajrAutoResetTimer) {
             clearInterval(__fajrAutoResetTimer);
             __fajrAutoResetTimer = null;
@@ -7353,6 +7783,10 @@
         window.addEventListener(`beforeunload`, cleanupOnUnload);
         window.addEventListener(`pagehide`, cleanupOnUnload);
         triggerBackgroundSync();
+        __appUpdateTimer = setTimeout(function () {
+          __appUpdateTimer = null;
+          checkForAppUpdate();
+        }, 450);
         if (!restoreNavState()) {
           showView(`homeView`);
         }

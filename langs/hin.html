@@ -225,7 +225,7 @@
           <div class="prayer-top-strip">
             <span id="prayerContextChip" class="prayer-context-chip">फ़ज्र · 2 रकअत फ़र्ज़</span>
             <div class="prayer-quick-actions">
-              <button id="stepListToggleBtn" class="chip-action-btn" type="button" aria-expanded="false">चरण</button>
+              <button id="stepListToggleBtn" class="chip-action-btn" type="button" aria-expanded="false"><span class="step-check-dot" aria-hidden="true"></span><span>चरण</span></button>
               <span id="stepMeta" class="chip-action-btn" style="cursor:default;pointer-events:none;">चरण 1 / 1</span>
             </div>
           </div>
@@ -237,7 +237,10 @@
           <div id="stepDrawer" class="step-drawer hidden" aria-label="चरणों की सूची">
             <div class="step-drawer-header">
               <span class="step-drawer-title">नमाज़ के चरण</span>
-              <button id="closeDrawerBtn" class="chip-action-btn" type="button">बंद करें</button>
+              <div class="step-drawer-actions">
+                <button id="jumpToScoreStepBtn" class="step-score-pill-btn" type="button"><span class="step-check-dot" aria-hidden="true"></span><span>अंक</span></button>
+                <button id="closeDrawerBtn" class="chip-action-btn" type="button">बंद करें</button>
+              </div>
             </div>
             <div id="stepDrawerList" style="display:flex;flex-direction:column;gap:var(--space-xs);"></div>
           </div>
@@ -536,6 +539,7 @@
             <p>ड्रॉप-डाउन मेनू से अपना 10 अंकों का व्यक्तिगत नंबर चुनकर अपनी अदा की गई नमाज़ दर्ज करें। अंकों की गणना आपके चुने हुए स्थान के नमाज़ समय के अनुसार की जाती है।</p>
             <div id="kayitLocationBadge" class="tz-meta-pill">चयनित स्थान: -</div>
             <div id="kayitRuleHint" class="tz-meta-pill" style="margin-top:6px;display:block;line-height:1.45;">रिकॉर्ड नियम लोड हो रहे हैं...</div>
+            <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">अंक प्रणाली: पहले 30 मिनट में 100 अंक, अगले 30 मिनट में 80 अंक, 1 घंटे के बाद 50 अंक।</div>
             <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
             <div class="form-grid">
               <div class="form-field">
@@ -567,11 +571,11 @@
               <div class="two-col-row">
                 <div class="form-field">
                   <label class="form-label" for="kayitDateInput">तिथि (आज)</label>
-                  <input id="kayitDateInput" class="form-input" type="date" disabled aria-readonly="true" style="opacity:0.85;cursor:not-allowed;">
+                  <input id="kayitDateInput" class="form-input kayit-locked-input" type="date" readonly disabled aria-readonly="true" tabindex="-1">
                 </div>
                 <div class="form-field">
                   <label class="form-label" for="kayitTimeInput">समय</label>
-                  <input id="kayitTimeInput" class="form-input" type="time">
+                  <input id="kayitTimeInput" class="form-input kayit-locked-input" type="time" readonly disabled aria-readonly="true" tabindex="-1">
                 </div>
               </div>
               <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">नमाज़ सहेजें और अंक पाएँ</button>
@@ -591,21 +595,54 @@
               <div class="form-field">
                 <label class="form-label">जन्म तिथि (दिन - माह - वर्ष)</label>
                 <div class="birth-row">
-                  <input id="regBirthDay" class="form-input" type="text" inputmode="numeric" maxlength="2" placeholder="दिन" aria-label="जन्म का दिन">
-                  <select id="regBirthMonth" class="form-select" aria-label="जन्म का माह">
-                    <option value="">माह</option>
-                    <option value="01">01</option>
-                    <option value="02">02</option>
-                    <option value="03">03</option>
-                    <option value="04">04</option>
-                    <option value="05">05</option>
-                    <option value="06">06</option>
-                    <option value="07">07</option>
-                    <option value="08">08</option>
-                    <option value="09">09</option>
+                  <select id="regBirthDay" class="form-select" aria-label="जन्म का दिन">
+                    <option value="">दिन</option>
+                    <option value="01">1</option>
+                    <option value="02">2</option>
+                    <option value="03">3</option>
+                    <option value="04">4</option>
+                    <option value="05">5</option>
+                    <option value="06">6</option>
+                    <option value="07">7</option>
+                    <option value="08">8</option>
+                    <option value="09">9</option>
                     <option value="10">10</option>
                     <option value="11">11</option>
                     <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                    <option value="21">21</option>
+                    <option value="22">22</option>
+                    <option value="23">23</option>
+                    <option value="24">24</option>
+                    <option value="25">25</option>
+                    <option value="26">26</option>
+                    <option value="27">27</option>
+                    <option value="28">28</option>
+                    <option value="29">29</option>
+                    <option value="30">30</option>
+                    <option value="31">31</option>
+                  </select>
+                  <select id="regBirthMonth" class="form-select" aria-label="जन्म का माह">
+                    <option value="">माह</option>
+                    <option value="01">जनवरी</option>
+                    <option value="02">फ़रवरी</option>
+                    <option value="03">मार्च</option>
+                    <option value="04">अप्रैल</option>
+                    <option value="05">मई</option>
+                    <option value="06">जून</option>
+                    <option value="07">जुलाई</option>
+                    <option value="08">अगस्त</option>
+                    <option value="09">सितंबर</option>
+                    <option value="10">अक्टूबर</option>
+                    <option value="11">नवंबर</option>
+                    <option value="12">दिसंबर</option>
                   </select>
                   <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="वर्ष" aria-label="जन्म का वर्ष">
                 </div>

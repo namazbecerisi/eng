@@ -1047,6 +1047,14 @@
     persistNavState();
   }
 
+  function jumpToLastPrayerStep() {
+    if (!appState.steps || !appState.steps.length) return;
+    appState.stepIndex = appState.steps.length - 1;
+    toggleDrawer(false);
+    renderPrayerStep(appState.isPlaying);
+    if (appState.isPlaying) scheduleNextStep();
+  }
+
   function renderPrayerStep(triggerAudio) {
     const UI = I18N.ui || {};
     const steps = appState.steps;
@@ -1590,6 +1598,9 @@
 
     const closeDrawerBtn = el('closeDrawerBtn');
     if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', function () { toggleDrawer(false); });
+
+    const jumpToScoreStepBtn = el('jumpToScoreStepBtn');
+    if (jumpToScoreStepBtn) jumpToScoreStepBtn.addEventListener('click', function () { jumpToLastPrayerStep(); });
 
     const restartPrayerBtn = el('restartPrayerBtn');
     if (restartPrayerBtn) {
@@ -2290,7 +2301,10 @@
     if (!nav || !nav.view) return false;
 
     if (nav.regFullName && el('regFullNameInput')) el('regFullNameInput').value = nav.regFullName;
-    if (nav.regBirthDay && el('regBirthDay')) el('regBirthDay').value = nav.regBirthDay;
+    if (nav.regBirthDay && el('regBirthDay')) {
+      const bd = String(nav.regBirthDay).trim();
+      el('regBirthDay').value = /^\d{1,2}$/.test(bd) ? bd.padStart(2, '0') : bd;
+    }
     if (nav.regBirthMonth && el('regBirthMonth')) el('regBirthMonth').value = nav.regBirthMonth;
     if (nav.regBirthYear && el('regBirthYear')) el('regBirthYear').value = nav.regBirthYear;
     if (nav.eduCode && el('eduCodeInput')) el('eduCodeInput').value = nav.eduCode;
@@ -2350,7 +2364,7 @@
         const opt = Array.from(el('kayitVakitSelect').options).find(function (o) { return o.value === nav.kayitVakit && !o.disabled; });
         if (opt) el('kayitVakitSelect').value = nav.kayitVakit;
       }
-      if (nav.kayitTime && el('kayitTimeInput')) el('kayitTimeInput').value = nav.kayitTime;
+      syncKayitClockInputsToDeviceNow(true);
       return true;
     } else if (nav.view === 'settingsView') {
       appState.prevView = (nav.prevView && nav.prevView !== 'settingsView') ? nav.prevView : 'homeView';
@@ -2811,76 +2825,91 @@
     tr: {
       noActiveVakit: 'Şu an aktif bir namaz vakti içinde değilsiniz; yalnızca vakti giren namaz kaydedilebilir.',
       activeRuleTpl: 'Aktif vakit: {vakit}. Yalnızca vakti giren namaz puanlanır (İlk 30 dk: 100 · 31–60 dk: 80 · 60 dk+: 50 puan); geçmiş veya gelecek vakitler kaydedilmez.',
+      yatsiUntilFajr: 'Yatsı vakti ertesi gün Sabah (İmsak) vaktine kadar açıktır.',
       errExpired: 'Bu namazın vakti geçmiştir; yalnızca içinde bulunulan aktif vakit kaydedilebilir.'
     },
     en: {
       noActiveVakit: 'You are not currently inside an active prayer time; only the current prayer can be recorded.',
       activeRuleTpl: 'Active prayer: {vakit}. Only on-time prayers earn points (0–30 min: 100 · 31–60 min: 80 · 60+ min: 50 pts); past or future prayers are not accepted.',
+      yatsiUntilFajr: 'Isha remains open until the next day\'s Fajr time.',
       errExpired: 'This prayer time has already passed; only the current active prayer can be recorded.'
     },
     ru: {
       noActiveVakit: 'Сейчас нет активного времени намаза; можно записать только текущий наступивший намаз.',
       activeRuleTpl: 'Текущий намаз: {vakit}. Баллы начисляются только в своё время (0–30 мин: 100 · 31–60 мин: 80 · 60+ мин: 50); прошедшие и будущие намазы не принимаются.',
+      yatsiUntilFajr: 'Время ночного намаза (Иша) открыто до наступления утреннего (Фаджр) следующего дня.',
       errExpired: 'Время этого намаза уже прошло; можно записать только текущий активный намаз.'
     },
     ar: {
       noActiveVakit: 'لا يوجد وقت صلاة نشط حاليًا؛ لا يمكن تسجيل إلا الصلاة التي دخل وقتها.',
       activeRuleTpl: 'الوقت النشط: {vakit}. تُحتسب النقاط للصلاة في وقتها فقط (أول 30 د: 100 · 31–60 د: 80 · بعد 60 د: 50 نقطة)؛ لا تُقبل الصلوات الفائتة أو القادمة.',
+      yatsiUntilFajr: 'يمتد وقت صلاة العشاء حتى دخول وقت الفجر في اليوم التالي.',
       errExpired: 'انتهى وقت هذه الصلاة؛ يمكن تسجيل الوقت النشط الحالي فقط.'
     },
     de: {
       noActiveVakit: 'Derzeit liegt keine aktive Gebetszeit vor; es kann nur das aktuelle Gebet erfasst werden.',
       activeRuleTpl: 'Aktive Gebetszeit: {vakit}. Punkte gibt es nur innerhalb der Gebetszeit (0–30 Min.: 100 · 31–60 Min.: 80 · ab 60 Min.: 50 Punkte); vergangene oder zukünftige Gebete werden nicht akzeptiert.',
+      yatsiUntilFajr: 'Die Ischa-Zeit bleibt bis zum Beginn der Fadschr-Zeit am nächsten Tag offen.',
       errExpired: 'Diese Gebetszeit ist bereits abgelaufen; es kann nur das aktuell aktive Gebet gespeichert werden.'
     },
     fr: {
       noActiveVakit: 'Aucun horaire de prière actif pour le moment ; seule la prière en cours peut être enregistrée.',
       activeRuleTpl: 'Prière active : {vakit}. Seules les prières accomplies dans leur horaire rapportent des points (0–30 min : 100 · 31–60 min : 80 · 60+ min : 50 pts) ; les prières passées ou futures ne sont pas acceptées.',
+      yatsiUntilFajr: 'La prière d\'Isha reste ouverte jusqu\'à l\'entrée du Fajr du lendemain.',
       errExpired: 'L\'horaire de cette prière est dépassé ; seule la prière actuellement active peut être enregistrée.'
     },
     es: {
       noActiveVakit: 'Actualmente no hay un horario de oración activo; solo se puede registrar la oración en curso.',
       activeRuleTpl: 'Oración activa: {vakit}. Solo puntúan las oraciones en su horario (0–30 min: 100 · 31–60 min: 80 · 60+ min: 50 pts); no se admiten oraciones pasadas ni futuras.',
+      yatsiUntilFajr: 'La oración de Isha permanece abierta hasta el inicio del Fayr del día siguiente.',
       errExpired: 'El horario de esta oración ya ha finalizado; solo se puede registrar la oración activa actual.'
     },
     pt: {
       noActiveVakit: 'No momento não há um horário de oração ativo; somente a oração atual pode ser registrada.',
       activeRuleTpl: 'Oração ativa: {vakit}. Somente orações no horário pontuam (0–30 min: 100 · 31–60 min: 80 · 60+ min: 50 pts); orações passadas ou futuras não são aceitas.',
+      yatsiUntilFajr: 'A oração de Isha permanece aberta até o início do Fajr do dia seguinte.',
       errExpired: 'O horário desta oração já passou; apenas a oração ativa no momento pode ser registrada.'
     },
     zh: {
       noActiveVakit: '当前不在礼拜有效时段内，仅可记录当前已进入时段的礼拜。',
       activeRuleTpl: '当前时段：{vakit}。仅按时礼拜计分（前30分钟：100分 · 31-60分钟：80分 · 60分钟后：50分）；不接受已过或未到时段的礼拜。',
+      yatsiUntilFajr: '宵礼有效时段持续至次日晨礼开始前。',
       errExpired: '该礼拜时段已过，仅可记录当前进行中的礼拜。'
     },
     ku: {
       noActiveVakit: 'Niha dema tu nimêjekê ne çalak e; tenê nimêja ku dema wê hatiye dikare were tomarkirin.',
       activeRuleTpl: 'Dema çalak: {vakit}. Tenê nimêja di dema xwe de xal digire (0–30 dq: 100 · 31–60 dq: 80 · 60+ dq: 50 xal); demên borî an bê nayên qebûlkirin.',
+      yatsiUntilFajr: 'Dema nimêja Eşa heta destpêka dema Sibehê ya roja din vekirî ye.',
       errExpired: 'Dema vê nimêjê derbas bûye; tenê nimêja çalak a niha dikare were tomarkirin.'
     },
     hi: {
       noActiveVakit: 'इस समय कोई सक्रिय नमाज़ का समय नहीं है; केवल वर्तमान सक्रिय नमाज़ ही दर्ज की जा सकती है।',
       activeRuleTpl: 'सक्रिय समय: {vakit}। केवल समय पर पढ़ी गई नमाज़ को अंक मिलते हैं (0–30 मि.: 100 · 31–60 मि.: 80 · 60+ मि.: 50 अंक); बीती या आगामी नमाज़ स्वीकार नहीं है।',
+      yatsiUntilFajr: 'ईशा का समय अगले दिन फ़ज्र शुरू होने तक खुला रहता है।',
       errExpired: 'इस नमाज़ का समय समाप्त हो चुका है; केवल वर्तमान सक्रिय नमाज़ ही दर्ज की जा सकती है।'
     },
     ur: {
       noActiveVakit: 'اس وقت کوئی فعال نماز کا وقت نہیں ہے؛ صرف موجودہ وقت کی نماز ہی درج کی جا سکتی ہے۔',
       activeRuleTpl: 'فعال وقت: {vakit}۔ صرف وقت پر ادا کی گئی نماز پر پوائنٹس ملتے ہیں (0–30 منٹ: 100 · 31–60 منٹ: 80 · 60+ منٹ: 50 پوائنٹس)؛ گزشتہ یا آئندہ اوقات قابل قبول نہیں۔',
+      yatsiUntilFajr: 'عشاء کا وقت اگلے دن فجر شروع ہونے تک کھلا رہتا ہے۔',
       errExpired: 'اس نماز کا وقت گزر چکا ہے؛ صرف موجودہ فعال نماز ہی درج کی جا سکتی ہے۔'
     },
     bn: {
       noActiveVakit: 'বর্তমানে কোনো সক্রিয় নামাজের ওয়াক্ত চলছে না; শুধুমাত্র চলমান ওয়াক্তের নামাজই সংরক্ষণ করা যাবে।',
       activeRuleTpl: 'সক্রিয় ওয়াক্ত: {vakit}। শুধুমাত্র ওয়াক্তের মধ্যে আদায় করা নামাজে পয়েন্ট দেওয়া হয় (০–৩০ মি.: 100 · ৩১–৬০ মি.: 80 · ৬০+ মি.: 50 পয়েন্ট); অতীত বা ভবিষ্যতের ওয়াক্ত গ্রহণযোগ্য নয়।',
+      yatsiUntilFajr: 'এশার ওয়াক্ত পরদিন ফজর শুরু হওয়া পর্যন্ত খোলা থাকে।',
       errExpired: 'এই নামাজের ওয়াক্ত শেষ হয়ে গেছে; শুধুমাত্র বর্তমান সক্রিয় ওয়াক্তই সংরক্ষণ করা যাবে।'
     },
     id: {
       noActiveVakit: 'Saat ini belum masuk waktu salat aktif; hanya salat pada waktu berjalan yang dapat dicatat.',
       activeRuleTpl: 'Waktu aktif: {vakit}. Poin hanya diberikan untuk salat tepat pada waktunya (0–30 mnt: 100 · 31–60 mnt: 80 · 60+ mnt: 50 poin); waktu lampau atau mendatang tidak diterima.',
+      yatsiUntilFajr: 'Waktu Isya tetap terbuka hingga masuk waktu Subuh hari berikutnya.',
       errExpired: 'Waktu salat ini telah berlalu; hanya waktu salat aktif saat ini yang dapat dicatat.'
     },
     ko: {
       noActiveVakit: '현재 활성화된 예배 시간이 아닙니다. 현재 진행 중인 예배만 기록할 수 있습니다.',
       activeRuleTpl: '현재 예배: {vakit}. 제시간 예배에만 점수가 부여됩니다 (0~30분: 100 · 31~60분: 80 · 60분+: 50점). 지난 시간이나 미래 시간은 기록되지 않습니다.',
+      yatsiUntilFajr: '이샤 예배 시간은 다음 날 파즈르(새벽) 시작 전까지 계속 열려 있습니다.',
       errExpired: '이 예배의 시간이 지났습니다. 현재 활성화된 예배만 기록할 수 있습니다.'
     }
   };
@@ -2888,77 +2917,77 @@
   const REG_REPEAT_WARN_I18N = {
     tr: {
       title: 'Bilgilendirme',
-      message: 'Yukarıdaki "Seçiniz" menüsünde kayıtlı kullanıcı adınız varsa yeni numara oluşturmayınız; listeden seçiniz.',
+      message: 'Yukarıdaki "Seçiniz" menüsünde kayıtlı kullanıcı adınız varsa yeni numara oluşturmayınız; listeden seçiniz. Başka bir kullanıcı ekleyecekseniz "Oluştur" butonuna bir daha basınız.',
       okBtn: 'Tamam'
     },
     en: {
       title: 'Notice',
-      message: 'If your registered user name is already in the "Select" menu above, do not create a new number; please select it from the list.',
+      message: 'If your registered user name is already in the "Select" menu above, do not create a new number; please select it from the list. If you want to add another user, press the "Create" button once more.',
       okBtn: 'OK'
     },
     ru: {
       title: 'Внимание',
-      message: 'Если ваше зарегистрированное имя уже есть в меню «Выберите» выше, не создавайте новый номер — выберите его из списка.',
+      message: 'Если ваше зарегистрированное имя уже есть в меню «Выберите» выше, не создавайте новый номер — выберите его из списка. Если вы хотите добавить другого пользователя, нажмите кнопку «Создать» ещё раз.',
       okBtn: 'Понятно'
     },
     ar: {
       title: 'تنبيه',
-      message: 'إذا كان اسم المستخدم المسجل لديك موجودًا في قائمة «اختر» أعلاه، فلا تنشئ رقمًا جديدًا؛ يرجى اختياره من القائمة.',
+      message: 'إذا كان اسم المستخدم المسجل لديك موجودًا في قائمة «اختر» أعلاه، فلا تنشئ رقمًا جديدًا؛ يرجى اختياره من القائمة. إذا كنت تريد إضافة مستخدم آخر، فاضغط على زر «إنشاء» مرة أخرى.',
       okBtn: 'حسنًا'
     },
     de: {
       title: 'Hinweis',
-      message: 'Wenn Ihr registrierter Benutzername bereits oben im Menü „Auswählen“ steht, erstellen Sie bitte keine neue Nummer, sondern wählen Sie ihn aus der Liste aus.',
+      message: 'Wenn Ihr registrierter Benutzername bereits oben im Menü „Auswählen“ steht, erstellen Sie bitte keine neue Nummer, sondern wählen Sie ihn aus der Liste aus. Wenn Sie einen weiteren Benutzer hinzufügen möchten, drücken Sie erneut auf „Erstellen“.',
       okBtn: 'OK'
     },
     fr: {
       title: 'Information',
-      message: 'Si votre nom d\'utilisateur enregistré figure déjà dans le menu « Sélectionner » ci-dessus, ne créez pas de nouveau numéro ; sélectionnez-le dans la liste.',
+      message: 'Si votre nom d\'utilisateur enregistré figure déjà dans le menu « Sélectionner » ci-dessus, ne créez pas de nouveau numéro ; sélectionnez-le dans la liste. Si vous souhaitez ajouter un autre utilisateur, appuyez une nouvelle fois sur le bouton « Créer ».',
       okBtn: 'OK'
     },
     es: {
       title: 'Aviso',
-      message: 'Si tu nombre de usuario registrado ya aparece en el menú «Seleccionar» de arriba, no crees un número nuevo; selecciónalo de la lista.',
+      message: 'Si tu nombre de usuario registrado ya aparece en el menú «Seleccionar» de arriba, no crees un número nuevo; selecciónalo de la lista. Si deseas agregar otro usuario, pulsa el botón «Crear» una vez más.',
       okBtn: 'Entendido'
     },
     pt: {
       title: 'Aviso',
-      message: 'Se o seu nome de usuário cadastrado já estiver no menu «Selecione» acima, não crie um novo número; selecione-o na lista.',
+      message: 'Se o seu nome de usuário cadastrado já estiver no menu «Selecione» acima, não crie um novo número; selecione-o na lista. Se quiser adicionar outro usuário, toque no botão «Criar» mais uma vez.',
       okBtn: 'OK'
     },
     zh: {
       title: '提示',
-      message: '如果上方“请选择”菜单中已有您已注册的用户名，请勿重复创建新编号，请直接从列表中选择。',
+      message: '如果上方“请选择”菜单中已有您已注册的用户名，请勿重复创建新编号，请直接从列表中选择。如需添加其他用户，请再次点击“创建”按钮。',
       okBtn: '知道了'
     },
     ku: {
       title: 'Agahdarî',
-      message: 'Heke navê bikarhênerê we yê tomarkirî di lîsteya «Hilbijêre» ya jorîn de hebe, hejmareke nû çênekin; ji lîsteyê hilbijêrin.',
+      message: 'Heke navê bikarhênerê we yê tomarkirî di lîsteya «Hilbijêre» ya jorîn de hebe, hejmareke nû çênekin; ji lîsteyê hilbijêrin. Heke hûn dixwazin bikarhênerekî din lê zêde bikin, careke din pêl bişkojka «Biafirîne» bikin.',
       okBtn: 'Baş e'
     },
     hi: {
       title: 'सूचना',
-      message: 'यदि ऊपर "चुनें" मेनू में आपका पंजीकृत उपयोगकर्ता नाम पहले से मौजूद है, तो नया नंबर न बनाएं; कृपया सूची से चुनें।',
+      message: 'यदि ऊपर "चुनें" मेनू में आपका पंजीकृत उपयोगकर्ता नाम पहले से मौजूद है, तो नया नंबर न बनाएं; कृपया सूची से चुनें। यदि आप कोई अन्य उपयोगकर्ता जोड़ना चाहते हैं, तो "बनाएं" बटन पर एक बार फिर टैप करें।',
       okBtn: 'ठीक है'
     },
     ur: {
       title: 'اطلاع',
-      message: 'اگر اوپر «منتخب کریں» مینو میں آپ کا رجسٹرڈ صارف نام پہلے سے موجود ہے، تو نیا نمبر نہ بنائیں؛ فہرست سے منتخب کریں۔',
+      message: 'اگر اوپر «منتخب کریں» مینو میں آپ کا رجسٹرڈ صارف نام پہلے سے موجود ہے، تو نیا نمبر نہ بنائیں؛ فہرست سے منتخب کریں۔ اگر آپ کوئی دوسرا صارف شامل کرنا چاہتے ہیں، تو «بنائیں» بٹن پر ایک بار پھر دبائیں۔',
       okBtn: 'ٹھیک ہے'
     },
     bn: {
       title: 'বিজ্ঞপ্তি',
-      message: 'উপরের "নির্বাচন করুন" মেনুতে আপনার নিবন্ধিত ব্যবহারকারীর নাম আগে থেকেই থাকলে নতুন নম্বর তৈরি করবেন না; তালিকা থেকে নির্বাচন করুন।',
+      message: 'উপরের "নির্বাচন করুন" মেনুতে আপনার নিবন্ধিত ব্যবহারকারীর নাম আগে থেকেই থাকলে নতুন নম্বর তৈরি করবেন না; তালিকা থেকে নির্বাচন করুন। আপনি যদি অন্য একজন ব্যবহারকারী যোগ করতে চান, তবে "তৈরি করুন" বোতামে আরও একবার চাপুন।',
       okBtn: 'ঠিক আছে'
     },
     id: {
       title: 'Pemberitahuan',
-      message: 'Jika nama pengguna terdaftar Anda sudah ada di menu "Pilih" di atas, jangan membuat nomor baru; silakan pilih dari daftar.',
+      message: 'Jika nama pengguna terdaftar Anda sudah ada di menu "Pilih" di atas, jangan membuat nomor baru; silakan pilih dari daftar. Jika Anda ingin menambahkan pengguna lain, tekan tombol "Buat" sekali lagi.',
       okBtn: 'Oke'
     },
     ko: {
       title: '안내',
-      message: '위의 "선택하세요" 메뉴에 이미 등록된 사용자 이름이 있다면 새 번호를 만들지 말고 목록에서 선택해 주세요.',
+      message: '위의 "선택하세요" 메뉴에 이미 등록된 사용자 이름이 있다면 새 번호를 만들지 말고 목록에서 선택해 주세요. 다른 사용자를 추가하려면 "생성" 버튼을 한 번 더 눌러 주세요.',
       okBtn: '확인'
     }
   };
@@ -3311,6 +3340,9 @@
         hintEl.textContent = R.noActiveVakit;
       } else {
         let msg = fmt(R.activeRuleTpl, { vakit: VAKIT_LABELS[elig.currentVakit] || elig.currentVakit });
+        if (elig.currentVakit === 'yatsi' && R.yatsiUntilFajr) {
+          msg += ' ' + R.yatsiUntilFajr;
+        }
         if (logged.length) {
           const loggedLabels = logged.map(function (k) { return VAKIT_LABELS[k] || k; }).join(', ');
           msg += fmt(UI.eligLoggedTodayTpl, { list: loggedLabels });
@@ -3360,21 +3392,19 @@
   function syncKayitClockInputsToDeviceNow(force) {
     const dInput = el('kayitDateInput');
     const tInput = el('kayitTimeInput');
-    if (tInput && tInput.dataset.clockBound !== '1') {
-      tInput.dataset.clockBound = '1';
-      tInput.addEventListener('input', function () { __kayitTimeUserEdited = true; });
-      tInput.addEventListener('change', function () { __kayitTimeUserEdited = true; });
-    }
     const now = new Date();
     const iso = getDeviceLocalDateIso(now);
     const hm = getDeviceLocalTimeHm(now);
     if (dInput) {
+      dInput.readOnly = true;
+      dInput.disabled = true;
       dInput.min = iso;
       dInput.max = iso;
       dInput.value = iso;
     }
-    if (force) __kayitTimeUserEdited = false;
-    if (tInput && (force || !__kayitTimeUserEdited || !tInput.value)) {
+    if (tInput) {
+      tInput.readOnly = true;
+      tInput.disabled = true;
       tInput.value = hm;
     }
     return { dateIso: iso, timeHm: hm };
@@ -3570,9 +3600,9 @@
 
     const code = codeSel ? codeSel.value.trim() : '';
     const vakitKey = vakitSel ? vakitSel.value : 'sabah';
-    const liveClock = syncKayitClockInputsToDeviceNow(!__kayitTimeUserEdited);
+    const liveClock = syncKayitClockInputsToDeviceNow(true);
     const dateIso = liveClock.dateIso;
-    const timeHm = (__kayitTimeUserEdited && timeIn && timeIn.value) ? timeIn.value : liveClock.timeHm;
+    const timeHm = liveClock.timeHm;
 
     if (!/^\d{10}$/.test(code)) {
       if (errEl) errEl.textContent = UI.errSelectCodeFirst;
@@ -3638,11 +3668,55 @@
       syncKayitClockInputsToDeviceNow(true);
       updatePendingSyncBadge(res.pendingSyncCount, 0, 0, isSynced);
       await loadKayitProfileAndRecords(true);
+      if (codeSel) {
+        const hasOpt = Array.from(codeSel.options).some(function (o) { return o.value === code; });
+        if (hasOpt) {
+          codeSel.value = code;
+          kayitState.activeUserCode = code;
+          const keepOpt = codeSel.options[codeSel.selectedIndex];
+          if (keepOpt && keepOpt.value === code) {
+            kayitState.activeUserLabel = keepOpt.textContent;
+          }
+          updateKayitUserDeleteButtonState();
+        }
+      }
+      scrollToKayitReportCard();
     } catch (e) {
       if (statusEl) statusEl.textContent = '';
       if (errEl) errEl.textContent = UI.errSaveException;
     } finally {
       if (saveBtn) saveBtn.disabled = false;
+    }
+  }
+
+  function scrollToKayitReportCard() {
+    const card = el('kayitReportCard');
+    if (!card || card.classList.contains('hidden')) return;
+    const doScroll = function () {
+      try {
+        const container = el('mainContent');
+        if (container && container.scrollHeight > container.clientHeight) {
+          const cRect = container.getBoundingClientRect();
+          const cardRect = card.getBoundingClientRect();
+          const targetTop = Math.max(0, container.scrollTop + (cardRect.top - cRect.top) - 10);
+          if (typeof container.scrollTo === 'function') {
+            container.scrollTo({ top: targetTop, behavior: 'smooth' });
+            return;
+          }
+        }
+        if (typeof card.scrollIntoView === 'function') {
+          card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      } catch (e) {
+        try { card.scrollIntoView(); } catch (_) {}
+      }
+    };
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(doScroll);
+      });
+    } else {
+      setTimeout(doScroll, 60);
     }
   }
 
@@ -4970,6 +5044,131 @@
     openLocationPromptModal(onReady);
   }
 
+  const APP_UPDATE_I18N = {
+    tr: { title: 'Güncelleme Mevcut', message: 'Yeni özellikler ve iyileştirmeler için lütfen uygulamayı güncelleyin.', updateBtn: 'Güncelle', laterBtn: 'Daha Sonra' },
+    en: { title: 'Update Available', message: 'Please update the app for new features and improvements.', updateBtn: 'Update', laterBtn: 'Later' },
+    ru: { title: 'Доступно обновление', message: 'Пожалуйста, обновите приложение, чтобы получить новые функции и улучшения.', updateBtn: 'Обновить', laterBtn: 'Позже' },
+    ar: { title: 'يتوفر تحديث', message: 'يرجى تحديث التطبيق للحصول على الميزات الجديدة والتحسينات.', updateBtn: 'تحديث', laterBtn: 'لاحقًا' },
+    de: { title: 'Update verfügbar', message: 'Bitte aktualisieren Sie die App für neue Funktionen und Verbesserungen.', updateBtn: 'Aktualisieren', laterBtn: 'Später' },
+    fr: { title: 'Mise à jour disponible', message: 'Veuillez mettre à jour l\'application pour profiter des nouveautés et améliorations.', updateBtn: 'Mettre à jour', laterBtn: 'Plus tard' },
+    es: { title: 'Actualización disponible', message: 'Por favor, actualiza la aplicación para obtener nuevas funciones y mejoras.', updateBtn: 'Actualizar', laterBtn: 'Más tarde' },
+    pt: { title: 'Atualização disponível', message: 'Por favor, atualize o aplicativo para novos recursos e melhorias.', updateBtn: 'Atualizar', laterBtn: 'Mais tarde' },
+    zh: { title: '有可用更新', message: '请更新应用以体验新功能与优化改进。', updateBtn: '立即更新', laterBtn: '稍后' },
+    ku: { title: 'Nûvekirin Heye', message: 'Ji kerema xwe ji bo taybetmendiyên nû û başkirinan sepanê nûve bikin.', updateBtn: 'Nûve Bike', laterBtn: 'Paşê' },
+    hi: { title: 'अपडेट उपलब्ध है', message: 'नई सुविधाओं और सुधारों के लिए कृपया ऐप अपडेट करें।', updateBtn: 'अपडेट करें', laterBtn: 'बाद में' },
+    ur: { title: 'اپ ڈیٹ دستیاب ہے', message: 'نئی خصوصیات اور بہتریوں کے لیے براہِ کرم ایپ اپ ڈیٹ کریں۔', updateBtn: 'اپ ڈیٹ کریں', laterBtn: 'بعد میں' },
+    bn: { title: 'আপডেট উপলব্ধ', message: 'নতুন সুবিধা এবং উন্নতির জন্য অনুগ্রহ করে অ্যাপটি আপডেট করুন।', updateBtn: 'আপডেট করুন', laterBtn: 'পরে' },
+    id: { title: 'Pembaruan Tersedia', message: 'Silakan perbarui aplikasi untuk fitur baru dan peningkatan.', updateBtn: 'Perbarui', laterBtn: 'Nanti' },
+    ko: { title: '업데이트 가능', message: '새로운 기능과 개선 사항을 위해 앱을 업데이트해 주세요.', updateBtn: '업데이트', laterBtn: '나중에' }
+  };
+
+  let __appUpdateTimer = null;
+
+  function openUpdateStoreUrl(url) {
+    const target = (url && String(url).trim()) || 'https://play.google.com/store/apps/details?id=tr.com.namazbecerisi.app';
+    try {
+      if (window.NamazAndroid && typeof window.NamazAndroid.openExternalUrl === 'function') {
+        if (window.NamazAndroid.openExternalUrl(target)) return;
+      }
+      const w = window.open(target, '_blank', 'noopener,noreferrer');
+      if (!w) window.location.href = target;
+    } catch (e) {}
+  }
+
+  function showAppUpdateModal(cfg) {
+    if (!cfg || !cfg.available) return;
+    const forceUpdate = cfg.forceUpdate === true;
+    const latestCode = Number(cfg.latestVersionCode) || 0;
+    if (!forceUpdate) {
+      try {
+        if (sessionStorage.getItem('namaz_update_dismissed_v') === String(latestCode)) return;
+      } catch (e) {}
+    }
+
+    const L = APP_UPDATE_I18N[CURRENT_LANG] || APP_UPDATE_I18N.tr;
+    const titleText = (cfg.title && String(cfg.title).trim()) ? String(cfg.title).trim() : L.title;
+    const msgText = (cfg.message && String(cfg.message).trim()) ? String(cfg.message).trim() : L.message;
+    const storeUrl = (cfg.storeUrl && String(cfg.storeUrl).trim()) ? String(cfg.storeUrl).trim() : 'https://play.google.com/store/apps/details?id=tr.com.namazbecerisi.app';
+
+    let backdrop = el('appUpdateModal');
+    if (backdrop && backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
+
+    backdrop = document.createElement('div');
+    backdrop.id = 'appUpdateModal';
+    backdrop.className = 'app-update-backdrop';
+    backdrop.setAttribute('role', 'dialog');
+    backdrop.setAttribute('aria-modal', 'true');
+    backdrop.setAttribute('aria-labelledby', 'appUpdateModalTitle');
+
+    const card = document.createElement('div');
+    card.className = 'app-update-card';
+
+    const header = document.createElement('div');
+    header.className = 'app-update-header';
+    const icon = document.createElement('div');
+    icon.className = 'app-update-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>';
+    const h3 = document.createElement('h3');
+    h3.id = 'appUpdateModalTitle';
+    h3.className = 'app-update-title';
+    h3.textContent = titleText;
+    header.appendChild(icon);
+    header.appendChild(h3);
+
+    const p = document.createElement('p');
+    p.className = 'app-update-msg';
+    p.textContent = msgText;
+
+    const actions = document.createElement('div');
+    actions.className = 'app-update-actions';
+
+    const updateBtn = document.createElement('button');
+    updateBtn.type = 'button';
+    updateBtn.className = 'btn-primary';
+    updateBtn.textContent = L.updateBtn;
+    updateBtn.addEventListener('click', function () {
+      openUpdateStoreUrl(storeUrl);
+    });
+    actions.appendChild(updateBtn);
+
+    const closeUpdateModal = function () {
+      if (forceUpdate) return;
+      try { sessionStorage.setItem('namaz_update_dismissed_v', String(latestCode)); } catch (e) {}
+      backdrop.classList.add('hidden');
+      if (backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
+    };
+
+    if (!forceUpdate) {
+      const laterBtn = document.createElement('button');
+      laterBtn.type = 'button';
+      laterBtn.className = 'btn-secondary';
+      laterBtn.textContent = L.laterBtn;
+      laterBtn.addEventListener('click', closeUpdateModal);
+      actions.appendChild(laterBtn);
+
+      backdrop.addEventListener('click', function (ev) {
+        if (ev.target === backdrop) closeUpdateModal();
+      });
+    }
+
+    card.appendChild(header);
+    card.appendChild(p);
+    card.appendChild(actions);
+    backdrop.appendChild(card);
+    document.body.appendChild(backdrop);
+  }
+
+  async function checkForAppUpdate() {
+    try {
+      if (!window.NamazAndroid || typeof window.NamazAndroid.checkAppUpdateAsync !== 'function') return;
+      const res = await callAndroidAsync('checkAppUpdateAsync', [], null, []);
+      if (res && res.ok && res.available === true && res.enabled === true && Number(res.latestVersionCode) > Number(res.currentVersionCode)) {
+        showAppUpdateModal(res);
+      }
+    } catch (e) {}
+  }
+
   function initApp() {
     savePreferredLanguageLocal(CURRENT_LANG);
     restoreState();
@@ -5000,6 +5199,10 @@
       try { clearPlaybackTimers(); } catch (e) {}
       try { stopSpeech(); } catch (e) {}
       closeLocationPromptModal();
+      if (__appUpdateTimer) {
+        clearTimeout(__appUpdateTimer);
+        __appUpdateTimer = null;
+      }
       if (__fajrAutoResetTimer) {
         clearInterval(__fajrAutoResetTimer);
         __fajrAutoResetTimer = null;
@@ -5019,6 +5222,10 @@
     window.addEventListener('beforeunload', cleanupOnUnload);
     window.addEventListener('pagehide', cleanupOnUnload);
     triggerBackgroundSync();
+    __appUpdateTimer = setTimeout(function () {
+      __appUpdateTimer = null;
+      checkForAppUpdate();
+    }, 450);
     if (!restoreNavState()) {
       showView('homeView');
     }

@@ -225,7 +225,7 @@
           <div class="prayer-top-strip">
             <span id="prayerContextChip" class="prayer-context-chip">ফজর · ২ রাকাত সুন্নত</span>
             <div class="prayer-quick-actions">
-              <button id="stepListToggleBtn" class="chip-action-btn" type="button" aria-expanded="false">ধাপসমূহ</button>
+              <button id="stepListToggleBtn" class="chip-action-btn" type="button" aria-expanded="false"><span class="step-check-dot" aria-hidden="true"></span><span>ধাপসমূহ</span></button>
               <span id="stepMeta" class="chip-action-btn" style="cursor:default;pointer-events:none;">ধাপ 1 / 1</span>
             </div>
           </div>
@@ -237,7 +237,10 @@
           <div id="stepDrawer" class="step-drawer hidden" aria-label="ধাপের তালিকা">
             <div class="step-drawer-header">
               <span class="step-drawer-title">নামাজের ধাপসমূহ</span>
-              <button id="closeDrawerBtn" class="chip-action-btn" type="button">বন্ধ করুন</button>
+              <div class="step-drawer-actions">
+                <button id="jumpToScoreStepBtn" class="step-score-pill-btn" type="button"><span class="step-check-dot" aria-hidden="true"></span><span>পয়েন্ট</span></button>
+                <button id="closeDrawerBtn" class="chip-action-btn" type="button">বন্ধ করুন</button>
+              </div>
             </div>
             <div id="stepDrawerList" style="display:flex;flex-direction:column;gap:var(--space-xs);"></div>
           </div>
@@ -536,6 +539,7 @@
             <p>ড্রপডাউন তালিকা থেকে আপনার ১০ অঙ্কের ব্যক্তিগত নম্বরটি নির্বাচন করে আদায় করা নামাজটি লিপিবদ্ধ করুন। আপনার নির্বাচিত অবস্থানের নামাজের সময়সূচি অনুযায়ী পয়েন্ট হিসাব করা হয়।</p>
             <div id="kayitLocationBadge" class="tz-meta-pill">নির্বাচিত অবস্থান: -</div>
             <div id="kayitRuleHint" class="tz-meta-pill" style="margin-top:6px;display:block;line-height:1.45;">সংরক্ষণের নিয়মাবলি লোড হচ্ছে...</div>
+            <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">পয়েন্ট নিয়ম: প্রথম ৩০ মিনিটে ১০০ পয়েন্ট, পরবর্তী ৩০ মিনিটে ৮০ পয়েন্ট, ১ ঘণ্টা পর ৫০ পয়েন্ট।</div>
             <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
             <div class="form-grid">
               <div class="form-field">
@@ -567,11 +571,11 @@
               <div class="two-col-row">
                 <div class="form-field">
                   <label class="form-label" for="kayitDateInput">তারিখ (আজ)</label>
-                  <input id="kayitDateInput" class="form-input" type="date" disabled aria-readonly="true" style="opacity:0.85;cursor:not-allowed;">
+                  <input id="kayitDateInput" class="form-input kayit-locked-input" type="date" readonly disabled aria-readonly="true" tabindex="-1">
                 </div>
                 <div class="form-field">
                   <label class="form-label" for="kayitTimeInput">সময়</label>
-                  <input id="kayitTimeInput" class="form-input" type="time">
+                  <input id="kayitTimeInput" class="form-input kayit-locked-input" type="time" readonly disabled aria-readonly="true" tabindex="-1">
                 </div>
               </div>
               <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">নামাজ সংরক্ষণ ও পয়েন্ট যোগ করুন</button>
@@ -591,21 +595,54 @@
               <div class="form-field">
                 <label class="form-label">জন্ম তারিখ (দিন - মাস - বছর)</label>
                 <div class="birth-row">
-                  <input id="regBirthDay" class="form-input" type="text" inputmode="numeric" maxlength="2" placeholder="দিন" aria-label="জন্মদিন">
-                  <select id="regBirthMonth" class="form-select" aria-label="জন্মমাস">
-                    <option value="">মাস</option>
-                    <option value="01">01</option>
-                    <option value="02">02</option>
-                    <option value="03">03</option>
-                    <option value="04">04</option>
-                    <option value="05">05</option>
-                    <option value="06">06</option>
-                    <option value="07">07</option>
-                    <option value="08">08</option>
-                    <option value="09">09</option>
+                  <select id="regBirthDay" class="form-select" aria-label="জন্মদিন">
+                    <option value="">দিন</option>
+                    <option value="01">1</option>
+                    <option value="02">2</option>
+                    <option value="03">3</option>
+                    <option value="04">4</option>
+                    <option value="05">5</option>
+                    <option value="06">6</option>
+                    <option value="07">7</option>
+                    <option value="08">8</option>
+                    <option value="09">9</option>
                     <option value="10">10</option>
                     <option value="11">11</option>
                     <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                    <option value="21">21</option>
+                    <option value="22">22</option>
+                    <option value="23">23</option>
+                    <option value="24">24</option>
+                    <option value="25">25</option>
+                    <option value="26">26</option>
+                    <option value="27">27</option>
+                    <option value="28">28</option>
+                    <option value="29">29</option>
+                    <option value="30">30</option>
+                    <option value="31">31</option>
+                  </select>
+                  <select id="regBirthMonth" class="form-select" aria-label="জন্মমাস">
+                    <option value="">মাস</option>
+                    <option value="01">জানুয়ারি</option>
+                    <option value="02">ফেব্রুয়ারি</option>
+                    <option value="03">মার্চ</option>
+                    <option value="04">এপ্রিল</option>
+                    <option value="05">মে</option>
+                    <option value="06">জুন</option>
+                    <option value="07">জুলাই</option>
+                    <option value="08">আগস্ট</option>
+                    <option value="09">সেপ্টেম্বর</option>
+                    <option value="10">অক্টোবর</option>
+                    <option value="11">নভেম্বর</option>
+                    <option value="12">ডিসেম্বর</option>
                   </select>
                   <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="বছর" aria-label="জন্মবছর">
                 </div>

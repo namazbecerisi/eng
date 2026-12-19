@@ -225,7 +225,7 @@
           <div class="prayer-top-strip">
             <span id="prayerContextChip" class="prayer-context-chip">파즈르 (새벽) · 2 라카트 파르드</span>
             <div class="prayer-quick-actions">
-              <button id="stepListToggleBtn" class="chip-action-btn" type="button" aria-expanded="false">단계</button>
+              <button id="stepListToggleBtn" class="chip-action-btn" type="button" aria-expanded="false"><span class="step-check-dot" aria-hidden="true"></span><span>단계</span></button>
               <span id="stepMeta" class="chip-action-btn" style="cursor:default;pointer-events:none;">단계 1 / 1</span>
             </div>
           </div>
@@ -237,7 +237,10 @@
           <div id="stepDrawer" class="step-drawer hidden" aria-label="단계 목록">
             <div class="step-drawer-header">
               <span class="step-drawer-title">예배 단계</span>
-              <button id="closeDrawerBtn" class="chip-action-btn" type="button">닫기</button>
+              <div class="step-drawer-actions">
+                <button id="jumpToScoreStepBtn" class="step-score-pill-btn" type="button"><span class="step-check-dot" aria-hidden="true"></span><span>점수</span></button>
+                <button id="closeDrawerBtn" class="chip-action-btn" type="button">닫기</button>
+              </div>
             </div>
             <div id="stepDrawerList" style="display:flex;flex-direction:column;gap:var(--space-xs);"></div>
           </div>
@@ -536,6 +539,7 @@
             <p>드롭다운 목록에서 10자리 개인 번호를 선택하여 드린 예배를 기록하세요. 점수는 선택한 위치의 예배 시간에 따라 계산됩니다.</p>
             <div id="kayitLocationBadge" class="tz-meta-pill">선택된 위치: -</div>
             <div id="kayitRuleHint" class="tz-meta-pill" style="margin-top:6px;display:block;line-height:1.45;">기록 규칙을 불러오는 중...</div>
+            <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">점수 기준: 처음 30분 이내 100점, 다음 30분 이내 80점, 1시간 이후 50점.</div>
             <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
             <div class="form-grid">
               <div class="form-field">
@@ -567,11 +571,11 @@
               <div class="two-col-row">
                 <div class="form-field">
                   <label class="form-label" for="kayitDateInput">날짜 (오늘)</label>
-                  <input id="kayitDateInput" class="form-input" type="date" disabled aria-readonly="true" style="opacity:0.85;cursor:not-allowed;">
+                  <input id="kayitDateInput" class="form-input kayit-locked-input" type="date" readonly disabled aria-readonly="true" tabindex="-1">
                 </div>
                 <div class="form-field">
                   <label class="form-label" for="kayitTimeInput">시간</label>
-                  <input id="kayitTimeInput" class="form-input" type="time">
+                  <input id="kayitTimeInput" class="form-input kayit-locked-input" type="time" readonly disabled aria-readonly="true" tabindex="-1">
                 </div>
               </div>
               <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">예배 기록 및 점수 계산</button>
@@ -591,21 +595,54 @@
               <div class="form-field">
                 <label class="form-label">생년월일 (일 - 월 - 연)</label>
                 <div class="birth-row">
-                  <input id="regBirthDay" class="form-input" type="text" inputmode="numeric" maxlength="2" placeholder="일" aria-label="출생일">
-                  <select id="regBirthMonth" class="form-select" aria-label="출생월">
-                    <option value="">월</option>
-                    <option value="01">01</option>
-                    <option value="02">02</option>
-                    <option value="03">03</option>
-                    <option value="04">04</option>
-                    <option value="05">05</option>
-                    <option value="06">06</option>
-                    <option value="07">07</option>
-                    <option value="08">08</option>
-                    <option value="09">09</option>
+                  <select id="regBirthDay" class="form-select" aria-label="출생일">
+                    <option value="">일</option>
+                    <option value="01">1</option>
+                    <option value="02">2</option>
+                    <option value="03">3</option>
+                    <option value="04">4</option>
+                    <option value="05">5</option>
+                    <option value="06">6</option>
+                    <option value="07">7</option>
+                    <option value="08">8</option>
+                    <option value="09">9</option>
                     <option value="10">10</option>
                     <option value="11">11</option>
                     <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                    <option value="21">21</option>
+                    <option value="22">22</option>
+                    <option value="23">23</option>
+                    <option value="24">24</option>
+                    <option value="25">25</option>
+                    <option value="26">26</option>
+                    <option value="27">27</option>
+                    <option value="28">28</option>
+                    <option value="29">29</option>
+                    <option value="30">30</option>
+                    <option value="31">31</option>
+                  </select>
+                  <select id="regBirthMonth" class="form-select" aria-label="출생월">
+                    <option value="">월</option>
+                    <option value="01">1월</option>
+                    <option value="02">2월</option>
+                    <option value="03">3월</option>
+                    <option value="04">4월</option>
+                    <option value="05">5월</option>
+                    <option value="06">6월</option>
+                    <option value="07">7월</option>
+                    <option value="08">8월</option>
+                    <option value="09">9월</option>
+                    <option value="10">10월</option>
+                    <option value="11">11월</option>
+                    <option value="12">12월</option>
                   </select>
                   <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="연" aria-label="출생연도">
                 </div>
