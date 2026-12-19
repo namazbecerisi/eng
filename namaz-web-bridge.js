@@ -514,6 +514,7 @@
     var todayTimes = calculateForDate(prayerDateIso, lat, lng, timeZoneId, calcMethodId);
 
     var startMillis, endMillis, startLabel, endLabel;
+    var effectiveDateIso = prayerDateIso;
     if (vakitKey === 'sabah') {
       startMillis = todayTimes.imsakMillis;
       endMillis = todayTimes.gunesMillis;
@@ -530,10 +531,20 @@
       startLabel = todayTimes.ikindi;
       endLabel = todayTimes.aksam;
     } else if (vakitKey === 'aksam') {
-      startMillis = todayTimes.aksamMillis;
-      endMillis = todayTimes.yatsiMillis;
-      startLabel = todayTimes.aksam;
-      endLabel = todayTimes.yatsi;
+      if (performedMillis < todayTimes.imsakMillis) {
+        var prevIsoA = shiftDateIso(prayerDateIso, -1);
+        var prevTimesA = calculateForDate(prevIsoA, lat, lng, timeZoneId, calcMethodId);
+        startMillis = prevTimesA.aksamMillis;
+        endMillis = prevTimesA.yatsiMillis;
+        startLabel = prevTimesA.aksam;
+        endLabel = prevTimesA.yatsi;
+        effectiveDateIso = prevIsoA;
+      } else {
+        startMillis = todayTimes.aksamMillis;
+        endMillis = todayTimes.yatsiMillis;
+        startLabel = todayTimes.aksam;
+        endLabel = todayTimes.yatsi;
+      }
     } else if (vakitKey === 'yatsi') {
       if (performedMillis < todayTimes.imsakMillis) {
         var prevIso = shiftDateIso(prayerDateIso, -1);
@@ -542,6 +553,7 @@
         endMillis = todayTimes.imsakMillis;
         startLabel = prevTimes.yatsi;
         endLabel = todayTimes.imsak;
+        effectiveDateIso = prevIso;
       } else {
         var nextIso = shiftDateIso(prayerDateIso, 1);
         var nextTimes = calculateForDate(nextIso, lat, lng, timeZoneId, calcMethodId);
@@ -560,15 +572,15 @@
     var thirtyMinLater = startMillis + 30 * 60000;
     var sixtyMinLater = startMillis + 60 * 60000;
     if (performedMillis >= startMillis && performedMillis <= thirtyMinLater && performedMillis < endMillis) {
-      return { score: 100, statusKey: 'on_time_30', vakitStartTime: startLabel, vakitEndTime: endLabel };
+      return { score: 100, statusKey: 'on_time_30', vakitStartTime: startLabel, vakitEndTime: endLabel, effectivePrayerDateIso: effectiveDateIso };
     }
     if (performedMillis > thirtyMinLater && performedMillis <= sixtyMinLater && performedMillis < endMillis) {
-      return { score: 80, statusKey: 'in_time', vakitStartTime: startLabel, vakitEndTime: endLabel };
+      return { score: 80, statusKey: 'in_time', vakitStartTime: startLabel, vakitEndTime: endLabel, effectivePrayerDateIso: effectiveDateIso };
     }
     if (performedMillis > sixtyMinLater && performedMillis < endMillis) {
-      return { score: 50, statusKey: 'after_60', vakitStartTime: startLabel, vakitEndTime: endLabel };
+      return { score: 50, statusKey: 'after_60', vakitStartTime: startLabel, vakitEndTime: endLabel, effectivePrayerDateIso: effectiveDateIso };
     }
-    return { score: 0, statusKey: 'outside_vakit', vakitStartTime: startLabel, vakitEndTime: endLabel };
+    return { score: 0, statusKey: 'outside_vakit', vakitStartTime: startLabel, vakitEndTime: endLabel, effectivePrayerDateIso: effectiveDateIso };
   }
 
   function getEligibilityForNow(lat, lng, timeZoneId, calcMethodId, nowMillis) {
@@ -576,9 +588,20 @@
     var todayIso = todayIsoInTimeZone(timeZoneId, ms);
     var times = calculateForDate(todayIso, lat, lng, timeZoneId, calcMethodId);
     var currentVakit = null;
+    var effectiveDateIso = todayIso;
 
     if (ms < times.imsakMillis) {
-      currentVakit = null;
+      var prevIso = shiftDateIso(todayIso, -1);
+      var prevTimes = calculateForDate(prevIso, lat, lng, timeZoneId, calcMethodId);
+      if (ms >= prevTimes.yatsiMillis) {
+        currentVakit = 'yatsi';
+        effectiveDateIso = prevIso;
+      } else if (ms >= prevTimes.aksamMillis) {
+        currentVakit = 'aksam';
+        effectiveDateIso = prevIso;
+      } else {
+        currentVakit = null;
+      }
     } else if (ms < times.gunesMillis) {
       currentVakit = 'sabah';
     } else if (ms < times.ogleMillis) {
@@ -597,6 +620,7 @@
 
     return {
       todayIso: todayIso,
+      effectivePrayerDateIso: effectiveDateIso,
       currentVakit: currentVakit,
       previousQadaVakit: null,
       allowedVakits: allowed
@@ -623,16 +647,41 @@
     }
 
     var todayTimes = calculateForDate(prayerDateIso, lat, lng, timeZoneId, calcMethodId);
-    var vakitStartMillis = vakitKey === 'sabah' ? todayTimes.imsakMillis
-      : vakitKey === 'ogle' ? todayTimes.ogleMillis
-      : vakitKey === 'ikindi' ? todayTimes.ikindiMillis
-      : vakitKey === 'aksam' ? todayTimes.aksamMillis
-      : todayTimes.yatsiMillis;
-    var vakitEndMillis = vakitKey === 'sabah' ? todayTimes.gunesMillis
-      : vakitKey === 'ogle' ? todayTimes.ikindiMillis
-      : vakitKey === 'ikindi' ? todayTimes.aksamMillis
-      : vakitKey === 'aksam' ? todayTimes.yatsiMillis
-      : calculateForDate(shiftDateIso(prayerDateIso, 1), lat, lng, timeZoneId, calcMethodId).imsakMillis;
+    var isBeforeTodayImsak = performedMillis < todayTimes.imsakMillis;
+    var vakitStartMillis, vakitEndMillis;
+    var effectiveDateIso = prayerDateIso;
+    if (vakitKey === 'sabah') {
+      vakitStartMillis = todayTimes.imsakMillis;
+      vakitEndMillis = todayTimes.gunesMillis;
+    } else if (vakitKey === 'ogle') {
+      vakitStartMillis = todayTimes.ogleMillis;
+      vakitEndMillis = todayTimes.ikindiMillis;
+    } else if (vakitKey === 'ikindi') {
+      vakitStartMillis = todayTimes.ikindiMillis;
+      vakitEndMillis = todayTimes.aksamMillis;
+    } else if (vakitKey === 'aksam') {
+      if (isBeforeTodayImsak) {
+        var prevIsoA = shiftDateIso(prayerDateIso, -1);
+        var prevTimesA = calculateForDate(prevIsoA, lat, lng, timeZoneId, calcMethodId);
+        vakitStartMillis = prevTimesA.aksamMillis;
+        vakitEndMillis = prevTimesA.yatsiMillis;
+        effectiveDateIso = prevIsoA;
+      } else {
+        vakitStartMillis = todayTimes.aksamMillis;
+        vakitEndMillis = todayTimes.yatsiMillis;
+      }
+    } else {
+      if (isBeforeTodayImsak) {
+        var prevIsoY = shiftDateIso(prayerDateIso, -1);
+        var prevTimesY = calculateForDate(prevIsoY, lat, lng, timeZoneId, calcMethodId);
+        vakitStartMillis = prevTimesY.yatsiMillis;
+        vakitEndMillis = todayTimes.imsakMillis;
+        effectiveDateIso = prevIsoY;
+      } else {
+        vakitStartMillis = todayTimes.yatsiMillis;
+        vakitEndMillis = calculateForDate(shiftDateIso(prayerDateIso, 1), lat, lng, timeZoneId, calcMethodId).imsakMillis;
+      }
+    }
 
     if (elig.allowedVakits.indexOf(vakitKey) === -1) {
       var errCode = (ms < vakitStartMillis)
@@ -652,6 +701,7 @@
     if (!ev || ev.score <= 0) {
       return { ok: false, error: 'VAKIT_EXPIRED_NOT_ALLOWED' };
     }
+    ev.effectivePrayerDateIso = effectiveDateIso;
     return { ok: true, eval: ev };
   }
 
@@ -1634,8 +1684,72 @@
     });
   }
 
+  var CURRENT_APP_VERSION_CODE = (typeof window.__NAMAZ_APP_VERSION_CODE === 'number' && window.__NAMAZ_APP_VERSION_CODE > 0)
+    ? Math.floor(window.__NAMAZ_APP_VERSION_CODE)
+    : 4;
+
   window.NamazAndroid = {
     __isWebBridge: true,
+    getAppVersionCode: function () {
+      return CURRENT_APP_VERSION_CODE;
+    },
+    checkAppUpdateAsync: function (callbackId) {
+      var curCode = CURRENT_APP_VERSION_CODE;
+      var db = getCloudDb();
+      if (!isBrowserOnline() || !db) {
+        resolveWebCallback(callbackId, { ok: true, currentVersionCode: curCode, available: false });
+        return;
+      }
+      withTimeout(
+        db.collection('app_config').doc('update').get({ source: 'server' })
+          .then(function (doc) {
+            if (!doc || !doc.exists) {
+              return { ok: true, currentVersionCode: curCode, available: false };
+            }
+            var d = doc.data() || {};
+            var enabled = d.enabled === true;
+            var latestCode = Number(d.latestVersionCode);
+            if (!isFinite(latestCode)) latestCode = 0;
+            var forceUpdate = d.forceUpdate === true;
+            var title = typeof d.title === 'string' ? d.title.trim() : '';
+            var message = typeof d.message === 'string' ? d.message.trim() : '';
+            var storeUrl = typeof d.storeUrl === 'string' ? d.storeUrl.trim() : '';
+            var available = Boolean(enabled && curCode > 0 && latestCode > curCode);
+            return {
+              ok: true,
+              currentVersionCode: curCode,
+              available: available,
+              enabled: enabled,
+              latestVersionCode: latestCode,
+              forceUpdate: forceUpdate,
+              title: title,
+              message: message,
+              storeUrl: storeUrl
+            };
+          }),
+        4000,
+        function () { return { ok: true, currentVersionCode: curCode, available: false }; }
+      ).then(function (res) {
+        resolveWebCallback(callbackId, res || { ok: true, currentVersionCode: curCode, available: false });
+      }).catch(function () {
+        resolveWebCallback(callbackId, { ok: true, currentVersionCode: curCode, available: false });
+      });
+    },
+    openExternalUrl: function (urlRaw) {
+      var url = String(urlRaw || '').trim();
+      if (!url) return false;
+      var lower = url.toLowerCase();
+      if (lower.indexOf('https://') !== 0 && lower.indexOf('http://') !== 0 && lower.indexOf('market://') !== 0) {
+        return false;
+      }
+      try {
+        var opened = window.open(url, '_blank', 'noopener,noreferrer');
+        if (!opened) window.location.href = url;
+        return true;
+      } catch (e) {
+        try { window.location.href = url; return true; } catch (_) { return false; }
+      }
+    },
     getPreferredLanguage: function () {
       return loadStore().preferredLanguage;
     },
@@ -1968,11 +2082,18 @@
       var loc = store.selectedLocation;
       var effective = getEffectiveCalcMethod(store);
       var elig = getEligibilityForNow(loc.lat, loc.lng, loc.tz, effective, Date.now());
+      var targetDateIso = elig.effectivePrayerDateIso || elig.todayIso;
+      var activeVakitOnly = (targetDateIso !== elig.todayIso) ? elig.currentVakit : null;
       var loggedToday = [];
       if (/^\d{10}$/.test(code)) {
         for (var i = 0; i < store.records.length; i += 1) {
           var r = store.records[i];
-          if (r.code === code && r.prayerDate === elig.todayIso && loggedToday.indexOf(r.vakitKey) === -1) {
+          if (
+            r.code === code &&
+            r.prayerDate === targetDateIso &&
+            (!activeVakitOnly || r.vakitKey === activeVakitOnly) &&
+            loggedToday.indexOf(r.vakitKey) === -1
+          ) {
             loggedToday.push(r.vakitKey);
           }
         }
@@ -1980,6 +2101,7 @@
       return JSON.stringify({
         ok: true,
         todayIso: elig.todayIso,
+        effectiveDateIso: targetDateIso,
         currentVakit: elig.currentVakit || '',
         previousQadaVakit: elig.previousQadaVakit || '',
         allowedVakits: elig.allowedVakits,
@@ -2013,20 +2135,22 @@
       var hasProfile = store.profiles.some(function (p) { return p.code === code; });
       if (!hasProfile) return JSON.stringify({ ok: false, error: 'CODE_NOT_FOUND' });
 
-      var duplicate = store.records.some(function (r) {
-        return r.code === code && r.vakitKey === vakitKey && r.prayerDate === dateIso;
-      });
-      if (duplicate) return JSON.stringify({ ok: false, error: 'DUPLICATE_PRAYER' });
-
       var validation = validateAndEvaluatePrayer(vakitKey, dateIso, timeHm, loc.lat, loc.lng, loc.tz, effective, Date.now());
       if (!validation.ok) return JSON.stringify({ ok: false, error: validation.error });
 
       var evalRes = validation.eval;
+      var effectiveDate = evalRes.effectivePrayerDateIso || dateIso;
+
+      var duplicate = store.records.some(function (r) {
+        return r.code === code && r.vakitKey === vakitKey && r.prayerDate === effectiveDate;
+      });
+      if (duplicate) return JSON.stringify({ ok: false, error: 'DUPLICATE_PRAYER' });
+
       var record = {
-        id: 'rec_' + Date.now() + '_' + Math.floor(Math.random() * 100000),
+        id: effectiveDate + '_' + vakitKey,
         code: code,
         vakitKey: vakitKey,
-        prayerDate: dateIso,
+        prayerDate: effectiveDate,
         prayerTime: timeHm,
         score: evalRes.score,
         statusKey: evalRes.statusKey,
@@ -2294,26 +2418,40 @@
       var loc = store.selectedLocation;
       var effective = getEffectiveCalcMethod(store);
       var elig = getEligibilityForNow(loc.lat, loc.lng, loc.tz, effective, Date.now());
+      var targetDateIso = elig.effectivePrayerDateIso || elig.todayIso;
+      var activeVakitOnly = (targetDateIso !== elig.todayIso) ? elig.currentVakit : null;
 
       function mergeLogged(cloudLogged) {
         var deletedToday = {};
         var pendingDeletes = (Array.isArray(store.pendingDeletes) ? store.pendingDeletes : [])
           .concat(Array.isArray(store.locallyDeletedRecords) ? store.locallyDeletedRecords : []);
         for (var d = 0; d < pendingDeletes.length; d += 1) {
-          if (pendingDeletes[d].code === code && pendingDeletes[d].prayerDate === elig.todayIso && pendingDeletes[d].vakitKey) {
+          if (pendingDeletes[d].code === code && pendingDeletes[d].prayerDate === targetDateIso && pendingDeletes[d].vakitKey) {
             deletedToday[pendingDeletes[d].vakitKey] = true;
           }
         }
         var arr = [];
         for (var i = 0; i < store.records.length; i += 1) {
           var r = store.records[i];
-          if (r.code === code && r.prayerDate === elig.todayIso && !deletedToday[r.vakitKey] && arr.indexOf(r.vakitKey) === -1) {
+          if (
+            r.code === code &&
+            r.prayerDate === targetDateIso &&
+            (!activeVakitOnly || r.vakitKey === activeVakitOnly) &&
+            !deletedToday[r.vakitKey] &&
+            arr.indexOf(r.vakitKey) === -1
+          ) {
             arr.push(r.vakitKey);
           }
         }
         if (Array.isArray(cloudLogged)) {
           for (var j = 0; j < cloudLogged.length; j += 1) {
-            if (!deletedToday[cloudLogged[j]] && arr.indexOf(cloudLogged[j]) === -1) arr.push(cloudLogged[j]);
+            if (
+              (!activeVakitOnly || cloudLogged[j] === activeVakitOnly) &&
+              !deletedToday[cloudLogged[j]] &&
+              arr.indexOf(cloudLogged[j]) === -1
+            ) {
+              arr.push(cloudLogged[j]);
+            }
           }
         }
         return arr;
@@ -2323,6 +2461,7 @@
         resolveWebCallback(callbackId, {
           ok: true,
           todayIso: elig.todayIso,
+          effectiveDateIso: targetDateIso,
           currentVakit: elig.currentVakit || '',
           previousQadaVakit: elig.previousQadaVakit || '',
           allowedVakits: elig.allowedVakits,
@@ -2336,6 +2475,7 @@
         resolveWebCallback(callbackId, {
           ok: true,
           todayIso: elig.todayIso,
+          effectiveDateIso: targetDateIso,
           currentVakit: elig.currentVakit || '',
           previousQadaVakit: elig.previousQadaVakit || '',
           allowedVakits: elig.allowedVakits,
@@ -2346,7 +2486,7 @@
 
       withTimeout(
         db.collection('profiles').doc(code).collection('records')
-          .where('prayerDate', '==', elig.todayIso)
+          .where('prayerDate', '==', targetDateIso)
           .get({ source: 'server' })
           .then(function (snap) {
             var cloudLogged = [];
@@ -2362,6 +2502,7 @@
         resolveWebCallback(callbackId, {
           ok: true,
           todayIso: elig.todayIso,
+          effectiveDateIso: targetDateIso,
           currentVakit: elig.currentVakit || '',
           previousQadaVakit: elig.previousQadaVakit || '',
           allowedVakits: elig.allowedVakits,
@@ -2371,6 +2512,7 @@
         resolveWebCallback(callbackId, {
           ok: true,
           todayIso: elig.todayIso,
+          effectiveDateIso: targetDateIso,
           currentVakit: elig.currentVakit || '',
           previousQadaVakit: elig.previousQadaVakit || '',
           allowedVakits: elig.allowedVakits,
@@ -2413,14 +2555,17 @@
         return;
       }
 
-      if (hasLocalPrayerRecord(code, dateIso, vakitKey)) {
-        resolveWebCallback(callbackId, { ok: false, error: 'DUPLICATE_PRAYER' });
-        return;
-      }
-
       var validation = validateAndEvaluatePrayer(vakitKey, dateIso, timeHm, loc.lat, loc.lng, loc.tz, effective, Date.now());
       if (!validation.ok) {
         resolveWebCallback(callbackId, { ok: false, error: validation.error });
+        return;
+      }
+
+      var evalRes = validation.eval;
+      var effectiveDate = evalRes.effectivePrayerDateIso || dateIso;
+
+      if (hasLocalPrayerRecord(code, effectiveDate, vakitKey)) {
+        resolveWebCallback(callbackId, { ok: false, error: 'DUPLICATE_PRAYER' });
         return;
       }
 
@@ -2431,14 +2576,13 @@
         return;
       }
 
-      var evalRes = validation.eval;
-      var recordDocId = dateIso + '_' + vakitKey;
+      var recordDocId = effectiveDate + '_' + vakitKey;
       var locationLabel = ((loc.province || '') + ' / ' + (loc.district || '')).trim().slice(0, 120) || '-';
       var localRecord = {
         id: recordDocId,
         code: code,
         vakitKey: vakitKey,
-        prayerDate: dateIso,
+        prayerDate: effectiveDate,
         prayerTime: timeHm,
         score: evalRes.score,
         statusKey: evalRes.statusKey,
