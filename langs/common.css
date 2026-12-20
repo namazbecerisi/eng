@@ -1809,52 +1809,6 @@ button, input, select, textarea { font-family: inherit; }
   unicode-bidi: isolate;
 }
 
-.kayit-restore-row {
-  margin-top: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-}
-
-.kayit-restore-toggle-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 5px 12px;
-  border-radius: var(--rounded-full);
-  border: 1px solid var(--outline);
-  background-color: var(--background);
-  color: var(--primary);
-  font-size: var(--label-size);
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color var(--dur-micro) ease, transform var(--dur-micro) ease;
-}
-
-.kayit-restore-toggle-btn:active {
-  transform: scale(0.97);
-  background-color: var(--primary-container);
-}
-
-.kayit-restore-panel {
-  margin-top: 8px;
-  padding: 12px;
-  border-radius: var(--rounded-md);
-  background-color: var(--background);
-  border: 1px solid var(--outline);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.kayit-restore-desc {
-  margin: 0;
-  font-size: var(--label-size);
-  color: var(--on-surface-variant);
-  line-height: 1.45;
-}
-
 #kayitRecordStatus.is-save-confirm {
   padding: 8px 11px;
   border-radius: var(--rounded-md);
@@ -2703,7 +2657,6 @@ html[lang="ar"] .progress-pill {
 [dir="rtl"] .generated-code-value,
 [dir="rtl"] .vakit-time-val,
 [dir="rtl"] #eduCodeInput,
-[dir="rtl"] #kayitRestoreCodeInput,
 [dir="rtl"] .kayit-target-code,
 [dir="rtl"] input[type="date"],
 [dir="rtl"] input[type="time"] {

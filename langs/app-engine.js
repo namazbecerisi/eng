@@ -4042,255 +4042,105 @@
     tr: {
       autoClockNote: 'Tarih ve saat seçili konumun saat dilimine göre otomatik belirlenir.',
       targetPrefix: 'Kayıt yapılacak profil:',
-      targetEmpty: 'Kayıt için yukarıdan profil seçin veya mevcut 10 haneli kodunuzu ekleyin.',
-      restoreToggleBtn: 'Mevcut Kodumu Ekle',
-      restoreDesc: 'Yeni cihazda veya bu cihazdan sildiğiniz mevcut 10 haneli kişisel kodunuzu girerek listeye geri bağlayın.',
-      restorePlaceholder: 'Örn: 4829103756',
-      restoreSubmitBtn: 'Listeye Ekle',
-      restoreLoading: 'Kod kontrol ediliyor...',
-      restoreErrFormat: 'Lütfen 10 haneli geçerli bir sayısal kod girin.',
-      restoreErrNotFound: 'Bu 10 haneli kod bulutta bulunamadı.',
-      restoreErrCloud: 'Buluta bağlanılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.',
-      restoreAddedTpl: 'Profil listeye eklendi: {label}',
-      restoreAlreadyTpl: 'Bu profil zaten listedeydi ve seçildi: {label}',
+      targetEmpty: 'Kayıt için yukarıdan profil seçin veya aşağıdan yeni profil oluşturun.',
       savedToastCloudTpl: '+{score} puan kaydedildi · {vakit}',
       savedToastLocalTpl: '+{score} puan yerelde kaydedildi · {vakit}'
     },
     en: {
       autoClockNote: 'Date and time are set automatically from your selected location\'s time zone.',
       targetPrefix: 'Logging for:',
-      targetEmpty: 'Select a profile above or add your existing 10-digit code to log.',
-      restoreToggleBtn: 'Add My Existing Code',
-      restoreDesc: 'Reconnect your existing 10-digit personal code on a new device or after removing it locally.',
-      restorePlaceholder: 'e.g. 4829103756',
-      restoreSubmitBtn: 'Add to List',
-      restoreLoading: 'Checking code...',
-      restoreErrFormat: 'Please enter a valid 10-digit numeric code.',
-      restoreErrNotFound: 'This 10-digit code was not found in the cloud.',
-      restoreErrCloud: 'Could not connect to cloud. Check your internet connection and try again.',
-      restoreAddedTpl: 'Profile added to list: {label}',
-      restoreAlreadyTpl: 'This profile was already in your list and is now selected: {label}',
+      targetEmpty: 'Select a profile above or create a new profile below to log.',
       savedToastCloudTpl: '+{score} pts saved · {vakit}',
       savedToastLocalTpl: '+{score} pts saved locally · {vakit}'
     },
     ru: {
       autoClockNote: 'Дата и время устанавливаются автоматически по часовому поясу выбранного местоположения.',
       targetPrefix: 'Запись для профиля:',
-      targetEmpty: 'Выберите профиль выше или добавьте свой 10-значный код.',
-      restoreToggleBtn: 'Добавить мой существующий код',
-      restoreDesc: 'Введите существующий 10-значный код, чтобы вернуть его в список на новом или этом устройстве.',
-      restorePlaceholder: 'Напр.: 4829103756',
-      restoreSubmitBtn: 'Добавить',
-      restoreLoading: 'Проверка кода...',
-      restoreErrFormat: 'Введите корректный 10-значный числовой код.',
-      restoreErrNotFound: 'Этот 10-значный код не найден в облаке.',
-      restoreErrCloud: 'Не удалось подключиться к облаку. Проверьте подключение к интернету.',
-      restoreAddedTpl: 'Профиль добавлен в список: {label}',
-      restoreAlreadyTpl: 'Этот профиль уже есть в списке и выбран: {label}',
+      targetEmpty: 'Выберите профиль выше или создайте новый профиль ниже.',
       savedToastCloudTpl: '+{score} б. сохранено · {vakit}',
       savedToastLocalTpl: '+{score} б. сохранено локально · {vakit}'
     },
     ar: {
       autoClockNote: 'يتم ضبط التاريخ والوقت تلقائيًا حسب المنطقة الزمنية للموقع المحدد.',
       targetPrefix: 'التسجيل للملف الشخصي:',
-      targetEmpty: 'اختر ملفًا شخصيًا من الأعلى أو أضف رمزك المكوّن من 10 أرقام.',
-      restoreToggleBtn: 'إضافة رمزي الحالي',
-      restoreDesc: 'أدخل رمزك الشخصي المكوّن من 10 أرقام لإعادة ربطه بالقائمة على جهاز جديد أو بعد حذفه محليًا.',
-      restorePlaceholder: 'مثال: 4829103756',
-      restoreSubmitBtn: 'إضافة إلى القائمة',
-      restoreLoading: 'جارٍ التحقق من الرمز...',
-      restoreErrFormat: 'يرجى إدخال رمز رقمي صحيح مكوّن من 10 أرقام.',
-      restoreErrNotFound: 'لم يتم العثور على هذا الرمز المكوّن من 10 أرقام في السحابة.',
-      restoreErrCloud: 'تعذّر الاتصال بالسحابة. تحقق من اتصال الإنترنت وحاول مرة أخرى.',
-      restoreAddedTpl: 'تمت إضافة الملف إلى القائمة: {label}',
-      restoreAlreadyTpl: 'هذا الملف موجود بالفعل في القائمة وتم اختياره: {label}',
+      targetEmpty: 'اختر ملفًا شخصيًا من الأعلى أو أنشئ ملفًا جديدًا من الأسفل.',
       savedToastCloudTpl: 'تم حفظ +{score} نقطة · {vakit}',
       savedToastLocalTpl: 'تم حفظ +{score} نقطة محليًا · {vakit}'
     },
     de: {
       autoClockNote: 'Datum und Uhrzeit werden automatisch anhand der Zeitzone Ihres Standorts festgelegt.',
       targetPrefix: 'Speichern für Profil:',
-      targetEmpty: 'Wählen Sie oben ein Profil aus oder fügen Sie Ihren 10-stelligen Code hinzu.',
-      restoreToggleBtn: 'Bestehenden Code hinzufügen',
-      restoreDesc: 'Verbinden Sie Ihren bestehenden 10-stelligen Code auf einem neuen Gerät oder nach lokalem Entfernen erneut.',
-      restorePlaceholder: 'z. B. 4829103756',
-      restoreSubmitBtn: 'Zur Liste hinzufügen',
-      restoreLoading: 'Code wird geprüft...',
-      restoreErrFormat: 'Bitte geben Sie einen gültigen 10-stelligen Zahlencode ein.',
-      restoreErrNotFound: 'Dieser 10-stellige Code wurde in der Cloud nicht gefunden.',
-      restoreErrCloud: 'Keine Cloud-Verbindung. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.',
-      restoreAddedTpl: 'Profil zur Liste hinzugefügt: {label}',
-      restoreAlreadyTpl: 'Dieses Profil war bereits in der Liste und wurde ausgewählt: {label}',
+      targetEmpty: 'Wählen Sie oben ein Profil aus oder erstellen Sie unten ein neues Profil.',
       savedToastCloudTpl: '+{score} Pkt. gespeichert · {vakit}',
       savedToastLocalTpl: '+{score} Pkt. lokal gespeichert · {vakit}'
     },
     fr: {
       autoClockNote: 'La date et l\'heure sont définies automatiquement selon le fuseau horaire du lieu choisi.',
       targetPrefix: 'Enregistrement pour :',
-      targetEmpty: 'Sélectionnez un profil ci-dessus ou ajoutez votre code à 10 chiffres.',
-      restoreToggleBtn: 'Ajouter mon code existant',
-      restoreDesc: 'Reconnectez votre code personnel à 10 chiffres sur un nouvel appareil ou après une suppression locale.',
-      restorePlaceholder: 'Ex. : 4829103756',
-      restoreSubmitBtn: 'Ajouter à la liste',
-      restoreLoading: 'Vérification du code...',
-      restoreErrFormat: 'Veuillez saisir un code numérique valide à 10 chiffres.',
-      restoreErrNotFound: 'Ce code à 10 chiffres est introuvable dans le cloud.',
-      restoreErrCloud: 'Connexion au cloud impossible. Vérifiez votre connexion Internet.',
-      restoreAddedTpl: 'Profil ajouté à la liste : {label}',
-      restoreAlreadyTpl: 'Ce profil était déjà dans la liste et a été sélectionné : {label}',
+      targetEmpty: 'Sélectionnez un profil ci-dessus ou créez un nouveau profil ci-dessous.',
       savedToastCloudTpl: '+{score} pts enregistrés · {vakit}',
       savedToastLocalTpl: '+{score} pts enregistrés localement · {vakit}'
     },
     es: {
       autoClockNote: 'La fecha y la hora se ajustan automáticamente según la zona horaria de tu ubicación.',
       targetPrefix: 'Registrando para:',
-      targetEmpty: 'Selecciona un perfil arriba o añade tu código de 10 dígitos.',
-      restoreToggleBtn: 'Añadir mi código existente',
-      restoreDesc: 'Vuelve a vincular tu código personal de 10 dígitos en un dispositivo nuevo o tras eliminarlo localmente.',
-      restorePlaceholder: 'Ej.: 4829103756',
-      restoreSubmitBtn: 'Añadir a la lista',
-      restoreLoading: 'Comprobando código...',
-      restoreErrFormat: 'Introduce un código numérico válido de 10 dígitos.',
-      restoreErrNotFound: 'No se encontró este código de 10 dígitos en la nube.',
-      restoreErrCloud: 'No se pudo conectar a la nube. Revisa tu conexión a Internet.',
-      restoreAddedTpl: 'Perfil añadido a la lista: {label}',
-      restoreAlreadyTpl: 'Este perfil ya estaba en tu lista y ha sido seleccionado: {label}',
+      targetEmpty: 'Selecciona un perfil arriba o crea un perfil nuevo abajo.',
       savedToastCloudTpl: '+{score} pts guardados · {vakit}',
       savedToastLocalTpl: '+{score} pts guardados localmente · {vakit}'
     },
     pt: {
       autoClockNote: 'A data e a hora são definidas automaticamente pelo fuso horário do local selecionado.',
       targetPrefix: 'Registrando para:',
-      targetEmpty: 'Selecione um perfil acima ou adicione seu código de 10 dígitos.',
-      restoreToggleBtn: 'Adicionar meu código existente',
-      restoreDesc: 'Reconecte seu código pessoal de 10 dígitos em um novo aparelho ou após removê-lo localmente.',
-      restorePlaceholder: 'Ex.: 4829103756',
-      restoreSubmitBtn: 'Adicionar à lista',
-      restoreLoading: 'Verificando código...',
-      restoreErrFormat: 'Digite um código numérico válido de 10 dígitos.',
-      restoreErrNotFound: 'Este código de 10 dígitos não foi encontrado na nuvem.',
-      restoreErrCloud: 'Não foi possível conectar à nuvem. Verifique sua internet e tente novamente.',
-      restoreAddedTpl: 'Perfil adicionado à lista: {label}',
-      restoreAlreadyTpl: 'Este perfil já estava na lista e foi selecionado: {label}',
+      targetEmpty: 'Selecione um perfil acima ou crie um novo perfil abaixo.',
       savedToastCloudTpl: '+{score} pts salvos · {vakit}',
       savedToastLocalTpl: '+{score} pts salvos localmente · {vakit}'
     },
     zh: {
       autoClockNote: '日期和时间将根据所选地点的时区自动设定。',
       targetPrefix: '当前记录用户：',
-      targetEmpty: '请先在上方选择用户，或添加您已有的10位编号。',
-      restoreToggleBtn: '添加已有编号',
-      restoreDesc: '在新设备或本机移除后，输入您已有的10位个人编号即可重新关联到列表。',
-      restorePlaceholder: '例如：4829103756',
-      restoreSubmitBtn: '添加到列表',
-      restoreLoading: '正在验证编号...',
-      restoreErrFormat: '请输入有效的10位数字编号。',
-      restoreErrNotFound: '云端未找到该10位编号。',
-      restoreErrCloud: '无法连接云端，请检查网络后重试。',
-      restoreAddedTpl: '已添加用户：{label}',
-      restoreAlreadyTpl: '该用户已在列表中并已选中：{label}',
+      targetEmpty: '请先在上方选择用户，或在下方创建新用户。',
       savedToastCloudTpl: '已保存 +{score} 分 · {vakit}',
       savedToastLocalTpl: '已在本地保存 +{score} 分 · {vakit}'
     },
     ku: {
       autoClockNote: 'Dîrok û saet li gorî herêma demê ya cihê bijartî bixweber tên diyarkirin.',
       targetPrefix: 'Tomarkirin ji bo:',
-      targetEmpty: 'Ji jor profîlekê hilbijêrin an koda xwe ya 10-reqemî lê zêde bikin.',
-      restoreToggleBtn: 'Koda Xwe ya Heye Lê Zêde Bike',
-      restoreDesc: 'Li cîhazeke nû an piştî jêbirina herêmî koda xwe ya 10-reqemî binivîsin da ku dîsa bi lîsteyê ve girêdin.',
-      restorePlaceholder: 'Mînak: 4829103756',
-      restoreSubmitBtn: 'Li Lîsteyê Zêde Bike',
-      restoreLoading: 'Kod tê kontrolkirin...',
-      restoreErrFormat: 'Ji kerema xwe kodeke hejmarî ya 10-reqemî ya dirust binivîsin.',
-      restoreErrNotFound: 'Ev koda 10-reqemî di ewr de nehat dîtin.',
-      restoreErrCloud: 'Girêdana bi ewr re pêk nehat. Înterneta xwe kontrol bikin û dîsa biceribînin.',
-      restoreAddedTpl: 'Profîl li lîsteyê hat zêdekirin: {label}',
-      restoreAlreadyTpl: 'Ev profîl berê di lîsteyê de bû û hat hilbijartin: {label}',
+      targetEmpty: 'Ji jor profîlekê hilbijêrin an li jêr profîleke nû biafirînin.',
       savedToastCloudTpl: '+{score} puan hatin tomarkirin · {vakit}',
       savedToastLocalTpl: '+{score} puan li herêmî hatin tomarkirin · {vakit}'
     },
     hi: {
       autoClockNote: 'तारीख और समय आपके चुने हुए स्थान के समय क्षेत्र के अनुसार स्वतः सेट होते हैं।',
       targetPrefix: 'इसके लिए दर्ज किया जा रहा है:',
-      targetEmpty: 'ऊपर से प्रोफ़ाइल चुनें या अपना मौजूदा 10 अंकों का कोड जोड़ें।',
-      restoreToggleBtn: 'मेरा मौजूदा कोड जोड़ें',
-      restoreDesc: 'नए डिवाइस पर या स्थानीय रूप से हटाने के बाद अपना मौजूदा 10 अंकों का कोड दोबारा सूची से जोड़ें।',
-      restorePlaceholder: 'उदा.: 4829103756',
-      restoreSubmitBtn: 'सूची में जोड़ें',
-      restoreLoading: 'कोड जाँचा जा रहा है...',
-      restoreErrFormat: 'कृपया 10 अंकों का मान्य संख्यात्मक कोड दर्ज करें।',
-      restoreErrNotFound: 'यह 10 अंकों का कोड क्लाउड में नहीं मिला।',
-      restoreErrCloud: 'क्लाउड से कनेक्ट नहीं हो सका। इंटरनेट जांचें और पुनः प्रयास करें।',
-      restoreAddedTpl: 'प्रोफ़ाइल सूची में जोड़ी गई: {label}',
-      restoreAlreadyTpl: 'यह प्रोफ़ाइल पहले से सूची में थी और चुन ली गई: {label}',
+      targetEmpty: 'ऊपर से प्रोफ़ाइल चुनें या नीचे नई प्रोफ़ाइल बनाएँ।',
       savedToastCloudTpl: '+{score} अंक सहेजे गए · {vakit}',
       savedToastLocalTpl: '+{score} अंक स्थानीय रूप से सहेजे गए · {vakit}'
     },
     ur: {
       autoClockNote: 'تاریخ اور وقت آپ کے منتخب کردہ مقام کے ٹائم زون کے مطابق خودکار طور پر مقرر ہوتے ہیں۔',
       targetPrefix: 'ریکارڈ اس پروفائل کے لیے:',
-      targetEmpty: 'اوپر سے پروفائل منتخب کریں یا اپنا موجودہ 10 ہندسوں کا کوڈ شامل کریں۔',
-      restoreToggleBtn: 'میرا موجودہ کوڈ شامل کریں',
-      restoreDesc: 'نئے ڈیوائس پر یا مقامی فہرست سے ہٹانے کے بعد اپنا موجودہ 10 ہندسوں کا کوڈ دوبارہ منسلک کریں۔',
-      restorePlaceholder: 'مثلاً: 4829103756',
-      restoreSubmitBtn: 'فہرست میں شامل کریں',
-      restoreLoading: 'کوڈ کی جانچ ہو رہی ہے...',
-      restoreErrFormat: 'براہِ کرم 10 ہندسوں کا درست عددی کوڈ درج کریں۔',
-      restoreErrNotFound: 'یہ 10 ہندسوں کا کوڈ کلاؤڈ پر نہیں ملا۔',
-      restoreErrCloud: 'کلاؤڈ سے رابطہ نہ ہو سکا۔ انٹرنیٹ چیک کریں اور دوبارہ کوشش کریں۔',
-      restoreAddedTpl: 'پروفائل فہرست میں شامل ہو گئی: {label}',
-      restoreAlreadyTpl: 'یہ پروفائل پہلے سے فہرست میں موجود تھی اور منتخب ہو گئی: {label}',
+      targetEmpty: 'اوپر سے پروفائل منتخب کریں یا نیچے نئی پروفائل بنائیں۔',
       savedToastCloudTpl: '+{score} پوائنٹس محفوظ ہو گئے · {vakit}',
       savedToastLocalTpl: '+{score} پوائنٹس مقامی طور پر محفوظ ہو گئے · {vakit}'
     },
     bn: {
       autoClockNote: 'তারিখ ও সময় আপনার নির্বাচিত স্থানের টাইম জোন অনুযায়ী স্বয়ংক্রিয়ভাবে নির্ধারিত হয়।',
       targetPrefix: 'যে প্রোফাইলের জন্য সংরক্ষণ:',
-      targetEmpty: 'উপর থেকে প্রোফাইল নির্বাচন করুন অথবা আপনার বিদ্যমান ১০ অঙ্কের কোড যোগ করুন।',
-      restoreToggleBtn: 'আমার বিদ্যমান কোড যোগ করুন',
-      restoreDesc: 'নতুন ডিভাইসে বা স্থানীয় তালিকা থেকে মুছে ফেলার পর আপনার ১০ অঙ্কের কোডটি আবার যুক্ত করুন।',
-      restorePlaceholder: 'যেমন: 4829103756',
-      restoreSubmitBtn: 'তালিকায় যোগ করুন',
-      restoreLoading: 'কোড যাচাই করা হচ্ছে...',
-      restoreErrFormat: 'অনুগ্রহ করে ১০ অঙ্কের একটি বৈধ সংখ্যা কোড দিন।',
-      restoreErrNotFound: 'ক্লাউডে এই ১০ অঙ্কের কোডটি পাওয়া যায়নি।',
-      restoreErrCloud: 'ক্লাউডে সংযোগ করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।',
-      restoreAddedTpl: 'প্রোফাইল তালিকায় যোগ হয়েছে: {label}',
-      restoreAlreadyTpl: 'এই প্রোফাইলটি আগেই তালিকায় ছিল এবং নির্বাচন করা হয়েছে: {label}',
+      targetEmpty: 'উপর থেকে প্রোফাইল নির্বাচন করুন অথবা নিচে নতুন প্রোফাইল তৈরি করুন।',
       savedToastCloudTpl: '+{score} পয়েন্ট সংরক্ষিত · {vakit}',
       savedToastLocalTpl: '+{score} পয়েন্ট স্থানীয়ভাবে সংরক্ষিত · {vakit}'
     },
     id: {
       autoClockNote: 'Tanggal dan waktu diatur otomatis sesuai zona waktu lokasi pilihan Anda.',
       targetPrefix: 'Mencatat untuk:',
-      targetEmpty: 'Pilih profil di atas atau tambahkan kode 10 digit Anda yang sudah ada.',
-      restoreToggleBtn: 'Tambahkan Kode Lama Saya',
-      restoreDesc: 'Hubungkan kembali kode pribadi 10 digit Anda di perangkat baru atau setelah dihapus secara lokal.',
-      restorePlaceholder: 'Cth: 4829103756',
-      restoreSubmitBtn: 'Tambahkan ke Daftar',
-      restoreLoading: 'Memeriksa kode...',
-      restoreErrFormat: 'Masukkan kode angka 10 digit yang valid.',
-      restoreErrNotFound: 'Kode 10 digit ini tidak ditemukan di cloud.',
-      restoreErrCloud: 'Tidak dapat terhubung ke cloud. Periksa koneksi internet Anda lalu coba lagi.',
-      restoreAddedTpl: 'Profil ditambahkan ke daftar: {label}',
-      restoreAlreadyTpl: 'Profil ini sudah ada di daftar dan telah dipilih: {label}',
+      targetEmpty: 'Pilih profil di atas atau buat profil baru di bawah.',
       savedToastCloudTpl: '+{score} poin tersimpan · {vakit}',
       savedToastLocalTpl: '+{score} poin tersimpan lokal · {vakit}'
     },
     ko: {
       autoClockNote: '날짜와 시간은 선택한 위치의 시간대에 따라 자동으로 설정됩니다.',
       targetPrefix: '기록할 프로필:',
-      targetEmpty: '위에서 프로필을 선택하거나 기존 10자리 코드를 추가하세요.',
-      restoreToggleBtn: '기존 코드 추가',
-      restoreDesc: '새 기기에서 또는 로컬에서 삭제한 기존 10자리 개인 코드를 다시 목록에 연결합니다.',
-      restorePlaceholder: '예: 4829103756',
-      restoreSubmitBtn: '목록에 추가',
-      restoreLoading: '코드 확인 중...',
-      restoreErrFormat: '유효한 10자리 숫자 코드를 입력해 주세요.',
-      restoreErrNotFound: '클라우드에서 이 10자리 코드를 찾을 수 없습니다.',
-      restoreErrCloud: '클라우드에 연결할 수 없습니다. 인터넷 연결을 확인한 후 다시 시도하세요.',
-      restoreAddedTpl: '프로필이 목록에 추가되었습니다: {label}',
-      restoreAlreadyTpl: '이 프로필은 이미 목록에 있으며 선택되었습니다: {label}',
+      targetEmpty: '위에서 프로필을 선택하거나 아래에서 새 프로필을 만드세요.',
       savedToastCloudTpl: '+{score}점 저장됨 · {vakit}',
       savedToastLocalTpl: '+{score}점 로컬 저장됨 · {vakit}'
     }
@@ -4386,71 +4236,6 @@
     }
   }
 
-  async function linkExistingCodeToDevice() {
-    const K = getKayitUxText();
-    const inputEl = el('kayitRestoreCodeInput');
-    const submitBtn = el('kayitRestoreSubmitBtn');
-    const statusEl = el('kayitRestoreStatus');
-    const errEl = el('kayitRestoreError');
-    const saveStatus = el('kayitSaveStatus');
-    const saveErr = el('kayitSaveError');
-    const code = inputEl ? inputEl.value.replace(/\D/g, '').trim() : '';
-
-    if (statusEl) statusEl.textContent = '';
-    if (errEl) errEl.textContent = '';
-    if (saveErr) saveErr.textContent = '';
-
-    if (!/^\d{10}$/.test(code)) {
-      if (errEl) errEl.textContent = K.restoreErrFormat;
-      return;
-    }
-    if (!window.NamazAndroid || typeof window.NamazAndroid.linkExistingProfileAsync !== 'function') {
-      if (errEl) errEl.textContent = K.restoreErrCloud;
-      return;
-    }
-
-    if (submitBtn) submitBtn.disabled = true;
-    if (statusEl) statusEl.textContent = K.restoreLoading;
-    try {
-      const res = await callAndroidAsync('linkExistingProfileAsync', [code], null, []);
-      if (!res || !res.ok) {
-        if (statusEl) statusEl.textContent = '';
-        if (errEl) {
-          const errCode = res ? res.error : '';
-          if (errCode === 'INVALID_CODE_FORMAT') errEl.textContent = K.restoreErrFormat;
-          else if (errCode === 'CODE_NOT_FOUND') errEl.textContent = K.restoreErrNotFound;
-          else errEl.textContent = K.restoreErrCloud;
-        }
-        return;
-      }
-      refreshKayitProfilesDropdown();
-      const codeSel = el('kayitCodeSelect');
-      const fullName = res.profile && res.profile.fullName ? String(res.profile.fullName).trim() : '';
-      const label = fullName ? (code + ' - ' + fullName) : code;
-      if (codeSel) {
-        codeSel.value = code;
-        kayitState.activeUserCode = code;
-        kayitState.activeUserLabel = label;
-      }
-      updateKayitUserDeleteButtonState();
-      updateKayitActiveTargetUi();
-      if (inputEl) inputEl.value = '';
-      if (statusEl) statusEl.textContent = '';
-      const panel = el('kayitRestorePanel');
-      if (panel) panel.classList.add('hidden');
-      const msg = fmt(res.alreadyLinked ? K.restoreAlreadyTpl : K.restoreAddedTpl, { label: label });
-      if (saveStatus) saveStatus.textContent = msg;
-      showKayitFloatingToast(msg);
-      await loadKayitProfileAndRecords(true);
-      updateKayitActiveTargetUi();
-    } catch (e) {
-      if (statusEl) statusEl.textContent = '';
-      if (errEl) errEl.textContent = K.restoreErrCloud;
-    } finally {
-      if (submitBtn) submitBtn.disabled = false;
-    }
-  }
-
   function enhanceKayitScreenUx() {
     if (el('kayitActiveProfileBanner')) return;
     const K = getKayitUxText();
@@ -4486,70 +4271,6 @@
         '</svg>' +
         '<span>' + escapeHtml(K.autoClockNote) + '</span>';
       twoColRow.parentNode.insertBefore(note, twoColRow.nextSibling);
-    }
-
-    const delConfirmBox = el('kayitUserDeleteConfirmBox');
-    if (delConfirmBox && delConfirmBox.parentNode && !el('kayitRestoreToggleBtn')) {
-      const row = document.createElement('div');
-      row.id = 'kayitRestoreRow';
-      row.className = 'kayit-restore-row';
-      const toggleBtn = document.createElement('button');
-      toggleBtn.id = 'kayitRestoreToggleBtn';
-      toggleBtn.type = 'button';
-      toggleBtn.className = 'kayit-restore-toggle-btn';
-      toggleBtn.innerHTML =
-        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-          '<path d="M12 5v14"></path>' +
-          '<path d="M5 12h14"></path>' +
-        '</svg>' +
-        '<span>' + escapeHtml(K.restoreToggleBtn) + '</span>';
-      row.appendChild(toggleBtn);
-
-      const panel = document.createElement('div');
-      panel.id = 'kayitRestorePanel';
-      panel.className = 'kayit-restore-panel hidden';
-      panel.innerHTML =
-        '<p class="kayit-restore-desc">' + escapeHtml(K.restoreDesc) + '</p>' +
-        '<div class="code-input-row">' +
-          '<input id="kayitRestoreCodeInput" class="form-input" type="text" inputmode="numeric" maxlength="10" placeholder="' + escapeHtml(K.restorePlaceholder) + '" aria-label="' + escapeHtml(K.restoreToggleBtn) + '">' +
-          '<button id="kayitRestoreSubmitBtn" class="btn-primary" type="button" style="flex-shrink:0;padding:0 14px;">' + escapeHtml(K.restoreSubmitBtn) + '</button>' +
-        '</div>' +
-        '<div id="kayitRestoreStatus" class="status-toast" style="margin-top:0;min-height:0;" aria-live="polite"></div>' +
-        '<div id="kayitRestoreError" class="error-toast" style="margin-top:0;min-height:0;" aria-live="polite"></div>';
-
-      delConfirmBox.parentNode.insertBefore(row, delConfirmBox.nextSibling);
-      row.parentNode.insertBefore(panel, row.nextSibling);
-
-      toggleBtn.addEventListener('click', function () {
-        const isHidden = panel.classList.contains('hidden');
-        panel.classList.toggle('hidden', !isHidden);
-        const rErr = el('kayitRestoreError');
-        const rStat = el('kayitRestoreStatus');
-        if (rErr) rErr.textContent = '';
-        if (rStat) rStat.textContent = '';
-        if (isHidden) {
-          const inp = el('kayitRestoreCodeInput');
-          if (inp) setTimeout(function () { inp.focus(); }, 60);
-        }
-      });
-      const rInp = el('kayitRestoreCodeInput');
-      if (rInp) {
-        rInp.addEventListener('input', function () {
-          rInp.value = rInp.value.replace(/\D/g, '').slice(0, 10);
-        });
-        rInp.addEventListener('keydown', function (ev) {
-          if (ev.key === 'Enter') {
-            ev.preventDefault();
-            linkExistingCodeToDevice();
-          }
-        });
-      }
-      const rBtn = el('kayitRestoreSubmitBtn');
-      if (rBtn) {
-        rBtn.addEventListener('click', function () {
-          linkExistingCodeToDevice();
-        });
-      }
     }
 
     const saveBtn = el('kayitSaveBtn');
