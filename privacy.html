@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gizlilik Politikası — Namaz Becerisi</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fbfbfd;
+      --card: #ffffff;
+      --surface-low: #f4f5f8;
+      --text: #1d1d1f;
+      --muted: #5b5b63;
+      --border: #e3e4ea;
+      --primary: #006bd6;
+      --primary-soft: #e6f1fc;
+      --danger: #c62828;
+      --danger-soft: #fdecec;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #121316;
+      --card: #1b1d22;
+      --surface-low: #23262d;
+      --text: #f3f4f6;
+      --muted: #b0b5c0;
+      --border: #313540;
+      --primary: #5aa9ff;
+      --primary-soft: #1b2c40;
+      --danger: #ff7b7b;
+      --danger-soft: #3a1f22;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .back-btn:active { transform: scale(0.97); }
+    .lang-switch {
+      display: inline-flex;
+      gap: 6px;
+    }
+    .lang-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-low);
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      line-height: 1.3;
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+    p {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    p:last-child { margin-bottom: 0; }
+    ul {
+      margin: 6px 0 0;
+      padding-inline-start: 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    li { margin-bottom: 6px; }
+    .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .callout {
+      background: var(--danger-soft);
+      border: 1px solid rgba(198, 40, 40, 0.25);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      color: var(--text);
+      font-size: 0.93rem;
+    }
+    a { color: var(--primary); word-break: break-word; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <button id="backBtn" class="back-btn" type="button">← Geri</button>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button id="btnTr" class="lang-btn active" type="button">TR</button>
+        <button id="btnEn" class="lang-btn" type="button">EN</button>
+      </div>
+    </div>
+
+    <div id="contentTr">
+      <div class="card">
+        <h1>Gizlilik Politikası</h1>
+        <p class="meta">Uygulama: <strong>Namaz Becerisi</strong> · Son Güncelleme: 20 Aralık 2026 · Web: <a href="https://namazbecerisi.com.tr/privacy.html">namazbecerisi.com.tr/privacy.html</a></p>
+        <p>Namaz Becerisi, kullanıcılarının gizliliğine ve kişisel verilerinin güvenliğine önem verir. Bu politika, uygulama ve web sürümünde hangi verilerin işlendiğini, nasıl korunduğunu ve kalıcı olarak nasıl silinebileceğini açıklar.</p>
+      </div>
+
+      <div class="card">
+        <h2>1. Toplanan ve Saklanan Veriler</h2>
+        <p>Uygulama yalnızca sunduğu öğrenme, vakit hesaplama ve takip özelliklerinin çalışması için gerekli minimum verileri işler:</p>
+        <ul>
+          <li><strong>Profil bilgileri (isteğe bağlı):</strong> 10 haneli takip kodu oluşturduğunuzda ad soyad, doğum tarihi ve oluşturma zamanı.</li>
+          <li><strong>Namaz takip kayıtları:</strong> Namaz vakti, tarih, saat, puan, durum bilgisi ve seçili şehir/bölge etiketi.</li>
+          <li><strong>Konum ve uygulama tercihleri:</strong> Seçtiğiniz ülke/il/ilçe, hesaplama yöntemi, dil, tema ve ses tercihleri (cihazınızda yerel olarak saklanır).</li>
+          <li><strong>Anonim cihaz sahiplik kimliği (ownerUid):</strong> Bulut verilerinizi yetkisiz silmelere ve değişikliklere karşı korumak için isteğe bağlı Firebase Anonymous Authentication kimliği.</li>
+          <li><strong>Görüş ve öneri mesajları:</strong> Ayarlar bölümünden kendi isteğinizle gönderdiğiniz mesaj, dil kodu, platform ve varsa seçili 10 haneli kod.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Verilerin Kullanım Amacı</h2>
+        <ul>
+          <li>Namaz vakitlerini doğru hesaplamak ve günlük öğrenme ilerlemenizi göstermek.</li>
+          <li>Kişisel 10 haneli kodunuzla namaz kayıtlarınızı ve puanlarınızı cihazlar arasında senkronize etmek.</li>
+          <li>Eğitmen veya veli sorgulamalarında (yalnızca ilgili 10 haneli kod paylaşıldığında) PDF/özet rapor üretmek.</li>
+          <li>Kullanıcı geri bildirimlerini değerlendirmek ve uygulama kararlılığını iyileştirmek.</li>
+        </ul>
+        <p><strong>Reklam ve Veri Satışı Yoktur:</strong> Kişisel verileriniz hiçbir koşulda üçüncü taraflara satılmaz, kiralanmaz veya reklam amaçlı kullanılmaz.</p>
+      </div>
+
+      <div class="card">
+        <h2>3. Veri Saklama ve Güvenlik</h2>
+        <p>Verileriniz cihazınızda yerel depolamada ve isteğe bağlı bulut senkronizasyonu için <strong>Google Firebase Cloud Firestore (eur3 — Avrupa bölgesi)</strong> altyapısında şifreli bağlantılar (HTTPS/TLS) üzerinden saklanır. Profil listesine toplu erişim yalnızca yetkili yönetici hesabına açıktır.</p>
+      </div>
+
+      <div class="card">
+        <h2>4. Kalıcı Veri Silme Hakkı</h2>
+        <p>10 haneli bulut profilinizi ve bu profile bağlı tüm namaz kayıtlarınızı istediğiniz zaman doğrudan uygulama içinden kalıcı olarak silebilirsiniz:</p>
+        <div class="callout">
+          <strong>Uygulama İçinden Silme:</strong> Ayarlar → <strong>Bulut Profilimi ve Kayıtlarımı Kalıcı Sil</strong> bölümünü açın, 10 haneli kodunuzu seçin veya girin, onay kutusunu işaretleyin ve silme işlemini onaylayın. Bu işlem hem buluttaki tüm kayıtlarınızı hem de cihazdaki kopyasını kalıcı olarak temizler.
+        </div>
+        <p style="margin-top:10px;">Ayrıca <a href="mailto:namazbecerisi@gmail.com">namazbecerisi@gmail.com</a> adresine 10 haneli kodunuzu belirterek silme talebi gönderebilirsiniz.</p>
+      </div>
+
+      <div class="card">
+        <h2>5. İletişim</h2>
+        <p>Gizlilik politikası veya verilerinizle ilgili her türlü soru ve talep için: <a href="mailto:namazbecerisi@gmail.com">namazbecerisi@gmail.com</a></p>
+      </div>
+    </div>
+
+    <div id="contentEn" class="hidden">
+      <div class="card">
+        <h1>Privacy Policy</h1>
+        <p class="meta">App: <strong>Namaz Becerisi (Salah Guide)</strong> · Last Updated: December 20, 2026 · Web: <a href="https://namazbecerisi.com.tr/privacy.html">namazbecerisi.com.tr/privacy.html</a></p>
+        <p>Namaz Becerisi respects your privacy and is committed to protecting your data. This policy explains what information is processed by the mobile app and web version, how it is stored, and how you can permanently delete it.</p>
+      </div>
+
+      <div class="card">
+        <h2>1. Data We Collect and Store</h2>
+        <p>The app processes only the minimum data needed to provide prayer guidance, prayer-time calculation, and optional tracking features:</p>
+        <ul>
+          <li><strong>Profile information (optional):</strong> Full name, birth date, and creation timestamp when you create a 10-digit tracking code.</li>
+          <li><strong>Prayer tracking records:</strong> Prayer name, date, time, score, status label, and selected location label.</li>
+          <li><strong>Preferences and location:</strong> Selected country/region/city, calculation method, language, theme, and audio preferences (stored locally on your device).</li>
+          <li><strong>Anonymous ownership identifier (ownerUid):</strong> An optional Firebase Anonymous Authentication UID used to help protect cloud profiles and records against unauthorized modification or deletion.</li>
+          <li><strong>Feedback messages:</strong> Messages you voluntarily submit from Settings, together with language code, platform, and optional active 10-digit code.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. How We Use Your Data</h2>
+        <ul>
+          <li>To calculate accurate prayer times and track daily learning progress.</li>
+          <li>To synchronize your prayer records and scores across devices using your 10-digit code.</li>
+          <li>To generate summary/PDF reports when a parent or educator looks up a shared 10-digit code.</li>
+          <li>To review user feedback and improve app reliability.</li>
+        </ul>
+        <p><strong>No Advertising or Data Sales:</strong> Your personal data is never sold, rented, or used for third-party advertising.</p>
+      </div>
+
+      <div class="card">
+        <h2>3. Storage and Security</h2>
+        <p>Data is stored locally on your device and, for optional cloud sync, in <strong>Google Firebase Cloud Firestore (eur3 — Europe region)</strong> over encrypted HTTPS/TLS connections. Bulk listing of profiles is restricted strictly to the authorized administrator account.</p>
+      </div>
+
+      <div class="card">
+        <h2>4. Permanent Data Deletion</h2>
+        <p>You can permanently delete your 10-digit cloud profile and all associated prayer records at any time directly inside the app:</p>
+        <div class="callout">
+          <strong>In-App Deletion:</strong> Open Settings → <strong>Permanently Delete Cloud Profile &amp; Records</strong>, select or enter your 10-digit code, check the confirmation box, and confirm deletion. This permanently removes both your cloud records and the local copy on this device.
+        </div>
+        <p style="margin-top:10px;">You may also request deletion by emailing <a href="mailto:namazbecerisi@gmail.com">namazbecerisi@gmail.com</a> with your 10-digit code.</p>
+      </div>
+
+      <div class="card">
+        <h2>5. Contact</h2>
+        <p>For any privacy questions or data requests, contact: <a href="mailto:namazbecerisi@gmail.com">namazbecerisi@gmail.com</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      var BACK_LABELS = {
+        tr: '← Geri',
+        en: '← Back',
+        ru: '← Назад',
+        ar: 'رجوع →',
+        de: '← Zurück',
+        fr: '← Retour',
+        es: '← Atrás',
+        pt: '← Voltar',
+        zh: '← 返回',
+        ku: '← Paş',
+        hi: '← वापस',
+        ur: 'واپس →',
+        bn: '← ফিরে যান',
+        id: '← Kembali',
+        ko: '← 뒤로'
+      };
+      var FALLBACK_FILES = {
+        tr: 'tr.html',
+        en: 'eng.html',
+        ru: 'langs/rus.html',
+        ar: 'langs/ara.html',
+        de: 'langs/deu.html',
+        fr: 'langs/fra.html',
+        es: 'langs/spa.html',
+        pt: 'langs/por.html',
+        zh: 'langs/zho.html',
+        ku: 'langs/kur.html',
+        hi: 'langs/hin.html',
+        ur: 'langs/urd.html',
+        bn: 'langs/ben.html',
+        id: 'langs/ind.html',
+        ko: 'langs/kor.html'
+      };
+
+      var params = new URLSearchParams(window.location.search || '');
+      var reqLang = String(params.get('lang') || '').trim().toLowerCase();
+      if (!reqLang) {
+        try { reqLang = String(localStorage.getItem('namaz_preferred_lang') || 'tr').trim().toLowerCase(); } catch (e) { reqLang = 'tr'; }
+      }
+      if (!BACK_LABELS[reqLang]) reqLang = 'tr';
+
+      try {
+        var rawState = localStorage.getItem('namaz_becerisi_state_v1');
+        var isDark = false;
+        if (rawState) {
+          var parsed = JSON.parse(rawState);
+          isDark = parsed && parsed.darkMode === true;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          isDark = true;
+        }
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+
+      var backBtn = document.getElementById('backBtn');
+      if (backBtn) backBtn.textContent = BACK_LABELS[reqLang] || '← Back';
+
+      var btnTr = document.getElementById('btnTr');
+      var btnEn = document.getElementById('btnEn');
+      var contentTr = document.getElementById('contentTr');
+      var contentEn = document.getElementById('contentEn');
+
+      function setDocLang(mode) {
+        var isTr = mode === 'tr';
+        document.documentElement.lang = isTr ? 'tr' : 'en';
+        document.documentElement.dir = 'ltr';
+        document.title = isTr ? 'Gizlilik Politikası — Namaz Becerisi' : 'Privacy Policy — Namaz Becerisi';
+        if (contentTr) contentTr.classList.toggle('hidden', !isTr);
+        if (contentEn) contentEn.classList.toggle('hidden', isTr);
+        if (btnTr) btnTr.classList.toggle('active', isTr);
+        if (btnEn) btnEn.classList.toggle('active', !isTr);
+      }
+
+      setDocLang(reqLang === 'tr' ? 'tr' : 'en');
+      if (btnTr) btnTr.addEventListener('click', function () { setDocLang('tr'); });
+      if (btnEn) btnEn.addEventListener('click', function () { setDocLang('en'); });
+
+      function goBack() {
+        if (window.history && window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = FALLBACK_FILES[reqLang] || 'index.html';
+        }
+      }
+      if (backBtn) backBtn.addEventListener('click', goBack);
+      window.onAndroidBackPressed = function () {
+        goBack();
+        return true;
+      };
+    })();
+  </script>
+</body>
+</html>

@@ -15,6 +15,11 @@
   };
 
   var cloudDbInstance = null;
+  var anonAuthUnavailableUntil = 0;
+  var activeAnonAuthPromise = null;
+  var ANON_AUTH_COOLDOWN_MS = 5 * 60 * 1000;
+  var DELETE_BATCH_LIMIT = 400;
+
   function getCloudDb() {
     if (cloudDbInstance) return cloudDbInstance;
     if (typeof window.firebase === 'undefined' || typeof window.firebase.firestore !== 'function') {
@@ -29,6 +34,57 @@
     } catch (e) {
       return null;
     }
+  }
+
+  function ensureAnonymousAuth() {
+    if (Date.now() < anonAuthUnavailableUntil) {
+      return Promise.resolve(null);
+    }
+    if (typeof window.firebase === 'undefined' || typeof window.firebase.auth !== 'function') {
+      return Promise.resolve(null);
+    }
+    try {
+      if (!window.firebase.apps || window.firebase.apps.length === 0) {
+        window.firebase.initializeApp(FIREBASE_CONFIG);
+      }
+      var auth = window.firebase.auth();
+      if (auth.currentUser && auth.currentUser.uid) {
+        return Promise.resolve(auth.currentUser.uid);
+      }
+      if (!isBrowserOnline()) {
+        return Promise.resolve(null);
+      }
+      if (activeAnonAuthPromise) return activeAnonAuthPromise;
+      activeAnonAuthPromise = withTimeout(
+        auth.signInAnonymously().then(function (cred) {
+          return (cred && cred.user && cred.user.uid) ? cred.user.uid : null;
+        }).catch(function (err) {
+          var code = String((err && err.code) || '').toLowerCase();
+          if (code.indexOf('operation-not-allowed') !== -1 || code.indexOf('admin-restricted') !== -1 || code.indexOf('configuration-not-found') !== -1) {
+            anonAuthUnavailableUntil = Date.now() + ANON_AUTH_COOLDOWN_MS;
+          }
+          return null;
+        }),
+        2500,
+        function () { return null; }
+      ).then(function (uid) {
+        activeAnonAuthPromise = null;
+        return uid;
+      });
+      return activeAnonAuthPromise;
+    } catch (e) {
+      anonAuthUnavailableUntil = Date.now() + ANON_AUTH_COOLDOWN_MS;
+      return Promise.resolve(null);
+    }
+  }
+
+  function claimLegacyProfileIfNeeded(db, code, uid) {
+    if (!uid) return Promise.resolve();
+    var localProfile = findLocalProfile(code);
+    if (localProfile && localProfile.linkedFromCloud === true) {
+      return Promise.resolve();
+    }
+    return db.collection('profiles').doc(code).update({ ownerUid: uid }).catch(function () {});
   }
 
   function resolveWebCallback(callbackId, obj) {
@@ -416,6 +472,60 @@
     var parts = dateIso.split('-');
     var d = new Date(Date.UTC(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10) + deltaDays));
     return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0');
+  }
+
+  function formatTimeHmInTimeZone(timeZoneId, nowMillis) {
+    var ms = typeof nowMillis === 'number' ? nowMillis : Date.now();
+    try {
+      var hm = new Intl.DateTimeFormat('en-GB', {
+        timeZone: timeZoneId,
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23'
+      }).format(new Date(ms));
+      if (hm.indexOf('24:') === 0) hm = '00:' + hm.slice(3);
+      return hm;
+    } catch (e) {
+      var d = new Date(ms);
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+  }
+
+  function computeFajrCycleDateIso(lat, lng, timeZoneId, calcMethodId, nowMillis) {
+    var ms = typeof nowMillis === 'number' ? nowMillis : Date.now();
+    var todayIso = todayIsoInTimeZone(timeZoneId, ms);
+    var times = calculateForDate(todayIso, lat, lng, timeZoneId, calcMethodId);
+    return ms >= times.imsakMillis ? todayIso : shiftDateIso(todayIso, -1);
+  }
+
+  function isIosPlatform() {
+    try {
+      if (typeof navigator !== 'undefined') {
+        var ua = String(navigator.userAgent || '');
+        if (/iPad|iPhone|iPod/i.test(ua)) return true;
+        if (navigator.platform === 'MacIntel' && Number(navigator.maxTouchPoints || 0) > 1) return true;
+      }
+      if (typeof window !== 'undefined' && window.webkit && window.webkit.messageHandlers) {
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function isGooglePlayUrl(urlRaw) {
+    var u = String(urlRaw || '').trim().toLowerCase();
+    return u.indexOf('market://') === 0 ||
+      u.indexOf('https://play.google.com/') === 0 ||
+      u.indexOf('http://play.google.com/') === 0;
+  }
+
+  function isAllowedIosStoreUrl(urlRaw) {
+    var u = String(urlRaw || '').trim();
+    if (!u || isGooglePlayUrl(u)) return false;
+    var lower = u.toLowerCase();
+    return lower.indexOf('https://') === 0 ||
+      lower.indexOf('http://') === 0 ||
+      lower.indexOf('itms-apps://') === 0;
   }
 
   function calculateForDate(dateIso, lat, lng, timeZoneId, calcMethodId) {
@@ -833,7 +943,13 @@
       ogle: t.ogle,
       ikindi: t.ikindi,
       aksam: t.aksam,
-      yatsi: t.yatsi
+      yatsi: t.yatsi,
+      imsakMillis: t.imsakMillis,
+      gunesMillis: t.gunesMillis,
+      ogleMillis: t.ogleMillis,
+      ikindiMillis: t.ikindiMillis,
+      aksamMillis: t.aksamMillis,
+      yatsiMillis: t.yatsiMillis
     };
   }
 
@@ -882,12 +998,59 @@
     var pCount = 0;
     var rCount = 0;
     for (var i = 0; i < s.profiles.length; i += 1) {
-      if (s.profiles[i].synced === false && !retired[s.profiles[i].code]) pCount += 1;
+      if (s.profiles[i].synced === false && s.profiles[i].syncFailed !== true && !retired[s.profiles[i].code]) pCount += 1;
     }
     for (var j = 0; j < s.records.length; j += 1) {
-      if (s.records[j].synced === false && !retired[s.records[j].code]) rCount += 1;
+      if (s.records[j].synced === false && s.records[j].syncFailed !== true && !retired[s.records[j].code]) rCount += 1;
     }
     return pCount + rCount;
+  }
+
+  function getQuarantinedCountInternal(store) {
+    var s = store || loadStore();
+    var retired = {};
+    var codes = Array.isArray(s.locallyDeletedCodes) ? s.locallyDeletedCodes : [];
+    for (var c = 0; c < codes.length; c += 1) retired[codes[c]] = true;
+    var qCount = 0;
+    for (var i = 0; i < s.profiles.length; i += 1) {
+      if (s.profiles[i].synced === false && s.profiles[i].syncFailed === true && !retired[s.profiles[i].code]) qCount += 1;
+    }
+    for (var j = 0; j < s.records.length; j += 1) {
+      if (s.records[j].synced === false && s.records[j].syncFailed === true && !retired[s.records[j].code]) qCount += 1;
+    }
+    return qCount;
+  }
+
+  function quarantineLocalProfile(codeRaw, errorCode) {
+    var code = String(codeRaw || '').trim();
+    var store = loadStore();
+    var changed = false;
+    for (var i = 0; i < store.profiles.length; i += 1) {
+      var p = store.profiles[i];
+      if (p.code === code && p.synced === false && p.syncFailed !== true) {
+        p.syncFailed = true;
+        p.syncError = String(errorCode || 'SYNC_REJECTED').slice(0, 80);
+        changed = true;
+      }
+    }
+    if (changed) saveStore(store);
+    return changed;
+  }
+
+  function quarantineLocalRecord(codeRaw, dateIso, vakitKey, errorCode) {
+    var code = String(codeRaw || '').trim();
+    var store = loadStore();
+    var changed = false;
+    for (var i = 0; i < store.records.length; i += 1) {
+      var r = store.records[i];
+      if (r.code === code && r.prayerDate === dateIso && r.vakitKey === vakitKey && r.synced === false && r.syncFailed !== true) {
+        r.syncFailed = true;
+        r.syncError = String(errorCode || 'SYNC_REJECTED').slice(0, 80);
+        changed = true;
+      }
+    }
+    if (changed) saveStore(store);
+    return changed;
   }
 
   function findLocalProfile(codeRaw) {
@@ -905,12 +1068,15 @@
     for (var i = 0; i < store.profiles.length; i += 1) {
       if (store.profiles[i].code === profile.code) {
         var existingSynced = store.profiles[i].synced !== false;
+        var isNowSynced = existingSynced || (profile.synced !== false);
         store.profiles[i] = {
           code: profile.code,
           fullName: profile.fullName,
           birthDate: profile.birthDate,
           createdAt: profile.createdAt || store.profiles[i].createdAt || Date.now(),
-          synced: existingSynced || (profile.synced !== false)
+          synced: isNowSynced,
+          syncFailed: isNowSynced ? false : (profile.syncFailed === true),
+          syncError: isNowSynced ? '' : String(profile.syncError || '')
         };
         found = true;
         break;
@@ -933,12 +1099,89 @@
     var store = loadStore();
     var changed = false;
     for (var i = 0; i < store.profiles.length; i += 1) {
-      if (store.profiles[i].code === code && store.profiles[i].synced === false) {
+      if (store.profiles[i].code === code && (store.profiles[i].synced === false || store.profiles[i].syncFailed === true)) {
         store.profiles[i].synced = true;
+        store.profiles[i].syncFailed = false;
+        store.profiles[i].syncError = '';
         changed = true;
       }
     }
     if (changed) saveStore(store);
+  }
+
+  function linkExistingLocalProfile(profile, cloudRecords) {
+    var code = String((profile && profile.code) || '').trim();
+    if (!/^\d{10}$/.test(code)) return { alreadyLinked: false };
+    var store = loadStore();
+    if (Array.isArray(store.locallyDeletedCodes)) {
+      store.locallyDeletedCodes = store.locallyDeletedCodes.filter(function (c) { return c !== code; });
+    }
+    var alreadyLinked = false;
+    var existingIdx = -1;
+    for (var i = 0; i < store.profiles.length; i += 1) {
+      if (store.profiles[i].code === code) {
+        existingIdx = i;
+        alreadyLinked = true;
+        break;
+      }
+    }
+    if (existingIdx >= 0) {
+      var existing = store.profiles[existingIdx];
+      store.profiles[existingIdx] = {
+        code: code,
+        fullName: String(profile.fullName || '').trim() || existing.fullName || '',
+        birthDate: String(profile.birthDate || '').trim() || existing.birthDate || '',
+        createdAt: profile.createdAt || existing.createdAt || Date.now(),
+        synced: true,
+        syncFailed: false,
+        syncError: '',
+        linkedFromCloud: existing.linkedFromCloud === true
+      };
+    } else {
+      store.profiles.push({
+        code: code,
+        fullName: String(profile.fullName || '').trim(),
+        birthDate: String(profile.birthDate || '').trim(),
+        createdAt: profile.createdAt || Date.now(),
+        synced: true,
+        syncFailed: false,
+        syncError: '',
+        linkedFromCloud: true
+      });
+    }
+
+    var deletedKeyMap = {};
+    var deletedIdMap = {};
+    var tombstones = (Array.isArray(store.pendingDeletes) ? store.pendingDeletes : [])
+      .concat(Array.isArray(store.locallyDeletedRecords) ? store.locallyDeletedRecords : []);
+    for (var d = 0; d < tombstones.length; d += 1) {
+      var t = tombstones[d];
+      if (!t || t.code !== code) continue;
+      if (t.prayerDate && t.vakitKey) deletedKeyMap[t.prayerDate + '_' + t.vakitKey] = true;
+      if (t.recordId) deletedIdMap[t.recordId] = true;
+    }
+
+    if (Array.isArray(cloudRecords)) {
+      for (var c = 0; c < cloudRecords.length; c += 1) {
+        var rec = cloudRecords[c];
+        if (!rec || String(rec.code || '').trim() !== code) continue;
+        var rKey = (rec.prayerDate || '') + '_' + (rec.vakitKey || '');
+        if (deletedKeyMap[rKey] || (rec.id && deletedIdMap[rec.id])) continue;
+        var cleanRec = Object.assign({}, rec, { code: code, synced: true, syncFailed: false, syncError: '' });
+        var replaced = false;
+        for (var r = 0; r < store.records.length; r += 1) {
+          var item = store.records[r];
+          if (item.code === code && item.prayerDate === cleanRec.prayerDate && item.vakitKey === cleanRec.vakitKey) {
+            store.records[r] = cleanRec;
+            replaced = true;
+            break;
+          }
+        }
+        if (!replaced) store.records.push(cleanRec);
+      }
+    }
+    saveStore(store);
+    return { alreadyLinked: alreadyLinked };
   }
 
   function remapLocalProfileCode(oldCodeRaw, newCodeRaw) {
@@ -1000,6 +1243,8 @@
     if (idx >= 0) {
       if (store.records[idx].synced === false && rec.synced !== false) {
         store.records[idx].synced = true;
+        store.records[idx].syncFailed = false;
+        store.records[idx].syncError = '';
       }
     } else {
       store.records.push(Object.assign({}, rec, { synced: rec.synced === true }));
@@ -1010,7 +1255,7 @@
   function upsertSyncedPrayerRecord(rec) {
     var store = loadStore();
     clearMatchingPendingDelete(store, rec.code, rec.prayerDate, rec.vakitKey, rec.id);
-    var clean = Object.assign({}, rec, { synced: true });
+    var clean = Object.assign({}, rec, { synced: true, syncFailed: false, syncError: '' });
     var replaced = false;
     for (var i = 0; i < store.records.length; i += 1) {
       var item = store.records[i];
@@ -1030,8 +1275,10 @@
     var changed = false;
     for (var i = 0; i < store.records.length; i += 1) {
       var item = store.records[i];
-      if (item.code === code && item.prayerDate === dateIso && item.vakitKey === vakitKey && item.synced === false) {
+      if (item.code === code && item.prayerDate === dateIso && item.vakitKey === vakitKey && (item.synced === false || item.syncFailed === true)) {
         item.synced = true;
+        item.syncFailed = false;
+        item.syncError = '';
         changed = true;
       }
     }
@@ -1239,6 +1486,50 @@
     };
   }
 
+  function purgeLocalProfileCompletely(codeRaw) {
+    var code = String(codeRaw || '').trim();
+    if (!/^\d{10}$/.test(code)) return false;
+    var store = loadStore();
+    var beforeP = store.profiles.length;
+    var beforeR = store.records.length;
+    var beforeD = Array.isArray(store.pendingDeletes) ? store.pendingDeletes.length : 0;
+    var beforeL = Array.isArray(store.locallyDeletedRecords) ? store.locallyDeletedRecords.length : 0;
+
+    store.profiles = store.profiles.filter(function (p) { return p.code !== code; });
+    store.records = store.records.filter(function (r) { return r.code !== code; });
+    if (Array.isArray(store.pendingDeletes)) {
+      store.pendingDeletes = store.pendingDeletes.filter(function (d) { return d.code !== code; });
+    }
+    if (Array.isArray(store.locallyDeletedRecords)) {
+      store.locallyDeletedRecords = store.locallyDeletedRecords.filter(function (d) { return d.code !== code; });
+    }
+    var addedRetired = false;
+    if (!Array.isArray(store.locallyDeletedCodes)) store.locallyDeletedCodes = [];
+    if (store.locallyDeletedCodes.indexOf(code) === -1) {
+      store.locallyDeletedCodes.push(code);
+      addedRetired = true;
+    }
+    var changed = store.profiles.length !== beforeP ||
+      store.records.length !== beforeR ||
+      (Array.isArray(store.pendingDeletes) ? store.pendingDeletes.length : 0) !== beforeD ||
+      (Array.isArray(store.locallyDeletedRecords) ? store.locallyDeletedRecords.length : 0) !== beforeL ||
+      addedRetired;
+    if (changed) saveStore(store);
+    return changed;
+  }
+
+  function deleteRecordDocsInBatches(db, docRefs, startIndex) {
+    if (startIndex >= docRefs.length) return Promise.resolve();
+    var endIndex = Math.min(startIndex + DELETE_BATCH_LIMIT, docRefs.length);
+    var batch = db.batch();
+    for (var i = startIndex; i < endIndex; i += 1) {
+      batch.delete(docRefs[i]);
+    }
+    return batch.commit().then(function () {
+      return deleteRecordDocsInBatches(db, docRefs, endIndex);
+    });
+  }
+
   function getLocalTotalScore(codeRaw) {
     var code = String(codeRaw || '').trim();
     var store = loadStore();
@@ -1367,27 +1658,37 @@
       return Promise.reject(new Error('CODE_COLLISION_RETRY_EXHAUSTED'));
     }
     var profileRef = db.collection('profiles').doc(profile.code);
-    return db.runTransaction(function (tx) {
-      return tx.get(profileRef).then(function (snap) {
-        if (snap.exists) {
-          var existing = snap.data() || {};
-          if (existing.fullName === profile.fullName && existing.birthDate === profile.birthDate) {
-            return Object.assign({}, profile, { synced: true });
+    return ensureAnonymousAuth().then(function (uid) {
+      return db.runTransaction(function (tx) {
+        return tx.get(profileRef).then(function (snap) {
+          if (snap.exists) {
+            var existing = snap.data() || {};
+            if (existing.fullName === profile.fullName && existing.birthDate === profile.birthDate) {
+              var hasOwner = typeof existing.ownerUid === 'string' && existing.ownerUid.length > 0;
+              return { profile: Object.assign({}, profile, { synced: true }), needsClaim: !hasOwner };
+            }
+            throw new Error('CODE_COLLISION');
           }
-          throw new Error('CODE_COLLISION');
-        }
-        tx.set(profileRef, {
-          code: profile.code,
-          fullName: profile.fullName,
-          birthDate: profile.birthDate,
-          createdAt: profile.createdAt
+          var payload = {
+            code: profile.code,
+            fullName: profile.fullName,
+            birthDate: profile.birthDate,
+            createdAt: profile.createdAt
+          };
+          if (uid) payload.ownerUid = uid;
+          tx.set(profileRef, payload);
+          return { profile: Object.assign({}, profile, { synced: true }), needsClaim: false };
         });
-        return Object.assign({}, profile, { synced: true });
+      }).then(function (res) {
+        saveLocalProfile(res.profile);
+        markProfileSynced(res.profile.code);
+        if (res.needsClaim && uid && profile.linkedFromCloud !== true) {
+          return claimLegacyProfileIfNeeded(db, res.profile.code, uid).then(function () {
+            return res.profile;
+          });
+        }
+        return res.profile;
       });
-    }).then(function (syncedProfile) {
-      saveLocalProfile(syncedProfile);
-      markProfileSynced(syncedProfile.code);
-      return syncedProfile;
     }).catch(function (err) {
       if (err && err.message === 'CODE_COLLISION') {
         var store = loadStore();
@@ -1426,51 +1727,60 @@
     var profileRef = db.collection('profiles').doc(rec.code);
     var recordRef = profileRef.collection('records').doc(recordDocId);
 
-    return db.runTransaction(function (tx) {
-      return tx.get(profileRef).then(function (profileSnap) {
-        if (!profileSnap.exists) {
-          throw new Error('CODE_NOT_FOUND');
-        }
-        return tx.get(recordRef).then(function (existingSnap) {
-          if (existingSnap.exists) {
-            var existingData = existingSnap.data() || {};
-            var parsedExisting = parseDocToRecord(existingSnap, rec.code);
-            if (allowDuplicateMarkSynced || existingData.recordedAt === rec.recordedAt) {
-              return parsedExisting || Object.assign({}, rec, { synced: true });
-            }
-            if (parsedExisting) upsertSyncedPrayerRecord(parsedExisting);
-            throw new Error('DUPLICATE_PRAYER');
+    return ensureAnonymousAuth().then(function (uid) {
+      return db.runTransaction(function (tx) {
+        return tx.get(profileRef).then(function (profileSnap) {
+          if (!profileSnap.exists) {
+            throw new Error('CODE_NOT_FOUND');
           }
           var pData = profileSnap.data() || {};
-          var fullName = String(pData.fullName || (findLocalProfile(rec.code) && findLocalProfile(rec.code).fullName) || '').trim().slice(0, 80);
-          if (fullName.length < 2) fullName = 'Kullanıcı';
-          var birthDate = String(pData.birthDate || (findLocalProfile(rec.code) && findLocalProfile(rec.code).birthDate) || '').trim();
-          if (!/^\d{2}-\d{2}-\d{4}$/.test(birthDate)) birthDate = '01-01-2000';
+          var hasOwner = typeof pData.ownerUid === 'string' && pData.ownerUid.length > 0;
+          return tx.get(recordRef).then(function (existingSnap) {
+            if (existingSnap.exists) {
+              var existingData = existingSnap.data() || {};
+              var parsedExisting = parseDocToRecord(existingSnap, rec.code);
+              if (allowDuplicateMarkSynced || existingData.recordedAt === rec.recordedAt) {
+                return { record: parsedExisting || Object.assign({}, rec, { synced: true }), needsClaim: !hasOwner };
+              }
+              if (parsedExisting) upsertSyncedPrayerRecord(parsedExisting);
+              throw new Error('DUPLICATE_PRAYER');
+            }
+            var fullName = String(pData.fullName || (findLocalProfile(rec.code) && findLocalProfile(rec.code).fullName) || '').trim().slice(0, 80);
+            if (fullName.length < 2) fullName = 'Kullanıcı';
+            var birthDate = String(pData.birthDate || (findLocalProfile(rec.code) && findLocalProfile(rec.code).birthDate) || '').trim();
+            if (!/^\d{2}-\d{2}-\d{4}$/.test(birthDate)) birthDate = '01-01-2000';
 
-          var payload = {
-            id: recordDocId,
-            code: rec.code,
-            fullName: fullName,
-            birthDate: birthDate,
-            vakitKey: rec.vakitKey,
-            prayerName: localizedPrayerName(rec.vakitKey, isEn),
-            prayerDate: rec.prayerDate,
-            prayerTime: rec.prayerTime,
-            statusKey: rec.statusKey,
-            statusLabel: localizedStatusLabel(rec.statusKey, isEn),
-            score: rec.score,
-            locationLabel: String(rec.locationLabel || '-').trim().slice(0, 120) || '-',
-            vakitStartTime: rec.vakitStartTime,
-            vakitEndTime: rec.vakitEndTime,
-            recordedAt: rec.recordedAt
-          };
-          tx.set(recordRef, payload);
-          return Object.assign({}, rec, { id: recordDocId, synced: true });
+            var payload = {
+              id: recordDocId,
+              code: rec.code,
+              fullName: fullName,
+              birthDate: birthDate,
+              vakitKey: rec.vakitKey,
+              prayerName: localizedPrayerName(rec.vakitKey, isEn),
+              prayerDate: rec.prayerDate,
+              prayerTime: rec.prayerTime,
+              statusKey: rec.statusKey,
+              statusLabel: localizedStatusLabel(rec.statusKey, isEn),
+              score: rec.score,
+              locationLabel: String(rec.locationLabel || '-').trim().slice(0, 120) || '-',
+              vakitStartTime: rec.vakitStartTime,
+              vakitEndTime: rec.vakitEndTime,
+              recordedAt: rec.recordedAt
+            };
+            if (uid) payload.ownerUid = uid;
+            tx.set(recordRef, payload);
+            return { record: Object.assign({}, rec, { id: recordDocId, synced: true }), needsClaim: !hasOwner };
+          });
         });
+      }).then(function (res) {
+        upsertSyncedPrayerRecord(res.record);
+        if (res.needsClaim && uid) {
+          return claimLegacyProfileIfNeeded(db, res.record.code, uid).then(function () {
+            return res.record;
+          });
+        }
+        return res.record;
       });
-    }).then(function (savedRec) {
-      upsertSyncedPrayerRecord(savedRec);
-      return savedRec;
     }).catch(function (err) {
       var mapped = mapCloudErrorCode(err, 'CLOUD_UNAVAILABLE');
       if (allowDuplicateMarkSynced && mapped === 'DUPLICATE_PRAYER') {
@@ -1492,7 +1802,9 @@
   }
 
   function executeCloudDelete(db, code, recordId) {
-    return db.collection('profiles').doc(code).collection('records').doc(recordId).delete().then(function () {
+    return ensureAnonymousAuth().then(function () {
+      return db.collection('profiles').doc(code).collection('records').doc(recordId).delete();
+    }).then(function () {
       removePendingDelete(code, recordId);
     });
   }
@@ -1518,6 +1830,8 @@
       var clearedStuckDeletes = 0;
       var syncedProfiles = 0;
       var syncedRecords = 0;
+      var quarantinedProfiles = 0;
+      var quarantinedRecords = 0;
       var networkOk = true;
       var currentStore = loadStore();
       var pendingDeletes = Array.isArray(currentStore.pendingDeletes) ? currentStore.pendingDeletes.slice() : [];
@@ -1552,7 +1866,7 @@
       return dChain.then(function () {
         if (!networkOk || !isBrowserOnline()) return;
         var currentStore = loadStore();
-        var unsyncedProfiles = currentStore.profiles.filter(function (p) { return p.synced === false; });
+        var unsyncedProfiles = currentStore.profiles.filter(function (p) { return p.synced === false && p.syncFailed !== true; });
         var pChain = Promise.resolve();
         unsyncedProfiles.forEach(function (profile) {
           pChain = pChain.then(function () {
@@ -1573,7 +1887,14 @@
                 syncedProfiles += 1;
               }
             }).catch(function (err) {
-              if (isTransientCloudError(err)) networkOk = false;
+              if (isTransientCloudError(err)) {
+                networkOk = false;
+              } else if (quarantineLocalProfile(profile.code, mapCloudErrorCode(err, 'SYNC_REJECTED'))) {
+                quarantinedProfiles += 1;
+                if (typeof console !== 'undefined' && console.warn) {
+                  console.warn('[NamazSync] Quarantined profile', profile.code, mapCloudErrorCode(err, 'SYNC_REJECTED'));
+                }
+              }
             });
           });
         });
@@ -1581,7 +1902,7 @@
       }).then(function () {
         if (!networkOk || !isBrowserOnline()) return;
         var latestStore = loadStore();
-        var unsyncedRecords = latestStore.records.filter(function (r) { return r.synced === false; });
+        var unsyncedRecords = latestStore.records.filter(function (r) { return r.synced === false && r.syncFailed !== true; });
         var rChain = Promise.resolve();
         unsyncedRecords.forEach(function (rec) {
           rChain = rChain.then(function () {
@@ -1590,7 +1911,12 @@
               return;
             }
             var parentProfile = findLocalProfile(rec.code);
-            if (parentProfile && parentProfile.synced === false) return;
+            if (parentProfile && parentProfile.synced === false) {
+              if (parentProfile.syncFailed === true && quarantineLocalRecord(rec.code, rec.prayerDate, rec.vakitKey, 'PARENT_PROFILE_REJECTED')) {
+                quarantinedRecords += 1;
+              }
+              return;
+            }
             return withTimeout(
               uploadRecordTransaction(db, rec, isEn, true),
               6000,
@@ -1602,7 +1928,14 @@
                 syncedRecords += 1;
               }
             }).catch(function (err) {
-              if (isTransientCloudError(err)) networkOk = false;
+              if (isTransientCloudError(err)) {
+                networkOk = false;
+              } else if (quarantineLocalRecord(rec.code, rec.prayerDate, rec.vakitKey, mapCloudErrorCode(err, 'SYNC_REJECTED'))) {
+                quarantinedRecords += 1;
+                if (typeof console !== 'undefined' && console.warn) {
+                  console.warn('[NamazSync] Quarantined record', rec.code, rec.id, mapCloudErrorCode(err, 'SYNC_REJECTED'));
+                }
+              }
             });
           });
         });
@@ -1613,10 +1946,13 @@
           syncedProfiles: syncedProfiles,
           syncedRecords: syncedRecords,
           syncedDeletes: syncedDeletes,
+          quarantinedProfiles: quarantinedProfiles,
+          quarantinedRecords: quarantinedRecords,
+          quarantinedTotal: getQuarantinedCountInternal(),
           remainingPending: getPendingSyncCountInternal(),
           online: networkOk && isBrowserOnline()
         };
-        if (syncedProfiles > 0 || syncedRecords > 0 || syncedDeletes > 0 || clearedStuckDeletes > 0) {
+        if (syncedProfiles > 0 || syncedRecords > 0 || syncedDeletes > 0 || clearedStuckDeletes > 0 || quarantinedProfiles > 0 || quarantinedRecords > 0) {
           notifySyncCompletedListeners(result);
         }
         return result;
@@ -1695,28 +2031,37 @@
     },
     checkAppUpdateAsync: function (callbackId) {
       var curCode = CURRENT_APP_VERSION_CODE;
+      var isIos = isIosPlatform();
       var db = getCloudDb();
       if (!isBrowserOnline() || !db) {
-        resolveWebCallback(callbackId, { ok: true, currentVersionCode: curCode, available: false });
+        resolveWebCallback(callbackId, { ok: true, platform: isIos ? 'ios' : 'web', currentVersionCode: curCode, available: false });
         return;
       }
       withTimeout(
         db.collection('app_config').doc('update').get({ source: 'server' })
           .then(function (doc) {
             if (!doc || !doc.exists) {
-              return { ok: true, currentVersionCode: curCode, available: false };
+              return { ok: true, platform: isIos ? 'ios' : 'web', currentVersionCode: curCode, available: false };
             }
             var d = doc.data() || {};
             var enabled = d.enabled === true;
-            var latestCode = Number(d.latestVersionCode);
-            if (!isFinite(latestCode)) latestCode = 0;
+            var latestCodeRaw = (isIos && isFinite(Number(d.iosLatestVersionCode)) && Number(d.iosLatestVersionCode) > 0)
+              ? Number(d.iosLatestVersionCode)
+              : Number(d.latestVersionCode);
+            var latestCode = isFinite(latestCodeRaw) ? latestCodeRaw : 0;
             var forceUpdate = d.forceUpdate === true;
             var title = typeof d.title === 'string' ? d.title.trim() : '';
             var message = typeof d.message === 'string' ? d.message.trim() : '';
-            var storeUrl = typeof d.storeUrl === 'string' ? d.storeUrl.trim() : '';
-            var available = Boolean(enabled && curCode > 0 && latestCode > curCode);
+            var legacyStoreUrl = typeof d.storeUrl === 'string' ? d.storeUrl.trim() : '';
+            var androidStoreUrl = typeof d.androidStoreUrl === 'string' ? d.androidStoreUrl.trim() : legacyStoreUrl;
+            var iosStoreUrl = typeof d.iosStoreUrl === 'string' ? d.iosStoreUrl.trim() : '';
+            var resolvedUrl = isIos
+              ? (isAllowedIosStoreUrl(iosStoreUrl) ? iosStoreUrl : (isAllowedIosStoreUrl(legacyStoreUrl) ? legacyStoreUrl : ''))
+              : androidStoreUrl;
+            var available = Boolean(enabled && curCode > 0 && latestCode > curCode && (!isIos || resolvedUrl));
             return {
               ok: true,
+              platform: isIos ? 'ios' : 'web',
               currentVersionCode: curCode,
               available: available,
               enabled: enabled,
@@ -1724,22 +2069,30 @@
               forceUpdate: forceUpdate,
               title: title,
               message: message,
-              storeUrl: storeUrl
+              androidStoreUrl: androidStoreUrl,
+              iosStoreUrl: iosStoreUrl,
+              storeUrl: resolvedUrl
             };
           }),
         4000,
-        function () { return { ok: true, currentVersionCode: curCode, available: false }; }
+        function () { return { ok: true, platform: isIos ? 'ios' : 'web', currentVersionCode: curCode, available: false }; }
       ).then(function (res) {
-        resolveWebCallback(callbackId, res || { ok: true, currentVersionCode: curCode, available: false });
+        resolveWebCallback(callbackId, res || { ok: true, platform: isIos ? 'ios' : 'web', currentVersionCode: curCode, available: false });
       }).catch(function () {
-        resolveWebCallback(callbackId, { ok: true, currentVersionCode: curCode, available: false });
+        resolveWebCallback(callbackId, { ok: true, platform: isIos ? 'ios' : 'web', currentVersionCode: curCode, available: false });
       });
     },
     openExternalUrl: function (urlRaw) {
       var url = String(urlRaw || '').trim();
       if (!url) return false;
       var lower = url.toLowerCase();
-      if (lower.indexOf('https://') !== 0 && lower.indexOf('http://') !== 0 && lower.indexOf('market://') !== 0) {
+      var isIos = isIosPlatform();
+      if (isIos && isGooglePlayUrl(url)) return false;
+      var allowedScheme = lower.indexOf('https://') === 0 ||
+        lower.indexOf('http://') === 0 ||
+        lower.indexOf('itms-apps://') === 0 ||
+        (!isIos && lower.indexOf('market://') === 0);
+      if (!allowedScheme) {
         return false;
       }
       try {
@@ -1749,6 +2102,19 @@
       } catch (e) {
         try { window.location.href = url; return true; } catch (_) { return false; }
       }
+    },
+    setPlaybackActive: function () {},
+    logClientDiagnostic: function (level, tag, message) {
+      try {
+        var msg = String(message || '').slice(0, 500);
+        if (!msg) return;
+        var prefix = '[Namaz/' + String(tag || 'App').slice(0, 20) + ']';
+        if (typeof console !== 'undefined') {
+          if (level === 'error' && console.error) console.error(prefix, msg);
+          else if ((level === 'warn' || level === 'warning') && console.warn) console.warn(prefix, msg);
+          else if (console.info) console.info(prefix, msg);
+        }
+      } catch (e) {}
     },
     getPreferredLanguage: function () {
       return loadStore().preferredLanguage;
@@ -1938,10 +2304,14 @@
       var combined = exact.concat(prefix, contains).slice(0, limit);
       return JSON.stringify({ ok: true, results: combined });
     },
-    searchOnlineLocationsAsync: function (queryRaw, langRaw) {
+    searchOnlineLocationsAsync: function (queryRaw, langRaw, callbackId) {
       var q = String(queryRaw || '').trim();
       var lang = String(langRaw || 'tr').toLowerCase() === 'en' ? 'en' : 'tr';
-      if (q.length < 2) return Promise.resolve({ ok: true, results: [] });
+      function finishSearch(payload) {
+        if (callbackId) resolveWebCallback(callbackId, payload);
+        return payload;
+      }
+      if (q.length < 2) return Promise.resolve(finishSearch({ ok: true, results: [] }));
 
       var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=8&accept-language=' +
         encodeURIComponent(lang) + '&q=' + encodeURIComponent(q);
@@ -1952,7 +2322,7 @@
           return r.json();
         })
         .then(function (arr) {
-          if (!Array.isArray(arr)) return { ok: true, results: [] };
+          if (!Array.isArray(arr)) return finishSearch({ ok: true, results: [] });
           var tasks = arr.slice(0, 6).map(function (item) {
             var lat = parseFloat(item.lat);
             var lng = parseFloat(item.lon);
@@ -2000,14 +2370,14 @@
               });
           });
           return Promise.all(tasks).then(function (items) {
-            return {
+            return finishSearch({
               ok: true,
               results: items.filter(function (x) { return x !== null; })
-            };
+            });
           });
         })
         .catch(function () {
-          return { ok: false, error: 'ONLINE_SEARCH_FAILED' };
+          return finishSearch({ ok: false, error: 'ONLINE_SEARCH_FAILED' });
         });
     },
     getPrayerTimesForDate: function (dateIsoRaw) {
@@ -2098,10 +2468,15 @@
           }
         }
       }
+      var nowMs = Date.now();
       return JSON.stringify({
         ok: true,
         todayIso: elig.todayIso,
         effectiveDateIso: targetDateIso,
+        timeZoneId: loc.tz,
+        nowTimeHm: formatTimeHmInTimeZone(loc.tz, nowMs),
+        nowMillis: nowMs,
+        fajrCycleDateIso: computeFajrCycleDateIso(loc.lat, loc.lng, loc.tz, effective, nowMs),
         currentVakit: elig.currentVakit || '',
         previousQadaVakit: elig.previousQadaVakit || '',
         allowedVakits: elig.allowedVakits,
@@ -2114,15 +2489,12 @@
       var store = loadStore();
       var loc = store.selectedLocation;
       var effective = getEffectiveCalcMethod(store);
-      var nowObj = new Date();
-      var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
-      var devDateIso = nowObj.getFullYear() + '-' + pad2(nowObj.getMonth() + 1) + '-' + pad2(nowObj.getDate());
-      var devTimeHm = pad2(nowObj.getHours()) + ':' + pad2(nowObj.getMinutes());
+      var nowMs = Date.now();
       var dateIso = (!dateIsoRaw || !String(dateIsoRaw).trim())
-        ? devDateIso
+        ? todayIsoInTimeZone(loc.tz, nowMs)
         : String(dateIsoRaw).trim();
       var timeHm = (!timeHmRaw || !String(timeHmRaw).trim())
-        ? devTimeHm
+        ? formatTimeHmInTimeZone(loc.tz, nowMs)
         : String(timeHmRaw).trim();
 
       if (!/^\d{10}$/.test(code)) return JSON.stringify({ ok: false, error: 'INVALID_CODE_FORMAT' });
@@ -2289,15 +2661,89 @@
             });
           } else {
             markPendingDeleteLocalOnly(code, res.recordId);
+            var errCode = mapCloudErrorCode(err, 'CLOUD_ERROR');
+            if (typeof console !== 'undefined' && console.warn) {
+              console.warn('[NamazSync] Permanent delete error', code, res.recordId, errCode);
+            }
             finishDel({
               ok: true,
-              synced: true,
+              synced: false,
               localOnly: true,
+              cloudError: errCode,
               totalScore: getLocalTotalScore(code),
               pendingSyncCount: getPendingSyncCountInternal()
             });
           }
         });
+    },
+    deleteCloudProfilePermanentlyAsync: function (codeRaw, callbackId) {
+      var code = String(codeRaw || '').trim();
+      if (!/^\d{10}$/.test(code)) {
+        resolveWebCallback(callbackId, { ok: false, error: 'INVALID_CODE_FORMAT' });
+        return;
+      }
+      var db = getCloudDb();
+      if (!isBrowserOnline() || !db) {
+        resolveWebCallback(callbackId, { ok: false, error: 'CLOUD_UNAVAILABLE' });
+        return;
+      }
+
+      var completed = false;
+      function finishPerm(obj) {
+        if (completed) return;
+        completed = true;
+        resolveWebCallback(callbackId, obj);
+      }
+
+      var timer = setTimeout(function () {
+        finishPerm({ ok: false, error: 'CLOUD_TIMEOUT' });
+      }, 15000);
+
+      ensureAnonymousAuth().then(function () {
+        var profileRef = db.collection('profiles').doc(code);
+        return profileRef.get({ source: 'server' }).then(function (profileSnap) {
+          if (completed) return;
+          if (!profileSnap.exists) {
+            purgeLocalProfileCompletely(code);
+            return { deletedRecordsCount: 0, profileExistedInCloud: false };
+          }
+          return profileRef.collection('records').get({ source: 'server' }).then(function (recordsSnap) {
+            if (completed) return;
+            var docRefs = [];
+            recordsSnap.forEach(function (d) { docRefs.push(d.ref); });
+            return deleteRecordDocsInBatches(db, docRefs, 0).then(function () {
+              return profileRef.delete();
+            }).then(function () {
+              purgeLocalProfileCompletely(code);
+              return { deletedRecordsCount: docRefs.length, profileExistedInCloud: true };
+            });
+          });
+        });
+      }).then(function (out) {
+        clearTimeout(timer);
+        if (!out) return;
+        var st = loadStore();
+        finishPerm({
+          ok: true,
+          deletedRecordsCount: out.deletedRecordsCount,
+          profileExistedInCloud: out.profileExistedInCloud,
+          remainingProfilesCount: Array.isArray(st.profiles) ? st.profiles.length : 0,
+          pendingSyncCount: getPendingSyncCountInternal()
+        });
+        notifySyncCompletedListeners({
+          syncedProfiles: 0,
+          syncedRecords: 0,
+          syncedDeletes: out.deletedRecordsCount,
+          remainingPending: getPendingSyncCountInternal(),
+          online: isBrowserOnline()
+        });
+      }).catch(function (err) {
+        clearTimeout(timer);
+        finishPerm({
+          ok: false,
+          error: mapCloudErrorCode(err, 'CLOUD_ERROR')
+        });
+      });
     },
     deleteUserProfile: function (codeRaw) {
       var res = deleteLocalUserProfile(codeRaw);
@@ -2457,8 +2903,16 @@
         return arr;
       }
 
+      var eligNowMs = Date.now();
+      var eligMeta = {
+        timeZoneId: loc.tz,
+        nowTimeHm: formatTimeHmInTimeZone(loc.tz, eligNowMs),
+        nowMillis: eligNowMs,
+        fajrCycleDateIso: computeFajrCycleDateIso(loc.lat, loc.lng, loc.tz, effective, eligNowMs)
+      };
+
       if (!/^\d{10}$/.test(code)) {
-        resolveWebCallback(callbackId, {
+        resolveWebCallback(callbackId, Object.assign({
           ok: true,
           todayIso: elig.todayIso,
           effectiveDateIso: targetDateIso,
@@ -2466,13 +2920,13 @@
           previousQadaVakit: elig.previousQadaVakit || '',
           allowedVakits: elig.allowedVakits,
           loggedToday: []
-        });
+        }, eligMeta));
         return;
       }
 
       var db = getCloudDb();
       if (!isBrowserOnline() || !db) {
-        resolveWebCallback(callbackId, {
+        resolveWebCallback(callbackId, Object.assign({
           ok: true,
           todayIso: elig.todayIso,
           effectiveDateIso: targetDateIso,
@@ -2480,7 +2934,7 @@
           previousQadaVakit: elig.previousQadaVakit || '',
           allowedVakits: elig.allowedVakits,
           loggedToday: mergeLogged(null)
-        });
+        }, eligMeta));
         return;
       }
 
@@ -2499,7 +2953,7 @@
         4000,
         function () { return null; }
       ).then(function (cloudLogged) {
-        resolveWebCallback(callbackId, {
+        resolveWebCallback(callbackId, Object.assign({
           ok: true,
           todayIso: elig.todayIso,
           effectiveDateIso: targetDateIso,
@@ -2507,9 +2961,9 @@
           previousQadaVakit: elig.previousQadaVakit || '',
           allowedVakits: elig.allowedVakits,
           loggedToday: mergeLogged(cloudLogged)
-        });
+        }, eligMeta));
       }).catch(function () {
-        resolveWebCallback(callbackId, {
+        resolveWebCallback(callbackId, Object.assign({
           ok: true,
           todayIso: elig.todayIso,
           effectiveDateIso: targetDateIso,
@@ -2517,7 +2971,7 @@
           previousQadaVakit: elig.previousQadaVakit || '',
           allowedVakits: elig.allowedVakits,
           loggedToday: mergeLogged(null)
-        });
+        }, eligMeta));
       });
     },
     logPrayerAsync: function (codeRaw, vakitKeyRaw, dateIsoRaw, timeHmRaw, langRaw, callbackId) {
@@ -2526,15 +2980,12 @@
       var store = loadStore();
       var loc = store.selectedLocation;
       var effective = getEffectiveCalcMethod(store);
-      var nowObj = new Date();
-      var pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
-      var devDateIso = nowObj.getFullYear() + '-' + pad2(nowObj.getMonth() + 1) + '-' + pad2(nowObj.getDate());
-      var devTimeHm = pad2(nowObj.getHours()) + ':' + pad2(nowObj.getMinutes());
+      var nowMs = Date.now();
       var dateIso = (!dateIsoRaw || !String(dateIsoRaw).trim())
-        ? devDateIso
+        ? todayIsoInTimeZone(loc.tz, nowMs)
         : String(dateIsoRaw).trim();
       var timeHm = (!timeHmRaw || !String(timeHmRaw).trim())
-        ? devTimeHm
+        ? formatTimeHmInTimeZone(loc.tz, nowMs)
         : String(timeHmRaw).trim();
       var isEn = String(langRaw || '').toLowerCase() === 'en';
 
@@ -2728,6 +3179,45 @@
         })
         .catch(function (err) {
           resolveWebCallback(callbackId, { ok: false, error: mapCloudErrorCode(err, 'CLOUD_UNAVAILABLE') });
+        });
+    },
+    linkExistingProfileAsync: function (codeRaw, callbackId) {
+      var code = String(codeRaw || '').trim();
+      if (!/^\d{10}$/.test(code)) {
+        resolveWebCallback(callbackId, { ok: false, error: 'INVALID_CODE_FORMAT' });
+        return;
+      }
+      var existingLocal = findLocalProfile(code);
+      var db = getCloudDb();
+      if (!isBrowserOnline() || !db) {
+        if (existingLocal) {
+          var localRep = buildReport(code);
+          resolveWebCallback(callbackId, {
+            ok: true,
+            profile: existingLocal,
+            recordCount: localRep ? localRep.records.length : 0,
+            totalScore: localRep ? localRep.totalScore : 0,
+            alreadyLinked: true
+          });
+        } else {
+          resolveWebCallback(callbackId, { ok: false, error: 'CLOUD_UNAVAILABLE' });
+        }
+        return;
+      }
+      fetchCloudReportOnce(db, code)
+        .then(function (report) {
+          var linkRes = linkExistingLocalProfile(report.profile, report.records);
+          var mergedRep = buildReport(code);
+          resolveWebCallback(callbackId, {
+            ok: true,
+            profile: report.profile,
+            recordCount: mergedRep ? mergedRep.records.length : report.records.length,
+            totalScore: mergedRep ? mergedRep.totalScore : report.totalScore,
+            alreadyLinked: !!existingLocal || linkRes.alreadyLinked
+          });
+        })
+        .catch(function (err) {
+          resolveWebCallback(callbackId, { ok: false, error: mapCloudErrorCode(err, 'CODE_NOT_FOUND') });
         });
     },
     submitFeedbackAsync: function (messageRaw, langRaw, sourceRaw, userCodeRaw, callbackId) {
