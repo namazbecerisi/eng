@@ -541,6 +541,7 @@
   let activeAudio = null;
   let sharedAudioPlayer = null;
   let audioQueueToken = 0;
+  let audioStallTimer = null;
   const STORAGE_KEY = 'namaz_becerisi_state_v1';
 
   function getSharedAudioPlayer() {
@@ -580,8 +581,16 @@
     } catch (err) {}
   }
 
+  function clearAudioStallTimer() {
+    if (audioStallTimer) {
+      clearTimeout(audioStallTimer);
+      audioStallTimer = null;
+    }
+  }
+
   function stopSpeech() {
     audioQueueToken += 1;
+    clearAudioStallTimer();
     if (activeAudio) {
       try {
         activeAudio.onended = null;
@@ -607,16 +616,33 @@
     return p.replace(/ses\/(?:ses_[ek]\/)?/, targetDir);
   }
 
-  function speakStep(step, onComplete) {
+  function speakStep(step, onComplete, onFallback) {
     stopSpeech();
-    if (appState.audioMode !== 'voice') return false;
+    if (appState.audioMode !== 'voice' || !step) return false;
 
     if (step.audio && step.audio.length > 0) {
       const token = audioQueueToken;
       const files = step.audio.slice();
       let fileIdx = 0;
+      let anyFilePlayed = false;
+      let stepSettled = false;
+
+      function finishStepAudio() {
+        if (stepSettled || token !== audioQueueToken) return;
+        stepSettled = true;
+        clearAudioStallTimer();
+        activeAudio = null;
+        if (anyFilePlayed) {
+          if (typeof onComplete === 'function') onComplete();
+        } else if (typeof onFallback === 'function') {
+          onFallback();
+        } else if (typeof onComplete === 'function') {
+          onComplete();
+        }
+      }
 
       function clearSharedPlayer(audio) {
+        clearAudioStallTimer();
         if (!audio) return;
         try {
           audio.onended = null;
@@ -626,10 +652,11 @@
           audio.removeAttribute('src');
           audio.load();
         } catch (e) {}
+        if (activeAudio === audio) activeAudio = null;
       }
 
       function playFileAt(rawPath, allowMaleFallback) {
-        if (token !== audioQueueToken || appState.audioMode !== 'voice') return;
+        if (stepSettled || token !== audioQueueToken || appState.audioMode !== 'voice') return;
         const resolved = resolveAudioSrc(rawPath, !allowMaleFallback);
         if (!resolved) {
           playNextFile();
@@ -637,6 +664,24 @@
         }
         const src = encodeURI(resolved);
         let fallbackTried = !allowMaleFallback;
+        let fileSettled = false;
+
+        function handleFileFailure(audio) {
+          if (fileSettled || stepSettled || token !== audioQueueToken) return;
+          fileSettled = true;
+          clearAudioStallTimer();
+          if (!fallbackTried && appState.gender === 'k') {
+            const maleFallback = resolveAudioSrc(rawPath, true);
+            if (maleFallback && maleFallback !== resolved) {
+              fallbackTried = true;
+              clearSharedPlayer(audio);
+              playFileAt(rawPath, false);
+              return;
+            }
+          }
+          clearSharedPlayer(audio);
+          playNextFile();
+        }
 
         try {
           const audio = getSharedAudioPlayer();
@@ -648,8 +693,14 @@
           audio.src = src;
           audio.playbackRate = appState.speed;
 
+          let progressed = false;
           audio.ontimeupdate = function () {
-            if (token !== audioQueueToken || !appState.isPlaying) return;
+            if (fileSettled || stepSettled || token !== audioQueueToken) return;
+            if (audio.currentTime > 0.05) {
+              progressed = true;
+              clearAudioStallTimer();
+            }
+            if (!appState.isPlaying) return;
             const timerFill = el('stepTimerFill');
             if (timerFill && audio.duration > 0) {
               const fileProgress = audio.currentTime / audio.duration;
@@ -659,53 +710,40 @@
           };
 
           audio.onended = function () {
-            if (token !== audioQueueToken) return;
+            if (fileSettled || stepSettled || token !== audioQueueToken) return;
+            fileSettled = true;
+            clearAudioStallTimer();
+            anyFilePlayed = true;
             playNextFile();
           };
 
           audio.onerror = function () {
-            if (token !== audioQueueToken) return;
-            if (!fallbackTried && appState.gender === 'k') {
-              const maleFallback = resolveAudioSrc(rawPath, true);
-              if (maleFallback && maleFallback !== resolved) {
-                fallbackTried = true;
-                clearSharedPlayer(audio);
-                playFileAt(rawPath, false);
-                return;
-              }
-            }
-            clearSharedPlayer(audio);
-            playNextFile();
+            handleFileFailure(audio);
           };
+
+          clearAudioStallTimer();
+          audioStallTimer = setTimeout(function () {
+            if (fileSettled || stepSettled || token !== audioQueueToken) return;
+            if (!progressed && (!audio.currentTime || audio.currentTime <= 0.05)) {
+              handleFileFailure(audio);
+            }
+          }, 3000);
 
           const playPromise = audio.play();
           if (playPromise && typeof playPromise.catch === 'function') {
             playPromise.catch(function () {
-              if (token !== audioQueueToken) return;
-              if (!fallbackTried && appState.gender === 'k') {
-                const maleFallback = resolveAudioSrc(rawPath, true);
-                if (maleFallback && maleFallback !== resolved) {
-                  fallbackTried = true;
-                  clearSharedPlayer(audio);
-                  playFileAt(rawPath, false);
-                  return;
-                }
-              }
-              if (typeof onComplete === 'function') {
-                onComplete();
-              }
+              handleFileFailure(audio);
             });
           }
         } catch (err) {
-          clearSharedPlayer(activeAudio);
-          playNextFile();
+          handleFileFailure(activeAudio);
         }
       }
 
       function playNextFile() {
-        if (token !== audioQueueToken || appState.audioMode !== 'voice') return;
+        if (stepSettled || token !== audioQueueToken || appState.audioMode !== 'voice') return;
         if (fileIdx >= files.length) {
-          if (typeof onComplete === 'function') onComplete();
+          finishStepAudio();
           return;
         }
         const rawPath = files[fileIdx];
@@ -718,11 +756,12 @@
     }
 
     try {
-      if ('speechSynthesis' in window && window.speechSynthesis) {
+      if ('speechSynthesis' in window && window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function') {
         const textToSpeak = step.trans ? (step.banner + '. ' + step.trans) : step.banner;
-        const utter = new SpeechSynthesisUtterance(textToSpeak);
+        const utter = new window.SpeechSynthesisUtterance(textToSpeak);
         utter.lang = SPEECH_LANG;
         utter.rate = Math.min(1.5, Math.max(0.7, appState.speed));
+        utter.onerror = function () {};
         window.speechSynthesis.speak(utter);
       }
     } catch (err) {}
@@ -1228,10 +1267,21 @@
     if (timerFill) timerFill.style.width = '0%';
 
     if (triggerAudio) {
-      playChime(st.pose);
-      const hasMp3 = speakStep(st, function () {
-        if (appState.isPlaying) advanceFromAudio();
-      });
+      let hasMp3 = false;
+      try { playChime(st.pose); } catch (e) {}
+      try {
+        hasMp3 = speakStep(
+          st,
+          function () {
+            if (appState.isPlaying) advanceFromAudio();
+          },
+          function () {
+            if (appState.isPlaying) scheduleTimerForStep(st);
+          }
+        );
+      } catch (e) {
+        hasMp3 = false;
+      }
       if (appState.isPlaying && !hasMp3) {
         scheduleTimerForStep(st);
       }
@@ -1397,8 +1447,8 @@
       pausePlayback();
       return;
     }
-    const hasMp3 = appState.audioMode === 'voice' && currentStep.audio && currentStep.audio.length > 0;
-    if (!hasMp3) {
+    const mp3Active = Boolean(appState.audioMode === 'voice' && activeAudio && !activeAudio.paused && !activeAudio.ended);
+    if (!mp3Active) {
       scheduleTimerForStep(currentStep);
     }
   }
@@ -1422,11 +1472,22 @@
     notifyNativePlaybackState(true);
     updatePlayButtonVisual();
     const st = appState.steps[appState.stepIndex];
-    playChime(st.pose);
-    const hasMp3 = speakStep(st, function () {
-      if (appState.isPlaying) advanceFromAudio();
-    });
-    if (!hasMp3) {
+    let hasMp3 = false;
+    try { playChime(st.pose); } catch (e) {}
+    try {
+      hasMp3 = speakStep(
+        st,
+        function () {
+          if (appState.isPlaying) advanceFromAudio();
+        },
+        function () {
+          if (appState.isPlaying) scheduleTimerForStep(st);
+        }
+      );
+    } catch (e) {
+      hasMp3 = false;
+    }
+    if (appState.isPlaying && !hasMp3) {
       scheduleTimerForStep(st);
     }
   }
@@ -2377,73 +2438,58 @@
       privacyTitle: 'Gizlilik Politikası',
       privacyDesc: 'Hangi verilerin saklandığını, nasıl korunduğunu ve silme haklarınızı görüntüleyin.',
       privacyBtn: 'Gizlilik Politikasını Görüntüle',
-      privacyWebLabel: 'Web adresi: namazbecerisi.com.tr/privacy.html',
       delTitle: 'Bulut Profilimi ve Kayıtlarımı Kalıcı Sil',
       delWarning: 'Dikkat: Bu işlem yalnızca yerel listeden kaldırma değildir. Seçilen 10 haneli profil ve buna bağlı TÜM bulut namaz kayıtları kalıcı olarak silinir ve geri alınamaz.',
       delSelectLabel: 'Kayıtlı profil seçin',
       delSelectPlaceholder: 'Profil seçiniz…',
-      delCodeLabel: 'veya 10 haneli kodu yazın',
-      delCodePlaceholder: '10 haneli kod',
-      delCheckLabel: 'Bu işlemin geri alınamayacağını ve tüm bulut kayıtlarımın kalıcı olarak silineceğini anlıyorum.',
       delStartBtn: 'Kalıcı Olarak Sil',
-      delConfirmTpl: '{code} numaralı profili ve bu profile bağlı tüm bulut kayıtlarını kalıcı olarak silmek istediğinize emin misiniz?',
+      delConfirmTpl: '"{profile}" profilini ve bu profile bağlı tüm bulut kayıtlarını kalıcı olarak silmek istediğinize emin misiniz?',
       delConfirmYes: 'Evet, Kalıcı Sil',
       delConfirmNo: 'Vazgeç',
       delDeleting: 'Buluttan ve cihazdan kalıcı olarak siliniyor…',
       delDoneCloudTpl: '{code} profili ve buluttaki {n} kayıt kalıcı olarak silindi.',
       delDoneNotFoundTpl: '{code} profili bulutta bulunamadı; bu cihazdaki yerel veriler temizlendi.',
-      delErrCode: 'Lütfen geçerli bir 10 haneli kod seçin veya girin.',
-      delErrCheck: 'Devam etmek için onay kutusunu işaretleyin.',
+      delErrCode: 'Lütfen listeden silmek istediğiniz profili seçiniz.',
       delErrOffline: 'Kalıcı bulut silme için internet bağlantısı gerekiyor. Bağlantınızı kontrol edip tekrar deneyin.',
-      delErrPerm: 'Bulut silme yetkisi reddedildi. Bu profil başka bir cihaza bağlı olabilir; namazbecerisi@gmail.com adresine yazabilirsiniz.',
+      delErrPerm: 'Bulut silme yetkisi reddedildi. Bu profil başka bir cihaza veya oturuma bağlı olabilir; namazbecerisi@gmail.com adresine yazabilirsiniz.',
       delErrGeneric: 'Kalıcı silme işlemi tamamlanamadı. Lütfen daha sonra tekrar deneyin.'
     },
     en: {
       privacyTitle: 'Privacy Policy',
       privacyDesc: 'Review what data is stored, how it is protected, and your deletion rights.',
       privacyBtn: 'View Privacy Policy',
-      privacyWebLabel: 'Web URL: namazbecerisi.com.tr/privacy.html',
       delTitle: 'Permanently Delete Cloud Profile & Records',
       delWarning: 'Warning: This is NOT just hiding a local entry. The selected 10-digit profile and ALL associated cloud prayer records will be permanently erased and cannot be recovered.',
       delSelectLabel: 'Select saved profile',
       delSelectPlaceholder: 'Select profile…',
-      delCodeLabel: 'or enter 10-digit code',
-      delCodePlaceholder: '10-digit code',
-      delCheckLabel: 'I understand this action is irreversible and all cloud records for this profile will be permanently deleted.',
       delStartBtn: 'Delete Permanently',
-      delConfirmTpl: 'Are you sure you want to permanently delete profile {code} and all of its cloud records?',
+      delConfirmTpl: 'Are you sure you want to permanently delete profile "{profile}" and all of its cloud records?',
       delConfirmYes: 'Yes, Delete Permanently',
       delConfirmNo: 'Cancel',
       delDeleting: 'Permanently deleting from cloud and device…',
       delDoneCloudTpl: 'Profile {code} and {n} cloud record(s) have been permanently deleted.',
       delDoneNotFoundTpl: 'Profile {code} was not found in the cloud; local data on this device has been cleared.',
-      delErrCode: 'Please select or enter a valid 10-digit code.',
-      delErrCheck: 'Please check the confirmation box to continue.',
+      delErrCode: 'Please select a saved profile from the list.',
       delErrOffline: 'An internet connection is required to permanently delete cloud data. Check your connection and try again.',
-      delErrPerm: 'Cloud deletion permission was denied. This profile may belong to another device; contact namazbecerisi@gmail.com.',
+      delErrPerm: 'Cloud deletion permission was denied. This profile may belong to another device or session; contact namazbecerisi@gmail.com.',
       delErrGeneric: 'Could not complete permanent deletion. Please try again later.'
     },
     ru: {
       privacyTitle: 'Политика конфиденциальности',
       privacyDesc: 'Узнайте, какие данные хранятся, как они защищены и как их удалить.',
       privacyBtn: 'Открыть политику конфиденциальности',
-      privacyWebLabel: 'Веб-адрес: namazbecerisi.com.tr/privacy.html',
       delTitle: 'Навсегда удалить облачный профиль и записи',
       delWarning: 'Внимание: это НЕ просто удаление из локального списка. Выбранный 10-значный профиль и ВСЕ связанные облачные записи намазов будут удалены безвозвратно.',
       delSelectLabel: 'Выберите сохранённый профиль',
       delSelectPlaceholder: 'Выберите профиль…',
-      delCodeLabel: 'или введите 10-значный код',
-      delCodePlaceholder: '10-значный код',
-      delCheckLabel: 'Я понимаю, что это действие необратимо и все облачные записи будут удалены навсегда.',
       delStartBtn: 'Удалить навсегда',
-      delConfirmTpl: 'Вы уверены, что хотите навсегда удалить профиль {code} и все его облачные записи?',
+      delConfirmTpl: 'Вы уверены, что хотите навсегда удалить профиль «{profile}» и все его облачные записи?',
       delConfirmYes: 'Да, удалить навсегда',
       delConfirmNo: 'Отмена',
       delDeleting: 'Безвозвратное удаление из облака и устройства…',
       delDoneCloudTpl: 'Профиль {code} и облачные записи ({n}) навсегда удалены.',
       delDoneNotFoundTpl: 'Профиль {code} не найден в облаке; локальные данные очищены.',
-      delErrCode: 'Пожалуйста, выберите или введите корректный 10-значный код.',
-      delErrCheck: 'Поставьте отметку подтверждения, чтобы продолжить.',
+      delErrCode: 'Пожалуйста, выберите сохранённый профиль из списка.',
       delErrOffline: 'Для безвозвратного удаления требуется интернет-соединение.',
       delErrPerm: 'Отказано в доступе на удаление из облака. Возможно, профиль привязан к другому устройству; напишите на namazbecerisi@gmail.com.',
       delErrGeneric: 'Не удалось выполнить удаление. Попробуйте позже.'
@@ -2452,23 +2498,18 @@
       privacyTitle: 'سياسة الخصوصية',
       privacyDesc: 'اطّلع على البيانات المخزنة وكيفية حمايتها وحقوق الحذف الخاصة بك.',
       privacyBtn: 'عرض سياسة الخصوصية',
-      privacyWebLabel: 'الرابط: namazbecerisi.com.tr/privacy.html',
       delTitle: 'حذف الملف السحابي وسجلاتي نهائيًا',
       delWarning: 'تنبيه: هذا الإجراء ليس مجرد إزالة محلية. سيتم حذف الملف ذي الـ10 أرقام وجميع سجلات الصلاة السحابية نهائيًا دون إمكانية الاسترجاع.',
       delSelectLabel: 'اختر الملف المحفوظ',
       delSelectPlaceholder: 'اختر ملفًا…',
-      delCodeLabel: 'أو أدخل الرمز المكون من 10 أرقام',
-      delCodePlaceholder: 'رمز من 10 أرقام',
-      delCheckLabel: 'أفهم أن هذا الإجراء لا يمكن التراجع عنه وأن جميع سجلاتي السحابية ستُحذف نهائيًا.',
       delStartBtn: 'حذف نهائي',
-      delConfirmTpl: 'هل أنت متأكد من حذف الملف {code} وجميع سجلاته السحابية نهائيًا؟',
+      delConfirmTpl: 'هل أنت متأكد من حذف الملف «{profile}» وجميع سجلاته السحابية نهائيًا؟',
       delConfirmYes: 'نعم، احذف نهائيًا',
       delConfirmNo: 'إلغاء',
       delDeleting: 'جارٍ الحذف النهائي من السحابة والجهاز…',
       delDoneCloudTpl: 'تم حذف الملف {code} وعدد {n} من السجلات السحابية نهائيًا.',
       delDoneNotFoundTpl: 'لم يُعثر على الملف {code} في السحابة؛ تم مسح البيانات المحلية.',
-      delErrCode: 'يرجى اختيار أو إدخال رمز صحيح مكون من 10 أرقام.',
-      delErrCheck: 'يرجى تحديد مربع التأكيد للمتابعة.',
+      delErrCode: 'يرجى اختيار ملف محفوظ من القائمة.',
       delErrOffline: 'يلزم توفر اتصال بالإنترنت للحذف السحابي النهائي.',
       delErrPerm: 'تم رفض صلاحية الحذف السحابي. قد يكون الملف مرتبطًا بجهاز آخر؛ تواصل عبر namazbecerisi@gmail.com.',
       delErrGeneric: 'تعذر إكمال الحذف النهائي. يرجى المحاولة لاحقًا.'
@@ -2477,23 +2518,18 @@
       privacyTitle: 'Datenschutzerklärung',
       privacyDesc: 'Erfahren Sie, welche Daten gespeichert werden, wie sie geschützt sind und wie Sie sie löschen können.',
       privacyBtn: 'Datenschutzerklärung öffnen',
-      privacyWebLabel: 'Webadresse: namazbecerisi.com.tr/privacy.html',
       delTitle: 'Cloud-Profil und Einträge dauerhaft löschen',
       delWarning: 'Achtung: Dies entfernt nicht nur den lokalen Eintrag. Das gewählte 10-stellige Profil und ALLE zugehörigen Cloud-Einträge werden unwiderruflich gelöscht.',
       delSelectLabel: 'Gespeichertes Profil wählen',
       delSelectPlaceholder: 'Profil wählen…',
-      delCodeLabel: 'oder 10-stelligen Code eingeben',
-      delCodePlaceholder: '10-stelliger Code',
-      delCheckLabel: 'Ich verstehe, dass dieser Vorgang endgültig ist und alle Cloud-Einträge dauerhaft gelöscht werden.',
       delStartBtn: 'Dauerhaft löschen',
-      delConfirmTpl: 'Möchten Sie das Profil {code} und alle zugehörigen Cloud-Einträge wirklich dauerhaft löschen?',
+      delConfirmTpl: 'Möchten Sie das Profil „{profile}“ und alle zugehörigen Cloud-Einträge wirklich dauerhaft löschen?',
       delConfirmYes: 'Ja, dauerhaft löschen',
       delConfirmNo: 'Abbrechen',
       delDeleting: 'Wird dauerhaft aus der Cloud und vom Gerät gelöscht…',
       delDoneCloudTpl: 'Profil {code} und {n} Cloud-Einträge wurden dauerhaft gelöscht.',
       delDoneNotFoundTpl: 'Profil {code} wurde in der Cloud nicht gefunden; lokale Daten wurden entfernt.',
-      delErrCode: 'Bitte wählen oder geben Sie einen gültigen 10-stelligen Code ein.',
-      delErrCheck: 'Bitte bestätigen Sie das Kontrollkästchen, um fortzufahren.',
+      delErrCode: 'Bitte wählen Sie ein gespeichertes Profil aus der Liste.',
       delErrOffline: 'Für das dauerhafte Löschen in der Cloud ist eine Internetverbindung erforderlich.',
       delErrPerm: 'Löschberechtigung verweigert. Dieses Profil gehört ggf. einem anderen Gerät; kontaktieren Sie namazbecerisi@gmail.com.',
       delErrGeneric: 'Dauerhaftes Löschen fehlgeschlagen. Bitte versuchen Sie es später erneut.'
@@ -2502,23 +2538,18 @@
       privacyTitle: 'Politique de confidentialité',
       privacyDesc: 'Consultez les données enregistrées, leur protection et vos droits de suppression.',
       privacyBtn: 'Voir la politique de confidentialité',
-      privacyWebLabel: 'Web : namazbecerisi.com.tr/privacy.html',
       delTitle: 'Supprimer définitivement mon profil et mes données cloud',
       delWarning: 'Attention : cela ne retire pas seulement le profil en local. Le profil à 10 chiffres et TOUS ses enregistrements cloud seront définitivement supprimés.',
       delSelectLabel: 'Choisir un profil enregistré',
       delSelectPlaceholder: 'Sélectionner…',
-      delCodeLabel: 'ou saisir le code à 10 chiffres',
-      delCodePlaceholder: 'Code à 10 chiffres',
-      delCheckLabel: 'Je comprends que cette action est irréversible et que toutes mes données cloud seront supprimées.',
       delStartBtn: 'Supprimer définitivement',
-      delConfirmTpl: 'Voulez-vous vraiment supprimer définitivement le profil {code} et toutes ses données cloud ?',
+      delConfirmTpl: 'Voulez-vous vraiment supprimer définitivement le profil « {profile} » et toutes ses données cloud ?',
       delConfirmYes: 'Oui, supprimer',
       delConfirmNo: 'Annuler',
       delDeleting: 'Suppression définitive du cloud et de l’appareil…',
       delDoneCloudTpl: 'Le profil {code} et {n} enregistrement(s) cloud ont été définitivement supprimés.',
       delDoneNotFoundTpl: 'Profil {code} introuvable dans le cloud ; les données locales ont été effacées.',
-      delErrCode: 'Veuillez sélectionner ou saisir un code valide à 10 chiffres.',
-      delErrCheck: 'Veuillez cocher la case de confirmation pour continuer.',
+      delErrCode: 'Veuillez sélectionner un profil enregistré dans la liste.',
       delErrOffline: 'Une connexion Internet est nécessaire pour la suppression cloud définitive.',
       delErrPerm: 'Suppression cloud refusée. Ce profil peut être lié à un autre appareil ; écrivez à namazbecerisi@gmail.com.',
       delErrGeneric: 'Impossible de terminer la suppression définitive. Réessayez plus tard.'
@@ -2527,23 +2558,18 @@
       privacyTitle: 'Política de privacidad',
       privacyDesc: 'Consulta qué datos se guardan, cómo se protegen y tus derechos de eliminación.',
       privacyBtn: 'Ver política de privacidad',
-      privacyWebLabel: 'Web: namazbecerisi.com.tr/privacy.html',
       delTitle: 'Eliminar permanentemente perfil y registros en la nube',
       delWarning: 'Atención: esto NO solo oculta el perfil local. El perfil de 10 dígitos y TODOS sus registros en la nube se borrarán de forma permanente e irreversible.',
       delSelectLabel: 'Seleccionar perfil guardado',
       delSelectPlaceholder: 'Seleccionar perfil…',
-      delCodeLabel: 'o escribe el código de 10 dígitos',
-      delCodePlaceholder: 'Código de 10 dígitos',
-      delCheckLabel: 'Entiendo que esta acción es irreversible y se eliminarán todos mis registros en la nube.',
       delStartBtn: 'Eliminar permanentemente',
-      delConfirmTpl: '¿Seguro que deseas eliminar permanentemente el perfil {code} y todos sus registros en la nube?',
+      delConfirmTpl: '¿Seguro que deseas eliminar permanentemente el perfil "{profile}" y todos sus registros en la nube?',
       delConfirmYes: 'Sí, eliminar',
       delConfirmNo: 'Cancelar',
       delDeleting: 'Eliminando permanentemente de la nube y del dispositivo…',
       delDoneCloudTpl: 'El perfil {code} y {n} registro(s) en la nube fueron eliminados permanentemente.',
       delDoneNotFoundTpl: 'El perfil {code} no se encontró en la nube; se limpiaron los datos locales.',
-      delErrCode: 'Selecciona o introduce un código válido de 10 dígitos.',
-      delErrCheck: 'Marca la casilla de confirmación para continuar.',
+      delErrCode: 'Por favor, selecciona un perfil guardado de la lista.',
       delErrOffline: 'Se requiere conexión a Internet para eliminar permanentemente datos en la nube.',
       delErrPerm: 'Permiso denegado en la nube. Este perfil puede pertenecer a otro dispositivo; escribe a namazbecerisi@gmail.com.',
       delErrGeneric: 'No se pudo completar la eliminación permanente. Inténtalo más tarde.'
@@ -2552,23 +2578,18 @@
       privacyTitle: 'Política de Privacidade',
       privacyDesc: 'Veja quais dados são armazenados, como são protegidos e seus direitos de exclusão.',
       privacyBtn: 'Ver Política de Privacidade',
-      privacyWebLabel: 'Web: namazbecerisi.com.tr/privacy.html',
       delTitle: 'Excluir permanentemente perfil e registros na nuvem',
       delWarning: 'Atenção: isto NÃO remove apenas da lista local. O perfil de 10 dígitos e TODOS os registros na nuvem serão apagados permanentemente.',
       delSelectLabel: 'Selecionar perfil salvo',
       delSelectPlaceholder: 'Selecionar perfil…',
-      delCodeLabel: 'ou digite o código de 10 dígitos',
-      delCodePlaceholder: 'Código de 10 dígitos',
-      delCheckLabel: 'Entendo que esta ação é irreversível e todos os meus registros na nuvem serão excluídos.',
       delStartBtn: 'Excluir permanentemente',
-      delConfirmTpl: 'Tem certeza de que deseja excluir permanentemente o perfil {code} e todos os registros na nuvem?',
+      delConfirmTpl: 'Tem certeza de que deseja excluir permanentemente o perfil "{profile}" e todos os registros na nuvem?',
       delConfirmYes: 'Sim, excluir',
       delConfirmNo: 'Cancelar',
       delDeleting: 'Excluindo permanentemente da nuvem e do dispositivo…',
       delDoneCloudTpl: 'Perfil {code} e {n} registro(s) na nuvem foram excluídos permanentemente.',
       delDoneNotFoundTpl: 'Perfil {code} não encontrado na nuvem; os dados locais foram limpos.',
-      delErrCode: 'Selecione ou digite um código válido de 10 dígitos.',
-      delErrCheck: 'Marque a caixa de confirmação para continuar.',
+      delErrCode: 'Selecione um perfil salvo na lista.',
       delErrOffline: 'É necessária conexão com a Internet para a exclusão permanente na nuvem.',
       delErrPerm: 'Permissão negada na nuvem. Este perfil pode estar vinculado a outro dispositivo; contate namazbecerisi@gmail.com.',
       delErrGeneric: 'Não foi possível concluir a exclusão permanente. Tente novamente mais tarde.'
@@ -2577,23 +2598,18 @@
       privacyTitle: '隐私政策',
       privacyDesc: '查看保存的数据内容、保护方式以及您的数据删除权利。',
       privacyBtn: '查看隐私政策',
-      privacyWebLabel: '网址：namazbecerisi.com.tr/privacy.html',
       delTitle: '永久删除云端资料与全部记录',
       delWarning: '注意：此操作不只是从本地列表移除。所选10位代码资料及其全部云端礼拜记录将被永久删除，无法恢复。',
       delSelectLabel: '选择已保存的资料',
       delSelectPlaceholder: '请选择资料…',
-      delCodeLabel: '或输入10位代码',
-      delCodePlaceholder: '10位代码',
-      delCheckLabel: '我了解此操作不可撤销，所有云端记录将被永久删除。',
       delStartBtn: '永久删除',
-      delConfirmTpl: '确定要永久删除资料 {code} 及其全部云端记录吗？',
+      delConfirmTpl: '确定要永久删除资料“{profile}”及其全部云端记录吗？',
       delConfirmYes: '确认永久删除',
       delConfirmNo: '取消',
       delDeleting: '正在从云端和本设备永久删除…',
       delDoneCloudTpl: '资料 {code} 及 {n} 条云端记录已永久删除。',
       delDoneNotFoundTpl: '云端未找到资料 {code}；已清除本设备数据。',
-      delErrCode: '请选择或输入有效的10位代码。',
-      delErrCheck: '请勾选确认框以继续。',
+      delErrCode: '请从列表中选择已保存的资料。',
       delErrOffline: '永久删除云端数据需要网络连接，请检查网络后重试。',
       delErrPerm: '云端删除权限被拒绝。该资料可能绑定在其他设备上，请联系 namazbecerisi@gmail.com。',
       delErrGeneric: '无法完成永久删除，请稍后重试。'
@@ -2602,23 +2618,18 @@
       privacyTitle: 'Siyaseta Nepenîtiyê',
       privacyDesc: 'Binêre ka kîjan dane tên parastin û mafên xwe yên jêbirinê bizane.',
       privacyBtn: 'Siyaseta Nepenîtiyê Veke',
-      privacyWebLabel: 'Malper: namazbecerisi.com.tr/privacy.html',
       delTitle: 'Profîla Ewr û Tomarên Xwe bi Temamî Jê Bibe',
       delWarning: 'Hişyarî: Ev tenê jêbirina ji lîsteya xwecihî nîne. Profîla 10-hejmarî û HEMÛ tomarên ewr ên girêdayî dê bi temamî û bê veger bên jêbirin.',
       delSelectLabel: 'Profîla tomarkirî hilbijêre',
       delSelectPlaceholder: 'Profîl hilbijêre…',
-      delCodeLabel: 'an koda 10-hejmarî binivîse',
-      delCodePlaceholder: 'Koda 10-hejmarî',
-      delCheckLabel: 'Ez fêm dikim ku ev kar nayê vegerandin û hemû tomarên min ên ewr dê bên jêbirin.',
       delStartBtn: 'Bi Temamî Jê Bibe',
-      delConfirmTpl: 'Tu piştrast î ku dixwazî profîla {code} û hemû tomarên wê yên ewr bi temamî jê bibî?',
+      delConfirmTpl: 'Tu piştrast î ku dixwazî profîla "{profile}" û hemû tomarên wê yên ewr bi temamî jê bibî?',
       delConfirmYes: 'Erê, Bi Temamî Jê Bibe',
       delConfirmNo: 'Betal bike',
       delDeleting: 'Ji ewr û cîhazê bi temamî tê jêbirin…',
       delDoneCloudTpl: 'Profîla {code} û {n} tomarên ewr bi temamî hatin jêbirin.',
       delDoneNotFoundTpl: 'Profîla {code} li ewr nehat dîtin; daneyên xwecihî hatin paqijkirin.',
-      delErrCode: 'Ji kerema xwe kodeke 10-hejmarî ya rast hilbijêre an binivîse.',
-      delErrCheck: 'Ji kerema xwe qutiya pejirandinê nîşan bike.',
+      delErrCode: 'Ji kerema xwe ji lîsteyê profîlekê hilbijêre.',
       delErrOffline: 'Ji bo jêbirina ewr girêdana înternetê pêwîst e.',
       delErrPerm: 'Destûra jêbirina ewr hat redkirin. Dibe ku ev profîl bi cîhazeke din ve girêdayî be; binivîse namazbecerisi@gmail.com.',
       delErrGeneric: 'Jêbirina dawîn bi ser neket. Paşê dîsa biceribîne.'
@@ -2627,23 +2638,18 @@
       privacyTitle: 'गोपनीयता नीति',
       privacyDesc: 'जानें कि कौन-सा डेटा सहेजा जाता है, उसकी सुरक्षा कैसे होती है और डेटा हटाने के आपके अधिकार क्या हैं।',
       privacyBtn: 'गोपनीयता नीति देखें',
-      privacyWebLabel: 'वेब पता: namazbecerisi.com.tr/privacy.html',
       delTitle: 'क्लाउड प्रोफ़ाइल और सभी रिकॉर्ड स्थायी रूप से हटाएँ',
       delWarning: 'चेतावनी: यह केवल स्थानीय सूची से हटाना नहीं है। चुनी गई 10-अंकीय प्रोफ़ाइल और उससे जुड़े सभी क्लाउड रिकॉर्ड स्थायी रूप से मिट जाएँगे।',
       delSelectLabel: 'सहेजी गई प्रोफ़ाइल चुनें',
       delSelectPlaceholder: 'प्रोफ़ाइल चुनें…',
-      delCodeLabel: 'या 10-अंकीय कोड दर्ज करें',
-      delCodePlaceholder: '10-अंकीय कोड',
-      delCheckLabel: 'मैं समझता/समझती हूँ कि यह क्रिया वापस नहीं की जा सकती और सभी क्लाउड रिकॉर्ड स्थायी रूप से हट जाएँगे।',
       delStartBtn: 'स्थायी रूप से हटाएँ',
-      delConfirmTpl: 'क्या आप वाकई प्रोफ़ाइल {code} और उसके सभी क्लाउड रिकॉर्ड स्थायी रूप से हटाना चाहते हैं?',
+      delConfirmTpl: 'क्या आप वाकई प्रोफ़ाइल "{profile}" और उसके सभी क्लाउड रिकॉर्ड स्थायी रूप से हटाना चाहते हैं?',
       delConfirmYes: 'हाँ, स्थायी रूप से हटाएँ',
       delConfirmNo: 'रद्द करें',
       delDeleting: 'क्लाउड और डिवाइस से स्थायी रूप से हटाया जा रहा है…',
       delDoneCloudTpl: 'प्रोफ़ाइल {code} और {n} क्लाउड रिकॉर्ड स्थायी रूप से हटा दिए गए।',
       delDoneNotFoundTpl: 'क्लाउड में प्रोफ़ाइल {code} नहीं मिली; स्थानीय डेटा साफ़ कर दिया गया।',
-      delErrCode: 'कृपया सही 10-अंकीय कोड चुनें या दर्ज करें।',
-      delErrCheck: 'आगे बढ़ने के लिए पुष्टि बॉक्स पर निशान लगाएँ।',
+      delErrCode: 'कृपया सूची से एक सहेजी गई प्रोफ़ाइल चुनें।',
       delErrOffline: 'क्लाउड डेटा स्थायी रूप से हटाने के लिए इंटरनेट कनेक्शन आवश्यक है।',
       delErrPerm: 'क्लाउड हटाने की अनुमति अस्वीकृत हुई। यह प्रोफ़ाइल किसी अन्य डिवाइस से जुड़ी हो सकती है; namazbecerisi@gmail.com पर संपर्क करें।',
       delErrGeneric: 'स्थायी रूप से हटाने की प्रक्रिया पूरी नहीं हो सकी। बाद में फिर प्रयास करें।'
@@ -2652,23 +2658,18 @@
       privacyTitle: 'رازداری کی پالیسی',
       privacyDesc: 'دیکھیں کہ کون سا ڈیٹا محفوظ ہوتا ہے، کیسے محفوظ رکھا جاتا ہے اور حذف کرنے کے آپ کے حقوق کیا ہیں۔',
       privacyBtn: 'رازداری کی پالیسی دیکھیں',
-      privacyWebLabel: 'ویب پتہ: namazbecerisi.com.tr/privacy.html',
       delTitle: 'کلاؤڈ پروفائل اور تمام ریکارڈ مستقل طور پر حذف کریں',
       delWarning: 'انتباہ: یہ محض مقامی فہرست سے ہٹانا نہیں ہے۔ منتخب کردہ 10 ہندسوں کی پروفائل اور اس کے تمام کلاؤڈ ریکارڈ مستقل طور پر مٹ جائیں گے۔',
       delSelectLabel: 'محفوظ شدہ پروفائل منتخب کریں',
       delSelectPlaceholder: 'پروفائل منتخب کریں…',
-      delCodeLabel: 'یا 10 ہندسوں کا کوڈ درج کریں',
-      delCodePlaceholder: '10 ہندسوں کا کوڈ',
-      delCheckLabel: 'میں سمجھتا/سمجھتی ہوں کہ یہ عمل واپس نہیں لیا جا سکتا اور تمام کلاؤڈ ریکارڈ مستقل طور پر حذف ہو جائیں گے۔',
       delStartBtn: 'مستقل طور پر حذف کریں',
-      delConfirmTpl: 'کیا آپ واقعی پروفائل {code} اور اس کے تمام کلاؤڈ ریکارڈ مستقل طور پر حذف کرنا چاہتے ہیں؟',
+      delConfirmTpl: 'کیا آپ واقعی پروفائل "{profile}" اور اس کے تمام کلاؤڈ ریکارڈ مستقل طور پر حذف کرنا چاہتے ہیں؟',
       delConfirmYes: 'ہاں، مستقل حذف کریں',
       delConfirmNo: 'منسوخ کریں',
       delDeleting: 'کلاؤڈ اور ڈیوائس سے مستقل طور پر حذف کیا جا رہا ہے…',
       delDoneCloudTpl: 'پروفائل {code} اور {n} کلاؤڈ ریکارڈ مستقل طور پر حذف ہو گئے۔',
       delDoneNotFoundTpl: 'کلاؤڈ میں پروفائل {code} نہیں ملی؛ مقامی ڈیٹا صاف کر دیا گیا۔',
-      delErrCode: 'براہ کرم درست 10 ہندسوں کا کوڈ منتخب کریں یا درج کریں۔',
-      delErrCheck: 'جاری رکھنے کے لیے تصدیقی خانے پر نشان لگائیں۔',
+      delErrCode: 'براہ کرم فہرست سے محفوظ شدہ پروفائل منتخب کریں۔',
       delErrOffline: 'کلاؤڈ ڈیٹا مستقل حذف کرنے کے لیے انٹرنیٹ کنکشن ضروری ہے۔',
       delErrPerm: 'کلاؤڈ حذف کرنے کی اجازت نہیں ملی۔ ممکن ہے یہ پروفائل کسی دوسرے آلے سے منسلک ہو؛ namazbecerisi@gmail.com پر رابطہ کریں۔',
       delErrGeneric: 'مستقل حذف مکمل نہیں ہو سکا۔ براہ کرم بعد میں دوبارہ کوشش کریں۔'
@@ -2677,23 +2678,18 @@
       privacyTitle: 'গোপনীয়তা নীতি',
       privacyDesc: 'কী কী তথ্য সংরক্ষিত হয়, কীভাবে সুরক্ষিত রাখা হয় এবং মুছে ফেলার অধিকার দেখুন।',
       privacyBtn: 'গোপনীয়তা নীতি দেখুন',
-      privacyWebLabel: 'ওয়েব: namazbecerisi.com.tr/privacy.html',
       delTitle: 'ক্লাউড প্রোফাইল ও সব রেকর্ড স্থায়ীভাবে মুছে ফেলুন',
       delWarning: 'সতর্কতা: এটি শুধু স্থানীয় তালিকা থেকে সরানো নয়। নির্বাচিত ১০-অঙ্কের প্রোফাইল ও এর সব ক্লাউড রেকর্ড স্থায়ীভাবে মুছে যাবে।',
       delSelectLabel: 'সংরক্ষিত প্রোফাইল নির্বাচন করুন',
       delSelectPlaceholder: 'প্রোফাইল নির্বাচন করুন…',
-      delCodeLabel: 'অথবা ১০-অঙ্কের কোড লিখুন',
-      delCodePlaceholder: '১০-অঙ্কের কোড',
-      delCheckLabel: 'আমি বুঝি যে এই কাজটি আর ফেরানো যাবে না এবং সব ক্লাউড রেকর্ড স্থায়ীভাবে মুছে যাবে।',
       delStartBtn: 'স্থায়ীভাবে মুছুন',
-      delConfirmTpl: 'আপনি কি নিশ্চিত যে প্রোফাইল {code} এবং এর সব ক্লাউড রেকর্ড স্থায়ীভাবে মুছতে চান?',
+      delConfirmTpl: 'আপনি কি নিশ্চিত যে প্রোফাইল "{profile}" এবং এর সব ক্লাউড রেকর্ড স্থায়ীভাবে মুছতে চান?',
       delConfirmYes: 'হ্যাঁ, স্থায়ীভাবে মুছুন',
       delConfirmNo: 'বাতিল',
       delDeleting: 'ক্লাউড ও ডিভাইস থেকে স্থায়ীভাবে মুছে ফেলা হচ্ছে…',
       delDoneCloudTpl: 'প্রোফাইল {code} এবং {n}টি ক্লাউড রেকর্ড স্থায়ীভাবে মুছে ফেলা হয়েছে।',
       delDoneNotFoundTpl: 'ক্লাউডে প্রোফাইল {code} পাওয়া যায়নি; স্থানীয় তথ্য পরিষ্কার করা হয়েছে।',
-      delErrCode: 'অনুগ্রহ করে সঠিক ১০-অঙ্কের কোড নির্বাচন করুন বা লিখুন।',
-      delErrCheck: 'এগিয়ে যেতে নিশ্চিতকরণ বক্সে টিক দিন।',
+      delErrCode: 'অনুগ্রহ করে তালিকা থেকে একটি সংরক্ষিত প্রোফাইল নির্বাচন করুন।',
       delErrOffline: 'ক্লাউড থেকে স্থায়ীভাবে মুছে ফেলতে ইন্টারনেট সংযোগ প্রয়োজন।',
       delErrPerm: 'ক্লাউড মুছে ফেলার অনুমতি প্রত্যাখ্যাত হয়েছে। প্রোফাইলটি অন্য ডিভাইসে যুক্ত থাকতে পারে; namazbecerisi@gmail.com-এ যোগাযোগ করুন।',
       delErrGeneric: 'স্থায়ীভাবে মুছে ফেলা সম্পন্ন করা যায়নি। পরে আবার চেষ্টা করুন।'
@@ -2702,23 +2698,18 @@
       privacyTitle: 'Kebijakan Privasi',
       privacyDesc: 'Lihat data apa saja yang disimpan, cara perlindungannya, dan hak penghapusan Anda.',
       privacyBtn: 'Lihat Kebijakan Privasi',
-      privacyWebLabel: 'Web: namazbecerisi.com.tr/privacy.html',
       delTitle: 'Hapus Permanen Profil & Catatan Cloud',
       delWarning: 'Peringatan: Ini BUKAN sekadar menghapus dari daftar lokal. Profil 10 digit yang dipilih dan SEMUA catatan cloud terkait akan dihapus permanen dan tidak dapat dipulihkan.',
       delSelectLabel: 'Pilih profil tersimpan',
       delSelectPlaceholder: 'Pilih profil…',
-      delCodeLabel: 'atau masukkan kode 10 digit',
-      delCodePlaceholder: 'Kode 10 digit',
-      delCheckLabel: 'Saya memahami tindakan ini tidak dapat dibatalkan dan seluruh catatan cloud akan dihapus permanen.',
       delStartBtn: 'Hapus Permanen',
-      delConfirmTpl: 'Yakin ingin menghapus permanen profil {code} beserta seluruh catatan cloud-nya?',
+      delConfirmTpl: 'Yakin ingin menghapus permanen profil "{profile}" beserta seluruh catatan cloud-nya?',
       delConfirmYes: 'Ya, Hapus Permanen',
       delConfirmNo: 'Batal',
       delDeleting: 'Menghapus permanen dari cloud dan perangkat…',
       delDoneCloudTpl: 'Profil {code} dan {n} catatan cloud telah dihapus permanen.',
       delDoneNotFoundTpl: 'Profil {code} tidak ditemukan di cloud; data lokal telah dibersihkan.',
-      delErrCode: 'Silakan pilih atau masukkan kode 10 digit yang valid.',
-      delErrCheck: 'Centang kotak konfirmasi untuk melanjutkan.',
+      delErrCode: 'Silakan pilih profil tersimpan dari daftar.',
       delErrOffline: 'Koneksi internet diperlukan untuk menghapus data cloud secara permanen.',
       delErrPerm: 'Izin penghapusan cloud ditolak. Profil ini mungkin terhubung ke perangkat lain; hubungi namazbecerisi@gmail.com.',
       delErrGeneric: 'Penghapusan permanen gagal diselesaikan. Coba lagi nanti.'
@@ -2727,23 +2718,18 @@
       privacyTitle: '개인정보처리방침',
       privacyDesc: '저장되는 데이터, 보호 방식 및 데이터 삭제 권리를 확인하세요.',
       privacyBtn: '개인정보처리방침 보기',
-      privacyWebLabel: '웹 주소: namazbecerisi.com.tr/privacy.html',
       delTitle: '클라우드 프로필 및 기록 영구 삭제',
       delWarning: '주의: 기기 목록에서만 숨기는 작업이 아닙니다. 선택한 10자리 프로필과 연결된 모든 클라우드 예배 기록이 영구 삭제되며 복구할 수 없습니다.',
       delSelectLabel: '저장된 프로필 선택',
       delSelectPlaceholder: '프로필 선택…',
-      delCodeLabel: '또는 10자리 코드 입력',
-      delCodePlaceholder: '10자리 코드',
-      delCheckLabel: '이 작업은 되돌릴 수 없으며 모든 클라우드 기록이 영구 삭제됨을 이해합니다.',
       delStartBtn: '영구 삭제',
-      delConfirmTpl: '프로필 {code}와(과) 모든 클라우드 기록을 영구적으로 삭제하시겠습니까?',
+      delConfirmTpl: '프로필 "{profile}"와(과) 모든 클라우드 기록을 영구적으로 삭제하시겠습니까?',
       delConfirmYes: '예, 영구 삭제',
       delConfirmNo: '취소',
       delDeleting: '클라우드 및 기기에서 영구 삭제하는 중…',
       delDoneCloudTpl: '프로필 {code}와(과) 클라우드 기록 {n}건이 영구 삭제되었습니다.',
       delDoneNotFoundTpl: '클라우드에서 프로필 {code}를 찾을 수 없어 기기 데이터를 정리했습니다.',
-      delErrCode: '올바른 10자리 코드를 선택하거나 입력해 주세요.',
-      delErrCheck: '계속하려면 확인란에 체크해 주세요.',
+      delErrCode: '목록에서 저장된 프로필을 선택해 주세요.',
       delErrOffline: '클라우드 영구 삭제에는 인터넷 연결이 필요합니다.',
       delErrPerm: '클라우드 삭제 권한이 거부되었습니다. 다른 기기에 연결된 프로필일 수 있습니다. namazbecerisi@gmail.com으로 문의하세요.',
       delErrGeneric: '영구 삭제를 완료하지 못했습니다. 나중에 다시 시도해 주세요.'
@@ -2770,7 +2756,8 @@
               const fullName = typeof profile.fullName === 'string' ? profile.fullName.trim() : '';
               const opt = document.createElement('option');
               opt.value = code;
-              opt.textContent = fullName ? (code + ' - ' + fullName) : code;
+              opt.dataset.profileName = fullName;
+              opt.textContent = fullName ? (fullName + ' (' + code + ')') : code;
               sel.appendChild(opt);
             }
           });
@@ -2814,8 +2801,7 @@
             '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>' +
           '</svg>' +
           '<span>' + escapeHtml(L.privacyBtn) + '</span>' +
-        '</a>' +
-        '<a id="privacyPolicyWebLink" class="privacy-policy-web-link" href="https://namazbecerisi.com.tr/privacy.html" target="_blank" rel="noopener noreferrer">' + escapeHtml(L.privacyWebLabel) + '</a>';
+        '</a>';
       if (anchorBox && anchorBox.parentNode) {
         anchorBox.parentNode.insertBefore(pBox, anchorBox.nextSibling);
       } else {
@@ -2850,15 +2836,7 @@
                 '<label class="form-label" for="cloudDeleteProfileSelect">' + escapeHtml(L.delSelectLabel) + '</label>' +
                 '<select id="cloudDeleteProfileSelect" class="form-select"></select>' +
               '</div>' +
-              '<div class="form-field">' +
-                '<label class="form-label" for="cloudDeleteCodeInput">' + escapeHtml(L.delCodeLabel) + '</label>' +
-                '<input id="cloudDeleteCodeInput" class="form-input" type="text" inputmode="numeric" maxlength="10" placeholder="' + escapeHtml(L.delCodePlaceholder) + '">' +
-              '</div>' +
             '</div>' +
-            '<label class="cloud-delete-check-row">' +
-              '<input id="cloudDeleteConfirmCheck" type="checkbox">' +
-              '<span>' + escapeHtml(L.delCheckLabel) + '</span>' +
-            '</label>' +
             '<button id="cloudDeleteStartBtn" class="btn-danger-solid" type="button">' + escapeHtml(L.delStartBtn) + '</button>' +
             '<div id="cloudDeleteConfirmBox" class="cloud-delete-confirm-box hidden" role="alertdialog" aria-live="polite">' +
               '<div id="cloudDeleteConfirmText" class="cloud-delete-confirm-text"></div>' +
@@ -2879,12 +2857,20 @@
       }
     }
 
-    const webLink = el('privacyPolicyWebLink');
-    if (webLink) {
-      webLink.addEventListener('click', function (ev) {
-        if (window.NamazAndroid && typeof window.NamazAndroid.openExternalUrl === 'function') {
-          ev.preventDefault();
-          try { window.NamazAndroid.openExternalUrl('https://namazbecerisi.com.tr/privacy.html'); } catch (e) {}
+    const privacyBtn = el('privacyPolicyLinkBtn');
+    if (privacyBtn) {
+      privacyBtn.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        const targetUrl = privacyBtn.getAttribute('href') || (ASSET_BASE + 'privacy.html?lang=' + encodeURIComponent(CURRENT_LANG));
+        try { persistNavState(true); } catch (e) {}
+        try {
+          if (typeof window.location !== 'undefined' && typeof window.location.assign === 'function') {
+            window.location.assign(targetUrl);
+          } else if (typeof window.location !== 'undefined') {
+            window.location.href = targetUrl;
+          }
+        } catch (e) {
+          try { window.location.href = targetUrl; } catch (_) {}
         }
       });
     }
@@ -2892,8 +2878,6 @@
     const toggleBtn = el('cloudDeleteToggleBtn');
     const bodyEl = el('cloudDeleteBody');
     const profSel = el('cloudDeleteProfileSelect');
-    const codeInput = el('cloudDeleteCodeInput');
-    const confirmCheck = el('cloudDeleteConfirmCheck');
     const startBtn = el('cloudDeleteStartBtn');
     const confirmBox = el('cloudDeleteConfirmBox');
     const confirmText = el('cloudDeleteConfirmText');
@@ -2901,9 +2885,21 @@
     const noBtn = el('cloudDeleteConfirmNoBtn');
     const errEl = el('cloudDeleteError');
     const statusEl = el('cloudDeleteStatus');
-    if (!toggleBtn || !bodyEl || !codeInput || !confirmCheck || !startBtn || !confirmBox || !yesBtn || !noBtn) return;
+    if (!toggleBtn || !bodyEl || !profSel || !startBtn || !confirmBox || !yesBtn || !noBtn) return;
 
     refreshCloudDeleteProfiles();
+
+    function getSelectedCloudDeleteProfile() {
+      const code = String(profSel.value || '').trim();
+      if (!/^\d{10}$/.test(code)) return null;
+      const matchedOpt = Array.from(profSel.options || []).find(function (o) { return o.value === code; });
+      if (!matchedOpt) return null;
+      const fullName = (matchedOpt.dataset && matchedOpt.dataset.profileName)
+        ? String(matchedOpt.dataset.profileName).trim()
+        : '';
+      const displayLabel = fullName ? (fullName + ' (' + code + ')') : code;
+      return { code: code, fullName: fullName, displayLabel: displayLabel };
+    }
 
     function setDelOpen(open) {
       toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -2923,20 +2919,7 @@
       setDelOpen(nextOpen);
     });
 
-    if (profSel) {
-      profSel.addEventListener('change', function () {
-        if (profSel.value) codeInput.value = profSel.value;
-        confirmBox.classList.add('hidden');
-        if (errEl) errEl.textContent = '';
-      });
-    }
-
-    codeInput.addEventListener('input', function () {
-      const digits = codeInput.value.replace(/\D/g, '').slice(0, 10);
-      if (codeInput.value !== digits) codeInput.value = digits;
-      if (profSel) {
-        profSel.value = Array.from(profSel.options).some(function (o) { return o.value === digits; }) ? digits : '';
-      }
+    profSel.addEventListener('change', function () {
       confirmBox.classList.add('hidden');
       if (errEl) errEl.textContent = '';
     });
@@ -2944,18 +2927,19 @@
     startBtn.addEventListener('click', function () {
       if (errEl) errEl.textContent = '';
       if (statusEl) statusEl.textContent = '';
-      const code = (codeInput.value || '').replace(/\D/g, '').trim();
-      if (!/^\d{10}$/.test(code)) {
+      const selected = getSelectedCloudDeleteProfile();
+      if (!selected) {
         if (errEl) errEl.textContent = L.delErrCode;
-        try { codeInput.focus(); } catch (e) {}
+        try { profSel.focus(); } catch (e) {}
         return;
       }
-      if (!confirmCheck.checked) {
-        if (errEl) errEl.textContent = L.delErrCheck;
-        try { confirmCheck.focus(); } catch (e) {}
-        return;
+      if (confirmText) {
+        confirmText.textContent = fmt(L.delConfirmTpl, {
+          profile: selected.displayLabel,
+          code: selected.code,
+          name: selected.fullName
+        });
       }
-      if (confirmText) confirmText.textContent = fmt(L.delConfirmTpl, { code: code });
       confirmBox.classList.remove('hidden');
     });
 
@@ -2964,11 +2948,13 @@
     });
 
     yesBtn.addEventListener('click', async function () {
-      const code = (codeInput.value || '').replace(/\D/g, '').trim();
-      if (!/^\d{10}$/.test(code) || !confirmCheck.checked) {
+      const selected = getSelectedCloudDeleteProfile();
+      if (!selected) {
         confirmBox.classList.add('hidden');
+        if (errEl) errEl.textContent = L.delErrCode;
         return;
       }
+      const code = selected.code;
       if (!window.NamazAndroid || typeof window.NamazAndroid.deleteCloudProfilePermanentlyAsync !== 'function') {
         if (errEl) errEl.textContent = L.delErrOffline;
         confirmBox.classList.add('hidden');
@@ -2979,9 +2965,7 @@
       startBtn.disabled = true;
       yesBtn.disabled = true;
       noBtn.disabled = true;
-      codeInput.disabled = true;
-      if (profSel) profSel.disabled = true;
-      confirmCheck.disabled = true;
+      profSel.disabled = true;
       try {
         const res = await callAndroidAsync('deleteCloudProfilePermanentlyAsync', [code], null, null);
         if (res && res.ok) {
@@ -2996,15 +2980,13 @@
           }
           populateKayitCodeSelector();
           refreshCloudDeleteProfiles();
-          codeInput.value = '';
-          if (profSel) profSel.value = '';
-          confirmCheck.checked = false;
+          profSel.value = '';
           confirmBox.classList.add('hidden');
           setDelOpen(false);
           if (statusEl) {
             statusEl.textContent = res.profileExistedInCloud
-              ? fmt(L.delDoneCloudTpl, { code: code, n: Number(res.deletedRecordsCount || 0) })
-              : fmt(L.delDoneNotFoundTpl, { code: code });
+              ? fmt(L.delDoneCloudTpl, { code: selected.displayLabel, n: Number(res.deletedRecordsCount || 0) })
+              : fmt(L.delDoneNotFoundTpl, { code: selected.displayLabel });
           }
         } else {
           if (statusEl) statusEl.textContent = '';
@@ -3025,9 +3007,7 @@
         startBtn.disabled = false;
         yesBtn.disabled = false;
         noBtn.disabled = false;
-        codeInput.disabled = false;
-        if (profSel) profSel.disabled = false;
-        confirmCheck.disabled = false;
+        profSel.disabled = false;
       }
     });
   }
@@ -6342,7 +6322,17 @@
     } catch (e) {}
   }
 
+  function hasNativeAndroidBridge() {
+    return Boolean(
+      typeof window !== 'undefined' &&
+      window.NamazAndroid &&
+      window.NamazAndroid.__isWebBridge !== true &&
+      typeof window.NamazAndroid.checkAppUpdateAsync === 'function'
+    );
+  }
+
   function showAppUpdateModal(cfg) {
+    if (!hasNativeAndroidBridge()) return;
     if (!cfg || !cfg.available) return;
     const storeUrl = resolveUpdateStoreUrl(cfg);
     const platform = (cfg && cfg.platform) ? String(cfg.platform).toLowerCase() : detectClientPlatform();
@@ -6432,7 +6422,7 @@
 
   async function checkForAppUpdate() {
     try {
-      if (!window.NamazAndroid || typeof window.NamazAndroid.checkAppUpdateAsync !== 'function') return;
+      if (!hasNativeAndroidBridge()) return;
       const res = await callAndroidAsync('checkAppUpdateAsync', [], null, []);
       if (res && res.ok && res.available === true && res.enabled === true && Number(res.latestVersionCode) > Number(res.currentVersionCode)) {
         showAppUpdateModal(res);
@@ -6502,10 +6492,12 @@
     window.addEventListener('beforeunload', cleanupOnUnload);
     window.addEventListener('pagehide', cleanupOnUnload);
     triggerBackgroundSync();
-    __appUpdateTimer = setTimeout(function () {
-      __appUpdateTimer = null;
-      checkForAppUpdate();
-    }, 450);
+    if (hasNativeAndroidBridge()) {
+      __appUpdateTimer = setTimeout(function () {
+        __appUpdateTimer = null;
+        checkForAppUpdate();
+      }, 450);
+    }
     if (!restoreNavState()) {
       showView('homeView');
     }

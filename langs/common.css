@@ -2749,15 +2749,6 @@ html[lang="ar"] .progress-pill {
   text-decoration: none;
 }
 
-.privacy-policy-web-link {
-  display: inline-block;
-  margin-top: 8px;
-  font-size: var(--label-size);
-  color: var(--primary);
-  text-decoration: underline;
-  word-break: break-word;
-}
-
 .cloud-delete-box {
   border-color: rgba(215, 0, 21, 0.28);
 }
@@ -2799,25 +2790,6 @@ html[lang="ar"] .progress-pill {
   font-size: var(--label-size);
   line-height: 1.5;
   margin-bottom: 10px;
-}
-
-.cloud-delete-check-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin-top: 10px;
-  font-size: var(--label-size);
-  line-height: 1.45;
-  color: var(--on-surface);
-  cursor: pointer;
-}
-
-.cloud-delete-check-row input[type="checkbox"] {
-  margin-top: 2px;
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-  accent-color: var(--error, #d70015);
 }
 
 .btn-danger-solid {
