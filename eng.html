@@ -536,8 +536,6 @@
           <div class="info-box">
             <span class="setting-label">Log Prayer (with 10-Digit Code)</span>
             <p>Select your 10-digit personal code from the dropdown to record your prayer. Score is calculated automatically using your selected location's prayer times.</p>
-            <div id="kayitLocationBadge" class="tz-meta-pill">Location: -</div>
-            <div id="kayitRuleHint" class="tz-meta-pill" style="margin-top:6px;display:block;line-height:1.45;">Loading prayer logging rules...</div>
             <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">Scoring: 100 points in the first 30 minutes, 80 points in the next 30 minutes, 50 points after 1 hour.</div>
             <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
             <div class="form-grid">
@@ -585,11 +583,11 @@
 
           <div class="info-box">
             <span class="setting-label">Don't Have a 10-Digit Code? (New Profile)</span>
-            <p>Enter your Full Name and Date of Birth (Day-Month-Year) to generate your unique 10-digit code.</p>
+            <p>Enter your Username and Date of Birth (Day-Month-Year) to generate your unique 10-digit code.</p>
             <div class="form-grid">
               <div class="form-field">
-                <label class="form-label" for="regFullNameInput">Full Name</label>
-                <input id="regFullNameInput" class="form-input" type="text" placeholder="e.g. John Doe">
+                <label class="form-label" for="regFullNameInput">Username</label>
+                <input id="regFullNameInput" class="form-input" type="text" placeholder="e.g. johndoe">
               </div>
               <div class="form-field">
                 <label class="form-label">Date of Birth (Day - Month - Year)</label>
@@ -1311,13 +1309,7 @@ window.NAMAZ_I18N = {
     "optActiveTpl": "{base} (Active)",
     "optQadaTpl": "{base} (Qada · Previous)",
     "optClosedTpl": "{base} (Locked)",
-    "eligBeforeFajr": "Fajr time has not started yet; logging will open once Fajr enters.",
-    "eligActivePartTpl": "Active prayer: {vakit}",
-    "eligQadaPartTpl": "Previous prayer (Qada): {vakit}",
-    "eligRuleSuffixTpl": "{parts}. Only the active prayer can be logged.",
-    "eligLoggedTodayTpl": "Logged today: {list}.",
-    "kayitLocBadgeTpl": "Selected Location: {prov} / {dist} ({tz})",
-    "errInvalidName": "Please enter a valid Full Name.",
+    "errInvalidName": "Please enter a valid Username.",
     "errBirthFormat": "Please enter Date of Birth as DD - MM - YYYY.",
     "errBridgeUnavailable": "App storage bridge unavailable.",
     "errInvalidBirth": "Please enter a valid date of birth.",

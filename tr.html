@@ -536,8 +536,6 @@
           <div class="info-box">
             <span class="setting-label">Namaz Kayıt Ekranı (10 Haneli Kod ile)</span>
             <p>Açılır menüden 10 rakamlı kişisel numaranızı seçerek kıldığınız namazı işleyin. Puanlama seçili konumunuzun namaz vakitlerine göre hesaplanır.</p>
-            <div id="kayitLocationBadge" class="tz-meta-pill">Seçili Konum: -</div>
-            <div id="kayitRuleHint" class="tz-meta-pill" style="margin-top:6px;display:block;line-height:1.45;">Kayıt kuralları yükleniyor...</div>
             <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">Puanlama: İlk 30 dakikada 100 puan, sonraki 30 dakikada 80 puan, 1 saatten sonra 50 puan.</div>
             <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
             <div class="form-grid">
@@ -585,11 +583,11 @@
 
           <div class="info-box">
             <span class="setting-label">10 Haneli Numaranız Yok mu? (Yeni Profil)</span>
-            <p>Ad Soyad ve Doğum Tarihi girerek size özel, benzersiz 10 rakamlı bir veri giriş/sorgulama numarası alabilirsiniz.</p>
+            <p>Kullanıcı Adı ve Doğum Tarihi girerek size özel, benzersiz 10 rakamlı bir veri giriş/sorgulama numarası alabilirsiniz.</p>
             <div class="form-grid">
               <div class="form-field">
-                <label class="form-label" for="regFullNameInput">Ad Soyad</label>
-                <input id="regFullNameInput" class="form-input" type="text" placeholder="Örn: Ahmet Yılmaz">
+                <label class="form-label" for="regFullNameInput">Kullanıcı Adı</label>
+                <input id="regFullNameInput" class="form-input" type="text" placeholder="Örn: ahmet_yilmaz">
               </div>
               <div class="form-field">
                 <label class="form-label">Doğum Tarihi (Gün - Ay - Yıl)</label>
@@ -1311,13 +1309,7 @@ window.NAMAZ_I18N = {
     "optActiveTpl": "{base} (Aktif vakit)",
     "optQadaTpl": "{base} (Kaza · Önceki vakit)",
     "optClosedTpl": "{base} (Kapalı)",
-    "eligBeforeFajr": "Sabah (İmsak) vakti henüz girmedi; vakit girdiğinde kayıt açılacaktır.",
-    "eligActivePartTpl": "Aktif vakit: {vakit}",
-    "eligQadaPartTpl": "Önceki vakit (Kaza): {vakit}",
-    "eligRuleSuffixTpl": "{parts}. Yalnızca vakti giren namaz kaydedilebilir.",
-    "eligLoggedTodayTpl": "Bugün kaydedilen: {list}.",
-    "kayitLocBadgeTpl": "Seçili Konum: {prov} / {dist} ({tz})",
-    "errInvalidName": "Lütfen geçerli bir Ad Soyad giriniz.",
+    "errInvalidName": "Lütfen geçerli bir Kullanıcı Adı giriniz.",
     "errBirthFormat": "Doğum tarihini Gün (2), Ay (2) ve Yıl (4) rakam olarak giriniz.",
     "errBridgeUnavailable": "Uygulama veri köprüsüne ulaşılamadı.",
     "errInvalidBirth": "Lütfen geçerli bir doğum tarihi giriniz.",
