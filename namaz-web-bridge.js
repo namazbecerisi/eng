@@ -2022,7 +2022,7 @@
 
   var CURRENT_APP_VERSION_CODE = (typeof window.__NAMAZ_APP_VERSION_CODE === 'number' && window.__NAMAZ_APP_VERSION_CODE > 0)
     ? Math.floor(window.__NAMAZ_APP_VERSION_CODE)
-    : 4;
+    : 5;
 
   window.NamazAndroid = {
     __isWebBridge: true,
@@ -2030,56 +2030,14 @@
       return CURRENT_APP_VERSION_CODE;
     },
     checkAppUpdateAsync: function (callbackId) {
-      var curCode = CURRENT_APP_VERSION_CODE;
-      var isIos = isIosPlatform();
-      var db = getCloudDb();
-      if (!isBrowserOnline() || !db) {
-        resolveWebCallback(callbackId, { ok: true, platform: isIos ? 'ios' : 'web', currentVersionCode: curCode, available: false });
-        return;
-      }
-      withTimeout(
-        db.collection('app_config').doc('update').get({ source: 'server' })
-          .then(function (doc) {
-            if (!doc || !doc.exists) {
-              return { ok: true, platform: isIos ? 'ios' : 'web', currentVersionCode: curCode, available: false };
-            }
-            var d = doc.data() || {};
-            var enabled = d.enabled === true;
-            var latestCodeRaw = (isIos && isFinite(Number(d.iosLatestVersionCode)) && Number(d.iosLatestVersionCode) > 0)
-              ? Number(d.iosLatestVersionCode)
-              : Number(d.latestVersionCode);
-            var latestCode = isFinite(latestCodeRaw) ? latestCodeRaw : 0;
-            var forceUpdate = d.forceUpdate === true;
-            var title = typeof d.title === 'string' ? d.title.trim() : '';
-            var message = typeof d.message === 'string' ? d.message.trim() : '';
-            var legacyStoreUrl = typeof d.storeUrl === 'string' ? d.storeUrl.trim() : '';
-            var androidStoreUrl = typeof d.androidStoreUrl === 'string' ? d.androidStoreUrl.trim() : legacyStoreUrl;
-            var iosStoreUrl = typeof d.iosStoreUrl === 'string' ? d.iosStoreUrl.trim() : '';
-            var resolvedUrl = isIos
-              ? (isAllowedIosStoreUrl(iosStoreUrl) ? iosStoreUrl : (isAllowedIosStoreUrl(legacyStoreUrl) ? legacyStoreUrl : ''))
-              : androidStoreUrl;
-            var available = Boolean(enabled && curCode > 0 && latestCode > curCode && (!isIos || resolvedUrl));
-            return {
-              ok: true,
-              platform: isIos ? 'ios' : 'web',
-              currentVersionCode: curCode,
-              available: available,
-              enabled: enabled,
-              latestVersionCode: latestCode,
-              forceUpdate: forceUpdate,
-              title: title,
-              message: message,
-              androidStoreUrl: androidStoreUrl,
-              iosStoreUrl: iosStoreUrl,
-              storeUrl: resolvedUrl
-            };
-          }),
-        4000,
-        function () { return { ok: true, platform: isIos ? 'ios' : 'web', currentVersionCode: curCode, available: false }; }
-      ).then(function (res) {
-        resolveWebCallback(callbackId, res || { ok: true, platform: isIos ? 'ios' : 'web', currentVersionCode: curCode, available: false });
-      }).catch(function () {
-        resolveWebCallback(callbackId, { ok: true, platform: isIos ? 'ios' : 'web', currentVersionCode: curCode, available: false });
+      // Browser / web_export mode: do not read Firestore app_config/update or show update modals.
+      // Update checks run exclusively when the native Android WebView bridge is active.
+      resolveWebCallback(callbackId, {
+        ok: true,
+        platform: 'web',
+        currentVersionCode: CURRENT_APP_VERSION_CODE,
+        available: false,
+        skipped: true
       });
     },
     openExternalUrl: function (urlRaw) {
@@ -2682,6 +2640,14 @@
         resolveWebCallback(callbackId, { ok: false, error: 'INVALID_CODE_FORMAT' });
         return;
       }
+      var localStore = loadStore();
+      var localProfile = (Array.isArray(localStore.profiles) ? localStore.profiles : []).find(function (p) {
+        return p && String(p.code || '').trim() === code;
+      }) || null;
+      if (!localProfile) {
+        resolveWebCallback(callbackId, { ok: false, error: 'CLOUD_PERMISSION_DENIED' });
+        return;
+      }
       var db = getCloudDb();
       if (!isBrowserOnline() || !db) {
         resolveWebCallback(callbackId, { ok: false, error: 'CLOUD_UNAVAILABLE' });
@@ -2699,13 +2665,24 @@
         finishPerm({ ok: false, error: 'CLOUD_TIMEOUT' });
       }, 15000);
 
-      ensureAnonymousAuth().then(function () {
+      ensureAnonymousAuth().then(function (authUid) {
         var profileRef = db.collection('profiles').doc(code);
         return profileRef.get({ source: 'server' }).then(function (profileSnap) {
           if (completed) return;
           if (!profileSnap.exists) {
             purgeLocalProfileCompletely(code);
             return { deletedRecordsCount: 0, profileExistedInCloud: false };
+          }
+          var pData = profileSnap.data() || {};
+          var existingOwner = (typeof pData.ownerUid === 'string') ? pData.ownerUid.trim() : '';
+          var uid = (typeof authUid === 'string') ? authUid.trim() : '';
+          var allowed = existingOwner
+            ? Boolean(uid && existingOwner === uid)
+            : (localProfile.linkedFromCloud !== true);
+          if (!allowed) {
+            var permErr = new Error('CLOUD_PERMISSION_DENIED');
+            permErr.code = 'permission-denied';
+            throw permErr;
           }
           return profileRef.collection('records').get({ source: 'server' }).then(function (recordsSnap) {
             if (completed) return;
