@@ -528,8 +528,6 @@
           <div class="info-box">
             <span class="setting-label">Tela de Registro de Oração (com Código de 10 Dígitos)</span>
             <p>Selecione seu número pessoal de 10 dígitos no menu suspenso para registrar a oração realizada. A pontuação é calculada conforme os horários de oração da sua localização selecionada.</p>
-            <div id="kayitLocationBadge" class="tz-meta-pill">Localização Selecionada: -</div>
-            <div id="kayitRuleHint" class="tz-meta-pill" style="margin-top:6px;display:block;line-height:1.45;">Carregando regras de registro...</div>
             <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">Pontuação: 100 pontos nos primeiros 30 minutos, 80 pontos nos 30 minutos seguintes, 50 pontos após 1 hora.</div>
             <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
             <div class="form-grid">
@@ -577,11 +575,11 @@
 
           <div class="info-box">
             <span class="setting-label">Não tem um Número de 10 Dígitos? (Novo Perfil)</span>
-            <p>Informe seu Nome Completo e Data de Nascimento para receber um número pessoal exclusivo de 10 dígitos para registro e consulta.</p>
+            <p>Informe seu Nome de usuário e Data de Nascimento para receber um número pessoal exclusivo de 10 dígitos para registro e consulta.</p>
             <div class="form-grid">
               <div class="form-field">
-                <label class="form-label" for="regFullNameInput">Nome Completo</label>
-                <input id="regFullNameInput" class="form-input" type="text" placeholder="Ex.: João Silva">
+                <label class="form-label" for="regFullNameInput">Nome de usuário</label>
+                <input id="regFullNameInput" class="form-input" type="text" placeholder="Ex.: joao_01">
               </div>
               <div class="form-field">
                 <label class="form-label">Data de Nascimento (Dia - Mês - Ano)</label>
@@ -1065,13 +1063,7 @@ window.NAMAZ_I18N = {
     optActiveTpl: "{base} (Horário ativo)",
     optQadaTpl: "{base} (Qada · Horário anterior)",
     optClosedTpl: "{base} (Fechado)",
-    eligBeforeFajr: "Antes do horário do Fajr (Imsak), as orações de hoje ainda não começaram; não é possível registrar dias passados nem horários futuros.",
-    eligActivePartTpl: "Horário ativo: {vakit}",
-    eligQadaPartTpl: "Qada / Reposição (somente o horário anterior): {vakit}",
-    eligRuleSuffixTpl: "{parts}. Dias passados/futuros e horários antigos/futuros não são aceitos; não é permitido um segundo registro para o mesmo horário.",
-    eligLoggedTodayTpl: " Registradas hoje: {list}.",
-    kayitLocBadgeTpl: "Localização Selecionada: {prov} / {dist} ({tz})",
-    errInvalidName: "Por favor, insira um Nome Completo válido.",
+    errInvalidName: "Por favor, insira um Nome de usuário válido.",
     errBirthFormat: "Insira a data de nascimento com Dia (2), Mês (2) e Ano (4) dígitos.",
     errBridgeUnavailable: "Não foi possível acessar a ponte de dados do aplicativo.",
     errInvalidBirth: "Por favor, insira uma data de nascimento válida.",

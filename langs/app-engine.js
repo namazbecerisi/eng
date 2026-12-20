@@ -875,6 +875,8 @@
     }
     if (appState.currentView === 'prayerView' && viewId !== 'prayerView') {
       pausePlayback();
+      __lastAutoScrolledSolaSelamKey = '';
+      cancelSolaSelamAutoScroll();
     }
     appState.currentView = viewId;
 
@@ -1200,6 +1202,18 @@
     const completeCard = el('completeCard');
     if (completeCard) completeCard.classList.toggle('hidden', !isLast);
 
+    const isSolaSelamStep = isLast || st.pose === 'selam_sol';
+    if (isSolaSelamStep && appState.currentView === 'prayerView') {
+      const stepKey = (appState.selectedVakit || '') + ':' + (appState.selectedRekat ? appState.selectedRekat.id : '') + ':' + idx;
+      if (__lastAutoScrolledSolaSelamKey !== stepKey) {
+        __lastAutoScrolledSolaSelamKey = stepKey;
+        scrollSolaSelamToBottom();
+      }
+    } else {
+      __lastAutoScrolledSolaSelamKey = '';
+      cancelSolaSelamAutoScroll();
+    }
+
     if (isLast && allowAutoComplete === true && !appState.skippedViaShortcut && appState.selectedVakit && appState.selectedRekat) {
       const doneKey = appState.selectedVakit + ':' + appState.selectedRekat.id;
       if (appState.completedRekats.indexOf(doneKey) === -1) {
@@ -1224,6 +1238,87 @@
     } else if (appState.isPlaying) {
       scheduleNextStep();
     }
+  }
+
+  let __lastAutoScrolledSolaSelamKey = '';
+  let __solaSelamScrollTimer = null;
+  let __solaSelamCleanupListeners = null;
+
+  function cancelSolaSelamAutoScroll() {
+    if (__solaSelamScrollTimer) {
+      clearTimeout(__solaSelamScrollTimer);
+      __solaSelamScrollTimer = null;
+    }
+    if (typeof __solaSelamCleanupListeners === 'function') {
+      try { __solaSelamCleanupListeners(); } catch (e) {}
+      __solaSelamCleanupListeners = null;
+    }
+  }
+
+  function scrollSolaSelamToBottom() {
+    cancelSolaSelamAutoScroll();
+    let userInterrupted = false;
+    const onUserScrollIntent = function () {
+      userInterrupted = true;
+      cancelSolaSelamAutoScroll();
+    };
+
+    const container = el('mainContent');
+    const targets = [];
+    if (container && typeof container.addEventListener === 'function') targets.push(container);
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') targets.push(window);
+    const events = ['wheel', 'touchstart', 'pointerdown'];
+    targets.forEach(function (t) {
+      events.forEach(function (ev) {
+        try { t.addEventListener(ev, onUserScrollIntent, { passive: true, once: true }); } catch (e) {}
+      });
+    });
+    __solaSelamCleanupListeners = function () {
+      targets.forEach(function (t) {
+        events.forEach(function (ev) {
+          try { t.removeEventListener(ev, onUserScrollIntent); } catch (e) {}
+        });
+      });
+    };
+
+    const performBottomScroll = function () {
+      if (userInterrupted || appState.currentView !== 'prayerView') return;
+      try {
+        const mainEl = el('mainContent');
+        const mainScrollable = Boolean(mainEl && mainEl.scrollHeight > mainEl.clientHeight + 2);
+        if (mainScrollable) {
+          const targetTop = Math.max(0, mainEl.scrollHeight - mainEl.clientHeight);
+          if (typeof mainEl.scrollTo === 'function') {
+            mainEl.scrollTo({ top: targetTop, behavior: 'smooth' });
+          } else {
+            mainEl.scrollTop = targetTop;
+          }
+        }
+        const docEl = (typeof document !== 'undefined') ? (document.scrollingElement || document.documentElement) : null;
+        const winH = (typeof window !== 'undefined' && typeof window.innerHeight === 'number') ? window.innerHeight : 0;
+        if (docEl && docEl.scrollHeight > winH + 2 && typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+          window.scrollTo({ top: docEl.scrollHeight, behavior: 'smooth' });
+        } else if (!mainScrollable) {
+          const card = el('completeCard');
+          if (card && typeof card.scrollIntoView === 'function') {
+            card.scrollIntoView({ behavior: 'smooth', block: 'end' });
+          }
+        }
+      } catch (e) {}
+    };
+
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(performBottomScroll);
+      });
+    } else {
+      performBottomScroll();
+    }
+
+    __solaSelamScrollTimer = setTimeout(function () {
+      performBottomScroll();
+      cancelSolaSelamAutoScroll();
+    }, 160);
   }
 
   function clearPlaybackTimers() {
@@ -3633,93 +3728,48 @@
 
   const SCORING_RULES_I18N = {
     tr: {
-      noActiveVakit: 'Şu an aktif bir namaz vakti içinde değilsiniz; yalnızca vakti giren namaz kaydedilebilir.',
-      activeRuleTpl: 'Aktif vakit: {vakit}. Yalnızca vakti giren namaz puanlanır (İlk 30 dk: 100 · 31–60 dk: 80 · 60 dk+: 50 puan); geçmiş veya gelecek vakitler kaydedilmez.',
-      yatsiUntilFajr: 'Yatsı vakti ertesi gün Sabah (İmsak) vaktine kadar açıktır.',
       errExpired: 'Bu namazın vakti geçmiştir; yalnızca içinde bulunulan aktif vakit kaydedilebilir.'
     },
     en: {
-      noActiveVakit: 'You are not currently inside an active prayer time; only the current prayer can be recorded.',
-      activeRuleTpl: 'Active prayer: {vakit}. Only on-time prayers earn points (0–30 min: 100 · 31–60 min: 80 · 60+ min: 50 pts); past or future prayers are not accepted.',
-      yatsiUntilFajr: 'Isha remains open until the next day\'s Fajr time.',
       errExpired: 'This prayer time has already passed; only the current active prayer can be recorded.'
     },
     ru: {
-      noActiveVakit: 'Сейчас нет активного времени намаза; можно записать только текущий наступивший намаз.',
-      activeRuleTpl: 'Текущий намаз: {vakit}. Баллы начисляются только в своё время (0–30 мин: 100 · 31–60 мин: 80 · 60+ мин: 50); прошедшие и будущие намазы не принимаются.',
-      yatsiUntilFajr: 'Время ночного намаза (Иша) открыто до наступления утреннего (Фаджр) следующего дня.',
       errExpired: 'Время этого намаза уже прошло; можно записать только текущий активный намаз.'
     },
     ar: {
-      noActiveVakit: 'لا يوجد وقت صلاة نشط حاليًا؛ لا يمكن تسجيل إلا الصلاة التي دخل وقتها.',
-      activeRuleTpl: 'الوقت النشط: {vakit}. تُحتسب النقاط للصلاة في وقتها فقط (أول 30 د: 100 · 31–60 د: 80 · بعد 60 د: 50 نقطة)؛ لا تُقبل الصلوات الفائتة أو القادمة.',
-      yatsiUntilFajr: 'يمتد وقت صلاة العشاء حتى دخول وقت الفجر في اليوم التالي.',
       errExpired: 'انتهى وقت هذه الصلاة؛ يمكن تسجيل الوقت النشط الحالي فقط.'
     },
     de: {
-      noActiveVakit: 'Derzeit liegt keine aktive Gebetszeit vor; es kann nur das aktuelle Gebet erfasst werden.',
-      activeRuleTpl: 'Aktive Gebetszeit: {vakit}. Punkte gibt es nur innerhalb der Gebetszeit (0–30 Min.: 100 · 31–60 Min.: 80 · ab 60 Min.: 50 Punkte); vergangene oder zukünftige Gebete werden nicht akzeptiert.',
-      yatsiUntilFajr: 'Die Ischa-Zeit bleibt bis zum Beginn der Fadschr-Zeit am nächsten Tag offen.',
       errExpired: 'Diese Gebetszeit ist bereits abgelaufen; es kann nur das aktuell aktive Gebet gespeichert werden.'
     },
     fr: {
-      noActiveVakit: 'Aucun horaire de prière actif pour le moment ; seule la prière en cours peut être enregistrée.',
-      activeRuleTpl: 'Prière active : {vakit}. Seules les prières accomplies dans leur horaire rapportent des points (0–30 min : 100 · 31–60 min : 80 · 60+ min : 50 pts) ; les prières passées ou futures ne sont pas acceptées.',
-      yatsiUntilFajr: 'La prière d\'Isha reste ouverte jusqu\'à l\'entrée du Fajr du lendemain.',
       errExpired: 'L\'horaire de cette prière est dépassé ; seule la prière actuellement active peut être enregistrée.'
     },
     es: {
-      noActiveVakit: 'Actualmente no hay un horario de oración activo; solo se puede registrar la oración en curso.',
-      activeRuleTpl: 'Oración activa: {vakit}. Solo puntúan las oraciones en su horario (0–30 min: 100 · 31–60 min: 80 · 60+ min: 50 pts); no se admiten oraciones pasadas ni futuras.',
-      yatsiUntilFajr: 'La oración de Isha permanece abierta hasta el inicio del Fayr del día siguiente.',
       errExpired: 'El horario de esta oración ya ha finalizado; solo se puede registrar la oración activa actual.'
     },
     pt: {
-      noActiveVakit: 'No momento não há um horário de oração ativo; somente a oração atual pode ser registrada.',
-      activeRuleTpl: 'Oração ativa: {vakit}. Somente orações no horário pontuam (0–30 min: 100 · 31–60 min: 80 · 60+ min: 50 pts); orações passadas ou futuras não são aceitas.',
-      yatsiUntilFajr: 'A oração de Isha permanece aberta até o início do Fajr do dia seguinte.',
       errExpired: 'O horário desta oração já passou; apenas a oração ativa no momento pode ser registrada.'
     },
     zh: {
-      noActiveVakit: '当前不在礼拜有效时段内，仅可记录当前已进入时段的礼拜。',
-      activeRuleTpl: '当前时段：{vakit}。仅按时礼拜计分（前30分钟：100分 · 31-60分钟：80分 · 60分钟后：50分）；不接受已过或未到时段的礼拜。',
-      yatsiUntilFajr: '宵礼有效时段持续至次日晨礼开始前。',
       errExpired: '该礼拜时段已过，仅可记录当前进行中的礼拜。'
     },
     ku: {
-      noActiveVakit: 'Niha dema tu nimêjekê ne çalak e; tenê nimêja ku dema wê hatiye dikare were tomarkirin.',
-      activeRuleTpl: 'Dema çalak: {vakit}. Tenê nimêja di dema xwe de xal digire (0–30 dq: 100 · 31–60 dq: 80 · 60+ dq: 50 xal); demên borî an bê nayên qebûlkirin.',
-      yatsiUntilFajr: 'Dema nimêja Eşa heta destpêka dema Sibehê ya roja din vekirî ye.',
       errExpired: 'Dema vê nimêjê derbas bûye; tenê nimêja çalak a niha dikare were tomarkirin.'
     },
     hi: {
-      noActiveVakit: 'इस समय कोई सक्रिय नमाज़ का समय नहीं है; केवल वर्तमान सक्रिय नमाज़ ही दर्ज की जा सकती है।',
-      activeRuleTpl: 'सक्रिय समय: {vakit}। केवल समय पर पढ़ी गई नमाज़ को अंक मिलते हैं (0–30 मि.: 100 · 31–60 मि.: 80 · 60+ मि.: 50 अंक); बीती या आगामी नमाज़ स्वीकार नहीं है।',
-      yatsiUntilFajr: 'ईशा का समय अगले दिन फ़ज्र शुरू होने तक खुला रहता है।',
       errExpired: 'इस नमाज़ का समय समाप्त हो चुका है; केवल वर्तमान सक्रिय नमाज़ ही दर्ज की जा सकती है।'
     },
     ur: {
-      noActiveVakit: 'اس وقت کوئی فعال نماز کا وقت نہیں ہے؛ صرف موجودہ وقت کی نماز ہی درج کی جا سکتی ہے۔',
-      activeRuleTpl: 'فعال وقت: {vakit}۔ صرف وقت پر ادا کی گئی نماز پر پوائنٹس ملتے ہیں (0–30 منٹ: 100 · 31–60 منٹ: 80 · 60+ منٹ: 50 پوائنٹس)؛ گزشتہ یا آئندہ اوقات قابل قبول نہیں۔',
-      yatsiUntilFajr: 'عشاء کا وقت اگلے دن فجر شروع ہونے تک کھلا رہتا ہے۔',
       errExpired: 'اس نماز کا وقت گزر چکا ہے؛ صرف موجودہ فعال نماز ہی درج کی جا سکتی ہے۔'
     },
     bn: {
-      noActiveVakit: 'বর্তমানে কোনো সক্রিয় নামাজের ওয়াক্ত চলছে না; শুধুমাত্র চলমান ওয়াক্তের নামাজই সংরক্ষণ করা যাবে।',
-      activeRuleTpl: 'সক্রিয় ওয়াক্ত: {vakit}। শুধুমাত্র ওয়াক্তের মধ্যে আদায় করা নামাজে পয়েন্ট দেওয়া হয় (০–৩০ মি.: 100 · ৩১–৬০ মি.: 80 · ৬০+ মি.: 50 পয়েন্ট); অতীত বা ভবিষ্যতের ওয়াক্ত গ্রহণযোগ্য নয়।',
-      yatsiUntilFajr: 'এশার ওয়াক্ত পরদিন ফজর শুরু হওয়া পর্যন্ত খোলা থাকে।',
       errExpired: 'এই নামাজের ওয়াক্ত শেষ হয়ে গেছে; শুধুমাত্র বর্তমান সক্রিয় ওয়াক্তই সংরক্ষণ করা যাবে।'
     },
     id: {
-      noActiveVakit: 'Saat ini belum masuk waktu salat aktif; hanya salat pada waktu berjalan yang dapat dicatat.',
-      activeRuleTpl: 'Waktu aktif: {vakit}. Poin hanya diberikan untuk salat tepat pada waktunya (0–30 mnt: 100 · 31–60 mnt: 80 · 60+ mnt: 50 poin); waktu lampau atau mendatang tidak diterima.',
-      yatsiUntilFajr: 'Waktu Isya tetap terbuka hingga masuk waktu Subuh hari berikutnya.',
       errExpired: 'Waktu salat ini telah berlalu; hanya waktu salat aktif saat ini yang dapat dicatat.'
     },
     ko: {
-      noActiveVakit: '현재 활성화된 예배 시간이 아닙니다. 현재 진행 중인 예배만 기록할 수 있습니다.',
-      activeRuleTpl: '현재 예배: {vakit}. 제시간 예배에만 점수가 부여됩니다 (0~30분: 100 · 31~60분: 80 · 60분+: 50점). 지난 시간이나 미래 시간은 기록되지 않습니다.',
-      yatsiUntilFajr: '이샤 예배 시간은 다음 날 파즈르(새벽) 시작 전까지 계속 열려 있습니다.',
       errExpired: '이 예배의 시간이 지났습니다. 현재 활성화된 예배만 기록할 수 있습니다.'
     }
   };
@@ -4349,7 +4399,6 @@
     if (!elig || !elig.ok) return;
     const vakitSel = el('kayitVakitSelect');
     const dInput = el('kayitDateInput');
-    const hintEl = el('kayitRuleHint');
 
     if (elig.timeZoneId) {
       __kayitSelectedTz = String(elig.timeZoneId);
@@ -4408,23 +4457,6 @@
           if (firstEnabled) picked = firstEnabled.value;
         }
         if (picked) vakitSel.value = picked;
-      }
-    }
-
-    if (hintEl) {
-      const R = SCORING_RULES_I18N[CURRENT_LANG] || SCORING_RULES_I18N.tr;
-      if (!allowed.length || !elig.currentVakit) {
-        hintEl.textContent = R.noActiveVakit;
-      } else {
-        let msg = fmt(R.activeRuleTpl, { vakit: VAKIT_LABELS[elig.currentVakit] || elig.currentVakit });
-        if (elig.currentVakit === 'yatsi' && R.yatsiUntilFajr) {
-          msg += ' ' + R.yatsiUntilFajr;
-        }
-        if (logged.length) {
-          const loggedLabels = logged.map(function (k) { return VAKIT_LABELS[k] || k; }).join(', ');
-          msg += fmt(UI.eligLoggedTodayTpl, { list: loggedLabels });
-        }
-        hintEl.textContent = msg;
       }
     }
   }
@@ -4575,10 +4607,8 @@
     if (window.NamazAndroid && typeof window.NamazAndroid.getSelectedLocationJson === 'function') {
       try { loc = JSON.parse(window.NamazAndroid.getSelectedLocationJson()); } catch (e) {}
     }
-
-    const badge = el('kayitLocationBadge');
-    if (badge && loc) {
-      badge.textContent = fmt(UI.kayitLocBadgeTpl, { prov: loc.province, dist: loc.district, tz: loc.tz });
+    if (loc && loc.tz) {
+      __kayitSelectedTz = String(loc.tz);
     }
 
     __regRepeatWarnDismissed = false;
@@ -6053,16 +6083,12 @@
   }
 
   function refreshKayitLocationBadge() {
-    const UI = I18N.ui || {};
-    const badge = el('kayitLocationBadge');
-    if (!badge) return;
     let loc = null;
     if (window.NamazAndroid && typeof window.NamazAndroid.getSelectedLocationJson === 'function') {
       try { loc = JSON.parse(window.NamazAndroid.getSelectedLocationJson()); } catch (e) {}
     }
-    if (loc) {
-      if (loc.tz) __kayitSelectedTz = String(loc.tz);
-      badge.textContent = fmt(UI.kayitLocBadgeTpl, { prov: loc.province, dist: loc.district, tz: loc.tz });
+    if (loc && loc.tz) {
+      __kayitSelectedTz = String(loc.tz);
     }
   }
 

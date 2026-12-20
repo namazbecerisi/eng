@@ -528,8 +528,6 @@
           <div class="info-box">
             <span class="setting-label">Enregistrement de prière (avec code à 10 chiffres)</span>
             <p>Sélectionnez votre numéro personnel à 10 chiffres dans le menu déroulant pour enregistrer la prière accomplie. Le calcul des points se base sur les horaires de prière de votre localisation sélectionnée.</p>
-            <div id="kayitLocationBadge" class="tz-meta-pill">Lieu sélectionné : -</div>
-            <div id="kayitRuleHint" class="tz-meta-pill" style="margin-top:6px;display:block;line-height:1.45;">Chargement des règles d'enregistrement...</div>
             <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">Barème : 100 points dans les 30 premières minutes, 80 points dans les 30 minutes suivantes, 50 points après 1 heure.</div>
             <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
             <div class="form-grid">
@@ -577,11 +575,11 @@
 
           <div class="info-box">
             <span class="setting-label">Pas encore de numéro à 10 chiffres ? (Nouveau profil)</span>
-            <p>Saisissez votre Prénom, Nom et Date de naissance pour obtenir un numéro unique à 10 chiffres permettant d'enregistrer et de consulter vos prières.</p>
+            <p>Saisissez votre nom d'utilisateur et votre date de naissance pour obtenir un numéro unique à 10 chiffres permettant d'enregistrer et de consulter vos prières.</p>
             <div class="form-grid">
               <div class="form-field">
-                <label class="form-label" for="regFullNameInput">Prénom et Nom</label>
-                <input id="regFullNameInput" class="form-input" type="text" placeholder="Ex. : Karim Benali">
+                <label class="form-label" for="regFullNameInput">Nom d'utilisateur</label>
+                <input id="regFullNameInput" class="form-input" type="text" placeholder="Ex. : karim_01">
               </div>
               <div class="form-field">
                 <label class="form-label">Date de naissance (Jour - Mois - Année)</label>
@@ -1066,13 +1064,7 @@ window.NAMAZ_I18N = {
     optActiveTpl: "{base} (Temps actif)",
     optQadaTpl: "{base} (Qada · Prière précédente)",
     optClosedTpl: "{base} (Fermé)",
-    eligBeforeFajr: "Avant l'heure d'Imsak (Fajr), les prières d'aujourd'hui n'ont pas encore commencé ; les jours passés et les prières suivantes ne peuvent pas être enregistrés.",
-    eligActivePartTpl: "Temps actif : {vakit}",
-    eligQadaPartTpl: "Rattrapage / Qada (uniquement la prière précédente) : {vakit}",
-    eligRuleSuffixTpl: "{parts}. Les jours passés/futurs ainsi que les prières antérieures ou suivantes ne sont pas acceptés ; une même prière ne peut pas être enregistrée deux fois.",
-    eligLoggedTodayTpl: " Enregistrée(s) aujourd'hui : {list}.",
-    kayitLocBadgeTpl: "Lieu sélectionné : {prov} / {dist} ({tz})",
-    errInvalidName: "Veuillez saisir un Prénom et un Nom valides.",
+    errInvalidName: "Veuillez saisir un nom d'utilisateur valide.",
     errBirthFormat: "Veuillez saisir la date de naissance en chiffres : Jour (2), Mois (2) et Année (4).",
     errBridgeUnavailable: "Impossible d'accéder au pont de données de l'application.",
     errInvalidBirth: "Veuillez saisir une date de naissance valide.",

@@ -528,8 +528,6 @@
           <div class="info-box">
             <span class="setting-label">예배 기록 화면 (10자리 번호 사용)</span>
             <p>드롭다운 목록에서 10자리 개인 번호를 선택하여 드린 예배를 기록하세요. 점수는 선택한 위치의 예배 시간에 따라 계산됩니다.</p>
-            <div id="kayitLocationBadge" class="tz-meta-pill">선택된 위치: -</div>
-            <div id="kayitRuleHint" class="tz-meta-pill" style="margin-top:6px;display:block;line-height:1.45;">기록 규칙을 불러오는 중...</div>
             <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">점수 기준: 처음 30분 이내 100점, 다음 30분 이내 80점, 1시간 이후 50점.</div>
             <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
             <div class="form-grid">
@@ -577,11 +575,11 @@
 
           <div class="info-box">
             <span class="setting-label">10자리 번호가 없으신가요? (새 프로필)</span>
-            <p>이름과 생년월일을 입력하면 본인만의 고유한 10자리 기록·조회용 번호를 발급받을 수 있습니다.</p>
+            <p>사용자 이름과 생년월일을 입력하면 본인만의 고유한 10자리 기록·조회용 번호를 발급받을 수 있습니다.</p>
             <div class="form-grid">
               <div class="form-field">
-                <label class="form-label" for="regFullNameInput">이름</label>
-                <input id="regFullNameInput" class="form-input" type="text" placeholder="예: 김민수">
+                <label class="form-label" for="regFullNameInput">사용자 이름</label>
+                <input id="regFullNameInput" class="form-input" type="text" placeholder="예: minsu_01">
               </div>
               <div class="form-field">
                 <label class="form-label">생년월일 (일 - 월 - 연)</label>
@@ -1065,13 +1063,7 @@ window.NAMAZ_I18N = {
     optActiveTpl: "{base} (현재 시간)",
     optQadaTpl: "{base} (카다 · 직전 시간)",
     optClosedTpl: "{base} (종료됨)",
-    eligBeforeFajr: "파즈르(임사크) 시간 전에는 오늘의 예배가 아직 시작되지 않았습니다. 지난 날짜나 이후 시간의 예배는 기록할 수 없습니다.",
-    eligActivePartTpl: "현재 시간: {vakit}",
-    eligQadaPartTpl: "카다(직전 예배만 가능): {vakit}",
-    eligRuleSuffixTpl: "{parts}. 과거/미래 날짜 및 이전/이후 예배 시간은 허용되지 않으며, 같은 예배 시간에는 중복 기록할 수 없습니다.",
-    eligLoggedTodayTpl: " 오늘 기록된 예배: {list}.",
-    kayitLocBadgeTpl: "선택된 위치: {prov} / {dist} ({tz})",
-    errInvalidName: "올바른 이름을 입력해 주세요.",
+    errInvalidName: "올바른 사용자 이름을 입력해 주세요.",
     errBirthFormat: "생년월일을 일(2자리), 월(2자리), 연(4자리) 숫자로 입력해 주세요.",
     errBridgeUnavailable: "앱 데이터 브리지에 연결할 수 없습니다.",
     errInvalidBirth: "올바른 생년월일을 입력해 주세요.",

@@ -536,8 +536,6 @@
           <div class="info-box">
             <span class="setting-label">Экран записи намаза (по 10-значному коду)</span>
             <p>Выберите свой 10-значный личный номер из раскрывающегося списка и запишите совершённый намаз. Баллы рассчитываются по времени намазов для выбранного вами местоположения.</p>
-            <div id="kayitLocationBadge" class="tz-meta-pill">Выбранное место: -</div>
-            <div id="kayitRuleHint" class="tz-meta-pill" style="margin-top:6px;display:block;line-height:1.45;">Загрузка правил записи...</div>
             <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">Оценка: 100 баллов в первые 30 минут, 80 баллов в следующие 30 минут, 50 баллов спустя 1 час.</div>
             <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
             <div class="form-grid">
@@ -585,11 +583,11 @@
 
           <div class="info-box">
             <span class="setting-label">Нет 10-значного номера? (Новый профиль)</span>
-            <p>Введите имя, фамилию и дату рождения, чтобы получить уникальный 10-значный номер для ввода и проверки данных.</p>
+            <p>Введите имя пользователя и дату рождения, чтобы получить уникальный 10-значный номер для ввода и проверки данных.</p>
             <div class="form-grid">
               <div class="form-field">
-                <label class="form-label" for="regFullNameInput">Имя и фамилия</label>
-                <input id="regFullNameInput" class="form-input" type="text" placeholder="Напр.: Ахмед Иванов">
+                <label class="form-label" for="regFullNameInput">Имя пользователя</label>
+                <input id="regFullNameInput" class="form-input" type="text" placeholder="Напр.: ahmed_01">
               </div>
               <div class="form-field">
                 <label class="form-label">Дата рождения (День - Месяц - Год)</label>
@@ -1309,13 +1307,7 @@ window.NAMAZ_I18N = {
     "optActiveTpl": "{base} (Текущее время)",
     "optQadaTpl": "{base} (Када · Предыдущее)",
     "optClosedTpl": "{base} (Закрыт)",
-    "eligBeforeFajr": "Время утреннего намаза (Фаджр) ещё не наступило; запись откроется с началом времени.",
-    "eligActivePartTpl": "Текущий намаз: {vakit}",
-    "eligQadaPartTpl": "Предыдущий намаз (Када): {vakit}",
-    "eligRuleSuffixTpl": "{parts}. Можно записать только текущий намаз.",
-    "eligLoggedTodayTpl": "Записано сегодня: {list}.",
-    "kayitLocBadgeTpl": "Выбранное место: {prov} / {dist} ({tz})",
-    "errInvalidName": "Пожалуйста, введите корректные имя и фамилию.",
+    "errInvalidName": "Пожалуйста, введите корректное имя пользователя.",
     "errBirthFormat": "Введите дату рождения цифрами: День (2), Месяц (2) и Год (4).",
     "errBridgeUnavailable": "Не удалось подключиться к мосту данных приложения.",
     "errInvalidBirth": "Пожалуйста, введите корректную дату рождения.",

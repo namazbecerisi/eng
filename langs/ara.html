@@ -528,8 +528,6 @@
           <div class="info-box">
             <span class="setting-label">شاشة تسجيل الصلاة (بالرقم المكون من 10 أرقام)</span>
             <p>اختر رقمك الشخصي المكون من 10 أرقام من القائمة المنسدلة وسجّل الصلاة التي أديتها. تُحسب النقاط وفق مواقيت الصلاة للموقع المحدد.</p>
-            <div id="kayitLocationBadge" class="tz-meta-pill">الموقع المحدد: -</div>
-            <div id="kayitRuleHint" class="tz-meta-pill" style="margin-top:6px;display:block;line-height:1.45;">جارٍ تحميل قواعد التسجيل...</div>
             <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">التقييم: 100 نقطة في أول 30 دقيقة، و80 نقطة في الـ 30 دقيقة التالية، و50 نقطة بعد ساعة واحدة.</div>
             <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
             <div class="form-grid">
@@ -577,11 +575,11 @@
 
           <div class="info-box">
             <span class="setting-label">ليس لديك رقم مكون من 10 أرقام؟ (ملف جديد)</span>
-            <p>بإدخال الاسم الكامل وتاريخ الميلاد يمكنك الحصول على رقم فريد خاص بك مكون من 10 أرقام لإدخال البيانات والاستعلام.</p>
+            <p>بإدخال اسم المستخدم وتاريخ الميلاد يمكنك الحصول على رقم فريد خاص بك مكون من 10 أرقام لإدخال البيانات والاستعلام.</p>
             <div class="form-grid">
               <div class="form-field">
-                <label class="form-label" for="regFullNameInput">الاسم الكامل</label>
-                <input id="regFullNameInput" class="form-input" type="text" placeholder="مثال: أحمد محمد">
+                <label class="form-label" for="regFullNameInput">اسم المستخدم</label>
+                <input id="regFullNameInput" class="form-input" type="text" placeholder="مثال: ahmad_01">
               </div>
               <div class="form-field">
                 <label class="form-label">تاريخ الميلاد (اليوم - الشهر - السنة)</label>
@@ -1177,13 +1175,7 @@ window.NAMAZ_I18N = {
     "optActiveTpl": "{base} (الوقت الحالي)",
     "optQadaTpl": "{base} (قضاء · الوقت السابق)",
     "optClosedTpl": "{base} (مغلق)",
-    "eligBeforeFajr": "قبل وقت الفجر لم تبدأ صلوات اليوم بعد؛ ولا يمكن التسجيل لأيام سابقة أو لأوقات قادمة.",
-    "eligActivePartTpl": "الوقت الحالي: {vakit}",
-    "eligQadaPartTpl": "القضاء (للوقت السابق فقط): {vakit}",
-    "eligRuleSuffixTpl": "{parts}. لا يُقبل التسجيل لأيام سابقة أو قادمة أو لأوقات أقدم أو تالية، ولا يُسمح بتسجيل الوقت نفسه مرتين.",
-    "eligLoggedTodayTpl": " المسجّل اليوم: {list}.",
-    "kayitLocBadgeTpl": "الموقع المحدد: {prov} / {dist} ({tz})",
-    "errInvalidName": "يرجى إدخال اسم كامل صالح.",
+    "errInvalidName": "يرجى إدخال اسم مستخدم صالح.",
     "errBirthFormat": "يرجى إدخال تاريخ الميلاد بالأرقام: اليوم (رقمان)، الشهر (رقمان)، والسنة (4 أرقام).",
     "errBridgeUnavailable": "تعذر الوصول إلى جسر بيانات التطبيق.",
     "errInvalidBirth": "يرجى إدخال تاريخ ميلاد صالح.",

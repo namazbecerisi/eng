@@ -528,8 +528,6 @@
           <div class="info-box">
             <span class="setting-label">नमाज़ रिकॉर्ड स्क्रीन (10 अंकों के कोड के साथ)</span>
             <p>ड्रॉप-डाउन मेनू से अपना 10 अंकों का व्यक्तिगत नंबर चुनकर अपनी अदा की गई नमाज़ दर्ज करें। अंकों की गणना आपके चुने हुए स्थान के नमाज़ समय के अनुसार की जाती है।</p>
-            <div id="kayitLocationBadge" class="tz-meta-pill">चयनित स्थान: -</div>
-            <div id="kayitRuleHint" class="tz-meta-pill" style="margin-top:6px;display:block;line-height:1.45;">रिकॉर्ड नियम लोड हो रहे हैं...</div>
             <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">अंक प्रणाली: पहले 30 मिनट में 100 अंक, अगले 30 मिनट में 80 अंक, 1 घंटे के बाद 50 अंक।</div>
             <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
             <div class="form-grid">
@@ -577,11 +575,11 @@
 
           <div class="info-box">
             <span class="setting-label">क्या आपके पास 10 अंकों का नंबर नहीं है? (नई प्रोफ़ाइल)</span>
-            <p>अपना पूरा नाम और जन्म तिथि दर्ज करके अपने लिए एक विशिष्ट 10 अंकों का डेटा प्रविष्टि/खोज नंबर प्राप्त कर सकते हैं।</p>
+            <p>अपना उपयोगकर्ता नाम और जन्म तिथि दर्ज करके अपने लिए एक विशिष्ट 10 अंकों का डेटा प्रविष्टि/खोज नंबर प्राप्त कर सकते हैं।</p>
             <div class="form-grid">
               <div class="form-field">
-                <label class="form-label" for="regFullNameInput">पूरा नाम</label>
-                <input id="regFullNameInput" class="form-input" type="text" placeholder="उदा.: अहमद ख़ान">
+                <label class="form-label" for="regFullNameInput">उपयोगकर्ता नाम</label>
+                <input id="regFullNameInput" class="form-input" type="text" placeholder="उदा.: ahmad_01">
               </div>
               <div class="form-field">
                 <label class="form-label">जन्म तिथि (दिन - माह - वर्ष)</label>
@@ -1140,13 +1138,7 @@ window.NAMAZ_I18N = {
     "optActiveTpl": "{base} (वर्तमान वक़्त)",
     "optQadaTpl": "{base} (क़ज़ा · पिछला वक़्त)",
     "optClosedTpl": "{base} (बंद)",
-    "eligBeforeFajr": "इम्साक (फ़ज्र) के समय से पहले आज की नमाज़ें अभी शुरू नहीं हुई हैं; पिछले दिनों और आगामी वक़्त के लिए रिकॉर्ड दर्ज नहीं किया जा सकता।",
-    "eligActivePartTpl": "वर्तमान वक़्त: {vakit}",
-    "eligQadaPartTpl": "क़ज़ा (केवल पिछला वक़्त): {vakit}",
-    "eligRuleSuffixTpl": "{parts}। पिछले/भविष्य के दिन और पुराने/आगामी वक़्त स्वीकार नहीं किए जाते; एक ही वक़्त के लिए दूसरी प्रविष्टि नहीं की जा सकती।",
-    "eligLoggedTodayTpl": " आज दर्ज की गई: {list}।",
-    "kayitLocBadgeTpl": "चयनित स्थान: {prov} / {dist} ({tz})",
-    "errInvalidName": "कृपया एक मान्य पूरा नाम दर्ज करें।",
+    "errInvalidName": "कृपया एक मान्य उपयोगकर्ता नाम दर्ज करें।",
     "errBirthFormat": "कृपया जन्म तिथि दिन (2), माह (2) और वर्ष (4) अंकों में दर्ज करें।",
     "errBridgeUnavailable": "ऐप डेटा ब्रिज उपलब्ध नहीं है।",
     "errInvalidBirth": "कृपया एक मान्य जन्म तिथि दर्ज करें।",

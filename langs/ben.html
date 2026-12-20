@@ -528,8 +528,6 @@
           <div class="info-box">
             <span class="setting-label">নামাজ সংরক্ষণ পর্দা (১০ অঙ্কের কোডসহ)</span>
             <p>ড্রপডাউন তালিকা থেকে আপনার ১০ অঙ্কের ব্যক্তিগত নম্বরটি নির্বাচন করে আদায় করা নামাজটি লিপিবদ্ধ করুন। আপনার নির্বাচিত অবস্থানের নামাজের সময়সূচি অনুযায়ী পয়েন্ট হিসাব করা হয়।</p>
-            <div id="kayitLocationBadge" class="tz-meta-pill">নির্বাচিত অবস্থান: -</div>
-            <div id="kayitRuleHint" class="tz-meta-pill" style="margin-top:6px;display:block;line-height:1.45;">সংরক্ষণের নিয়মাবলি লোড হচ্ছে...</div>
             <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">পয়েন্ট নিয়ম: প্রথম ৩০ মিনিটে ১০০ পয়েন্ট, পরবর্তী ৩০ মিনিটে ৮০ পয়েন্ট, ১ ঘণ্টা পর ৫০ পয়েন্ট।</div>
             <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
             <div class="form-grid">
@@ -577,11 +575,11 @@
 
           <div class="info-box">
             <span class="setting-label">আপনার কি ১০ অঙ্কের নম্বর নেই? (নতুন প্রোফাইল)</span>
-            <p>পূর্ণ নাম এবং জন্ম তারিখ লিখে আপনার নিজের জন্য একটি স্বতন্ত্র ১০ অঙ্কের তথ্য সংরক্ষণ ও অনুসন্ধান নম্বর পেতে পারেন।</p>
+            <p>ব্যবহারকারীর নাম এবং জন্ম তারিখ লিখে আপনার নিজের জন্য একটি স্বতন্ত্র ১০ অঙ্কের তথ্য সংরক্ষণ ও অনুসন্ধান নম্বর পেতে পারেন।</p>
             <div class="form-grid">
               <div class="form-field">
-                <label class="form-label" for="regFullNameInput">পূর্ণ নাম</label>
-                <input id="regFullNameInput" class="form-input" type="text" placeholder="যেমন: আহমেদ করিম">
+                <label class="form-label" for="regFullNameInput">ব্যবহারকারীর নাম</label>
+                <input id="regFullNameInput" class="form-input" type="text" placeholder="যেমন: ahmed_01">
               </div>
               <div class="form-field">
                 <label class="form-label">জন্ম তারিখ (দিন - মাস - বছর)</label>
@@ -1065,13 +1063,7 @@ window.NAMAZ_I18N = {
     optActiveTpl: "{base} (চলমান ওয়াক্ত)",
     optQadaTpl: "{base} (কাজা · পূর্ববর্তী ওয়াক্ত)",
     optClosedTpl: "{base} (বন্ধ)",
-    eligBeforeFajr: "ফজরের সময় শুরু হওয়ার আগে আজকের নামাজগুলো এখনো শুরু হয়নি; বিগত দিন এবং পরবর্তী ওয়াক্তে রেকর্ড সংরক্ষণ করা যাবে না।",
-    eligActivePartTpl: "চলমান ওয়াক্ত: {vakit}",
-    eligQadaPartTpl: "কাজা (কেবল পূর্ববর্তী ওয়াক্ত): {vakit}",
-    eligRuleSuffixTpl: "{parts}। বিগত/ভবিষ্যৎ দিন এবং পুরোনো/পরবর্তী ওয়াক্ত গ্রহণযোগ্য নয়; একই ওয়াক্তে দ্বিতীয়বার এন্ট্রি করা যাবে না।",
-    eligLoggedTodayTpl: " আজ সংরক্ষিত: {list}।",
-    kayitLocBadgeTpl: "নির্বাচিত অবস্থান: {prov} / {dist} ({tz})",
-    errInvalidName: "অনুগ্রহ করে একটি সঠিক পূর্ণ নাম লিখুন।",
+    errInvalidName: "অনুগ্রহ করে একটি সঠিক ব্যবহারকারীর নাম লিখুন।",
     errBirthFormat: "জন্ম তারিখ দিন (২), মাস (২) এবং বছর (৪) অঙ্কে লিখুন।",
     errBridgeUnavailable: "অ্যাপের ডাটা ব্রিজে সংযোগ স্থাপন করা যায়নি।",
     errInvalidBirth: "অনুগ্রহ করে একটি সঠিক জন্ম তারিখ লিখুন।",
