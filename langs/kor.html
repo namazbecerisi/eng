@@ -2,7 +2,7 @@
 <html lang="ko" dir="ltr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>예배 배우기</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -210,15 +210,6 @@
           </div>
 
 
-        </section>
-
-        <section id="rekatView" class="view hidden" aria-label="라카트 선택">
-          <div class="rekat-panel">
-            <div id="rekatIcon" class="rekat-icon-circle" aria-hidden="true"></div>
-            <h2 id="rekatHeading" class="rekat-heading">파즈르 (새벽)</h2>
-            <p id="rekatSubheading" class="rekat-summary">2 라카트 파르드(의무) 예배입니다.</p>
-            <div id="rekatList" class="rekat-list"></div>
-          </div>
         </section>
 
         <section id="prayerView" class="view hidden" aria-label="예배 배우기">
@@ -447,7 +438,7 @@
             </div>
           </div>
 
-          <div class="info-box attention-box" style="border-left:4px solid var(--primary);">
+          <div class="info-box attention-box">
             <span class="setting-label" style="color:var(--primary);">주의</span>
             <p style="margin:0;">앱을 사용하지 않고 예배를 드린 경우에도 점수를 기록하기 위해 아무 예배 페이지의 <strong>단계</strong> 메뉴에서 바로 마지막 단계로 이동해 기록 양식을 작성할 수 있습니다. 따라서 양식을 작성했다고 해서 반드시 앱을 따라 단계별로 예배를 드렸음을 의미하지는 않습니다.</p>
           </div>
@@ -1145,8 +1136,9 @@ window.NAMAZ_I18N = {
   }
 };
 </script>
-<script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-compat.js"></script>
+<script src="../vendor/firebase/firebase-app-compat.js"></script>
+<script src="../vendor/firebase/firebase-auth-compat.js"></script>
+<script src="../vendor/firebase/firebase-firestore-compat.js"></script>
 <script src="../locations_data.js"></script>
 <script src="../namaz-web-bridge.js"></script>
 <script src="app-engine.js"></script>

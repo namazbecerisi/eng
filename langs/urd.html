@@ -2,7 +2,7 @@
 <html lang="ur" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>نماز کی مہارت — قدم بہ قدم رہنما</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -210,15 +210,6 @@
           </div>
 
 
-        </section>
-
-        <section id="rekatView" class="view hidden" aria-label="رکعت کا انتخاب">
-          <div class="rekat-panel">
-            <div id="rekatIcon" class="rekat-icon-circle" aria-hidden="true"></div>
-            <h2 id="rekatHeading" class="rekat-heading">فجر</h2>
-            <p id="rekatSubheading" class="rekat-summary">2 رکعت سنت اور 2 رکعت فرض پر مشتمل ہے۔</p>
-            <div id="rekatList" class="rekat-list"></div>
-          </div>
         </section>
 
         <section id="prayerView" class="view hidden" aria-label="نماز کی مہارت">
@@ -447,7 +438,7 @@
             </div>
           </div>
 
-          <div class="info-box attention-box" style="border-left:4px solid var(--primary);">
+          <div class="info-box attention-box">
             <span class="setting-label" style="color:var(--primary);">توجہ</span>
             <p style="margin:0;">جو لوگ ایپ استعمال کیے بغیر نماز پڑھتے ہیں وہ بھی پوائنٹس جمع کرنے کے لیے کسی بھی نماز کے صفحے پر <strong>مراحل</strong> ٹیب سے براہِ راست آخری مرحلے پر جا کر ریکارڈ فارم پُر کر سکتے ہیں۔ اس لیے فارم پُر کرنے کا مطلب یہ نہیں کہ نماز ایپ کے ساتھ قدم بہ قدم پڑھی گئی ہے۔</p>
           </div>
@@ -1145,10 +1136,11 @@ window.NAMAZ_I18N = {
   }
 };
   </script>
-  <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-compat.js"></script>
-  <script src="../locations_data.js"></script>
-  <script src="../namaz-web-bridge.js"></script>
-  <script src="app-engine.js"></script>
+  <script src="../vendor/firebase/firebase-app-compat.js"></script>
+<script src="../vendor/firebase/firebase-auth-compat.js"></script>
+<script src="../vendor/firebase/firebase-firestore-compat.js"></script>
+<script src="../locations_data.js"></script>
+<script src="../namaz-web-bridge.js"></script>
+<script src="app-engine.js"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 <html lang="zh-CN" dir="ltr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>礼拜技能 — 循序渐进指南</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -210,15 +210,6 @@
           </div>
 
 
-        </section>
-
-        <section id="rekatView" class="view hidden" aria-label="选择拜数">
-          <div class="rekat-panel">
-            <div id="rekatIcon" class="rekat-icon-circle" aria-hidden="true"></div>
-            <h2 id="rekatHeading" class="rekat-heading">晨礼</h2>
-            <p id="rekatSubheading" class="rekat-summary">由2拜圣行和2拜主命组成。</p>
-            <div id="rekatList" class="rekat-list"></div>
-          </div>
         </section>
 
         <section id="prayerView" class="view hidden" aria-label="礼拜技能">
@@ -447,7 +438,7 @@
             </div>
           </div>
 
-          <div class="info-box attention-box" style="border-left:4px solid var(--primary);">
+          <div class="info-box attention-box">
             <span class="setting-label" style="color:var(--primary);">注意</span>
             <p style="margin:0;">不依赖本应用而独立礼拜的用户，为了累计积分，也可以在任意礼拜页面的<strong>步骤</strong>列表中直接跳至最后一步并填写记录表单。因此，填写了记录表单并不意味着该次礼拜是跟随应用逐步完成的。</p>
           </div>
@@ -1145,8 +1136,9 @@ window.NAMAZ_I18N = {
   }
 };
 </script>
-<script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-compat.js"></script>
+<script src="../vendor/firebase/firebase-app-compat.js"></script>
+<script src="../vendor/firebase/firebase-auth-compat.js"></script>
+<script src="../vendor/firebase/firebase-firestore-compat.js"></script>
 <script src="../locations_data.js"></script>
 <script src="../namaz-web-bridge.js"></script>
 <script src="app-engine.js"></script>

@@ -2,7 +2,7 @@
 <html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Maîtrise de la Prière — Guide de la Salat étape par étape</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -210,15 +210,6 @@
           </div>
 
 
-        </section>
-
-        <section id="rekatView" class="view hidden" aria-label="Sélection des rak'ât">
-          <div class="rekat-panel">
-            <div id="rekatIcon" class="rekat-icon-circle" aria-hidden="true"></div>
-            <h2 id="rekatHeading" class="rekat-heading">Fajr</h2>
-            <p id="rekatSubheading" class="rekat-summary">Se compose de 2 rak'ât sounna et 2 rak'ât fard.</p>
-            <div id="rekatList" class="rekat-list"></div>
-          </div>
         </section>
 
         <section id="prayerView" class="view hidden" aria-label="Pratique de la prière">
@@ -447,7 +438,7 @@
             </div>
           </div>
 
-          <div class="info-box attention-box" style="border-left:4px solid var(--primary);">
+          <div class="info-box attention-box">
             <span class="setting-label" style="color:var(--primary);">Attention</span>
             <p style="margin:0;">Ceux qui prient sans utiliser l'application peuvent également cumuler des points en accédant directement à la dernière étape depuis l'onglet <strong>Étapes</strong> de n'importe quelle page de prière afin de remplir le formulaire d'enregistrement. Par conséquent, le remplissage du formulaire ne signifie pas nécessairement que la prière a été accomplie étape par étape avec l'application.</p>
           </div>
@@ -1146,10 +1137,11 @@ window.NAMAZ_I18N = {
   }
 };
   </script>
-  <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-compat.js"></script>
-  <script src="../locations_data.js"></script>
-  <script src="../namaz-web-bridge.js"></script>
-  <script src="app-engine.js"></script>
+  <script src="../vendor/firebase/firebase-app-compat.js"></script>
+<script src="../vendor/firebase/firebase-auth-compat.js"></script>
+<script src="../vendor/firebase/firebase-firestore-compat.js"></script>
+<script src="../locations_data.js"></script>
+<script src="../namaz-web-bridge.js"></script>
+<script src="app-engine.js"></script>
 </body>
 </html>
