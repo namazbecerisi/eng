@@ -2,7 +2,7 @@
 <html lang="bn" dir="ltr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>নামাজ শিক্ষা — ধাপে ধাপে নির্দেশিকা</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -210,15 +210,6 @@
           </div>
 
 
-        </section>
-
-        <section id="rekatView" class="view hidden" aria-label="রাকাত নির্বাচন">
-          <div class="rekat-panel">
-            <div id="rekatIcon" class="rekat-icon-circle" aria-hidden="true"></div>
-            <h2 id="rekatHeading" class="rekat-heading">ফজর</h2>
-            <p id="rekatSubheading" class="rekat-summary">২ রাকাত সুন্নত এবং ২ রাকাত ফরজ নিয়ে গঠিত।</p>
-            <div id="rekatList" class="rekat-list"></div>
-          </div>
         </section>
 
         <section id="prayerView" class="view hidden" aria-label="নামাজ অনুশীলন">
@@ -447,7 +438,7 @@
             </div>
           </div>
 
-          <div class="info-box attention-box" style="border-left:4px solid var(--primary);">
+          <div class="info-box attention-box">
             <span class="setting-label" style="color:var(--primary);">সতর্কতা</span>
             <p style="margin:0;">অ্যাপটি ব্যবহার না করে যারা নামাজ আদায় করেন, তারাও পয়েন্ট সংগ্রহের জন্য যেকোনো নামাজের পাতার <strong>ধাপসমূহ</strong> তালিকা থেকে সরাসরি শেষ ধাপে গিয়ে রেকর্ড ফর্ম পূরণ করতে পারেন। তাই ফর্ম পূরণ করার অর্থ এই নয় যে নামাজটি অ্যাপের সাথে ধাপে ধাপে আদায় করা হয়েছে।</p>
           </div>
@@ -1145,8 +1136,9 @@ window.NAMAZ_I18N = {
   }
 };
 </script>
-<script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-compat.js"></script>
+<script src="../vendor/firebase/firebase-app-compat.js"></script>
+<script src="../vendor/firebase/firebase-auth-compat.js"></script>
+<script src="../vendor/firebase/firebase-firestore-compat.js"></script>
 <script src="../locations_data.js"></script>
 <script src="../namaz-web-bridge.js"></script>
 <script src="app-engine.js"></script>
