@@ -3265,7 +3265,9 @@
             const card = el('kayitReportCard');
             if (card) card.classList.add('hidden');
           }
-          populateKayitCodeSelector();
+          if (typeof refreshKayitProfilesDropdown === 'function') {
+            refreshKayitProfilesDropdown();
+          }
           refreshCloudDeleteProfiles();
           profSel.value = '';
           confirmBox.classList.add('hidden');
@@ -3276,6 +3278,9 @@
               : fmt(L.delDoneNotFoundTpl, { code: selected.displayLabel });
           }
         } else {
+          if (typeof console !== 'undefined' && console.error) {
+            console.error('[NamazCloudDelete] Permanent delete failed:', res && (res.firebaseCode || res.error), res && (res.firebaseMessage || ''), res);
+          }
           if (statusEl) statusEl.textContent = '';
           confirmBox.classList.add('hidden');
           const errCode = res ? res.error : '';
@@ -3287,6 +3292,9 @@
           }
         }
       } catch (e) {
+        if (typeof console !== 'undefined' && console.error) {
+          console.error('[NamazCloudDelete] Permanent delete exception:', e && e.code, e && e.message, e);
+        }
         if (statusEl) statusEl.textContent = '';
         confirmBox.classList.add('hidden');
         if (errEl) errEl.textContent = L.delErrGeneric;
