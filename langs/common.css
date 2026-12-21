@@ -416,8 +416,101 @@ button, input, select, textarea { font-family: inherit; }
   flex-shrink: 0;
 }
 
+.nv-notif-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto;
+  padding: 4px 2px;
+  cursor: pointer;
+  flex-shrink: 0;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nv-notif-label {
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #2D2D2D;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 1;
+}
+
+:root.theme-dark .nv-notif-label {
+  color: var(--on-surface);
+  opacity: 1;
+}
+
+.nv-notif-track {
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  background-color: #d1d5db;
+  padding: 2px;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  transition: background-color 180ms ease;
+}
+
+:root.theme-dark .nv-notif-track {
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+.nv-notif-toggle.is-on .nv-notif-track {
+  background-color: #2D2D2D;
+}
+
+:root.theme-dark .nv-notif-toggle.is-on .nv-notif-track {
+  background-color: #4b5563;
+}
+
+.nv-notif-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  transform: translateX(0);
+  transition: transform 180ms ease;
+}
+
+.nv-notif-toggle.is-on .nv-notif-thumb {
+  transform: translateX(16px);
+}
+
+html[dir="rtl"] .nv-notif-toggle.is-on .nv-notif-thumb {
+  transform: translateX(-16px);
+}
+
 html[dir="rtl"] .nv-chevron {
   transform: scaleX(-1);
+}
+
+@media (max-width: 420px) {
+  .nv-notif-toggle {
+    gap: 5px;
+  }
+  .nv-notif-label {
+    font-size: 0.74rem;
+  }
+  .nv-notif-track {
+    width: 32px;
+    height: 18px;
+  }
+  .nv-notif-thumb {
+    width: 14px;
+    height: 14px;
+  }
+  .nv-notif-toggle.is-on .nv-notif-thumb {
+    transform: translateX(14px);
+  }
+  html[dir="rtl"] .nv-notif-toggle.is-on .nv-notif-thumb {
+    transform: translateX(-14px);
+  }
 }
 
 @media (max-width: 360px) {
@@ -682,40 +775,43 @@ html[dir="rtl"] .nv-chevron {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  padding: 5px 9px;
+  padding: 5px 12px;
   border-radius: 999px;
-  background-color: #fff3e6;
-  border: 1px solid rgba(249, 115, 22, 0.20);
-  color: #b45309;
-  font-size: 11px;
+  background-color: #fee2e2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  font-size: 1.0625rem;
   font-weight: 700;
-  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
   pointer-events: none;
 }
 
 .vakit-card.yatsi.is-current-vakit .vakit-pending-pill {
   width: auto;
-  padding: 5px 14px;
+  padding: 5px 16px;
 }
 
 :root.theme-dark .vakit-pending-pill {
-  background-color: rgba(249, 115, 22, 0.18);
-  border-color: rgba(251, 146, 60, 0.36);
-  color: #fdba74;
+  background-color: rgba(220, 38, 38, 0.18);
+  border-color: rgba(248, 113, 113, 0.36);
+  color: #fca5a5;
 }
 
 .vakit-pending-pill svg {
   width: 13px;
   height: 13px;
   flex-shrink: 0;
-  color: #f97316;
+  color: #dc2626;
 }
 
 .vakit-pending-text {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
 }
 
 .vakit-pending-arrow {
@@ -2027,6 +2123,66 @@ html[dir="rtl"] .nv-chevron {
   flex-shrink: 0;
 }
 
+.vakit-gps-wrap {
+  margin: var(--space-sm) 0 var(--space-sm) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.vakit-gps-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: var(--rounded-md);
+  border: 1px solid var(--primary-container-border);
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 140ms ease, opacity 140ms ease;
+}
+
+.vakit-gps-btn svg {
+  width: 16px;
+  height: 16px;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.vakit-gps-btn:active:not(:disabled) {
+  transform: scale(0.97);
+  background-color: var(--primary-container-active);
+}
+
+.vakit-gps-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.vakit-gps-status {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  line-height: 1.35;
+  min-height: 0;
+}
+
+.vakit-gps-status.is-success {
+  color: var(--positive);
+  font-weight: 600;
+}
+
+.vakit-gps-status.is-error {
+  color: var(--error);
+  font-weight: 500;
+}
+
 .vakit-search-wrap {
   margin: var(--space-sm) 0 var(--space-md) 0;
   display: flex;
@@ -2542,9 +2698,8 @@ html[dir="rtl"] .nv-chevron {
     font-size: 8.5px;
   }
   .vakit-pending-pill {
-    font-size: 10px;
-    padding: 4px 7px;
-    gap: 4px;
+    font-size: 1rem;
+    padding: 4px 10px;
   }
   .prayer-top-strip {
     gap: 4px 6px;
@@ -2736,8 +2891,9 @@ html[lang="ur"] .vakit-active-badge {
 }
 
 html[lang="ur"] .vakit-pending-pill {
-  font-size: 11px;
-  padding: 4px 10px;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  padding: 5px 12px;
 }
 
 html[lang="hi"] {

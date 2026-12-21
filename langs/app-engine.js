@@ -768,6 +768,21 @@
     return false;
   }
 
+  function syncCompletedVakitsToNative() {
+    if (!window.NamazAndroid || typeof window.NamazAndroid.syncCompletedVakits !== 'function') return;
+    try {
+      const doneVakits = Object.keys(VAKITLER).filter(function (key) {
+        const v = VAKITLER[key];
+        return v && Array.isArray(v.rekats) && v.rekats.length > 0 && v.rekats.every(function (r) {
+          return appState.completedRekats.indexOf(key + ':' + r.id) !== -1;
+        });
+      });
+      const info = typeof getTodayFajrInfo === 'function' ? getTodayFajrInfo() : null;
+      const cycleIso = info && info.cycleDateIso ? info.cycleDateIso : '';
+      window.NamazAndroid.syncCompletedVakits(doneVakits.join(','), cycleIso);
+    } catch (e) {}
+  }
+
   function persistState() {
     try {
       const data = {
@@ -785,6 +800,7 @@
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     } catch (err) {}
+    syncCompletedVakitsToNative();
   }
 
   function restoreState() {
@@ -1017,7 +1033,43 @@
     }
   }
 
-  function syncCardActiveIndicators(card, isCurrentPending) {
+  const ACTIVE_ELAPSED_MAX_MS = 30 * 60 * 1000;
+
+  function formatElapsedMinSec(elapsedMs) {
+    const totalSec = Math.max(0, Math.floor(elapsedMs / 1000));
+    const m = Math.floor(totalSec / 60);
+    const s = totalSec % 60;
+    const p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+    return '+' + p2(m) + ':' + p2(s);
+  }
+
+  function getActiveVakitStartMillis(vakitKey, snap, nowMs) {
+    if (!vakitKey || !snap || !snap.times) return 0;
+    const t = snap.times;
+    const imsakMs = Number(t.imsakMillis) || 0;
+    if (vakitKey === 'sabah') return imsakMs;
+    if (vakitKey === 'ogle') return Number(t.ogleMillis) || 0;
+    if (vakitKey === 'ikindi') return Number(t.ikindiMillis) || 0;
+    if (vakitKey === 'aksam') {
+      if (nowMs < imsakMs && snap.prevAksamMillis) return snap.prevAksamMillis;
+      return Number(t.aksamMillis) || 0;
+    }
+    if (vakitKey === 'yatsi') {
+      if (nowMs < imsakMs && snap.prevYatsiMillis) return snap.prevYatsiMillis;
+      return Number(t.yatsiMillis) || 0;
+    }
+    return 0;
+  }
+
+  function getActiveVakitElapsedText(vakitKey, snap, nowMs) {
+    const startMs = getActiveVakitStartMillis(vakitKey, snap, nowMs);
+    if (!startMs) return '';
+    const elapsedMs = nowMs - startMs;
+    if (elapsedMs < 0 || elapsedMs >= ACTIVE_ELAPSED_MAX_MS) return '';
+    return formatElapsedMinSec(elapsedMs);
+  }
+
+  function syncCardActiveIndicators(card, isCurrentPending, elapsedText) {
     let badge = card.querySelector('.vakit-active-badge');
     let pill = card.querySelector('.vakit-pending-pill');
     if (isCurrentPending) {
@@ -1029,12 +1081,20 @@
         badge.innerHTML = ACTIVE_CLOCK_SVG + '<span>' + escapeHtml(labels.badge) + '</span><span class="vakit-active-dot"></span>';
         card.insertBefore(badge, card.firstChild);
       }
-      if (!pill) {
-        pill = document.createElement('div');
-        pill.className = 'vakit-pending-pill';
-        pill.setAttribute('aria-hidden', 'true');
-        pill.innerHTML = ACTIVE_MOSQUE_SVG + '<span class="vakit-pending-text">' + escapeHtml(labels.pending) + '</span><span class="vakit-pending-arrow">&rsaquo;</span>';
-        card.appendChild(pill);
+      if (elapsedText) {
+        if (!pill) {
+          pill = document.createElement('div');
+          pill.className = 'vakit-pending-pill';
+          pill.setAttribute('aria-hidden', 'true');
+          pill.innerHTML = '<span class="vakit-pending-text" dir="ltr"></span>';
+          card.appendChild(pill);
+        }
+        const textEl = pill.querySelector('.vakit-pending-text');
+        if (textEl && textEl.textContent !== elapsedText) {
+          textEl.textContent = elapsedText;
+        }
+      } else if (pill && pill.parentNode) {
+        pill.parentNode.removeChild(pill);
       }
     } else {
       if (badge && badge.parentNode) badge.parentNode.removeChild(badge);
@@ -1043,21 +1103,21 @@
   }
 
   const HOME_VAKIT_MODAL_I18N = {
-    tr: { title: 'Günlük Namaz Vakitleri', closeBtn: 'Kapat', stripAria: 'Günlük namaz vakitlerini göster' },
-    en: { title: 'Daily Prayer Times', closeBtn: 'Close', stripAria: 'Show daily prayer times' },
-    ru: { title: 'Ежедневное время намазов', closeBtn: 'Закрыть', stripAria: 'Показать время намазов на сегодня' },
-    ar: { title: 'مواقيت الصلاة اليومية', closeBtn: 'إغلاق', stripAria: 'عرض مواقيت الصلاة اليومية' },
-    de: { title: 'Tägliche Gebetszeiten', closeBtn: 'Schließen', stripAria: 'Heutige Gebetszeiten anzeigen' },
-    fr: { title: 'Horaires de prière du jour', closeBtn: 'Fermer', stripAria: 'Afficher les horaires de prière' },
-    es: { title: 'Horarios diarios de oración', closeBtn: 'Cerrar', stripAria: 'Mostrar los horarios de oración' },
-    pt: { title: 'Horários Diários de Oração', closeBtn: 'Fechar', stripAria: 'Mostrar horários de oração de hoje' },
-    zh: { title: '每日礼拜时间', closeBtn: '关闭', stripAria: '查看今日礼拜时间' },
-    ku: { title: 'Demên Nimêjê yên Rojane', closeBtn: 'Bigire', stripAria: 'Demên nimêjê yên îro nîşan bide' },
-    hi: { title: 'दैनिक नमाज़ का समय', closeBtn: 'बंद करें', stripAria: 'आज के नमाज़ के समय देखें' },
-    ur: { title: 'روزانہ اوقاتِ نماز', closeBtn: 'بند کریں', stripAria: 'آج کے اوقاتِ نماز دیکھیں' },
-    bn: { title: 'দৈনিক নামাজের সময়সূচি', closeBtn: 'বন্ধ করুন', stripAria: 'আজকের নামাজের সময় দেখুন' },
-    id: { title: 'Jadwal Waktu Salat Harian', closeBtn: 'Tutup', stripAria: 'Tampilkan jadwal salat hari ini' },
-    ko: { title: '일일 예배 시간', closeBtn: '닫기', stripAria: '오늘의 예배 시간 보기' }
+    tr: { title: 'Günlük Namaz Vakitleri', closeBtn: 'Kapat', stripAria: 'Günlük namaz vakitlerini göster', notifToggle: 'Vakit Bildirimi' },
+    en: { title: 'Daily Prayer Times', closeBtn: 'Close', stripAria: 'Show daily prayer times', notifToggle: 'Prayer Alert' },
+    ru: { title: 'Ежедневное время намазов', closeBtn: 'Закрыть', stripAria: 'Показать время намазов на сегодня', notifToggle: 'Уведомление' },
+    ar: { title: 'مواقيت الصلاة اليومية', closeBtn: 'إغلاق', stripAria: 'عرض مواقيت الصلاة اليومية', notifToggle: 'إشعار الوقت' },
+    de: { title: 'Tägliche Gebetszeiten', closeBtn: 'Schließen', stripAria: 'Heutige Gebetszeiten anzeigen', notifToggle: 'Gebetsanzeige' },
+    fr: { title: 'Horaires de prière du jour', closeBtn: 'Fermer', stripAria: 'Afficher les horaires de prière', notifToggle: 'Notification' },
+    es: { title: 'Horarios diarios de oración', closeBtn: 'Cerrar', stripAria: 'Mostrar los horarios de oración', notifToggle: 'Notificación' },
+    pt: { title: 'Horários Diários de Oração', closeBtn: 'Fechar', stripAria: 'Mostrar horários de oração de hoje', notifToggle: 'Notificação' },
+    zh: { title: '每日礼拜时间', closeBtn: '关闭', stripAria: '查看今日礼拜时间', notifToggle: '礼拜通知' },
+    ku: { title: 'Demên Nimêjê yên Rojane', closeBtn: 'Bigire', stripAria: 'Demên nimêjê yên îro nîşan bide', notifToggle: 'Agahdariya Demê' },
+    hi: { title: 'दैनिक नमाज़ का समय', closeBtn: 'बंद करें', stripAria: 'आज के नमाज़ के समय देखें', notifToggle: 'नमाज़ सूचना' },
+    ur: { title: 'روزانہ اوقاتِ نماز', closeBtn: 'بند کریں', stripAria: 'آج کے اوقاتِ نماز دیکھیں', notifToggle: 'اوقات اطلاع' },
+    bn: { title: 'দৈনিক নামাজের সময়সূচি', closeBtn: 'বন্ধ করুন', stripAria: 'আজকের নামাজের সময় দেখুন', notifToggle: 'নামাজ বিজ্ঞপ্তি' },
+    id: { title: 'Jadwal Waktu Salat Harian', closeBtn: 'Tutup', stripAria: 'Tampilkan jadwal salat hari ini', notifToggle: 'Notifikasi Waktu' },
+    ko: { title: '일일 예배 시간', closeBtn: '닫기', stripAria: '오늘의 예배 시간 보기', notifToggle: '예배 알림' }
   };
 
   let __homeCountdownTimer = null;
@@ -1157,12 +1217,29 @@
         };
       }
 
+      let prevAksamMillis = 0;
+      let prevYatsiMillis = 0;
+      if (nowMs < (Number(t.imsakMillis) || 0)) {
+        const prevIso = shiftIsoDateDays(t.dateIso, -1);
+        if (prevIso) {
+          try {
+            const prevRes = JSON.parse(window.NamazAndroid.getPrayerTimesForDate(prevIso));
+            if (prevRes && prevRes.ok && prevRes.times) {
+              prevAksamMillis = Number(prevRes.times.aksamMillis) || 0;
+              prevYatsiMillis = Number(prevRes.times.yatsiMillis) || 0;
+            }
+          } catch (e) {}
+        }
+      }
+
       __nextVakitCache = {
         fetchedAt: nowMs,
         location: loc,
         times: t,
         rows: rows,
-        next: nextEntry
+        next: nextEntry,
+        prevAksamMillis: prevAksamMillis,
+        prevYatsiMillis: prevYatsiMillis
       };
       return __nextVakitCache;
     } catch (e) {
@@ -1170,10 +1247,44 @@
     }
   }
 
+  function hasNativePersistentNotifSupport() {
+    return Boolean(
+      window.NamazAndroid &&
+      typeof window.NamazAndroid.setPersistentNotificationEnabled === 'function' &&
+      typeof window.NamazAndroid.isPersistentNotificationEnabled === 'function'
+    );
+  }
+
+  function applyPersistentNotifToggleUi(enabled) {
+    const toggleWrap = el('nvNotifToggleWrap');
+    if (!toggleWrap) return;
+    const isOn = Boolean(enabled);
+    toggleWrap.classList.toggle('is-on', isOn);
+    toggleWrap.setAttribute('aria-checked', isOn ? 'true' : 'false');
+  }
+
+  function refreshPersistentNotifToggleUi() {
+    if (!hasNativePersistentNotifSupport()) return;
+    try {
+      applyPersistentNotifToggleUi(Boolean(window.NamazAndroid.isPersistentNotificationEnabled()));
+    } catch (e) {}
+  }
+
+  window.__namazOnPersistentNotifChanged = function (enabled) {
+    applyPersistentNotifToggleUi(Boolean(enabled));
+  };
+
   function ensureNextVakitBannerStructure(bannerEl) {
     if (!bannerEl) return;
     if (bannerEl.dataset && bannerEl.dataset.nvReady === '1') return;
     const M = HOME_VAKIT_MODAL_I18N[CURRENT_LANG] || HOME_VAKIT_MODAL_I18N.tr;
+    const showNotifToggle = hasNativePersistentNotifSupport();
+    const toggleHtml = showNotifToggle
+      ? '<span id="nvNotifToggleWrap" class="nv-notif-toggle" role="switch" aria-checked="false" aria-label="' + escapeHtml(M.notifToggle) + '" tabindex="0">' +
+          '<span class="nv-notif-label">' + escapeHtml(M.notifToggle) + '</span>' +
+          '<span class="nv-notif-track" aria-hidden="true"><span class="nv-notif-thumb"></span></span>' +
+        '</span>'
+      : '';
     bannerEl.classList.add('next-vakit-banner');
     bannerEl.setAttribute('aria-label', M.stripAria);
     bannerEl.innerHTML =
@@ -1181,6 +1292,7 @@
         '<span id="nvPrayerName" class="nv-prayer-name"></span>' +
         '<span id="nvPrayerTime" class="nv-prayer-time"></span>' +
       '</div>' +
+      toggleHtml +
       '<div class="nv-right-group">' +
         '<div class="nv-right">' +
           '<span class="nv-loc-row">' +
@@ -1195,20 +1307,44 @@
           '<polyline points="9 6 15 12 9 18"></polyline>' +
         '</svg>' +
       '</div>';
+
+    if (showNotifToggle) {
+      const toggleWrap = el('nvNotifToggleWrap');
+      if (toggleWrap) {
+        const handleToggle = function (ev) {
+          if (ev) {
+            ev.stopPropagation();
+            ev.preventDefault();
+          }
+          const nextEnabled = !toggleWrap.classList.contains('is-on');
+          applyPersistentNotifToggleUi(nextEnabled);
+          try {
+            window.NamazAndroid.setPersistentNotificationEnabled(nextEnabled);
+          } catch (e) {}
+        };
+        toggleWrap.addEventListener('click', handleToggle);
+        toggleWrap.addEventListener('keydown', function (ev) {
+          if (ev && (ev.key === 'Enter' || ev.key === ' ')) {
+            handleToggle(ev);
+          }
+        });
+      }
+      refreshPersistentNotifToggleUi();
+    }
     if (bannerEl.dataset) bannerEl.dataset.nvReady = '1';
   }
 
-  function updateHomeCountdownBanner(forceRefresh) {
+  function updateHomeCountdownBanner(forceRefresh, suppressCountdown, preloadedSnap) {
     const bannerEl = el('resumeBanner');
     if (!bannerEl) return;
-    const snap = fetchNextVakitSnapshot(forceRefresh);
+    const snap = preloadedSnap || fetchNextVakitSnapshot(forceRefresh);
     if (!snap || !snap.next) {
       bannerEl.classList.add('hidden');
       return;
     }
     ensureNextVakitBannerStructure(bannerEl);
     const nowMs = Date.now();
-    if (snap.next.millis <= nowMs && !forceRefresh) {
+    if (snap.next.millis <= nowMs && !forceRefresh && !preloadedSnap) {
       invalidateNextVakitCache();
       renderHomeState();
       return;
@@ -1221,8 +1357,43 @@
     if (nameEl) nameEl.textContent = snap.next.label || '';
     if (timeEl) timeEl.textContent = snap.next.time || '';
     if (locEl) locEl.textContent = truncateLocationLabel(rawLoc, 12);
-    if (cdEl) cdEl.textContent = formatCountdownDiff(snap.next.millis - nowMs);
+    if (cdEl) {
+      if (suppressCountdown) {
+        cdEl.classList.add('hidden');
+      } else {
+        cdEl.classList.remove('hidden');
+        cdEl.textContent = formatCountdownDiff(snap.next.millis - nowMs);
+      }
+    }
+    if (forceRefresh || preloadedSnap) {
+      refreshPersistentNotifToggleUi();
+    }
     bannerEl.classList.remove('hidden');
+  }
+
+  function isVakitCompleted(vakitKey) {
+    const v = VAKITLER[vakitKey];
+    if (!v || !Array.isArray(v.rekats) || !v.rekats.length) return false;
+    return v.rekats.every(function (r) {
+      return appState.completedRekats.indexOf(vakitKey + ':' + r.id) !== -1;
+    });
+  }
+
+  function updateActiveVakitElapsedPill() {
+    const activeCard = document.querySelector('.vakit-card.is-current-vakit');
+    if (!activeCard) return false;
+    const key = activeCard.getAttribute('data-vakit') || '';
+    if (!key) return false;
+    if (isVakitCompleted(key)) {
+      activeCard.classList.add('is-done');
+      activeCard.classList.remove('is-current-vakit');
+      syncCardActiveIndicators(activeCard, false, '');
+      return false;
+    }
+    const snap = fetchNextVakitSnapshot(false);
+    const elapsedText = getActiveVakitElapsedText(key, snap, Date.now());
+    syncCardActiveIndicators(activeCard, true, elapsedText);
+    return Boolean(elapsedText);
   }
 
   function ensureHomeCountdownTimer() {
@@ -1232,7 +1403,8 @@
         stopHomeCountdownTimer();
         return;
       }
-      updateHomeCountdownBanner(false);
+      const isElapsedActive = updateActiveVakitElapsedPill();
+      updateHomeCountdownBanner(false, isElapsedActive);
     }, 1000);
   }
 
@@ -1348,7 +1520,11 @@
     const pill = el('homeProgressPill');
     if (pill) pill.textContent = fmt(UI.progressPillTpl, { done: doneCount, total: totalRekatSections });
 
+    const snap = fetchNextVakitSnapshot(true);
+    const nowMs = Date.now();
     const activeVakitKey = getCurrentActiveVakitKey();
+    const activeElapsedText = activeVakitKey ? getActiveVakitElapsedText(activeVakitKey, snap, nowMs) : '';
+    let isElapsedActive = false;
     vakitKeys.forEach(function (key) {
       const v = VAKITLER[key];
       const card = document.querySelector('.vakit-card[data-vakit="' + key + '"]');
@@ -1357,12 +1533,13 @@
         return appState.completedRekats.indexOf(key + ':' + r.id) !== -1;
       });
       const isCurrentPending = !allDone && activeVakitKey === key;
+      if (isCurrentPending && activeElapsedText) isElapsedActive = true;
       card.classList.toggle('is-done', allDone);
       card.classList.toggle('is-current-vakit', isCurrentPending);
-      syncCardActiveIndicators(card, isCurrentPending);
+      syncCardActiveIndicators(card, isCurrentPending, isCurrentPending ? activeElapsedText : '');
     });
 
-    updateHomeCountdownBanner(true);
+    updateHomeCountdownBanner(false, isElapsedActive, snap);
     if (appState.currentView === 'homeView') {
       ensureHomeCountdownTimer();
     }
@@ -1375,6 +1552,11 @@
   }
 
   function startPrayer(vakitKey, rekatObj) {
+    if (window.NamazAndroid && typeof window.NamazAndroid.markPrayerStart === 'function') {
+      try {
+        window.NamazAndroid.markPrayerStart(vakitKey);
+      } catch (e) {}
+    }
     appState.selectedVakit = vakitKey;
     appState.selectedRekat = rekatObj;
     appState.steps = buildPrayerSteps(vakitKey, rekatObj);
@@ -1448,8 +1630,8 @@
     });
     if (changed) {
       persistState();
-      if (appState.currentView === 'homeView') renderHomeState();
     }
+    renderHomeState();
   }
 
   function unmarkVakitCompleted(vakitKey) {
@@ -1461,7 +1643,7 @@
     });
     if (appState.completedRekats.length !== before) {
       persistState();
-      if (appState.currentView === 'homeView') renderHomeState();
+      renderHomeState();
     }
   }
 
@@ -1980,7 +2162,10 @@
 
     const resumeBtn = el('resumeBanner');
     if (resumeBtn) {
-      resumeBtn.addEventListener('click', function () {
+      resumeBtn.addEventListener('click', function (ev) {
+        if (ev && ev.target && ev.target.closest && ev.target.closest('.nv-notif-toggle')) {
+          return;
+        }
         openHomeVakitTimesModal();
       });
     }
@@ -3655,7 +3840,237 @@
     } catch (e) {}
   }
 
+  const GPS_LOCATION_I18N = {
+    tr: {
+      btn: 'Konumumu Bul',
+      searching: 'Konum aranıyor...',
+      foundTpl: 'Konum bulundu: {prov} / {dist}',
+      denied: 'Konum izni reddedildi. Şehir ve ilçeyi manuel seçebilirsiniz.',
+      servicesOff: 'Konum servisi (GPS) kapalı. Açabilir veya manuel seçim yapabilirsiniz.',
+      unavailable: 'Konum alınamadı. Tekrar deneyebilir veya manuel seçim yapabilirsiniz.'
+    },
+    en: {
+      btn: 'Find My Location',
+      searching: 'Finding your location...',
+      foundTpl: 'Location found: {prov} / {dist}',
+      denied: 'Location permission denied. You can select your city manually.',
+      servicesOff: 'Location services (GPS) are off. Turn them on or select manually.',
+      unavailable: 'Could not get location. Please try again or select manually.'
+    },
+    ru: {
+      btn: 'Определить местоположение',
+      searching: 'Определение местоположения...',
+      foundTpl: 'Местоположение найдено: {prov} / {dist}',
+      denied: 'Доступ к геолокации запрещён. Вы можете выбрать город вручную.',
+      servicesOff: 'Служба геолокации (GPS) отключена. Включите её или выберите вручную.',
+      unavailable: 'Не удалось определить местоположение. Попробуйте снова или выберите вручную.'
+    },
+    ar: {
+      btn: 'تحديد موقعي',
+      searching: 'جارٍ تحديد الموقع...',
+      foundTpl: 'تم تحديد الموقع: {prov} / {dist}',
+      denied: 'تم رفض إذن الموقع. يمكنك اختيار المدينة يدوياً.',
+      servicesOff: 'خدمة الموقع (GPS) متوقفة. يمكنك تفعيلها أو الاختيار يدوياً.',
+      unavailable: 'تعذّر تحديد الموقع. يرجى المحاولة مرة أخرى أو الاختيار يدوياً.'
+    },
+    de: {
+      btn: 'Meinen Standort finden',
+      searching: 'Standort wird ermittelt...',
+      foundTpl: 'Standort gefunden: {prov} / {dist}',
+      denied: 'Standortberechtigung verweigert. Sie können die Stadt manuell auswählen.',
+      servicesOff: 'Standortdienste (GPS) sind deaktiviert. Aktivieren Sie sie oder wählen Sie manuell.',
+      unavailable: 'Standort konnte nicht ermittelt werden. Bitte erneut versuchen oder manuell wählen.'
+    },
+    fr: {
+      btn: 'Trouver ma position',
+      searching: 'Recherche de votre position...',
+      foundTpl: 'Position trouvée : {prov} / {dist}',
+      denied: 'Autorisation de localisation refusée. Vous pouvez choisir la ville manuellement.',
+      servicesOff: 'La localisation (GPS) est désactivée. Activez-la ou choisissez manuellement.',
+      unavailable: 'Impossible d\'obtenir la position. Réessayez ou choisissez manuellement.'
+    },
+    es: {
+      btn: 'Encontrar mi ubicación',
+      searching: 'Buscando ubicación...',
+      foundTpl: 'Ubicación encontrada: {prov} / {dist}',
+      denied: 'Permiso de ubicación denegado. Puede elegir la ciudad manualmente.',
+      servicesOff: 'El servicio de ubicación (GPS) está desactivado. Actívelo o elija manualmente.',
+      unavailable: 'No se pudo obtener la ubicación. Inténtelo de nuevo o elija manualmente.'
+    },
+    pt: {
+      btn: 'Encontrar minha localização',
+      searching: 'Buscando localização...',
+      foundTpl: 'Localização encontrada: {prov} / {dist}',
+      denied: 'Permissão de localização negada. Você pode escolher a cidade manualmente.',
+      servicesOff: 'O serviço de localização (GPS) está desativado. Ative-o ou escolha manualmente.',
+      unavailable: 'Não foi possível obter a localização. Tente novamente ou escolha manualmente.'
+    },
+    zh: {
+      btn: '定位我的位置',
+      searching: '正在获取位置...',
+      foundTpl: '已找到位置：{prov} / {dist}',
+      denied: '位置权限被拒绝。您可以手动选择城市。',
+      servicesOff: '定位服务 (GPS) 已关闭。请开启或手动选择城市。',
+      unavailable: '无法获取位置。请重试或手动选择城市。'
+    },
+    ku: {
+      btn: 'Cihê Min Bibîne',
+      searching: 'Cih tê gerandin...',
+      foundTpl: 'Cih hat dîtin: {prov} / {dist}',
+      denied: 'Destûra cihê hat redkirin. Hûn dikarin bajar bi destan hilbijêrin.',
+      servicesOff: 'Xizmeta cihê (GPS) girtî ye. Vekin an jî bi destan hilbijêrin.',
+      unavailable: 'Cih nehat wergirtin. Dîsa biceribînin an bi destan hilbijêrin.'
+    },
+    hi: {
+      btn: 'मेरा स्थान खोजें',
+      searching: 'स्थान खोजा जा रहा है...',
+      foundTpl: 'स्थान मिला: {prov} / {dist}',
+      denied: 'स्थान अनुमति अस्वीकृत। आप शहर मैन्युअल रूप से चुन सकते हैं।',
+      servicesOff: 'लोकेशन सेवा (GPS) बंद है। इसे चालू करें या मैन्युअल रूप से चुनें।',
+      unavailable: 'स्थान प्राप्त नहीं हो सका। कृपया पुनः प्रयास करें या मैन्युअल चुनें।'
+    },
+    ur: {
+      btn: 'میرا مقام تلاش کریں',
+      searching: 'مقام تلاش کیا جا رہا ہے...',
+      foundTpl: 'مقام مل گیا: {prov} / {dist}',
+      denied: 'مقام کی اجازت مسترد کر دی گئی۔ آپ شہر دستی طور پر منتخب کر سکتے ہیں۔',
+      servicesOff: 'لوکیشن سروس (GPS) بند ہے۔ اسے آن کریں یا دستی انتخاب کریں۔',
+      unavailable: 'مقام حاصل نہیں ہو سکا۔ دوبارہ کوشش کریں یا دستی انتخاب کریں۔'
+    },
+    bn: {
+      btn: 'আমার অবস্থান খুঁজুন',
+      searching: 'অবস্থান খোঁজা হচ্ছে...',
+      foundTpl: 'অবস্থান পাওয়া গেছে: {prov} / {dist}',
+      denied: 'অবস্থানের অনুমতি প্রত্যাখ্যাত হয়েছে। আপনি নিজে শহর নির্বাচন করতে পারেন।',
+      servicesOff: 'লোকেশন সার্ভিস (GPS) বন্ধ আছে। চালু করুন অথবা নিজে নির্বাচন করুন।',
+      unavailable: 'অবস্থান পাওয়া যায়নি। আবার চেষ্টা করুন অথবা নিজে নির্বাচন করুন।'
+    },
+    id: {
+      btn: 'Temukan Lokasi Saya',
+      searching: 'Mencari lokasi Anda...',
+      foundTpl: 'Lokasi ditemukan: {prov} / {dist}',
+      denied: 'Izin lokasi ditolak. Anda dapat memilih kota secara manual.',
+      servicesOff: 'Layanan lokasi (GPS) mati. Aktifkan atau pilih kota secara manual.',
+      unavailable: 'Gagal mendapatkan lokasi. Coba lagi atau pilih secara manual.'
+    },
+    ko: {
+      btn: '내 위치 찾기',
+      searching: '위치를 찾는 중...',
+      foundTpl: '위치 확인됨: {prov} / {dist}',
+      denied: '위치 권한이 거부되었습니다. 도시를 수동으로 선택할 수 있습니다.',
+      servicesOff: '위치 서비스(GPS)가 꺼져 있습니다. 켜거나 수동으로 선택해 주세요.',
+      unavailable: '위치를 가져올 수 없습니다. 다시 시도하거나 수동으로 선택해 주세요.'
+    }
+  };
+
+  function ensureVakitGpsControlDom() {
+    if (el('vakitGpsWrap')) return;
+    const vakitlerView = el('vakitlerView');
+    if (!vakitlerView) return;
+    const searchWrap = vakitlerView.querySelector('.vakit-search-wrap');
+    if (!searchWrap || !searchWrap.parentNode) return;
+    const G = GPS_LOCATION_I18N[CURRENT_LANG] || GPS_LOCATION_I18N.tr;
+    const wrap = document.createElement('div');
+    wrap.id = 'vakitGpsWrap';
+    wrap.className = 'vakit-gps-wrap';
+    wrap.innerHTML =
+      '<button id="vakitGpsBtn" class="vakit-gps-btn" type="button">' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<circle cx="12" cy="12" r="3"></circle>' +
+          '<circle cx="12" cy="12" r="7"></circle>' +
+          '<line x1="12" y1="2" x2="12" y2="5"></line>' +
+          '<line x1="12" y1="19" x2="12" y2="22"></line>' +
+          '<line x1="2" y1="12" x2="5" y2="12"></line>' +
+          '<line x1="19" y1="12" x2="22" y2="12"></line>' +
+        '</svg>' +
+        '<span id="vakitGpsBtnLabel">' + escapeHtml(G.btn) + '</span>' +
+      '</button>' +
+      '<div id="vakitGpsStatus" class="vakit-gps-status" aria-live="polite"></div>';
+    searchWrap.parentNode.insertBefore(wrap, searchWrap);
+    const gpsBtn = el('vakitGpsBtn');
+    if (gpsBtn) {
+      gpsBtn.addEventListener('click', detectCurrentLocationByGps);
+    }
+  }
+
+  let __gpsDetectInFlight = false;
+
+  async function detectCurrentLocationByGps() {
+    if (__gpsDetectInFlight) return;
+    const G = GPS_LOCATION_I18N[CURRENT_LANG] || GPS_LOCATION_I18N.tr;
+    const btn = el('vakitGpsBtn');
+    const statusEl = el('vakitGpsStatus');
+    const setStatus = function (msg, kind) {
+      if (!statusEl) return;
+      statusEl.textContent = msg || '';
+      statusEl.classList.toggle('is-error', kind === 'error');
+      statusEl.classList.toggle('is-success', kind === 'success');
+    };
+
+    if (!window.NamazAndroid || typeof window.NamazAndroid.detectCurrentLocationAsync !== 'function') {
+      setStatus(G.unavailable, 'error');
+      return;
+    }
+
+    __gpsDetectInFlight = true;
+    if (btn) btn.disabled = true;
+    setStatus(G.searching, '');
+
+    try {
+      const res = await callAndroidAsync('detectCurrentLocationAsync', [], null, []);
+      if (res && res.ok && res.location && res.times) {
+        const loc = res.location;
+        const catalog = getLocationsCatalog();
+        const countries = getSortedCountries(catalog.countries || []);
+        const countryObj = countries.find(function (c) { return c.code === loc.countryCode; });
+        if (countryObj) {
+          const provinces = countryObj.provinces || [];
+          const provinceObj = provinces.find(function (p) { return p.name === loc.province; }) || provinces[0];
+          const districts = (provinceObj && provinceObj.districts) ? provinceObj.districts : [];
+          populateSelect(
+            el('vakitCountrySelect'),
+            countries.map(function (c) { return { value: c.code, label: getCountryLabel(c.code, c.nameEn, c.nameTr) }; }),
+            countryObj.code
+          );
+          populateSelect(
+            el('vakitProvinceSelect'),
+            provinces.map(function (p) { return { value: p.name, label: p.name }; }),
+            provinceObj ? provinceObj.name : ''
+          );
+          populateSelect(
+            el('vakitDistrictSelect'),
+            districts.map(function (d) { return { value: d.name, label: d.name }; }),
+            loc.district
+          );
+        }
+        try { localStorage.setItem(LOCATION_CONFIGURED_KEY, '1'); } catch (e) {}
+        renderVakitTimesResult(loc, res.times);
+        renderHomeState();
+        const searchStatusEl = el('vakitSearchStatus');
+        const searchResultsEl = el('vakitSearchResults');
+        if (searchStatusEl) searchStatusEl.textContent = '';
+        if (searchResultsEl) searchResultsEl.classList.add('hidden');
+        setStatus(fmt(G.foundTpl, { prov: loc.province || '', dist: loc.district || '' }), 'success');
+      } else {
+        const errCode = res && res.error ? String(res.error) : '';
+        if (errCode === 'PERMISSION_DENIED') {
+          setStatus(G.denied, 'error');
+        } else if (errCode === 'LOCATION_SERVICES_OFF') {
+          setStatus(G.servicesOff, 'error');
+        } else {
+          setStatus(G.unavailable, 'error');
+        }
+      }
+    } catch (e) {
+      setStatus(G.unavailable, 'error');
+    } finally {
+      __gpsDetectInFlight = false;
+      if (btn) btn.disabled = false;
+    }
+  }
+
   function initVakitlerView() {
+    ensureVakitGpsControlDom();
     const catalog = getLocationsCatalog();
     const rawCountries = catalog.countries || [];
     if (!rawCountries.length) return;
@@ -5073,7 +5488,7 @@
         return;
       }
       const rec = res.record;
-      markVakitCompleted(rec.vakitKey);
+      markVakitCompleted(rec.vakitKey || vakitKey);
       const vLabel = VAKIT_LABELS[rec.vakitKey] || rec.vakitKey;
       const sLabel = STATUS_LABELS[rec.statusKey] || '';
       const isSynced = res.synced !== false && rec.synced !== false;
@@ -6627,8 +7042,22 @@
     );
   }
 
+  function isIosUpdateEligible() {
+    return Boolean(
+      typeof window !== 'undefined' &&
+      window.NamazAndroid &&
+      window.NamazAndroid.__isWebBridge === true &&
+      typeof window.NamazAndroid.checkAppUpdateAsync === 'function' &&
+      detectClientPlatform() === 'ios'
+    );
+  }
+
+  function canCheckAppUpdate() {
+    return hasNativeAndroidBridge() || isIosUpdateEligible();
+  }
+
   function showAppUpdateModal(cfg) {
-    if (!hasNativeAndroidBridge()) return;
+    if (!canCheckAppUpdate()) return;
     if (!cfg || !cfg.available) return;
     const storeUrl = resolveUpdateStoreUrl(cfg);
     const platform = (cfg && cfg.platform) ? String(cfg.platform).toLowerCase() : detectClientPlatform();
@@ -6718,7 +7147,7 @@
 
   async function checkForAppUpdate() {
     try {
-      if (!hasNativeAndroidBridge()) return;
+      if (!canCheckAppUpdate()) return;
       const res = await callAndroidAsync('checkAppUpdateAsync', [], null, []);
       if (res && res.ok && res.available === true && res.enabled === true && Number(res.latestVersionCode) > Number(res.currentVersionCode)) {
         showAppUpdateModal(res);
@@ -6728,6 +7157,16 @@
 
   function initApp() {
     savePreferredLanguageLocal(CURRENT_LANG);
+    if (window.NamazAndroid && typeof window.NamazAndroid.setPreferredLanguage === 'function') {
+      try {
+        const nativeLang = typeof window.NamazAndroid.getPreferredLanguage === 'function'
+          ? String(window.NamazAndroid.getPreferredLanguage() || '').trim().toLowerCase()
+          : '';
+        if (nativeLang !== CURRENT_LANG) {
+          window.NamazAndroid.setPreferredLanguage(CURRENT_LANG);
+        }
+      } catch (e) {}
+    }
     restoreState();
     applyTheme(appState.darkMode);
     applyGender(appState.gender);
@@ -6737,6 +7176,7 @@
     applyLayerToggles();
     bindEvents();
     checkAndTriggerFajrAutoReset();
+    syncCompletedVakitsToNative();
     ensureFajrAutoResetWatcher();
     window.addEventListener('online', triggerBackgroundSync);
     window.addEventListener('focus', function () {
@@ -6787,7 +7227,7 @@
     window.addEventListener('beforeunload', cleanupOnUnload);
     window.addEventListener('pagehide', cleanupOnUnload);
     triggerBackgroundSync();
-    if (hasNativeAndroidBridge()) {
+    if (canCheckAppUpdate()) {
       __appUpdateTimer = setTimeout(function () {
         __appUpdateTimer = null;
         checkForAppUpdate();
