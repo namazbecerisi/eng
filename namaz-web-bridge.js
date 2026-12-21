@@ -2020,6 +2020,52 @@
     });
   }
 
+  var webPlaybackActive = false;
+  var screenWakeLockSentinel = null;
+  var screenWakeLockRequestInFlight = false;
+
+  async function acquireScreenWakeLock() {
+    try {
+      if (!webPlaybackActive) return;
+      if (typeof document !== 'undefined' && document.visibilityState && document.visibilityState !== 'visible') return;
+      if (typeof navigator === 'undefined' || !navigator.wakeLock || typeof navigator.wakeLock.request !== 'function') return;
+      if (screenWakeLockSentinel && !screenWakeLockSentinel.released) return;
+      if (screenWakeLockRequestInFlight) return;
+      screenWakeLockRequestInFlight = true;
+      var sentinel = null;
+      try {
+        sentinel = await navigator.wakeLock.request('screen');
+      } finally {
+        screenWakeLockRequestInFlight = false;
+      }
+      if (!sentinel) return;
+      if (!webPlaybackActive) {
+        try { await sentinel.release(); } catch (e) {}
+        return;
+      }
+      screenWakeLockSentinel = sentinel;
+      try {
+        if (typeof sentinel.addEventListener === 'function') {
+          sentinel.addEventListener('release', function () {
+            if (screenWakeLockSentinel === sentinel) {
+              screenWakeLockSentinel = null;
+            }
+          });
+        }
+      } catch (e) {}
+    } catch (e) {}
+  }
+
+  async function releaseScreenWakeLock() {
+    try {
+      var sentinel = screenWakeLockSentinel;
+      screenWakeLockSentinel = null;
+      if (sentinel && typeof sentinel.release === 'function') {
+        await sentinel.release();
+      }
+    } catch (e) {}
+  }
+
   var CURRENT_APP_VERSION_CODE = (typeof window.__NAMAZ_APP_VERSION_CODE === 'number' && window.__NAMAZ_APP_VERSION_CODE > 0)
     ? Math.floor(window.__NAMAZ_APP_VERSION_CODE)
     : 5;
@@ -2061,7 +2107,14 @@
         try { window.location.href = url; return true; } catch (_) { return false; }
       }
     },
-    setPlaybackActive: function () {},
+    setPlaybackActive: function (active) {
+      webPlaybackActive = Boolean(active);
+      if (webPlaybackActive) {
+        acquireScreenWakeLock();
+      } else {
+        releaseScreenWakeLock();
+      }
+    },
     logClientDiagnostic: function (level, tag, message) {
       try {
         var msg = String(message || '').slice(0, 500);
@@ -3818,8 +3871,13 @@
   }
   if (typeof document !== 'undefined' && document.addEventListener) {
     document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState === 'visible' && isBrowserOnline()) {
-        Promise.resolve(runSyncPending(loadStore().preferredLanguage)).catch(function () {});
+      if (document.visibilityState === 'visible') {
+        if (webPlaybackActive) {
+          acquireScreenWakeLock();
+        }
+        if (isBrowserOnline()) {
+          Promise.resolve(runSyncPending(loadStore().preferredLanguage)).catch(function () {});
+        }
       }
     });
   }

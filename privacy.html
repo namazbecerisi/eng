@@ -39,19 +39,27 @@
       color: var(--text);
       line-height: 1.65;
     }
+    html[lang="ur"] body { line-height: 1.85; }
+    html[lang="ur"] h1,
+    html[lang="ur"] h2 { line-height: 1.5; }
     .wrap {
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
       padding: 16px 16px 40px;
     }
     .header {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      flex-direction: column;
+      gap: 10px;
       margin-bottom: 18px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
     .back-btn {
       display: inline-flex;
@@ -65,21 +73,38 @@
       font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .back-btn:active { transform: scale(0.97); }
     .lang-switch {
-      display: inline-flex;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
       gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 2px 6px;
+      scrollbar-width: thin;
+    }
+    .lang-switch::-webkit-scrollbar {
+      height: 5px;
+    }
+    .lang-switch::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 999px;
     }
     .lang-btn {
+      flex: 0 0 auto;
+      white-space: nowrap;
       padding: 6px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-low);
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
     }
     .lang-btn.active {
       background: var(--primary-soft);
@@ -136,134 +161,48 @@
 <body>
   <div class="wrap">
     <div class="header">
-      <button id="backBtn" class="back-btn" type="button">← Geri</button>
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button id="btnTr" class="lang-btn active" type="button">TR</button>
-        <button id="btnEn" class="lang-btn" type="button">EN</button>
+      <div class="header-top">
+        <button id="backBtn" class="back-btn" type="button">← Geri</button>
       </div>
+      <div id="langSwitch" class="lang-switch" role="tablist" aria-label="Language"></div>
     </div>
 
-    <div id="contentTr">
+    <main id="policyContent">
       <div class="card">
         <h1>Gizlilik Politikası</h1>
         <p class="meta">Uygulama: <strong>Namaz Becerisi</strong> · Son Güncelleme: 20 Aralık 2026 · Web: <a href="https://namazbecerisi.com.tr/privacy.html">namazbecerisi.com.tr/privacy.html</a></p>
         <p>Namaz Becerisi, kullanıcılarının gizliliğine ve kişisel verilerinin güvenliğine önem verir. Bu politika, uygulama ve web sürümünde hangi verilerin işlendiğini, nasıl korunduğunu ve kalıcı olarak nasıl silinebileceğini açıklar.</p>
       </div>
-
-      <div class="card">
-        <h2>1. Toplanan ve Saklanan Veriler</h2>
-        <p>Uygulama yalnızca sunduğu öğrenme, vakit hesaplama ve takip özelliklerinin çalışması için gerekli minimum verileri işler:</p>
-        <ul>
-          <li><strong>Profil bilgileri (isteğe bağlı):</strong> 10 haneli takip kodu oluşturduğunuzda kullanıcı adı, doğum tarihi ve oluşturma zamanı.</li>
-          <li><strong>Namaz takip kayıtları:</strong> Namaz vakti, tarih, saat, puan, durum bilgisi ve seçili şehir/bölge etiketi.</li>
-          <li><strong>Konum ve uygulama tercihleri:</strong> Seçtiğiniz ülke/il/ilçe, hesaplama yöntemi, dil, tema ve ses tercihleri (cihazınızda yerel olarak saklanır).</li>
-          <li><strong>Anonim cihaz sahiplik kimliği (ownerUid):</strong> Bulut verilerinizi yetkisiz silmelere ve değişikliklere karşı korumak için isteğe bağlı Firebase Anonymous Authentication kimliği.</li>
-          <li><strong>Görüş ve öneri mesajları:</strong> Ayarlar bölümünden kendi isteğinizle gönderdiğiniz mesaj, dil kodu, platform ve varsa seçili 10 haneli kod.</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h2>2. Verilerin Kullanım Amacı</h2>
-        <ul>
-          <li>Namaz vakitlerini doğru hesaplamak ve günlük öğrenme ilerlemenizi göstermek.</li>
-          <li>Kişisel 10 haneli kodunuzla namaz kayıtlarınızı ve puanlarınızı cihazlar arasında senkronize etmek.</li>
-          <li>Eğitmen veya veli sorgulamalarında (yalnızca ilgili 10 haneli kod paylaşıldığında) PDF/özet rapor üretmek.</li>
-          <li>Kullanıcı geri bildirimlerini değerlendirmek ve uygulama kararlılığını iyileştirmek.</li>
-        </ul>
-        <p><strong>Reklam ve Veri Satışı Yoktur:</strong> Kişisel verileriniz hiçbir koşulda üçüncü taraflara satılmaz, kiralanmaz veya reklam amaçlı kullanılmaz.</p>
-      </div>
-
-      <div class="card">
-        <h2>3. Veri Saklama ve Güvenlik</h2>
-        <p>Verileriniz cihazınızda yerel depolamada ve isteğe bağlı bulut senkronizasyonu için <strong>Google Firebase Cloud Firestore (eur3 — Avrupa bölgesi)</strong> altyapısında şifreli bağlantılar (HTTPS/TLS) üzerinden saklanır. Profil listesine toplu erişim yalnızca yetkili yönetici hesabına açıktır.</p>
-      </div>
-
-      <div class="card">
-        <h2>4. Kalıcı Veri Silme Hakkı</h2>
-        <p>10 haneli bulut profilinizi ve bu profile bağlı tüm namaz kayıtlarınızı istediğiniz zaman doğrudan uygulama içinden kalıcı olarak silebilirsiniz:</p>
-        <div class="callout">
-          <strong>Uygulama İçinden Silme:</strong> Ayarlar → <strong>Bulut Profilimi ve Kayıtlarımı Kalıcı Sil</strong> bölümünü açın, kayıtlı profilinizi listeden seçin ve açılan onay ekranında silme işlemini onaylayın. Bu işlem hem buluttaki tüm kayıtlarınızı hem de cihazdaki kopyasını kalıcı olarak temizler.
-        </div>
-        <p style="margin-top:10px;">Ayrıca <a href="mailto:namazbecerisi@gmail.com">namazbecerisi@gmail.com</a> adresine 10 haneli kodunuzu belirterek silme talebi gönderebilirsiniz.</p>
-      </div>
-
-      <div class="card">
-        <h2>5. İletişim</h2>
-        <p>Gizlilik politikası veya verilerinizle ilgili her türlü soru ve talep için: <a href="mailto:namazbecerisi@gmail.com">namazbecerisi@gmail.com</a></p>
-      </div>
-    </div>
-
-    <div id="contentEn" class="hidden">
-      <div class="card">
-        <h1>Privacy Policy</h1>
-        <p class="meta">App: <strong>Namaz Becerisi (Salah Guide)</strong> · Last Updated: December 20, 2026 · Web: <a href="https://namazbecerisi.com.tr/privacy.html">namazbecerisi.com.tr/privacy.html</a></p>
-        <p>Namaz Becerisi respects your privacy and is committed to protecting your data. This policy explains what information is processed by the mobile app and web version, how it is stored, and how you can permanently delete it.</p>
-      </div>
-
-      <div class="card">
-        <h2>1. Data We Collect and Store</h2>
-        <p>The app processes only the minimum data needed to provide prayer guidance, prayer-time calculation, and optional tracking features:</p>
-        <ul>
-          <li><strong>Profile information (optional):</strong> Username, birth date, and creation timestamp when you create a 10-digit tracking code.</li>
-          <li><strong>Prayer tracking records:</strong> Prayer name, date, time, score, status label, and selected location label.</li>
-          <li><strong>Preferences and location:</strong> Selected country/region/city, calculation method, language, theme, and audio preferences (stored locally on your device).</li>
-          <li><strong>Anonymous ownership identifier (ownerUid):</strong> An optional Firebase Anonymous Authentication UID used to help protect cloud profiles and records against unauthorized modification or deletion.</li>
-          <li><strong>Feedback messages:</strong> Messages you voluntarily submit from Settings, together with language code, platform, and optional active 10-digit code.</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h2>2. How We Use Your Data</h2>
-        <ul>
-          <li>To calculate accurate prayer times and track daily learning progress.</li>
-          <li>To synchronize your prayer records and scores across devices using your 10-digit code.</li>
-          <li>To generate summary/PDF reports when a parent or educator looks up a shared 10-digit code.</li>
-          <li>To review user feedback and improve app reliability.</li>
-        </ul>
-        <p><strong>No Advertising or Data Sales:</strong> Your personal data is never sold, rented, or used for third-party advertising.</p>
-      </div>
-
-      <div class="card">
-        <h2>3. Storage and Security</h2>
-        <p>Data is stored locally on your device and, for optional cloud sync, in <strong>Google Firebase Cloud Firestore (eur3 — Europe region)</strong> over encrypted HTTPS/TLS connections. Bulk listing of profiles is restricted strictly to the authorized administrator account.</p>
-      </div>
-
-      <div class="card">
-        <h2>4. Permanent Data Deletion</h2>
-        <p>You can permanently delete your 10-digit cloud profile and all associated prayer records at any time directly inside the app:</p>
-        <div class="callout">
-          <strong>In-App Deletion:</strong> Open Settings → <strong>Permanently Delete Cloud Profile &amp; Records</strong>, select your saved profile from the list, and confirm deletion in the dialog. This permanently removes both your cloud records and the local copy on this device.
-        </div>
-        <p style="margin-top:10px;">You may also request deletion by emailing <a href="mailto:namazbecerisi@gmail.com">namazbecerisi@gmail.com</a> with your 10-digit code.</p>
-      </div>
-
-      <div class="card">
-        <h2>5. Contact</h2>
-        <p>For any privacy questions or data requests, contact: <a href="mailto:namazbecerisi@gmail.com">namazbecerisi@gmail.com</a></p>
-      </div>
-    </div>
+    </main>
   </div>
 
   <script>
     (function () {
       'use strict';
-      var BACK_LABELS = {
-        tr: '← Geri',
-        en: '← Back',
-        ru: '← Назад',
-        ar: 'رجوع →',
-        de: '← Zurück',
-        fr: '← Retour',
-        es: '← Atrás',
-        pt: '← Voltar',
-        zh: '← 返回',
-        ku: '← Paş',
-        hi: '← वापस',
-        ur: 'واپس →',
-        bn: '← ফিরে যান',
-        id: '← Kembali',
-        ko: '← 뒤로'
+
+      var POLICY_URL = 'https://namazbecerisi.com.tr/privacy.html';
+      var CONTACT_EMAIL = 'namazbecerisi@gmail.com';
+
+      var LANG_ORDER = ['tr', 'en', 'ru', 'ar', 'de', 'fr', 'es', 'pt', 'zh', 'ku', 'hi', 'ur', 'bn', 'id', 'ko'];
+
+      var LANG_ALIASES = {
+        tr: 'tr', tur: 'tr',
+        en: 'en', eng: 'en',
+        ru: 'ru', rus: 'ru',
+        ar: 'ar', ara: 'ar',
+        de: 'de', deu: 'de', ger: 'de',
+        fr: 'fr', fra: 'fr', fre: 'fr',
+        es: 'es', spa: 'es',
+        pt: 'pt', por: 'pt',
+        zh: 'zh', zho: 'zh', chi: 'zh', 'zh-cn': 'zh', 'zh-hans': 'zh',
+        ku: 'ku', kur: 'ku', kmr: 'ku',
+        hi: 'hi', hin: 'hi',
+        ur: 'ur', urd: 'ur',
+        bn: 'bn', ben: 'bn',
+        id: 'id', ind: 'id',
+        ko: 'ko', kor: 'ko'
       };
+
       var FALLBACK_FILES = {
         tr: 'tr.html',
         en: 'eng.html',
@@ -282,55 +221,908 @@
         ko: 'langs/kor.html'
       };
 
-      var params = new URLSearchParams(window.location.search || '');
-      var reqLang = String(params.get('lang') || '').trim().toLowerCase();
-      if (!reqLang) {
-        try { reqLang = String(localStorage.getItem('namaz_preferred_lang') || 'tr').trim().toLowerCase(); } catch (e) { reqLang = 'tr'; }
-      }
-      if (!BACK_LABELS[reqLang]) reqLang = 'tr';
-
-      try {
-        var rawState = localStorage.getItem('namaz_becerisi_state_v1');
-        var isDark = false;
-        if (rawState) {
-          var parsed = JSON.parse(rawState);
-          isDark = parsed && parsed.darkMode === true;
-        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          isDark = true;
+      var POLICIES = {
+        tr: {
+          htmlLang: 'tr',
+          dir: 'ltr',
+          tabLabel: 'Türkçe',
+          backLabel: '← Geri',
+          appName: 'Namaz Becerisi',
+          title: 'Gizlilik Politikası',
+          appLabel: 'Uygulama',
+          updatedLabel: 'Son Güncelleme',
+          updatedDate: '20 Aralık 2026',
+          webLabel: 'Web',
+          intro: 'Namaz Becerisi, kullanıcılarının gizliliğine ve kişisel verilerinin güvenliğine önem verir. Bu politika, uygulama ve web sürümünde hangi verilerin işlendiğini, nasıl korunduğunu ve kalıcı olarak nasıl silinebileceğini açıklar.',
+          s1Title: '1. Toplanan ve Saklanan Veriler',
+          s1Intro: 'Uygulama yalnızca sunduğu öğrenme, vakit hesaplama ve takip özelliklerinin çalışması için gerekli minimum verileri işler:',
+          s1Items: [
+            ['Profil bilgileri (isteğe bağlı):', '10 haneli takip kodu oluşturduğunuzda kullanıcı adı, doğum tarihi ve oluşturma zamanı.'],
+            ['Namaz takip kayıtları:', 'Namaz vakti, tarih, saat, puan, durum bilgisi ve seçili şehir/bölge etiketi.'],
+            ['Konum ve uygulama tercihleri:', 'Seçtiğiniz ülke/il/ilçe, hesaplama yöntemi, dil, tema ve ses tercihleri (cihazınızda yerel olarak saklanır).'],
+            ['Anonim cihaz sahiplik kimliği (ownerUid):', 'Bulut verilerinizi yetkisiz silmelere ve değişikliklere karşı korumak için isteğe bağlı Firebase Anonymous Authentication kimliği.'],
+            ['Görüş ve öneri mesajları:', 'Ayarlar bölümünden kendi isteğinizle gönderdiğiniz mesaj, dil kodu, platform ve varsa seçili 10 haneli kod.']
+          ],
+          s2Title: '2. Verilerin Kullanım Amacı',
+          s2Items: [
+            'Namaz vakitlerini doğru hesaplamak ve günlük öğrenme ilerlemenizi göstermek.',
+            'Kişisel 10 haneli kodunuzla namaz kayıtlarınızı ve puanlarınızı cihazlar arasında senkronize etmek.',
+            'Eğitmen veya veli sorgulamalarında (yalnızca ilgili 10 haneli kod paylaşıldığında) PDF/özet rapor üretmek.',
+            'Kullanıcı geri bildirimlerini değerlendirmek ve uygulama kararlılığını iyileştirmek.'
+          ],
+          noAdsStrong: 'Reklam ve Veri Satışı Yoktur:',
+          noAdsText: 'Kişisel verileriniz hiçbir koşulda üçüncü taraflara satılmaz, kiralanmaz veya reklam amaçlı kullanılmaz.',
+          s3Title: '3. Veri Saklama ve Güvenlik',
+          s3BeforeStrong: 'Verileriniz cihazınızda yerel depolamada ve isteğe bağlı bulut senkronizasyonu için ',
+          s3Strong: 'Google Firebase Cloud Firestore (eur3 — Avrupa bölgesi)',
+          s3AfterStrong: ' altyapısında şifreli bağlantılar (HTTPS/TLS) üzerinden saklanır. Profil listesine toplu erişim yalnızca yetkili yönetici hesabına açıktır.',
+          s4Title: '4. Kalıcı Veri Silme Hakkı',
+          s4Intro: '10 haneli bulut profilinizi ve bu profile bağlı tüm namaz kayıtlarınızı istediğiniz zaman doğrudan uygulama içinden kalıcı olarak silebilirsiniz:',
+          s4CalloutStrong: 'Uygulama İçinden Silme:',
+          s4CalloutBefore: 'Ayarlar → ',
+          s4CalloutMenu: 'Bulut Profilimi ve Kayıtlarımı Kalıcı Sil',
+          s4CalloutAfter: ' bölümünü açın, kayıtlı profilinizi listeden seçin ve açılan onay ekranında silme işlemini onaylayın. Bu işlem hem buluttaki tüm kayıtlarınızı hem de cihazdaki kopyasını kalıcı olarak temizler.',
+          s4EmailBefore: 'Ayrıca ',
+          s4EmailAfter: ' adresine 10 haneli kodunuzu belirterek silme talebi gönderebilirsiniz.',
+          s5Title: '5. İletişim',
+          s5Before: 'Gizlilik politikası veya verilerinizle ilgili her türlü soru ve talep için: ',
+          s5After: ''
+        },
+        en: {
+          htmlLang: 'en',
+          dir: 'ltr',
+          tabLabel: 'English',
+          backLabel: '← Back',
+          appName: 'Salah Guide',
+          title: 'Privacy Policy',
+          appLabel: 'App',
+          updatedLabel: 'Last Updated',
+          updatedDate: 'December 20, 2026',
+          webLabel: 'Web',
+          intro: 'Salah Guide respects your privacy and is committed to protecting your data. This policy explains what information is processed by the mobile app and web version, how it is stored, and how you can permanently delete it.',
+          s1Title: '1. Data We Collect and Store',
+          s1Intro: 'The app processes only the minimum data needed to provide prayer guidance, prayer-time calculation, and optional tracking features:',
+          s1Items: [
+            ['Profile information (optional):', 'Username, birth date, and creation timestamp when you create a 10-digit tracking code.'],
+            ['Prayer tracking records:', 'Prayer name, date, time, score, status label, and selected location label.'],
+            ['Preferences and location:', 'Selected country/region/city, calculation method, language, theme, and audio preferences (stored locally on your device).'],
+            ['Anonymous ownership identifier (ownerUid):', 'An optional Firebase Anonymous Authentication UID used to help protect cloud profiles and records against unauthorized modification or deletion.'],
+            ['Feedback messages:', 'Messages you voluntarily submit from Settings, together with language code, platform, and optional active 10-digit code.']
+          ],
+          s2Title: '2. How We Use Your Data',
+          s2Items: [
+            'To calculate accurate prayer times and track daily learning progress.',
+            'To synchronize your prayer records and scores across devices using your 10-digit code.',
+            'To generate summary/PDF reports when a parent or educator looks up a shared 10-digit code.',
+            'To review user feedback and improve app reliability.'
+          ],
+          noAdsStrong: 'No Advertising or Data Sales:',
+          noAdsText: 'Your personal data is never sold, rented, or used for third-party advertising.',
+          s3Title: '3. Storage and Security',
+          s3BeforeStrong: 'Data is stored locally on your device and, for optional cloud sync, in ',
+          s3Strong: 'Google Firebase Cloud Firestore (eur3 — Europe region)',
+          s3AfterStrong: ' over encrypted HTTPS/TLS connections. Bulk listing of profiles is restricted strictly to the authorized administrator account.',
+          s4Title: '4. Permanent Data Deletion',
+          s4Intro: 'You can permanently delete your 10-digit cloud profile and all associated prayer records at any time directly inside the app:',
+          s4CalloutStrong: 'In-App Deletion:',
+          s4CalloutBefore: 'Open Settings → ',
+          s4CalloutMenu: 'Permanently Delete Cloud Profile & Records',
+          s4CalloutAfter: ', select your saved profile from the list, and confirm deletion in the dialog. This permanently removes both your cloud records and the local copy on this device.',
+          s4EmailBefore: 'You may also request deletion by emailing ',
+          s4EmailAfter: ' with your 10-digit code.',
+          s5Title: '5. Contact',
+          s5Before: 'For any privacy questions or data requests, contact: ',
+          s5After: ''
+        },
+        ru: {
+          htmlLang: 'ru',
+          dir: 'ltr',
+          tabLabel: 'Русский',
+          backLabel: '← Назад',
+          appName: 'Навык Намаза',
+          title: 'Политика конфиденциальности',
+          appLabel: 'Приложение',
+          updatedLabel: 'Последнее обновление',
+          updatedDate: '20 декабря 2026 г.',
+          webLabel: 'Веб',
+          intro: 'Приложение «Навык Намаза» уважает вашу конфиденциальность и заботится о безопасности личных данных. Эта политика объясняет, какие данные обрабатываются в мобильном приложении и веб-версии, как они хранятся и как их можно безвозвратно удалить.',
+          s1Title: '1. Собираемые и хранимые данные',
+          s1Intro: 'Приложение обрабатывает только минимальный объём данных, необходимый для обучения, расчёта времени намазов и функций отслеживания:',
+          s1Items: [
+            ['Данные профиля (необязательно):', 'Имя пользователя, дата рождения и время создания при создании 10-значного кода отслеживания.'],
+            ['Записи отслеживания намазов:', 'Название намаза, дата, время, баллы, статус и выбранный город/регион.'],
+            ['Местоположение и настройки приложения:', 'Выбранные страна/регион/город, метод расчёта, язык, тема и настройки звука (хранятся локально на вашем устройстве).'],
+            ['Анонимный идентификатор владельца (ownerUid):', 'Необязательный идентификатор Firebase Anonymous Authentication для защиты облачных профилей и записей от несанкционированного изменения или удаления.'],
+            ['Отзывы и предложения:', 'Сообщение, добровольно отправленное вами из раздела настроек, код языка, платформа и при наличии выбранный 10-значный код.']
+          ],
+          s2Title: '2. Цели использования данных',
+          s2Items: [
+            'Точный расчёт времени намазов и отображение ежедневного прогресса обучения.',
+            'Синхронизация записей о намазах и баллов между устройствами по вашему личному 10-значному коду.',
+            'Формирование сводных и PDF-отчётов при запросе преподавателя или родителя (только при передаче соответствующего 10-значного кода).',
+            'Анализ отзывов пользователей и повышение стабильности приложения.'
+          ],
+          noAdsStrong: 'Без рекламы и продажи данных:',
+          noAdsText: 'Ваши личные данные ни при каких условиях не продаются, не передаются в аренду и не используются в рекламных целях.',
+          s3Title: '3. Хранение и защита данных',
+          s3BeforeStrong: 'Данные хранятся локально на вашем устройстве, а при включённой облачной синхронизации — в инфраструктуре ',
+          s3Strong: 'Google Firebase Cloud Firestore (eur3 — европейский регион)',
+          s3AfterStrong: ' по зашифрованным соединениям (HTTPS/TLS). Массовый просмотр списка профилей доступен исключительно авторизованной учётной записи администратора.',
+          s4Title: '4. Право на безвозвратное удаление данных',
+          s4Intro: 'Вы можете в любой момент навсегда удалить свой 10-значный облачный профиль и все связанные с ним записи намазов прямо в приложении:',
+          s4CalloutStrong: 'Удаление в приложении:',
+          s4CalloutBefore: 'Откройте Настройки → ',
+          s4CalloutMenu: 'Навсегда удалить облачный профиль и записи',
+          s4CalloutAfter: ', выберите сохранённый профиль из списка и подтвердите удаление в открывшемся окне. Это действие навсегда удалит все облачные записи и локальную копию на устройстве.',
+          s4EmailBefore: 'Вы также можете отправить запрос на удаление на адрес ',
+          s4EmailAfter: ', указав свой 10-значный код.',
+          s5Title: '5. Контакты',
+          s5Before: 'По любым вопросам, связанным с политикой конфиденциальности или вашими данными, обращайтесь: ',
+          s5After: ''
+        },
+        ar: {
+          htmlLang: 'ar',
+          dir: 'rtl',
+          tabLabel: 'العربية',
+          backLabel: 'رجوع →',
+          appName: 'مهارة الصلاة',
+          title: 'سياسة الخصوصية',
+          appLabel: 'التطبيق',
+          updatedLabel: 'آخر تحديث',
+          updatedDate: '20 ديسمبر 2026',
+          webLabel: 'الويب',
+          intro: 'يهتم تطبيق «مهارة الصلاة» بخصوصية مستخدميه وأمان بياناتهم الشخصية. توضح هذه السياسة ما هي البيانات التي تتم معالجتها في تطبيق الهاتف وإصدار الويب، وكيف يتم حفظها وحمايتها، وكيف يمكنك حذفها نهائيًا.',
+          s1Title: '1. البيانات التي يتم جمعها وتخزينها',
+          s1Intro: 'يعالج التطبيق الحد الأدنى فقط من البيانات اللازمة لتشغيل ميزات التعلم وحساب مواقيت الصلاة والمتابعة الاختيارية:',
+          s1Items: [
+            ['بيانات الملف الشخصي (اختيارية):', 'اسم المستخدم وتاريخ الميلاد ووقت الإنشاء عند إنشاء رقم متابعة مكون من 10 أرقام.'],
+            ['سجلات متابعة الصلاة:', 'وقت الصلاة والتاريخ والساعة والنقاط وحالة الأداء وتسمية المدينة/المنطقة المحددة.'],
+            ['الموقع وتفضيلات التطبيق:', 'الدولة/المحافظة/المدينة المختارة، طريقة الحساب، اللغة، المظهر وتفضيلات الصوت (تُحفظ محليًا على جهازك).'],
+            ['معرّف الملكية المجهول (ownerUid):', 'معرّف اختياري من Firebase Anonymous Authentication يُستخدم لحماية ملفك السحابي وسجلاتك من التعديل أو الحذف غير المصرح به.'],
+            ['رسائل الآراء والمقترحات:', 'الرسالة التي ترسلها طوعًا من قسم الإعدادات مع رمز اللغة والمنصة والرقم ذي الـ 10 أرقام إن وُجد.']
+          ],
+          s2Title: '2. الغرض من استخدام البيانات',
+          s2Items: [
+            'حساب مواقيت الصلاة بدقة وعرض تقدمك اليومي في التعلم.',
+            'مزامنة سجلات صلاتك ونقاطك بين الأجهزة باستخدام رقمك الشخصي المكون من 10 أرقام.',
+            'إنشاء تقارير PDF أو ملخصات عند استعلام المعلّم أو ولي الأمر (فقط عند مشاركة الرقم المكون من 10 أرقام).',
+            'مراجعة ملاحظات المستخدمين وتحسين استقرار التطبيق.'
+          ],
+          noAdsStrong: 'لا توجد إعلانات ولا بيع للبيانات:',
+          noAdsText: 'لا يتم بيع بياناتك الشخصية أو تأجيرها أو استخدامها لأغراض إعلانية لأي طرف ثالث تحت أي ظرف.',
+          s3Title: '3. تخزين البيانات وأمانها',
+          s3BeforeStrong: 'تُحفظ بياناتك محليًا على جهازك، وللمزامنة السحابية الاختيارية عبر البنية التحتية ',
+          s3Strong: 'Google Firebase Cloud Firestore (eur3 — المنطقة الأوروبية)',
+          s3AfterStrong: ' باستخدام اتصالات مشفّرة (HTTPS/TLS). ويقتصر الوصول الجماعي إلى قائمة الملفات الشخصية على حساب المسؤول المصرح له فقط.',
+          s4Title: '4. حق الحذف النهائي للبيانات',
+          s4Intro: 'يمكنك حذف ملفك السحابي المكون من 10 أرقام وجميع سجلات الصلاة المرتبطة به نهائيًا في أي وقت مباشرة من داخل التطبيق:',
+          s4CalloutStrong: 'الحذف من داخل التطبيق:',
+          s4CalloutBefore: 'افتح الإعدادات ← ',
+          s4CalloutMenu: 'حذف الملف السحابي وسجلاتي نهائيًا',
+          s4CalloutAfter: '، واختر ملفك المحفوظ من القائمة ثم أكّد الحذف في نافذة التأكيد. يؤدي هذا الإجراء إلى مسح جميع سجلاتك في السحابة والنسخة المحلية على هذا الجهاز نهائيًا.',
+          s4EmailBefore: 'كما يمكنك إرسال طلب حذف عبر البريد الإلكتروني ',
+          s4EmailAfter: ' مع ذكر رقمك المكون من 10 أرقام.',
+          s5Title: '5. التواصل',
+          s5Before: 'لأي استفسارات أو طلبات تتعلق بسياسة الخصوصية أو بياناتك: ',
+          s5After: ''
+        },
+        de: {
+          htmlLang: 'de',
+          dir: 'ltr',
+          tabLabel: 'Deutsch',
+          backLabel: '← Zurück',
+          appName: 'Gebetspraxis',
+          title: 'Datenschutzerklärung',
+          appLabel: 'App',
+          updatedLabel: 'Zuletzt aktualisiert',
+          updatedDate: '20. Dezember 2026',
+          webLabel: 'Web',
+          intro: 'Gebetspraxis schützt Ihre Privatsphäre und die Sicherheit Ihrer persönlichen Daten. Diese Datenschutzerklärung erläutert, welche Daten in der App und der Webversion verarbeitet werden, wie sie geschützt sind und wie Sie sie dauerhaft löschen können.',
+          s1Title: '1. Erhobene und gespeicherte Daten',
+          s1Intro: 'Die App verarbeitet nur das für Lernfunktionen, Gebetszeitenberechnung und optionale Nachverfolgung erforderliche Minimum an Daten:',
+          s1Items: [
+            ['Profilinformationen (optional):', 'Benutzername, Geburtsdatum und Erstellungszeitpunkt, wenn Sie einen 10-stelligen Code anlegen.'],
+            ['Gebetsaufzeichnungen:', 'Gebetszeit, Datum, Uhrzeit, Punkte, Statusangabe und ausgewählte Stadt/Region.'],
+            ['Standort- und App-Einstellungen:', 'Gewähltes Land/Region/Stadt, Berechnungsmethode, Sprache, Design und Audioeinstellungen (lokal auf Ihrem Gerät gespeichert).'],
+            ['Anonyme Eigentümer-ID (ownerUid):', 'Eine optionale Firebase-Anonymous-Authentication-ID zum Schutz Ihrer Cloud-Daten vor unbefugtem Ändern oder Löschen.'],
+            ['Feedback-Nachrichten:', 'Nachrichten, die Sie freiwillig über die Einstellungen senden, zusammen mit Sprachcode, Plattform und ggf. dem ausgewählten 10-stelligen Code.']
+          ],
+          s2Title: '2. Zweck der Datenverarbeitung',
+          s2Items: [
+            'Genaue Berechnung der Gebetszeiten und Anzeige Ihres täglichen Lernfortschritts.',
+            'Synchronisierung Ihrer Gebetseinträge und Punkte zwischen Geräten mithilfe Ihres 10-stelligen Codes.',
+            'Erstellung von Zusammenfassungen/PDF-Berichten bei Abfragen durch Lehrkräfte oder Eltern (nur bei Weitergabe des jeweiligen 10-stelligen Codes).',
+            'Auswertung von Nutzerfeedback und Verbesserung der App-Stabilität.'
+          ],
+          noAdsStrong: 'Keine Werbung und kein Datenverkauf:',
+          noAdsText: 'Ihre personenbezogenen Daten werden unter keinen Umständen verkauft, vermietet oder für Werbung Dritter verwendet.',
+          s3Title: '3. Datenspeicherung und Sicherheit',
+          s3BeforeStrong: 'Ihre Daten werden lokal auf Ihrem Gerät sowie für die optionale Cloud-Synchronisierung in ',
+          s3Strong: 'Google Firebase Cloud Firestore (eur3 — Region Europa)',
+          s3AfterStrong: ' über verschlüsselte Verbindungen (HTTPS/TLS) gespeichert. Ein Sammelzugriff auf die Profilliste ist ausschließlich dem autorisierten Administratorkonto vorbehalten.',
+          s4Title: '4. Recht auf dauerhafte Datenlöschung',
+          s4Intro: 'Sie können Ihr 10-stelliges Cloud-Profil und alle zugehörigen Gebetseinträge jederzeit direkt in der App dauerhaft löschen:',
+          s4CalloutStrong: 'Löschung in der App:',
+          s4CalloutBefore: 'Öffnen Sie Einstellungen → ',
+          s4CalloutMenu: 'Cloud-Profil und Einträge dauerhaft löschen',
+          s4CalloutAfter: ', wählen Sie Ihr gespeichertes Profil aus der Liste aus und bestätigen Sie die Löschung im Dialog. Dadurch werden sowohl alle Cloud-Einträge als auch die lokale Kopie auf diesem Gerät dauerhaft entfernt.',
+          s4EmailBefore: 'Alternativ können Sie eine Löschanfrage unter Angabe Ihres 10-stelligen Codes an ',
+          s4EmailAfter: ' senden.',
+          s5Title: '5. Kontakt',
+          s5Before: 'Für Fragen oder Anliegen zum Datenschutz oder Ihren Daten kontaktieren Sie uns unter: ',
+          s5After: ''
+        },
+        fr: {
+          htmlLang: 'fr',
+          dir: 'ltr',
+          tabLabel: 'Français',
+          backLabel: '← Retour',
+          appName: 'Maîtrise de la Prière',
+          title: 'Politique de confidentialité',
+          appLabel: 'Application',
+          updatedLabel: 'Dernière mise à jour',
+          updatedDate: '20 décembre 2026',
+          webLabel: 'Web',
+          intro: 'Maîtrise de la Prière accorde une grande importance à la confidentialité et à la sécurité de vos données personnelles. Cette politique explique quelles données sont traitées dans l’application mobile et la version web, comment elles sont protégées et comment vous pouvez les supprimer définitivement.',
+          s1Title: '1. Données collectées et conservées',
+          s1Intro: 'L’application traite uniquement le strict minimum de données nécessaires à l’apprentissage, au calcul des horaires de prière et au suivi optionnel :',
+          s1Items: [
+            ['Informations de profil (facultatives) :', 'Nom d’utilisateur, date de naissance et date de création lorsque vous créez un code de suivi à 10 chiffres.'],
+            ['Enregistrements de prières :', 'Nom de la prière, date, heure, score, statut et libellé de la ville/région sélectionnée.'],
+            ['Localisation et préférences :', 'Pays/région/ville sélectionné, méthode de calcul, langue, thème et préférences audio (stockés localement sur votre appareil).'],
+            ['Identifiant anonyme de propriété (ownerUid) :', 'Identifiant Firebase Anonymous Authentication facultatif destiné à protéger vos données cloud contre toute modification ou suppression non autorisée.'],
+            ['Messages d’avis et suggestions :', 'Message envoyé volontairement depuis les Paramètres, accompagné du code de langue, de la plateforme et éventuellement du code à 10 chiffres sélectionné.']
+          ],
+          s2Title: '2. Finalité de l’utilisation des données',
+          s2Items: [
+            'Calculer avec précision les horaires de prière et afficher votre progression quotidienne.',
+            'Synchroniser vos enregistrements de prières et vos points entre appareils via votre code personnel à 10 chiffres.',
+            'Générer des rapports PDF ou résumés lorsqu’un enseignant ou un parent consulte un code à 10 chiffres partagé.',
+            'Analyser les retours des utilisateurs et améliorer la fiabilité de l’application.'
+          ],
+          noAdsStrong: 'Aucune publicité ni vente de données :',
+          noAdsText: 'Vos données personnelles ne sont en aucun cas vendues, louées ou utilisées à des fins publicitaires.',
+          s3Title: '3. Stockage et sécurité des données',
+          s3BeforeStrong: 'Vos données sont stockées localement sur votre appareil et, pour la synchronisation cloud facultative, sur ',
+          s3Strong: 'Google Firebase Cloud Firestore (eur3 — région Europe)',
+          s3AfterStrong: ' via des connexions chiffrées (HTTPS/TLS). L’accès en masse à la liste des profils est strictement réservé au compte administrateur autorisé.',
+          s4Title: '4. Droit à la suppression définitive des données',
+          s4Intro: 'Vous pouvez supprimer définitivement à tout moment votre profil cloud à 10 chiffres et tous les enregistrements de prières associés directement depuis l’application :',
+          s4CalloutStrong: 'Suppression dans l’application :',
+          s4CalloutBefore: 'Ouvrez Paramètres → ',
+          s4CalloutMenu: 'Supprimer définitivement mon profil et mes données cloud',
+          s4CalloutAfter: ', sélectionnez votre profil enregistré dans la liste puis confirmez la suppression dans la fenêtre de confirmation. Cette action efface définitivement vos données cloud ainsi que la copie locale sur cet appareil.',
+          s4EmailBefore: 'Vous pouvez également demander la suppression en écrivant à ',
+          s4EmailAfter: ' avec votre code à 10 chiffres.',
+          s5Title: '5. Contact',
+          s5Before: 'Pour toute question ou demande relative à la confidentialité ou à vos données : ',
+          s5After: ''
+        },
+        es: {
+          htmlLang: 'es',
+          dir: 'ltr',
+          tabLabel: 'Español',
+          backLabel: '← Atrás',
+          appName: 'Práctica de la Oración',
+          title: 'Política de privacidad',
+          appLabel: 'Aplicación',
+          updatedLabel: 'Última actualización',
+          updatedDate: '20 de diciembre de 2026',
+          webLabel: 'Web',
+          intro: 'Práctica de la Oración valora la privacidad de sus usuarios y la seguridad de sus datos personales. Esta política explica qué datos se procesan en la aplicación móvil y la versión web, cómo se protegen y cómo puedes eliminarlos de forma permanente.',
+          s1Title: '1. Datos que recopilamos y almacenamos',
+          s1Intro: 'La aplicación procesa únicamente los datos mínimos necesarios para el aprendizaje, el cálculo de horarios de oración y el seguimiento opcional:',
+          s1Items: [
+            ['Información de perfil (opcional):', 'Nombre de usuario, fecha de nacimiento y fecha de creación al generar un código de seguimiento de 10 dígitos.'],
+            ['Registros de seguimiento de oraciones:', 'Oración, fecha, hora, puntuación, estado y etiqueta de ciudad/región seleccionada.'],
+            ['Ubicación y preferencias:', 'País/región/ciudad seleccionado, método de cálculo, idioma, tema y preferencias de audio (almacenados localmente en tu dispositivo).'],
+            ['Identificador anónimo de propiedad (ownerUid):', 'Identificador opcional de Firebase Anonymous Authentication para proteger tus perfiles y registros en la nube frente a modificaciones o eliminaciones no autorizadas.'],
+            ['Mensajes de comentarios y sugerencias:', 'Mensaje enviado voluntariamente desde Ajustes junto con el código de idioma, la plataforma y, si existe, el código de 10 dígitos activo.']
+          ],
+          s2Title: '2. Finalidad del uso de los datos',
+          s2Items: [
+            'Calcular con precisión los horarios de oración y mostrar tu progreso diario de aprendizaje.',
+            'Sincronizar tus registros de oración y puntuaciones entre dispositivos mediante tu código personal de 10 dígitos.',
+            'Generar informes en PDF o resúmenes cuando un docente o familiar consulta un código de 10 dígitos compartido.',
+            'Revisar los comentarios de los usuarios y mejorar la estabilidad de la aplicación.'
+          ],
+          noAdsStrong: 'Sin publicidad ni venta de datos:',
+          noAdsText: 'Tus datos personales nunca se venden, alquilan ni utilizan con fines publicitarios de terceros.',
+          s3Title: '3. Almacenamiento y seguridad',
+          s3BeforeStrong: 'Tus datos se guardan localmente en tu dispositivo y, para la sincronización opcional en la nube, en ',
+          s3Strong: 'Google Firebase Cloud Firestore (eur3 — región Europa)',
+          s3AfterStrong: ' mediante conexiones cifradas (HTTPS/TLS). El acceso masivo a la lista de perfiles está restringido estrictamente a la cuenta de administrador autorizada.',
+          s4Title: '4. Derecho de eliminación permanente de datos',
+          s4Intro: 'Puedes eliminar de forma permanente tu perfil en la nube de 10 dígitos y todos los registros de oración asociados en cualquier momento directamente desde la aplicación:',
+          s4CalloutStrong: 'Eliminación desde la aplicación:',
+          s4CalloutBefore: 'Abre Ajustes → ',
+          s4CalloutMenu: 'Eliminar permanentemente perfil y registros en la nube',
+          s4CalloutAfter: ', selecciona tu perfil guardado de la lista y confirma la eliminación en el cuadro de confirmación. Esta acción elimina permanentemente tanto tus registros en la nube como la copia local en este dispositivo.',
+          s4EmailBefore: 'También puedes solicitar la eliminación escribiendo a ',
+          s4EmailAfter: ' indicando tu código de 10 dígitos.',
+          s5Title: '5. Contacto',
+          s5Before: 'Para cualquier consulta o solicitud relacionada con la privacidad o tus datos: ',
+          s5After: ''
+        },
+        pt: {
+          htmlLang: 'pt',
+          dir: 'ltr',
+          tabLabel: 'Português',
+          backLabel: '← Voltar',
+          appName: 'Prática da Oração',
+          title: 'Política de Privacidade',
+          appLabel: 'Aplicativo',
+          updatedLabel: 'Última atualização',
+          updatedDate: '20 de dezembro de 2026',
+          webLabel: 'Web',
+          intro: 'Prática da Oração valoriza a privacidade dos usuários e a segurança de seus dados pessoais. Esta política explica quais dados são processados no aplicativo e na versão web, como são protegidos e como você pode excluí-los permanentemente.',
+          s1Title: '1. Dados coletados e armazenados',
+          s1Intro: 'O aplicativo processa apenas o mínimo de dados necessários para o aprendizado, cálculo de horários de oração e acompanhamento opcional:',
+          s1Items: [
+            ['Informações de perfil (opcional):', 'Nome de usuário, data de nascimento e data de criação quando você gera um código de acompanhamento de 10 dígitos.'],
+            ['Registros de acompanhamento de orações:', 'Oração, data, hora, pontuação, status e cidade/região selecionada.'],
+            ['Localização e preferências:', 'País/região/cidade escolhido, método de cálculo, idioma, tema e preferências de áudio (armazenados localmente no seu dispositivo).'],
+            ['Identificador anônimo de propriedade (ownerUid):', 'UID opcional do Firebase Anonymous Authentication usado para proteger seus perfis e registros na nuvem contra alterações ou exclusões não autorizadas.'],
+            ['Mensagens de feedback e sugestões:', 'Mensagem enviada voluntariamente em Configurações, junto com código de idioma, plataforma e código de 10 dígitos ativo, se houver.']
+          ],
+          s2Title: '2. Finalidade do uso dos dados',
+          s2Items: [
+            'Calcular com precisão os horários das orações e mostrar seu progresso diário de aprendizado.',
+            'Sincronizar seus registros de oração e pontos entre dispositivos usando seu código pessoal de 10 dígitos.',
+            'Gerar relatórios em PDF ou resumos quando um educador ou responsável consulta um código de 10 dígitos compartilhado.',
+            'Avaliar o feedback dos usuários e melhorar a estabilidade do aplicativo.'
+          ],
+          noAdsStrong: 'Sem anúncios nem venda de dados:',
+          noAdsText: 'Seus dados pessoais nunca são vendidos, alugados ou usados para publicidade de terceiros.',
+          s3Title: '3. Armazenamento e segurança',
+          s3BeforeStrong: 'Seus dados são armazenados localmente no seu dispositivo e, para sincronização opcional em nuvem, na infraestrutura ',
+          s3Strong: 'Google Firebase Cloud Firestore (eur3 — região Europa)',
+          s3AfterStrong: ' por meio de conexões criptografadas (HTTPS/TLS). A listagem em massa de perfis é restrita exclusivamente à conta de administrador autorizada.',
+          s4Title: '4. Direito de exclusão permanente de dados',
+          s4Intro: 'Você pode excluir permanentemente seu perfil na nuvem de 10 dígitos e todos os registros de oração associados a qualquer momento diretamente no aplicativo:',
+          s4CalloutStrong: 'Exclusão no aplicativo:',
+          s4CalloutBefore: 'Abra Configurações → ',
+          s4CalloutMenu: 'Excluir permanentemente perfil e registros na nuvem',
+          s4CalloutAfter: ', selecione seu perfil salvo na lista e confirme a exclusão na caixa de diálogo. Isso remove permanentemente tanto os registros na nuvem quanto a cópia local neste dispositivo.',
+          s4EmailBefore: 'Você também pode solicitar a exclusão enviando um e-mail para ',
+          s4EmailAfter: ' informando seu código de 10 dígitos.',
+          s5Title: '5. Contato',
+          s5Before: 'Para dúvidas ou solicitações sobre privacidade ou seus dados: ',
+          s5After: ''
+        },
+        zh: {
+          htmlLang: 'zh-CN',
+          dir: 'ltr',
+          tabLabel: '中文',
+          backLabel: '← 返回',
+          appName: '礼拜技能',
+          title: '隐私政策',
+          appLabel: '应用',
+          updatedLabel: '最后更新',
+          updatedDate: '2026年12月20日',
+          webLabel: '网页',
+          intro: '“礼拜技能”重视用户隐私与个人数据安全。本政策说明移动应用和网页版处理哪些信息、如何保护这些信息以及您如何永久删除相关数据。',
+          s1Title: '1. 收集和存储的数据',
+          s1Intro: '本应用仅处理提供学习指导、礼拜时间计算和可选记录功能所需的最低限度数据：',
+          s1Items: [
+            ['个人资料信息（可选）：', '当您创建 10 位追踪编号时的用户名、出生日期和创建时间。'],
+            ['礼拜记录数据：', '礼拜名称、日期、时间、积分、状态以及所选城市/地区标签。'],
+            ['位置与应用偏好设置：', '您选择的国家/地区/城市、计算标准、语言、主题和语音偏好（本地保存在您的设备上）。'],
+            ['匿名设备所有权标识（ownerUid）：', '可选的 Firebase Anonymous Authentication 标识，用于防止您的云端资料和记录被未经授权地修改或删除。'],
+            ['意见与建议消息：', '您在设置中自愿提交的反馈内容、语言代码、平台信息以及（如有）当前选中的 10 位编号。']
+          ],
+          s2Title: '2. 数据使用目的',
+          s2Items: [
+            '准确计算礼拜时间并展示您的每日学习进度。',
+            '通过您的个人 10 位编号在不同设备之间同步礼拜记录和积分。',
+            '在教师或家长查询已分享的 10 位编号时生成 PDF 或汇总报告。',
+            '评估用户反馈并提升应用的稳定性。'
+          ],
+          noAdsStrong: '无广告且不出售数据：',
+          noAdsText: '在任何情况下，我们都不会向第三方出售、出租您的个人数据或将其用于广告投放。',
+          s3Title: '3. 数据存储与安全',
+          s3BeforeStrong: '您的数据保存在设备本地存储中；如使用可选的云端同步功能，则通过加密连接（HTTPS/TLS）存储于 ',
+          s3Strong: 'Google Firebase Cloud Firestore（eur3 — 欧洲区域）',
+          s3AfterStrong: '。对资料列表的批量访问仅限获得授权的管理员账户。',
+          s4Title: '4. 永久删除数据的权利',
+          s4Intro: '您随时可以直接在应用内永久删除您的 10 位云端资料及其关联的所有礼拜记录：',
+          s4CalloutStrong: '应用内删除方式：',
+          s4CalloutBefore: '打开设置 → ',
+          s4CalloutMenu: '永久删除云端资料与全部记录',
+          s4CalloutAfter: '，从列表中选择您保存的资料并在弹出的确认窗口中确认删除。此操作将永久清除云端的所有记录以及本设备上的本地副本。',
+          s4EmailBefore: '您也可以将您的 10 位编号发送至 ',
+          s4EmailAfter: ' 申请删除。',
+          s5Title: '5. 联系方式',
+          s5Before: '如对隐私政策或您的数据有任何疑问或请求，请联系：',
+          s5After: ''
+        },
+        ku: {
+          htmlLang: 'ku',
+          dir: 'ltr',
+          tabLabel: 'Kurmancî',
+          backLabel: '← Paş',
+          appName: 'Jêhatîbûna Nimêjê',
+          title: 'Siyaseta Nepenîtiyê',
+          appLabel: 'Sepan',
+          updatedLabel: 'Nûkirina Dawîn',
+          updatedDate: '20 Kanûn 2026',
+          webLabel: 'Malper',
+          intro: 'Jêhatîbûna Nimêjê girîngiyê dide nepenîtiya bikarhêneran û ewlehiya daneyên wan ên kesane. Ev siyaset rave dike ka di sepana mobîl û guhertoya webê de kîjan dane tên bikaranîn, çawa tên parastin û çawa dikarin bi temamî bên jêbirin.',
+          s1Title: '1. Daneyên ku Tên Komkirin û Tomarkirin',
+          s1Intro: 'Sepan tenê daneyên herî kêm ên ji bo fêrbûnê, hesabkirina demên nimêjê û taybetmendiyên şopandinê pêwîst in bi kar tîne:',
+          s1Items: [
+            ['Agahiyên profîlê (bijarte):', 'Dema ku hûn koda şopandinê ya 10-reqemî çêbikin navê bikarhêner, dîroka jidayikbûnê û dema çêkirinê.'],
+            ['Tomarên şopandina nimêjê:', 'Dema nimêjê, dîrok, saet, xal, rewş û etîketa bajar/herêma hilbijartî.'],
+            ['Cih û tercîhên sepanê:', 'Welat/parêzgeh/bajarê hilbijartî, rêbaza hesabkirinê, ziman, tema û tercîhên dengî (li ser cîhaza we bi awayê xwecihî tên parastin).'],
+            ['Nasnameya xwedîtiyê ya nenas (ownerUid):', 'Nasnameyeke bijarte ya Firebase Anonymous Authentication ji bo parastina daneyên ewr li dijî jêbirin an guherandina bêdestûr.'],
+            ['Peyamên nêrîn û pêşniyaran:', 'Peyama ku hûn bi dilxwazî ji beşa Mîhengan dişînin, koda zimanî, platform û ger hebe koda 10-reqemî ya hilbijartî.']
+          ],
+          s2Title: '2. Armanca Bikaranîna Daneyan',
+          s2Items: [
+            'Hesabkirina rast a demên nimêjê û nîşandana pêşveçûna we ya rojane ya fêrbûnê.',
+            'Hevdemkirina tomarên nimêjê û xalên we di navbera cîhazan de bi koda we ya kesane ya 10-reqemî.',
+            'Amadekirina rapora PDF/kurte di lêpirsînên mamoste an dêûbavan de (tenê dema koda 10-reqemî were parvekirin).',
+            'Nirxandina pêşniyarên bikarhêneran û baştirkirina aramiya sepanê.'
+          ],
+          noAdsStrong: 'Reklam û Firotina Daneyan Tune ye:',
+          noAdsText: 'Daneyên we yên kesane di tu şert û mercan de nayên firotin, kirêkirin an ji bo reklamê nayên bikaranîn.',
+          s3Title: '3. Tomarkirin û Ewlehiya Daneyan',
+          s3BeforeStrong: 'Daneyên we li ser cîhaza we bi awayê xwecihî û ji bo hevdemkirina ewr a bijarte di binesaziya ',
+          s3Strong: 'Google Firebase Cloud Firestore (eur3 — herêma Ewropayê)',
+          s3AfterStrong: ' de bi girêdanên şîfrekirî (HTTPS/TLS) tên parastin. Gihîştina giştî ya lîsteya profîlan tenê ji bo hesabê rêvebirê destûrdar vekirî ye.',
+          s4Title: '4. Mafê Jêbirina Daneyan bi Temamî',
+          s4Intro: 'Hûn dikarin her dem profîla xwe ya ewr a 10-reqemî û hemû tomarên nimêjê yên girêdayî wê rasterast ji hundirê sepanê bi temamî jê bibin:',
+          s4CalloutStrong: 'Jêbirina ji Hundirê Sepanê:',
+          s4CalloutBefore: 'Mîheng → ',
+          s4CalloutMenu: 'Profîla Ewr û Tomarên Xwe bi Temamî Jê Bibe',
+          s4CalloutAfter: ' veke, profîla xwe ya tomarkirî ji lîsteyê hilbijêre û di pencereya pejirandinê de jêbirinê piştrast bike. Ev kar hemû tomarên li ewr û kopiya xwecihî ya li ser vê cîhazê bi temamî paqij dike.',
+          s4EmailBefore: 'Her wiha hûn dikarin bi nivîsandina koda xwe ya 10-reqemî daxwaza jêbirinê ji navnîşana ',
+          s4EmailAfter: ' re bişînin.',
+          s5Title: '5. Têkilî',
+          s5Before: 'Ji bo her pirs an daxwazekê derbarê siyaseta nepenîtiyê an daneyên we de: ',
+          s5After: ''
+        },
+        hi: {
+          htmlLang: 'hi',
+          dir: 'ltr',
+          tabLabel: 'हिन्दी',
+          backLabel: '← वापस',
+          appName: 'नमाज़ कौशल',
+          title: 'गोपनीयता नीति',
+          appLabel: 'ऐप',
+          updatedLabel: 'अंतिम अद्यतन',
+          updatedDate: '20 दिसंबर 2026',
+          webLabel: 'वेब',
+          intro: 'नमाज़ कौशल अपने उपयोगकर्ताओं की गोपनीयता और व्यक्तिगत डेटा की सुरक्षा को महत्व देता है। यह नीति बताती है कि मोबाइल ऐप और वेब संस्करण में कौन-सा डेटा संसाधित होता है, इसे कैसे सुरक्षित रखा जाता है और आप इसे स्थायी रूप से कैसे हटा सकते हैं।',
+          s1Title: '1. एकत्रित और सहेजा गया डेटा',
+          s1Intro: 'ऐप केवल सीखने, नमाज़ के समय की गणना और वैकल्पिक ट्रैकिंग सुविधाओं के लिए आवश्यक न्यूनतम डेटा संसाधित करता है:',
+          s1Items: [
+            ['प्रोफ़ाइल जानकारी (वैकल्पिक):', '10-अंकीय ट्रैकिंग कोड बनाते समय उपयोगकर्ता नाम, जन्म तिथि और निर्माण समय।'],
+            ['नमाज़ ट्रैकिंग रिकॉर्ड:', 'नमाज़ का समय, तिथि, समय, अंक, स्थिति और चयनित शहर/क्षेत्र का नाम।'],
+            ['स्थान और ऐप प्राथमिकताएँ:', 'चयनित देश/राज्य/शहर, गणना पद्धति, भाषा, थीम और ऑडियो प्राथमिकताएँ (आपके डिवाइस पर स्थानीय रूप से सहेजी जाती हैं)।'],
+            ['अनाम स्वामित्व पहचानकर्ता (ownerUid):', 'अनधिकृत परिवर्तन या विलोपन से आपके क्लाउड प्रोफ़ाइल और रिकॉर्ड की सुरक्षा के लिए वैकल्पिक Firebase Anonymous Authentication पहचानकर्ता।'],
+            ['सुझाव और प्रतिक्रिया संदेश:', 'सेटिंग्स से स्वेच्छा से भेजा गया संदेश, भाषा कोड, प्लेटफ़ॉर्म और यदि उपलब्ध हो तो चयनित 10-अंकीय कोड।']
+          ],
+          s2Title: '2. डेटा उपयोग का उद्देश्य',
+          s2Items: [
+            'नमाज़ के सटीक समय की गणना करना और आपकी दैनिक सीखने की प्रगति दिखाना।',
+            'आपके 10-अंकीय व्यक्तिगत कोड के माध्यम से उपकरणों के बीच नमाज़ रिकॉर्ड और अंकों को सिंक करना।',
+            'शिक्षक या अभिभावक द्वारा साझा किए गए 10-अंकीय कोड की जाँच करने पर PDF/सारांश रिपोर्ट तैयार करना।',
+            'उपयोगकर्ता प्रतिक्रिया की समीक्षा करना और ऐप की स्थिरता में सुधार करना।'
+          ],
+          noAdsStrong: 'कोई विज्ञापन या डेटा बिक्री नहीं:',
+          noAdsText: 'आपका व्यक्तिगत डेटा किसी भी परिस्थिति में तीसरे पक्ष को बेचा, किराए पर दिया या विज्ञापन के लिए उपयोग नहीं किया जाता है।',
+          s3Title: '3. डेटा भंडारण और सुरक्षा',
+          s3BeforeStrong: 'आपका डेटा आपके डिवाइस पर स्थानीय रूप से और वैकल्पिक क्लाउड सिंक के लिए एन्क्रिप्टेड कनेक्शन (HTTPS/TLS) के माध्यम से ',
+          s3Strong: 'Google Firebase Cloud Firestore (eur3 — यूरोप क्षेत्र)',
+          s3AfterStrong: ' में संग्रहीत किया जाता है। प्रोफ़ाइल सूची तक सामूहिक पहुँच केवल अधिकृत व्यवस्थापक खाते तक सीमित है।',
+          s4Title: '4. स्थायी डेटा विलोपन का अधिकार',
+          s4Intro: 'आप किसी भी समय सीधे ऐप के भीतर से अपनी 10-अंकीय क्लाउड प्रोफ़ाइल और उससे जुड़े सभी नमाज़ रिकॉर्ड स्थायी रूप से हटा सकते हैं:',
+          s4CalloutStrong: 'ऐप के भीतर से हटाएँ:',
+          s4CalloutBefore: 'सेटिंग्स → ',
+          s4CalloutMenu: 'क्लाउड प्रोफ़ाइल और सभी रिकॉर्ड स्थायी रूप से हटाएँ',
+          s4CalloutAfter: ' खोलें, सूची से अपनी सहेजी गई प्रोफ़ाइल चुनें और पुष्टि संवाद में हटाने की पुष्टि करें। इससे क्लाउड के सभी रिकॉर्ड और इस डिवाइस की स्थानीय प्रति स्थायी रूप से हट जाती है।',
+          s4EmailBefore: 'आप अपना 10-अंकीय कोड लिखकर ',
+          s4EmailAfter: ' पर ईमेल भेजकर भी डेटा हटाने का अनुरोध कर सकते हैं।',
+          s5Title: '5. संपर्क',
+          s5Before: 'गोपनीयता नीति या अपने डेटा से संबंधित किसी भी प्रश्न या अनुरोध के लिए संपर्क करें: ',
+          s5After: ''
+        },
+        ur: {
+          htmlLang: 'ur',
+          dir: 'rtl',
+          tabLabel: 'اردو',
+          backLabel: 'واپس →',
+          appName: 'نماز کی مہارت',
+          title: 'رازداری کی پالیسی',
+          appLabel: 'ایپ',
+          updatedLabel: 'آخری تازہ کاری',
+          updatedDate: '20 دسمبر 2026',
+          webLabel: 'ویب',
+          intro: 'نماز کی مہارت اپنے صارفین کی رازداری اور ذاتی ڈیٹا کے تحفظ کو اہمیت دیتی ہے۔ یہ پالیسی واضح کرتی ہے کہ موبائل ایپ اور ویب ورژن میں کون سا ڈیٹا استعمال ہوتا ہے، اسے کیسے محفوظ رکھا جاتا ہے اور آپ اسے مستقل طور پر کیسے حذف کر سکتے ہیں۔',
+          s1Title: '1. جمع اور محفوظ کیا جانے والا ڈیٹا',
+          s1Intro: 'ایپ صرف سیکھنے، اوقاتِ نماز کے حساب اور اختیاری ریکارڈ فیچرز کے لیے درکار کم از کم ڈیٹا استعمال کرتی ہے:',
+          s1Items: [
+            ['پروفائل معلومات (اختیاری):', '10 ہندسوں کا ٹریکنگ کوڈ بناتے وقت صارف نام، تاریخِ پیدائش اور تخلیق کا وقت۔'],
+            ['نماز کے ریکارڈ:', 'نماز کا وقت، تاریخ، گھنٹہ/منٹ، پوائنٹس، کیفیت اور منتخب کردہ شہر/علاقے کا نام۔'],
+            ['مقام اور ایپ ترجیحات:', 'منتخب ملک/صوبہ/شہر، حساب کا طریقہ، زبان، تھیم اور آواز کی ترتیبات (آپ کے آلے پر مقامی طور پر محفوظ رہتی ہیں)۔'],
+            ['گمنام ملکیتی شناخت (ownerUid):', 'آپ کے کلاؤڈ پروفائل اور ریکارڈ کو غیر مجاز تبدیلی یا حذف سے محفوظ رکھنے کے لیے اختیاری Firebase Anonymous Authentication شناخت۔'],
+            ['رائے اور تجاویز کے پیغامات:', 'ترتیبات سے اپنی مرضی سے بھیجا گیا پیغام، زبان کا کوڈ، پلیٹ فارم اور اگر موجود ہو تو منتخب 10 ہندسوں کا کوڈ۔']
+          ],
+          s2Title: '2. ڈیٹا کے استعمال کا مقصد',
+          s2Items: [
+            'اوقاتِ نماز کا درست حساب لگانا اور آپ کی روزانہ سیکھنے کی پیش رفت دکھانا۔',
+            'اپنے ذاتی 10 ہندسوں کے کوڈ کے ذریعے مختلف آلات کے درمیان نماز ریکارڈ اور پوائنٹس کو ہم آہنگ کرنا۔',
+            'جب استاد یا والدین مشترکہ 10 ہندسوں کا کوڈ تلاش کریں تو PDF یا خلاصہ رپورٹ تیار کرنا۔',
+            'صارفین کی آراء کا جائزہ لینا اور ایپ کے استحکام کو بہتر بنانا۔'
+          ],
+          noAdsStrong: 'کوئی اشتہارات اور ڈیٹا کی فروخت نہیں:',
+          noAdsText: 'آپ کا ذاتی ڈیٹا کسی بھی صورت میں تیسرے فریق کو فروخت، کرائے پر یا اشتہاری مقاصد کے لیے استعمال نہیں کیا جاتا۔',
+          s3Title: '3. ڈیٹا کا ذخیرہ اور سیکیورٹی',
+          s3BeforeStrong: 'آپ کا ڈیٹا آپ کے آلے پر مقامی اسٹوریج میں اور اختیاری کلاؤڈ ہم آہنگی کے لیے انکرپٹڈ کنکشن (HTTPS/TLS) کے ذریعے ',
+          s3Strong: 'Google Firebase Cloud Firestore (eur3 — یورپ ریجن)',
+          s3AfterStrong: ' میں محفوظ کیا جاتا ہے۔ پروفائل فہرست تک اجتماعی رسائی صرف مجاز منتظم اکاؤنٹ تک محدود ہے۔',
+          s4Title: '4. مستقل ڈیٹا حذف کرنے کا حق',
+          s4Intro: 'آپ کسی بھی وقت براہِ راست ایپ کے اندر سے اپنی 10 ہندسوں کی کلاؤڈ پروفائل اور اس سے منسلک تمام نماز ریکارڈ مستقل طور پر حذف کر سکتے ہیں:',
+          s4CalloutStrong: 'ایپ کے اندر سے حذف کرنا:',
+          s4CalloutBefore: 'ترتیبات ← ',
+          s4CalloutMenu: 'کلاؤڈ پروفائل اور تمام ریکارڈ مستقل طور پر حذف کریں',
+          s4CalloutAfter: ' کھولیں، فہرست سے اپنی محفوظ شدہ پروفائل منتخب کریں اور تصدیقی ڈائیلاگ میں حذف کرنے کی توثیق کریں۔ اس عمل سے کلاؤڈ کے تمام ریکارڈ اور اس آلے کی مقامی کاپی مستقل طور پر مٹ جاتی ہے۔',
+          s4EmailBefore: 'اس کے علاوہ آپ اپنا 10 ہندسوں کا کوڈ لکھ کر ',
+          s4EmailAfter: ' پر حذف کرنے کی درخواست بھیج سکتے ہیں۔',
+          s5Title: '5. رابطہ',
+          s5Before: 'رازداری کی پالیسی یا اپنے ڈیٹا سے متعلق کسی بھی سوال یا درخواست کے لیے رابطہ کریں: ',
+          s5After: ''
+        },
+        bn: {
+          htmlLang: 'bn',
+          dir: 'ltr',
+          tabLabel: 'বাংলা',
+          backLabel: '← ফিরে যান',
+          appName: 'নামাজ শিক্ষা',
+          title: 'গোপনীয়তা নীতি',
+          appLabel: 'অ্যাপ',
+          updatedLabel: 'সর্বশেষ হালনাগাদ',
+          updatedDate: '২০ ডিসেম্বর ২০২৬',
+          webLabel: 'ওয়েব',
+          intro: 'নামাজ শিক্ষা ব্যবহারকারীদের গোপনীয়তা এবং ব্যক্তিগত তথ্যের নিরাপত্তাকে গুরুত্ব দেয়। এই নীতিমালায় ব্যাখ্যা করা হয়েছে মোবাইল অ্যাপ ও ওয়েব সংস্করণে কোন তথ্য প্রক্রিয়া করা হয়, কীভাবে তা সুরক্ষিত রাখা হয় এবং কীভাবে স্থায়ীভাবে মুছে ফেলা যায়।',
+          s1Title: '১. সংগৃহীত ও সংরক্ষিত তথ্য',
+          s1Intro: 'অ্যাপটি কেবল শেখা, নামাজের সময় হিসাব এবং ঐচ্ছিক ট্র্যাকিং সুবিধার জন্য প্রয়োজনীয় ন্যূনতম তথ্য প্রক্রিয়া করে:',
+          s1Items: [
+            ['প্রোফাইল তথ্য (ঐচ্ছিক):', '১০-অঙ্কের ট্র্যাকিং কোড তৈরি করলে ব্যবহারকারীর নাম, জন্ম তারিখ এবং তৈরির সময়।'],
+            ['নামাজ ট্র্যাকিং রেকর্ড:', 'নামাজের ওয়াক্ত, তারিখ, সময়, পয়েন্ট, অবস্থা এবং নির্বাচিত শহর/অঞ্চলের নাম।'],
+            ['অবস্থান ও অ্যাপ পছন্দসমূহ:', 'নির্বাচিত দেশ/অঞ্চল/শহর, হিসাব পদ্ধতি, ভাষা, থিম এবং অডিও পছন্দ (আপনার ডিভাইসে স্থানীয়ভাবে সংরক্ষিত)।'],
+            ['বেনামী মালিকানা শনাক্তকারী (ownerUid):', 'অননুমোদিত পরিবর্তন বা মুছে ফেলা থেকে আপনার ক্লাউড প্রোফাইল ও রেকর্ড সুরক্ষিত রাখতে ঐচ্ছিক Firebase Anonymous Authentication শনাক্তকারী।'],
+            ['মতামত ও পরামর্শ বার্তা:', 'সেটিংস থেকে স্বেচ্ছায় পাঠানো বার্তা, ভাষার কোড, প্ল্যাটফর্ম এবং থাকলে নির্বাচিত ১০-অঙ্কের কোড।']
+          ],
+          s2Title: '২. তথ্য ব্যবহারের উদ্দেশ্য',
+          s2Items: [
+            'সঠিকভাবে নামাজের সময় হিসাব করা এবং আপনার দৈনন্দিন শেখার অগ্রগতি প্রদর্শন করা।',
+            'আপনার ব্যক্তিগত ১০-অঙ্কের কোডের মাধ্যমে বিভিন্ন ডিভাইসে নামাজের রেকর্ড ও পয়েন্ট সিঙ্ক করা।',
+            'শিক্ষক বা অভিভাবক শেয়ার করা ১০-অঙ্কের কোড অনুসন্ধান করলে PDF/সারাংশ রিপোর্ট তৈরি করা।',
+            'ব্যবহারকারীদের মতামত পর্যালোচনা করা এবং অ্যাপের স্থিতিশীলতা উন্নত করা।'
+          ],
+          noAdsStrong: 'কোনো বিজ্ঞাপন বা তথ্য বিক্রি নেই:',
+          noAdsText: 'আপনার ব্যক্তিগত তথ্য কোনো অবস্থাতেই তৃতীয় পক্ষের কাছে বিক্রি, ভাড়া বা বিজ্ঞাপনের কাজে ব্যবহৃত হয় না।',
+          s3Title: '৩. তথ্য সংরক্ষণ ও নিরাপত্তা',
+          s3BeforeStrong: 'আপনার তথ্য আপনার ডিভাইসে স্থানীয় স্টোরেজে এবং ঐচ্ছিক ক্লাউড সিঙ্কের জন্য এনক্রিপ্টেড সংযোগের (HTTPS/TLS) মাধ্যমে ',
+          s3Strong: 'Google Firebase Cloud Firestore (eur3 — ইউরোপ অঞ্চল)',
+          s3AfterStrong: ' অবকাঠামোতে সংরক্ষিত থাকে। প্রোফাইল তালিকায় সম্মিলিত প্রবেশাধিকার কেবল অনুমোদিত অ্যাডমিন অ্যাকাউন্টের জন্য সীমাবদ্ধ।',
+          s4Title: '৪. স্থায়ীভাবে তথ্য মুছে ফেলার অধিকার',
+          s4Intro: 'আপনি যেকোনো সময় সরাসরি অ্যাপের ভেতর থেকে আপনার ১০-অঙ্কের ক্লাউড প্রোফাইল এবং এর সাথে যুক্ত সকল নামাজের রেকর্ড স্থায়ীভাবে মুছে ফেলতে পারেন:',
+          s4CalloutStrong: 'অ্যাপের ভেতর থেকে মুছে ফেলা:',
+          s4CalloutBefore: 'সেটিংস → ',
+          s4CalloutMenu: 'ক্লাউড প্রোফাইল ও সব রেকর্ড স্থায়ীভাবে মুছে ফেলুন',
+          s4CalloutAfter: ' খুলুন, তালিকা থেকে আপনার সংরক্ষিত প্রোফাইল নির্বাচন করুন এবং নিশ্চিতকরণ ডায়ালগে মুছে ফেলা নিশ্চিত করুন। এতে ক্লাউডের সব রেকর্ড এবং এই ডিভাইসের স্থানীয় কপি স্থায়ীভাবে মুছে যায়।',
+          s4EmailBefore: 'এছাড়াও আপনার ১০-অঙ্কের কোড উল্লেখ করে ',
+          s4EmailAfter: ' ঠিকানায় ইমেইল করে মুছে ফেলার অনুরোধ পাঠাতে পারেন।',
+          s5Title: '৫. যোগাযোগ',
+          s5Before: 'গোপনীয়তা নীতি বা আপনার তথ্য সম্পর্কিত যেকোনো প্রশ্ন বা অনুরোধের জন্য যোগাযোগ করুন: ',
+          s5After: ''
+        },
+        id: {
+          htmlLang: 'id',
+          dir: 'ltr',
+          tabLabel: 'Bahasa Indonesia',
+          backLabel: '← Kembali',
+          appName: 'Keterampilan Salat',
+          title: 'Kebijakan Privasi',
+          appLabel: 'Aplikasi',
+          updatedLabel: 'Pembaruan Terakhir',
+          updatedDate: '20 Desember 2026',
+          webLabel: 'Web',
+          intro: 'Keterampilan Salat menghargai privasi pengguna dan berkomitmen melindungi data pribadi Anda. Kebijakan ini menjelaskan data apa saja yang diproses pada aplikasi seluler dan versi web, cara penyimpanannya, serta cara menghapusnya secara permanen.',
+          s1Title: '1. Data yang Dikumpulkan dan Disimpan',
+          s1Intro: 'Aplikasi hanya memproses data minimum yang diperlukan untuk fitur pembelajaran, perhitungan waktu salat, dan pencatatan opsional:',
+          s1Items: [
+            ['Informasi profil (opsional):', 'Nama pengguna, tanggal lahir, dan waktu pembuatan saat Anda membuat kode pelacakan 10 digit.'],
+            ['Catatan pelacakan salat:', 'Waktu salat, tanggal, jam, poin, status, dan label kota/wilayah yang dipilih.'],
+            ['Lokasi dan preferensi aplikasi:', 'Negara/wilayah/kota pilihan, metode perhitungan, bahasa, tema, dan preferensi suara (disimpan secara lokal di perangkat Anda).'],
+            ['Pengenal kepemilikan anonim (ownerUid):', 'UID Firebase Anonymous Authentication opsional yang digunakan untuk melindungi profil dan catatan cloud Anda dari perubahan atau penghapusan tanpa izin.'],
+            ['Pesan masukan dan saran:', 'Pesan yang Anda kirim secara sukarela melalui Pengaturan, beserta kode bahasa, platform, dan kode 10 digit aktif jika ada.']
+          ],
+          s2Title: '2. Tujuan Penggunaan Data',
+          s2Items: [
+            'Menghitung waktu salat secara akurat dan menampilkan progres belajar harian Anda.',
+            'Menyinkronkan catatan salat dan poin Anda antar perangkat menggunakan kode pribadi 10 digit.',
+            'Membuat laporan ringkasan/PDF saat pendidik atau orang tua memeriksa kode 10 digit yang dibagikan.',
+            'Meninjau masukan pengguna dan meningkatkan keandalan aplikasi.'
+          ],
+          noAdsStrong: 'Tanpa Iklan dan Penjualan Data:',
+          noAdsText: 'Data pribadi Anda tidak pernah dijual, disewakan, atau digunakan untuk iklan pihak ketiga dalam kondisi apa pun.',
+          s3Title: '3. Penyimpanan dan Keamanan Data',
+          s3BeforeStrong: 'Data Anda disimpan secara lokal di perangkat dan, untuk sinkronisasi cloud opsional, pada infrastruktur ',
+          s3Strong: 'Google Firebase Cloud Firestore (eur3 — wilayah Eropa)',
+          s3AfterStrong: ' melalui koneksi terenkripsi (HTTPS/TLS). Akses daftar profil secara massal hanya terbatas pada akun administrator yang berwenang.',
+          s4Title: '4. Hak Penghapusan Data Permanen',
+          s4Intro: 'Anda dapat menghapus secara permanen profil cloud 10 digit beserta seluruh catatan salat terkait kapan saja langsung dari dalam aplikasi:',
+          s4CalloutStrong: 'Penghapusan di Dalam Aplikasi:',
+          s4CalloutBefore: 'Buka Pengaturan → ',
+          s4CalloutMenu: 'Hapus Permanen Profil & Catatan Cloud',
+          s4CalloutAfter: ', pilih profil tersimpan Anda dari daftar, lalu konfirmasikan penghapusan pada dialog yang muncul. Tindakan ini menghapus secara permanen semua catatan di cloud serta salinan lokal di perangkat ini.',
+          s4EmailBefore: 'Anda juga dapat mengajukan permintaan penghapusan dengan mengirim email ke ',
+          s4EmailAfter: ' disertai kode 10 digit Anda.',
+          s5Title: '5. Kontak',
+          s5Before: 'Untuk pertanyaan atau permintaan terkait kebijakan privasi atau data Anda, hubungi: ',
+          s5After: ''
+        },
+        ko: {
+          htmlLang: 'ko',
+          dir: 'ltr',
+          tabLabel: '한국어',
+          backLabel: '← 뒤로',
+          appName: '예배 배우기',
+          title: '개인정보처리방침',
+          appLabel: '앱',
+          updatedLabel: '최종 업데이트',
+          updatedDate: '2026년 12월 20일',
+          webLabel: '웹',
+          intro: '예배 배우기는 사용자의 개인정보 보호와 데이터 보안을 중요하게 생각합니다. 본 방침은 모바일 앱과 웹 버전에서 어떤 정보가 처리되는지, 어떻게 안전하게 보관되는지, 그리고 데이터를 영구 삭제하는 방법을 안내합니다.',
+          s1Title: '1. 수집 및 저장하는 정보',
+          s1Intro: '앱은 학습 안내, 예배 시간 계산 및 선택적 기록 기능을 제공하는 데 필요한 최소한의 정보만 처리합니다:',
+          s1Items: [
+            ['프로필 정보(선택 사항):', '10자리 추적 코드를 생성할 때 입력하는 사용자 이름, 생년월일 및 생성 시각.'],
+            ['예배 기록 데이터:', '예배 종류, 날짜, 시각, 점수, 상태 및 선택한 도시/지역 표시.'],
+            ['위치 및 앱 환경설정:', '선택한 국가/지역/도시, 계산 방식, 언어, 테마 및 음성 설정(기기에 로컬 저장됨).'],
+            ['익명 소유권 식별자(ownerUid):', '클라우드 프로필과 기록을 무단 수정·삭제에서 보호하기 위한 선택적 Firebase Anonymous Authentication 식별자.'],
+            ['의견 및 제안 메시지:', '설정에서 자발적으로 전송한 메시지, 언어 코드, 플랫폼 및 활성화된 경우 선택된 10자리 코드.']
+          ],
+          s2Title: '2. 정보 이용 목적',
+          s2Items: [
+            '정확한 예배 시간을 계산하고 일일 학습 진행 상황을 표시하기 위해 사용합니다.',
+            '개인 10자리 코드를 통해 기기 간 예배 기록과 점수를 동기화하기 위해 사용합니다.',
+            '교사 또는 보호자가 공유된 10자리 코드를 조회할 때 요약/PDF 보고서를 생성하기 위해 사용합니다.',
+            '사용자 의견을 검토하고 앱의 안정성을 개선하기 위해 사용합니다.'
+          ],
+          noAdsStrong: '광고 및 데이터 판매 없음:',
+          noAdsText: '귀하의 개인정보는 어떠한 경우에도 제3자에게 판매, 대여되거나 광고 목적으로 사용되지 않습니다.',
+          s3Title: '3. 데이터 보관 및 보안',
+          s3BeforeStrong: '데이터는 기기의 로컬 저장소에 보관되며, 선택적 클라우드 동기화 시 암호화된 연결(HTTPS/TLS)을 통해 ',
+          s3Strong: 'Google Firebase Cloud Firestore (eur3 — 유럽 리전)',
+          s3AfterStrong: '에 저장됩니다. 프로필 목록 일괄 조회는 승인된 관리자 계정에만 허용됩니다.',
+          s4Title: '4. 영구 데이터 삭제 권리',
+          s4Intro: '언제든지 앱 내에서 직접 10자리 클라우드 프로필과 연결된 모든 예배 기록을 영구적으로 삭제할 수 있습니다:',
+          s4CalloutStrong: '앱 내 영구 삭제:',
+          s4CalloutBefore: '설정 → ',
+          s4CalloutMenu: '클라우드 프로필 및 기록 영구 삭제',
+          s4CalloutAfter: ' 메뉴를 열고 목록에서 저장된 프로필을 선택한 뒤 확인 창에서 삭제를 승인하세요. 이 작업은 클라우드의 모든 기록과 이 기기의 로컬 사본을 영구적으로 삭제합니다.',
+          s4EmailBefore: '또는 10자리 코드를 기재하여 ',
+          s4EmailAfter: ' 으로 이메일 삭제 요청을 보내실 수 있습니다.',
+          s5Title: '5. 문의',
+          s5Before: '개인정보처리방침이나 데이터 관련 문의 및 요청은 아래로 연락해 주세요: ',
+          s5After: ''
         }
-        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-      } catch (e) {}
+      };
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function normalizeLangCode(raw) {
+        if (!raw) return '';
+        var clean = String(raw).trim().toLowerCase().replace(/_/g, '-');
+        if (LANG_ALIASES[clean]) return LANG_ALIASES[clean];
+        var primary = clean.split('-')[0];
+        if (LANG_ALIASES[primary]) return LANG_ALIASES[primary];
+        return '';
+      }
+
+      function detectInitialLang() {
+        try {
+          var params = new URLSearchParams(window.location.search || '');
+          var fromQuery = normalizeLangCode(params.get('lang'));
+          if (fromQuery) return fromQuery;
+        } catch (e) {}
+
+        try {
+          var rawHash = String(window.location.hash || '').replace(/^#/, '').trim();
+          if (rawHash) {
+            var hashVal = rawHash.indexOf('lang=') === 0 ? rawHash.slice(5) : rawHash;
+            var fromHash = normalizeLangCode(hashVal);
+            if (fromHash) return fromHash;
+          }
+        } catch (e) {}
+
+        try {
+          var fromStorage = normalizeLangCode(localStorage.getItem('namaz_preferred_lang'));
+          if (fromStorage) return fromStorage;
+        } catch (e) {}
+
+        try {
+          var navList = [];
+          if (Array.isArray(navigator.languages) && navigator.languages.length) {
+            navList = navigator.languages;
+          } else if (navigator.language) {
+            navList = [navigator.language];
+          }
+          for (var i = 0; i < navList.length; i += 1) {
+            var fromNav = normalizeLangCode(navList[i]);
+            if (fromNav) return fromNav;
+          }
+        } catch (e) {}
+
+        return 'tr';
+      }
+
+      function applyTheme() {
+        try {
+          var rawState = localStorage.getItem('namaz_becerisi_state_v1');
+          var isDark = false;
+          if (rawState) {
+            var parsed = JSON.parse(rawState);
+            isDark = parsed && parsed.darkMode === true;
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            isDark = true;
+          }
+          document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      }
+
+      function renderPolicyHtml(p) {
+        var s1List = p.s1Items.map(function (item) {
+          return '<li><strong>' + escapeHtml(item[0]) + '</strong> ' + escapeHtml(item[1]) + '</li>';
+        }).join('');
+        var s2List = p.s2Items.map(function (item) {
+          return '<li>' + escapeHtml(item) + '</li>';
+        }).join('');
+        var mailLink = '<a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>';
+        var webLink = '<a href="' + POLICY_URL + '">namazbecerisi.com.tr/privacy.html</a>';
+
+        return '' +
+          '<div class="card">' +
+            '<h1>' + escapeHtml(p.title) + '</h1>' +
+            '<p class="meta">' +
+              escapeHtml(p.appLabel) + ': <strong>' + escapeHtml(p.appName) + '</strong> · ' +
+              escapeHtml(p.updatedLabel) + ': ' + escapeHtml(p.updatedDate) + ' · ' +
+              escapeHtml(p.webLabel) + ': ' + webLink +
+            '</p>' +
+            '<p>' + escapeHtml(p.intro) + '</p>' +
+          '</div>' +
+
+          '<div class="card">' +
+            '<h2>' + escapeHtml(p.s1Title) + '</h2>' +
+            '<p>' + escapeHtml(p.s1Intro) + '</p>' +
+            '<ul>' + s1List + '</ul>' +
+          '</div>' +
+
+          '<div class="card">' +
+            '<h2>' + escapeHtml(p.s2Title) + '</h2>' +
+            '<ul>' + s2List + '</ul>' +
+            '<p style="margin-top:10px;"><strong>' + escapeHtml(p.noAdsStrong) + '</strong> ' + escapeHtml(p.noAdsText) + '</p>' +
+          '</div>' +
+
+          '<div class="card">' +
+            '<h2>' + escapeHtml(p.s3Title) + '</h2>' +
+            '<p>' + escapeHtml(p.s3BeforeStrong) + '<strong>' + escapeHtml(p.s3Strong) + '</strong>' + escapeHtml(p.s3AfterStrong) + '</p>' +
+          '</div>' +
+
+          '<div class="card">' +
+            '<h2>' + escapeHtml(p.s4Title) + '</h2>' +
+            '<p>' + escapeHtml(p.s4Intro) + '</p>' +
+            '<div class="callout">' +
+              '<strong>' + escapeHtml(p.s4CalloutStrong) + '</strong> ' +
+              escapeHtml(p.s4CalloutBefore) + '<strong>' + escapeHtml(p.s4CalloutMenu) + '</strong>' + escapeHtml(p.s4CalloutAfter) +
+            '</div>' +
+            '<p style="margin-top:10px;">' + escapeHtml(p.s4EmailBefore) + mailLink + escapeHtml(p.s4EmailAfter) + '</p>' +
+          '</div>' +
+
+          '<div class="card">' +
+            '<h2>' + escapeHtml(p.s5Title) + '</h2>' +
+            '<p>' + escapeHtml(p.s5Before) + mailLink + escapeHtml(p.s5After) + '</p>' +
+          '</div>';
+      }
+
+      applyTheme();
 
       var backBtn = document.getElementById('backBtn');
-      if (backBtn) backBtn.textContent = BACK_LABELS[reqLang] || '← Back';
+      var langSwitch = document.getElementById('langSwitch');
+      var policyContent = document.getElementById('policyContent');
+      var tabButtons = {};
+      var activeLang = detectInitialLang();
+      var initialLang = activeLang;
 
-      var btnTr = document.getElementById('btnTr');
-      var btnEn = document.getElementById('btnEn');
-      var contentTr = document.getElementById('contentTr');
-      var contentEn = document.getElementById('contentEn');
-
-      function setDocLang(mode) {
-        var isTr = mode === 'tr';
-        document.documentElement.lang = isTr ? 'tr' : 'en';
-        document.documentElement.dir = 'ltr';
-        document.title = isTr ? 'Gizlilik Politikası — Namaz Becerisi' : 'Privacy Policy — Namaz Becerisi';
-        if (contentTr) contentTr.classList.toggle('hidden', !isTr);
-        if (contentEn) contentEn.classList.toggle('hidden', isTr);
-        if (btnTr) btnTr.classList.toggle('active', isTr);
-        if (btnEn) btnEn.classList.toggle('active', !isTr);
+      if (langSwitch) {
+        LANG_ORDER.forEach(function (code) {
+          var p = POLICIES[code];
+          if (!p) return;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'lang-btn';
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('data-lang', code);
+          btn.setAttribute('aria-selected', 'false');
+          btn.textContent = p.tabLabel;
+          btn.addEventListener('click', function () {
+            setDocLang(code, true);
+          });
+          langSwitch.appendChild(btn);
+          tabButtons[code] = btn;
+        });
       }
 
-      setDocLang(reqLang === 'tr' ? 'tr' : 'en');
-      if (btnTr) btnTr.addEventListener('click', function () { setDocLang('tr'); });
-      if (btnEn) btnEn.addEventListener('click', function () { setDocLang('en'); });
+      function updateUrlLang(code) {
+        try {
+          if (window.history && typeof window.history.replaceState === 'function') {
+            var url = new URL(window.location.href);
+            url.searchParams.set('lang', code);
+            url.hash = '';
+            window.history.replaceState(null, '', url.pathname + url.search);
+          }
+        } catch (e) {}
+      }
+
+      function setDocLang(code, updateUrl) {
+        var resolved = POLICIES[code] ? code : 'tr';
+        activeLang = resolved;
+        var p = POLICIES[resolved];
+        document.documentElement.lang = p.htmlLang;
+        document.documentElement.dir = p.dir;
+        document.title = p.title + ' — ' + p.appName;
+        if (backBtn) backBtn.textContent = p.backLabel;
+        if (policyContent) policyContent.innerHTML = renderPolicyHtml(p);
+
+        LANG_ORDER.forEach(function (k) {
+          var btn = tabButtons[k];
+          if (!btn) return;
+          var isAct = k === resolved;
+          btn.classList.toggle('active', isAct);
+          btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+          if (isAct && typeof btn.scrollIntoView === 'function') {
+            try {
+              btn.scrollIntoView({ behavior: updateUrl ? 'smooth' : 'auto', inline: 'center', block: 'nearest' });
+            } catch (e) {}
+          }
+        });
+
+        if (updateUrl) {
+          updateUrlLang(resolved);
+        }
+      }
+
+      setDocLang(activeLang, false);
+
+      window.addEventListener('hashchange', function () {
+        var rawHash = String(window.location.hash || '').replace(/^#/, '').trim();
+        var hashVal = rawHash.indexOf('lang=') === 0 ? rawHash.slice(5) : rawHash;
+        var nextLang = normalizeLangCode(hashVal);
+        if (nextLang && nextLang !== activeLang) {
+          setDocLang(nextLang, false);
+        }
+      });
 
       function goBack() {
         if (window.history && window.history.length > 1) {
           window.history.back();
         } else {
-          window.location.href = FALLBACK_FILES[reqLang] || 'index.html';
+          window.location.href = FALLBACK_FILES[initialLang] || FALLBACK_FILES[activeLang] || 'index.html';
         }
       }
+
       if (backBtn) backBtn.addEventListener('click', goBack);
       window.onAndroidBackPressed = function () {
         goBack();
