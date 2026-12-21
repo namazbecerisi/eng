@@ -60,12 +60,15 @@
           return (cred && cred.user && cred.user.uid) ? cred.user.uid : null;
         }).catch(function (err) {
           var code = String((err && err.code) || '').toLowerCase();
+          if (typeof console !== 'undefined' && console.warn) {
+            console.warn('[NamazAuth] signInAnonymously failed:', err && err.code, err && err.message);
+          }
           if (code.indexOf('operation-not-allowed') !== -1 || code.indexOf('admin-restricted') !== -1 || code.indexOf('configuration-not-found') !== -1) {
             anonAuthUnavailableUntil = Date.now() + ANON_AUTH_COOLDOWN_MS;
           }
           return null;
         }),
-        2500,
+        8000,
         function () { return null; }
       ).then(function (uid) {
         activeAnonAuthPromise = null;
@@ -2731,16 +2734,22 @@
           var uid = (typeof authUid === 'string') ? authUid.trim() : '';
           var allowed = existingOwner
             ? Boolean(uid && existingOwner === uid)
-            : (localProfile.linkedFromCloud !== true);
+            : Boolean(uid && localProfile.linkedFromCloud !== true);
           if (!allowed) {
             var permErr = new Error('CLOUD_PERMISSION_DENIED');
             permErr.code = 'permission-denied';
             throw permErr;
           }
-          return profileRef.collection('records').get({ source: 'server' }).then(function (recordsSnap) {
+          var ensureOwnerPromise = (!existingOwner && uid)
+            ? profileRef.update({ ownerUid: uid })
+            : Promise.resolve();
+          return ensureOwnerPromise.then(function () {
+            return profileRef.collection('records').get({ source: 'server' });
+          }).then(function (recordsSnap) {
             if (completed) return;
             var docRefs = [];
             recordsSnap.forEach(function (d) { docRefs.push(d.ref); });
+            // Delete all subcollection records BEFORE deleting parent profiles/{code}
             return deleteRecordDocsInBatches(db, docRefs, 0).then(function () {
               return profileRef.delete();
             }).then(function () {
@@ -2769,9 +2778,14 @@
         });
       }).catch(function (err) {
         clearTimeout(timer);
+        if (typeof console !== 'undefined' && console.error) {
+          console.error('[NamazCloudDelete] Firestore error:', err && err.code, err && err.message, err);
+        }
         finishPerm({
           ok: false,
-          error: mapCloudErrorCode(err, 'CLOUD_ERROR')
+          error: mapCloudErrorCode(err, 'CLOUD_ERROR'),
+          firebaseCode: err && err.code ? String(err.code) : '',
+          firebaseMessage: err && err.message ? String(err.message) : ''
         });
       });
     },
