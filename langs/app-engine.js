@@ -933,24 +933,28 @@
     if (viewId === 'homeView') {
       updateTopbar(TB.homeEyebrow, TB.homeTitle, false);
       renderHomeState();
-    } else if (viewId === 'prayerView' && appState.selectedVakit && appState.selectedRekat) {
-      const v = VAKITLER[appState.selectedVakit];
-      updateTopbar(fmt(TB.prayerEyebrowTpl, { sub: v.sub, name: v.name }), appState.selectedRekat.label, true);
-      renderPrayerStep(false);
-    } else if (viewId === 'sartlarView') {
-      updateTopbar(TB.sartlarEyebrow, TB.sartlarTitle, true);
-      renderSartlarCombined();
-    } else if (viewId === 'egitimciView') {
-      updateTopbar(TB.egitimciEyebrow, TB.egitimciTitle, true);
-      hideEduRecentDropdown();
-    } else if (viewId === 'vakitlerView') {
-      updateTopbar(TB.vakitlerEyebrow, TB.vakitlerTitle, true);
-      initVakitlerView();
-    } else if (viewId === 'namazKayitView') {
-      updateTopbar(TB.kayitEyebrow, TB.kayitTitle, true);
-      initNamazKayitView();
-    } else if (viewId === 'settingsView') {
-      updateTopbar(TB.settingsEyebrow, TB.settingsTitle, true);
+    } else {
+      stopHomeCountdownTimer();
+      closeHomeVakitTimesModal();
+      if (viewId === 'prayerView' && appState.selectedVakit && appState.selectedRekat) {
+        const v = VAKITLER[appState.selectedVakit];
+        updateTopbar(fmt(TB.prayerEyebrowTpl, { sub: v.sub, name: v.name }), appState.selectedRekat.label, true);
+        renderPrayerStep(false);
+      } else if (viewId === 'sartlarView') {
+        updateTopbar(TB.sartlarEyebrow, TB.sartlarTitle, true);
+        renderSartlarCombined();
+      } else if (viewId === 'egitimciView') {
+        updateTopbar(TB.egitimciEyebrow, TB.egitimciTitle, true);
+        hideEduRecentDropdown();
+      } else if (viewId === 'vakitlerView') {
+        updateTopbar(TB.vakitlerEyebrow, TB.vakitlerTitle, true);
+        initVakitlerView();
+      } else if (viewId === 'namazKayitView') {
+        updateTopbar(TB.kayitEyebrow, TB.kayitTitle, true);
+        initNamazKayitView();
+      } else if (viewId === 'settingsView') {
+        updateTopbar(TB.settingsEyebrow, TB.settingsTitle, true);
+      }
     }
     persistNavState();
   }
@@ -1038,6 +1042,300 @@
     }
   }
 
+  const HOME_VAKIT_MODAL_I18N = {
+    tr: { title: 'Günlük Namaz Vakitleri', closeBtn: 'Kapat', stripAria: 'Günlük namaz vakitlerini göster' },
+    en: { title: 'Daily Prayer Times', closeBtn: 'Close', stripAria: 'Show daily prayer times' },
+    ru: { title: 'Ежедневное время намазов', closeBtn: 'Закрыть', stripAria: 'Показать время намазов на сегодня' },
+    ar: { title: 'مواقيت الصلاة اليومية', closeBtn: 'إغلاق', stripAria: 'عرض مواقيت الصلاة اليومية' },
+    de: { title: 'Tägliche Gebetszeiten', closeBtn: 'Schließen', stripAria: 'Heutige Gebetszeiten anzeigen' },
+    fr: { title: 'Horaires de prière du jour', closeBtn: 'Fermer', stripAria: 'Afficher les horaires de prière' },
+    es: { title: 'Horarios diarios de oración', closeBtn: 'Cerrar', stripAria: 'Mostrar los horarios de oración' },
+    pt: { title: 'Horários Diários de Oração', closeBtn: 'Fechar', stripAria: 'Mostrar horários de oração de hoje' },
+    zh: { title: '每日礼拜时间', closeBtn: '关闭', stripAria: '查看今日礼拜时间' },
+    ku: { title: 'Demên Nimêjê yên Rojane', closeBtn: 'Bigire', stripAria: 'Demên nimêjê yên îro nîşan bide' },
+    hi: { title: 'दैनिक नमाज़ का समय', closeBtn: 'बंद करें', stripAria: 'आज के नमाज़ के समय देखें' },
+    ur: { title: 'روزانہ اوقاتِ نماز', closeBtn: 'بند کریں', stripAria: 'آج کے اوقاتِ نماز دیکھیں' },
+    bn: { title: 'দৈনিক নামাজের সময়সূচি', closeBtn: 'বন্ধ করুন', stripAria: 'আজকের নামাজের সময় দেখুন' },
+    id: { title: 'Jadwal Waktu Salat Harian', closeBtn: 'Tutup', stripAria: 'Tampilkan jadwal salat hari ini' },
+    ko: { title: '일일 예배 시간', closeBtn: '닫기', stripAria: '오늘의 예배 시간 보기' }
+  };
+
+  let __homeCountdownTimer = null;
+  let __nextVakitCache = null;
+
+  function invalidateNextVakitCache() {
+    __nextVakitCache = null;
+  }
+
+  function stopHomeCountdownTimer() {
+    if (__homeCountdownTimer) {
+      clearInterval(__homeCountdownTimer);
+      __homeCountdownTimer = null;
+    }
+  }
+
+  function shiftIsoDateDays(dateIso, deltaDays) {
+    try {
+      const parts = String(dateIso || '').split('-').map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return '';
+      const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + deltaDays));
+      const y = dt.getUTCFullYear();
+      const m = String(dt.getUTCMonth() + 1).padStart(2, '0');
+      const d = String(dt.getUTCDate()).padStart(2, '0');
+      return y + '-' + m + '-' + d;
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function truncateLocationLabel(raw, maxLen) {
+    const s = String(raw || '').trim();
+    if (!s) return '-';
+    const chars = Array.from(s);
+    if (chars.length <= maxLen) return s;
+    return chars.slice(0, Math.max(1, maxLen - 1)).join('').trimEnd() + '…';
+  }
+
+  function formatCountdownDiff(diffMs) {
+    const totalSec = Math.max(0, Math.floor(diffMs / 1000));
+    const h = Math.floor(totalSec / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    const p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+    return '- ' + p2(h) + ' : ' + p2(m) + ' : ' + p2(s);
+  }
+
+  function fetchNextVakitSnapshot(forceRefresh) {
+    const nowMs = Date.now();
+    if (!forceRefresh && __nextVakitCache && (nowMs - __nextVakitCache.fetchedAt) < 45000) {
+      return __nextVakitCache;
+    }
+    if (!window.NamazAndroid || typeof window.NamazAndroid.getPrayerTimesForDate !== 'function') {
+      return null;
+    }
+    try {
+      const res = JSON.parse(window.NamazAndroid.getPrayerTimesForDate(''));
+      if (!res || !res.ok || !res.times || !res.location) return null;
+      const t = res.times;
+      const loc = res.location;
+      const TR = I18N.timeRows || {};
+      const rows = [
+        { key: 'imsak', label: TR.imsak || 'İmsak', time: t.imsak, millis: Number(t.imsakMillis) || 0 },
+        { key: 'gunes', label: TR.gunes || 'Güneş', time: t.gunes, millis: Number(t.gunesMillis) || 0 },
+        { key: 'ogle', label: TR.ogle || 'Öğle', time: t.ogle, millis: Number(t.ogleMillis) || 0 },
+        { key: 'ikindi', label: TR.ikindi || 'İkindi', time: t.ikindi, millis: Number(t.ikindiMillis) || 0 },
+        { key: 'aksam', label: TR.aksam || 'Akşam', time: t.aksam, millis: Number(t.aksamMillis) || 0 },
+        { key: 'yatsi', label: TR.yatsi || 'Yatsı', time: t.yatsi, millis: Number(t.yatsiMillis) || 0 }
+      ];
+
+      let nextEntry = null;
+      for (let i = 0; i < rows.length; i += 1) {
+        if (rows[i].millis > nowMs) {
+          nextEntry = rows[i];
+          break;
+        }
+      }
+
+      if (!nextEntry) {
+        let tomorrowImsakTime = t.imsak;
+        let tomorrowImsakMillis = (Number(t.imsakMillis) || nowMs) + 86400000;
+        const tomorrowIso = shiftIsoDateDays(t.dateIso, 1);
+        if (tomorrowIso) {
+          try {
+            const tmrRes = JSON.parse(window.NamazAndroid.getPrayerTimesForDate(tomorrowIso));
+            if (tmrRes && tmrRes.ok && tmrRes.times && Number(tmrRes.times.imsakMillis) > nowMs) {
+              tomorrowImsakTime = tmrRes.times.imsak || tomorrowImsakTime;
+              tomorrowImsakMillis = Number(tmrRes.times.imsakMillis);
+            }
+          } catch (e) {}
+        }
+        nextEntry = {
+          key: 'imsak',
+          label: TR.imsak || 'İmsak',
+          time: tomorrowImsakTime,
+          millis: tomorrowImsakMillis
+        };
+      }
+
+      __nextVakitCache = {
+        fetchedAt: nowMs,
+        location: loc,
+        times: t,
+        rows: rows,
+        next: nextEntry
+      };
+      return __nextVakitCache;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function ensureNextVakitBannerStructure(bannerEl) {
+    if (!bannerEl) return;
+    if (bannerEl.dataset && bannerEl.dataset.nvReady === '1') return;
+    const M = HOME_VAKIT_MODAL_I18N[CURRENT_LANG] || HOME_VAKIT_MODAL_I18N.tr;
+    bannerEl.classList.add('next-vakit-banner');
+    bannerEl.setAttribute('aria-label', M.stripAria);
+    bannerEl.innerHTML =
+      '<div class="nv-left">' +
+        '<span id="nvPrayerName" class="nv-prayer-name"></span>' +
+        '<span id="nvPrayerTime" class="nv-prayer-time"></span>' +
+      '</div>' +
+      '<div class="nv-right-group">' +
+        '<div class="nv-right">' +
+          '<span class="nv-loc-row">' +
+            '<svg class="nv-pin-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+              '<path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>' +
+            '</svg>' +
+            '<span id="nvLocationName" class="nv-location-name"></span>' +
+          '</span>' +
+          '<span id="nvCountdown" class="nv-countdown" dir="ltr">- 00 : 00 : 00</span>' +
+        '</div>' +
+        '<svg class="nv-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<polyline points="9 6 15 12 9 18"></polyline>' +
+        '</svg>' +
+      '</div>';
+    if (bannerEl.dataset) bannerEl.dataset.nvReady = '1';
+  }
+
+  function updateHomeCountdownBanner(forceRefresh) {
+    const bannerEl = el('resumeBanner');
+    if (!bannerEl) return;
+    const snap = fetchNextVakitSnapshot(forceRefresh);
+    if (!snap || !snap.next) {
+      bannerEl.classList.add('hidden');
+      return;
+    }
+    ensureNextVakitBannerStructure(bannerEl);
+    const nowMs = Date.now();
+    if (snap.next.millis <= nowMs && !forceRefresh) {
+      invalidateNextVakitCache();
+      renderHomeState();
+      return;
+    }
+    const nameEl = el('nvPrayerName');
+    const timeEl = el('nvPrayerTime');
+    const locEl = el('nvLocationName');
+    const cdEl = el('nvCountdown');
+    const rawLoc = (snap.location && (snap.location.district || snap.location.province)) || '-';
+    if (nameEl) nameEl.textContent = snap.next.label || '';
+    if (timeEl) timeEl.textContent = snap.next.time || '';
+    if (locEl) locEl.textContent = truncateLocationLabel(rawLoc, 12);
+    if (cdEl) cdEl.textContent = formatCountdownDiff(snap.next.millis - nowMs);
+    bannerEl.classList.remove('hidden');
+  }
+
+  function ensureHomeCountdownTimer() {
+    if (__homeCountdownTimer) return;
+    __homeCountdownTimer = setInterval(function () {
+      if (appState.currentView !== 'homeView') {
+        stopHomeCountdownTimer();
+        return;
+      }
+      updateHomeCountdownBanner(false);
+    }, 1000);
+  }
+
+  function closeHomeVakitTimesModal() {
+    const modal = el('homeVakitTimesModal');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  function openHomeVakitTimesModal() {
+    const snap = fetchNextVakitSnapshot(true);
+    if (!snap || !snap.times || !snap.location) return;
+    const M = HOME_VAKIT_MODAL_I18N[CURRENT_LANG] || HOME_VAKIT_MODAL_I18N.tr;
+    const TR = I18N.timeRows || {};
+    const UI = I18N.ui || {};
+
+    let modal = el('homeVakitTimesModal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'homeVakitTimesModal';
+      modal.className = 'home-vakit-modal-backdrop hidden';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-labelledby', 'homeVakitModalTitle');
+      modal.innerHTML =
+        '<div class="home-vakit-modal-card">' +
+          '<div class="home-vakit-modal-header">' +
+            '<div class="home-vakit-modal-title-wrap">' +
+              '<h3 id="homeVakitModalTitle" class="home-vakit-modal-title"></h3>' +
+              '<p id="homeVakitModalSub" class="home-vakit-modal-sub"></p>' +
+            '</div>' +
+            '<button id="homeVakitModalCloseX" class="home-vakit-modal-close-x" type="button" aria-label="' + escapeHtml(M.closeBtn) + '">' +
+              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                '<line x1="18" y1="6" x2="6" y2="18"></line>' +
+                '<line x1="6" y1="6" x2="18" y2="18"></line>' +
+              '</svg>' +
+            '</button>' +
+          '</div>' +
+          '<div id="homeVakitModalList" class="vakit-times-list"></div>' +
+          '<div class="home-vakit-modal-footer">' +
+            '<button id="homeVakitModalCloseBtn" class="btn-secondary" type="button"></button>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(modal);
+
+      modal.addEventListener('click', function (ev) {
+        if (ev.target === modal) closeHomeVakitTimesModal();
+      });
+      const closeX = el('homeVakitModalCloseX');
+      const closeBtn = el('homeVakitModalCloseBtn');
+      if (closeX) closeX.addEventListener('click', closeHomeVakitTimesModal);
+      if (closeBtn) closeBtn.addEventListener('click', closeHomeVakitTimesModal);
+    }
+
+    const titleEl = el('homeVakitModalTitle');
+    const subEl = el('homeVakitModalSub');
+    const listEl = el('homeVakitModalList');
+    const closeBtn = el('homeVakitModalCloseBtn');
+
+    const loc = snap.location;
+    const t = snap.times;
+    const countryLabel = getCountryLabel(loc.countryCode, loc.countryNameEn, loc.countryNameTr);
+    let displayDate = (t.dateIso || '').split('-').reverse().join('.');
+    let nowHm = '';
+    try {
+      const now = new Date();
+      nowHm = formatTimeH23(now, t.timeZoneId);
+      displayDate = new Intl.DateTimeFormat(LOCALE, {
+        timeZone: t.timeZoneId,
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+      }).format(now);
+    } catch (e) {}
+
+    if (titleEl) titleEl.textContent = (loc.province && loc.district) ? (loc.province + ' / ' + loc.district) : M.title;
+    if (subEl) {
+      const subParts = [displayDate];
+      if (nowHm && UI.localTimeTpl) subParts.push(fmt(UI.localTimeTpl, { hm: nowHm }));
+      if (countryLabel) subParts.push(countryLabel);
+      subEl.textContent = subParts.filter(Boolean).join(' · ');
+    }
+    if (closeBtn) closeBtn.textContent = M.closeBtn;
+
+    if (listEl) {
+      listEl.innerHTML = '';
+      const activeKey = snap.next ? snap.next.key : '';
+      snap.rows.forEach(function (row) {
+        const isNext = row.key === activeKey;
+        const div = document.createElement('div');
+        div.className = isNext ? 'vakit-time-row is-active-vakit' : 'vakit-time-row';
+        div.innerHTML =
+          '<span class="vakit-time-name">' +
+            '<span>' + escapeHtml(row.label) + '</span>' +
+            (isNext && TR.nextBadge ? '<span class="vakit-time-badge">' + escapeHtml(TR.nextBadge) + '</span>' : '') +
+          '</span>' +
+          '<span class="vakit-time-val">' + escapeHtml(row.time) + '</span>';
+        listEl.appendChild(div);
+      });
+    }
+
+    modal.classList.remove('hidden');
+  }
+
   function renderHomeState() {
     const UI = I18N.ui || {};
     const vakitKeys = Object.keys(VAKITLER);
@@ -1064,21 +1362,9 @@
       syncCardActiveIndicators(card, isCurrentPending);
     });
 
-    const resumeBanner = el('resumeBanner');
-    const resumeTitle = el('resumeTitle');
-    if (resumeBanner && resumeTitle) {
-      if (appState.lastPrayer && VAKITLER[appState.lastPrayer.vakit]) {
-        const v = VAKITLER[appState.lastPrayer.vakit];
-        const rk = v.rekats.find(function (item) { return item.id === appState.lastPrayer.rekatId; });
-        if (rk) {
-          resumeTitle.textContent = v.name + ' · ' + rk.label;
-          resumeBanner.classList.remove('hidden');
-        } else {
-          resumeBanner.classList.add('hidden');
-        }
-      } else {
-        resumeBanner.classList.add('hidden');
-      }
+    updateHomeCountdownBanner(true);
+    if (appState.currentView === 'homeView') {
+      ensureHomeCountdownTimer();
     }
   }
 
@@ -1617,6 +1903,11 @@
       if (laterBtn) laterBtn.click();
       return true;
     }
+    const homeVakitModal = el('homeVakitTimesModal');
+    if (homeVakitModal && !homeVakitModal.classList.contains('hidden')) {
+      closeHomeVakitTimesModal();
+      return true;
+    }
     const repeatWarnModal = el('regRepeatWarnModal');
     if (repeatWarnModal && !repeatWarnModal.classList.contains('hidden') && repeatWarnModal.style.display !== 'none') {
       const okBtn = el('regRepeatWarnOkBtn');
@@ -1690,11 +1981,7 @@
     const resumeBtn = el('resumeBanner');
     if (resumeBtn) {
       resumeBtn.addEventListener('click', function () {
-        if (!appState.lastPrayer) return;
-        const v = VAKITLER[appState.lastPrayer.vakit];
-        if (!v) return;
-        const rk = v.rekats.find(function (item) { return item.id === appState.lastPrayer.rekatId; });
-        if (rk) startPrayer(appState.lastPrayer.vakit, rk);
+        openHomeVakitTimesModal();
       });
     }
 
@@ -3607,6 +3894,7 @@
   }
 
   function renderVakitTimesResult(loc, times) {
+    invalidateNextVakitCache();
     const UI = I18N.ui || {};
     const TR = I18N.timeRows || {};
     if (!loc || !times) return;
@@ -6449,10 +6737,7 @@
       if (appState.currentView === 'namazKayitView') refreshKayitEligibility();
     });
     document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState === 'hidden') {
-        if (appState.isPlaying) pausePlayback();
-        else notifyNativePlaybackState(false);
-      } else if (document.visibilityState === 'visible') {
+      if (document.visibilityState === 'visible') {
         checkAndTriggerFajrAutoReset();
         if (appState.currentView === 'homeView') renderHomeState();
         if (appState.currentView === 'namazKayitView') refreshKayitEligibility();
@@ -6464,6 +6749,8 @@
       try { clearPlaybackTimers(); } catch (e) {}
       try { stopSpeech(); } catch (e) {}
       closeLocationPromptModal();
+      closeHomeVakitTimesModal();
+      stopHomeCountdownTimer();
       if (__appUpdateTimer) {
         clearTimeout(__appUpdateTimer);
         __appUpdateTimer = null;

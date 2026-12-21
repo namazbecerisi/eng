@@ -316,37 +316,208 @@ button, input, select, textarea { font-family: inherit; }
 .resume-banner {
   background-color: var(--primary-container);
   border-radius: var(--rounded-lg);
-  padding: var(--space-sm) var(--space-md);
+  padding: 11px var(--space-md);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-sm);
+  gap: 10px;
   border: 0;
   cursor: pointer;
   text-align: start;
   width: 100%;
-  min-height: 48px;
+  min-height: 58px;
+  --nv-main-size: clamp(0.92rem, 0.88rem + 0.25vw, 1.02rem);
 }
 
-.resume-label {
-  font-size: var(--label-size);
-  font-weight: 600;
-  color: var(--on-primary-container);
-  display: block;
+.nv-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  flex: 0 1 auto;
 }
 
-.resume-title {
+.nv-prayer-name,
+.nv-location-name,
+.nv-countdown {
   font-family: var(--font-headline);
-  font-size: var(--body-size);
+  font-size: var(--nv-main-size);
   font-weight: 700;
   color: var(--on-surface);
+  line-height: 1.25;
 }
 
-.resume-cta {
-  font-size: var(--label-size);
-  font-weight: 600;
-  color: var(--primary);
+.nv-prayer-name {
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.nv-prayer-time {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.nv-right-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.nv-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 2px;
+}
+
+.nv-loc-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  max-width: 100%;
+}
+
+.nv-pin-icon {
+  width: 15px;
+  height: 15px;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.nv-location-name {
+  white-space: nowrap;
+}
+
+.nv-countdown {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.nv-chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+html[dir="rtl"] .nv-chevron {
+  transform: scaleX(-1);
+}
+
+@media (max-width: 360px) {
+  .resume-banner {
+    padding: 10px 12px;
+    gap: 6px;
+    --nv-main-size: 0.88rem;
+  }
+  .nv-right-group {
+    gap: 5px;
+  }
+  .nv-prayer-time {
+    font-size: 0.78rem;
+  }
+}
+
+.home-vakit-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10035;
+  background: rgba(15, 23, 42, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  backdrop-filter: blur(2px);
+}
+
+.home-vakit-modal-card {
+  width: 100%;
+  max-width: 420px;
+  max-height: 86dvh;
+  overflow-y: auto;
+  background-color: var(--background);
+  color: var(--on-surface);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded-xl);
+  padding: 18px 18px 16px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.home-vakit-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.home-vakit-modal-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.home-vakit-modal-title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  line-height: 1.3;
+}
+
+.home-vakit-modal-sub {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--on-surface-variant);
+  line-height: 1.35;
+}
+
+.home-vakit-modal-close-x {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--rounded-full);
+  border: 1px solid var(--outline-variant);
+  background-color: var(--surface-container-low);
+  color: var(--on-surface);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.home-vakit-modal-close-x:active {
+  transform: scale(0.95);
+}
+
+.home-vakit-modal-footer {
+  display: flex;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.home-vakit-modal-footer .btn-secondary {
+  width: 100%;
+  min-height: 42px;
 }
 
 .vakit-grid {
