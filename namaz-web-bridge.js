@@ -614,7 +614,7 @@
     };
   }
 
-  function evaluateScore(vakitKey, prayerDateIso, prayerTimeHm, lat, lng, timeZoneId, calcMethodId) {
+  function evaluateScore(vakitKey, prayerDateIso, prayerTimeHm, lat, lng, timeZoneId, calcMethodId, startedAtMillis) {
     var dParts = prayerDateIso.split('-');
     var tParts = prayerTimeHm.split(':');
     var year = parseInt(dParts[0], 10);
@@ -684,7 +684,13 @@
 
     var thirtyMinLater = startMillis + 30 * 60000;
     var sixtyMinLater = startMillis + 60 * 60000;
-    if (performedMillis >= startMillis && performedMillis <= thirtyMinLater && performedMillis < endMillis) {
+    var startedWithinFirst30 = (typeof startedAtMillis === 'number' && !isNaN(startedAtMillis)) &&
+      startedAtMillis >= startMillis &&
+      startedAtMillis <= thirtyMinLater &&
+      startedAtMillis < endMillis &&
+      performedMillis >= startMillis &&
+      performedMillis < endMillis;
+    if ((performedMillis >= startMillis && performedMillis <= thirtyMinLater && performedMillis < endMillis) || startedWithinFirst30) {
       return { score: 100, statusKey: 'on_time_30', vakitStartTime: startLabel, vakitEndTime: endLabel, effectivePrayerDateIso: effectiveDateIso };
     }
     if (performedMillis > thirtyMinLater && performedMillis <= sixtyMinLater && performedMillis < endMillis) {
@@ -740,7 +746,52 @@
     };
   }
 
-  function validateAndEvaluatePrayer(vakitKey, prayerDateIso, prayerTimeHm, lat, lng, timeZoneId, calcMethodId, nowMillis) {
+  function resolveEffectiveDateIfWithinFirst30(vakitKey, lat, lng, timeZoneId, calcMethodId, nowMillis) {
+    var ms = typeof nowMillis === 'number' ? nowMillis : Date.now();
+    var elig = getEligibilityForNow(lat, lng, timeZoneId, calcMethodId, ms);
+    if (elig.currentVakit !== vakitKey) return null;
+    var todayTimes = calculateForDate(elig.todayIso, lat, lng, timeZoneId, calcMethodId);
+    var isBeforeTodayImsak = ms < todayTimes.imsakMillis;
+    var startMillis, endMillis;
+    if (vakitKey === 'sabah') {
+      startMillis = todayTimes.imsakMillis;
+      endMillis = todayTimes.gunesMillis;
+    } else if (vakitKey === 'ogle') {
+      startMillis = todayTimes.ogleMillis;
+      endMillis = todayTimes.ikindiMillis;
+    } else if (vakitKey === 'ikindi') {
+      startMillis = todayTimes.ikindiMillis;
+      endMillis = todayTimes.aksamMillis;
+    } else if (vakitKey === 'aksam') {
+      if (isBeforeTodayImsak) {
+        var prevTimesA = calculateForDate(shiftDateIso(elig.todayIso, -1), lat, lng, timeZoneId, calcMethodId);
+        startMillis = prevTimesA.aksamMillis;
+        endMillis = prevTimesA.yatsiMillis;
+      } else {
+        startMillis = todayTimes.aksamMillis;
+        endMillis = todayTimes.yatsiMillis;
+      }
+    } else if (vakitKey === 'yatsi') {
+      if (isBeforeTodayImsak) {
+        var prevTimesY = calculateForDate(shiftDateIso(elig.todayIso, -1), lat, lng, timeZoneId, calcMethodId);
+        startMillis = prevTimesY.yatsiMillis;
+        endMillis = todayTimes.imsakMillis;
+      } else {
+        var nextTimesY = calculateForDate(shiftDateIso(elig.todayIso, 1), lat, lng, timeZoneId, calcMethodId);
+        startMillis = todayTimes.yatsiMillis;
+        endMillis = nextTimesY.imsakMillis;
+      }
+    } else {
+      return null;
+    }
+    var thirtyMinLater = startMillis + 30 * 60000;
+    if (ms >= startMillis && ms <= thirtyMinLater && ms < endMillis) {
+      return elig.effectivePrayerDateIso || elig.todayIso;
+    }
+    return null;
+  }
+
+  function validateAndEvaluatePrayer(vakitKey, prayerDateIso, prayerTimeHm, lat, lng, timeZoneId, calcMethodId, nowMillis, startedAtMillis) {
     var ms = typeof nowMillis === 'number' ? nowMillis : Date.now();
     var elig = getEligibilityForNow(lat, lng, timeZoneId, calcMethodId, ms);
     if (prayerDateIso < elig.todayIso) return { ok: false, error: 'PAST_DATE_NOT_ALLOWED' };
@@ -810,7 +861,7 @@
       return { ok: false, error: 'VAKIT_EXPIRED_NOT_ALLOWED' };
     }
 
-    var ev = evaluateScore(vakitKey, prayerDateIso, prayerTimeHm, lat, lng, timeZoneId, calcMethodId);
+    var ev = evaluateScore(vakitKey, prayerDateIso, prayerTimeHm, lat, lng, timeZoneId, calcMethodId, startedAtMillis);
     if (!ev || ev.score <= 0) {
       return { ok: false, error: 'VAKIT_EXPIRED_NOT_ALLOWED' };
     }
@@ -2071,22 +2122,84 @@
 
   var CURRENT_APP_VERSION_CODE = (typeof window.__NAMAZ_APP_VERSION_CODE === 'number' && window.__NAMAZ_APP_VERSION_CODE > 0)
     ? Math.floor(window.__NAMAZ_APP_VERSION_CODE)
-    : 5;
+    : 6;
+
+  function getCurrentIosBuild() {
+    if (typeof window !== 'undefined' && typeof window.__NAMAZ_IOS_BUILD === 'number' && window.__NAMAZ_IOS_BUILD > 0) {
+      return Math.floor(window.__NAMAZ_IOS_BUILD);
+    }
+    return CURRENT_APP_VERSION_CODE;
+  }
 
   window.NamazAndroid = {
     __isWebBridge: true,
     getAppVersionCode: function () {
-      return CURRENT_APP_VERSION_CODE;
+      return isIosPlatform() ? getCurrentIosBuild() : CURRENT_APP_VERSION_CODE;
     },
     checkAppUpdateAsync: function (callbackId) {
-      // Browser / web_export mode: do not read Firestore app_config/update or show update modals.
-      // Update checks run exclusively when the native Android WebView bridge is active.
-      resolveWebCallback(callbackId, {
-        ok: true,
-        platform: 'web',
-        currentVersionCode: CURRENT_APP_VERSION_CODE,
-        available: false,
-        skipped: true
+      // Only run Firestore app_config/update check on iOS (iPhone / iPad).
+      // Desktop / non-iOS web browsers skip completely without reading Firestore.
+      if (!isIosPlatform()) {
+        resolveWebCallback(callbackId, {
+          ok: true,
+          platform: 'web',
+          currentVersionCode: CURRENT_APP_VERSION_CODE,
+          available: false,
+          skipped: true
+        });
+        return;
+      }
+
+      var curBuild = getCurrentIosBuild();
+      var db = getCloudDb();
+      if (!isBrowserOnline() || !db) {
+        resolveWebCallback(callbackId, {
+          ok: true,
+          platform: 'ios',
+          currentVersionCode: curBuild,
+          available: false
+        });
+        return;
+      }
+
+      withTimeout(
+        db.collection('app_config').doc('update').get({ source: 'server' })
+          .then(function (doc) {
+            if (!doc || !doc.exists) {
+              return { ok: true, platform: 'ios', currentVersionCode: curBuild, available: false };
+            }
+            var d = doc.data() || {};
+            var iosEnabled = d.iosEnabled === true;
+            var iosForceUpdate = d.iosForceUpdate === true;
+            var latestBuildRaw = Number(d.iosLatestBuild);
+            var iosLatestBuild = (isFinite(latestBuildRaw) && latestBuildRaw > 0) ? Math.floor(latestBuildRaw) : 0;
+            var title = typeof d.title === 'string' ? d.title.trim() : '';
+            var message = typeof d.message === 'string' ? d.message.trim() : '';
+            var rawIosStoreUrl = typeof d.iosStoreUrl === 'string' ? d.iosStoreUrl.trim() : '';
+            var validIosStoreUrl = isAllowedIosStoreUrl(rawIosStoreUrl) ? rawIosStoreUrl : '';
+            var available = Boolean(iosEnabled && curBuild > 0 && iosLatestBuild > curBuild && validIosStoreUrl);
+            return {
+              ok: true,
+              platform: 'ios',
+              currentVersionCode: curBuild,
+              available: available,
+              enabled: iosEnabled,
+              latestVersionCode: iosLatestBuild,
+              forceUpdate: iosForceUpdate,
+              title: title,
+              message: message,
+              iosStoreUrl: validIosStoreUrl,
+              storeUrl: validIosStoreUrl
+            };
+          }),
+        4000,
+        function () {
+          return { ok: true, platform: 'ios', currentVersionCode: curBuild, available: false };
+        }
+      ).then(function (res) {
+        resolveWebCallback(callbackId, res || { ok: true, platform: 'ios', currentVersionCode: curBuild, available: false });
+      }).catch(function () {
+        resolveWebCallback(callbackId, { ok: true, platform: 'ios', currentVersionCode: curBuild, available: false });
       });
     },
     openExternalUrl: function (urlRaw) {
@@ -2268,6 +2381,121 @@
         effectiveMethod: effective,
         location: store.selectedLocation,
         times: timesSummaryObj(times)
+      });
+    },
+    detectCurrentLocationAsync: function (callbackId) {
+      function finish(payload) {
+        if (callbackId) resolveWebCallback(callbackId, payload);
+        return payload;
+      }
+      if (typeof navigator === 'undefined' || !navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== 'function') {
+        return Promise.resolve(finish({ ok: false, error: 'LOCATION_UNAVAILABLE' }));
+      }
+      function haversineKm(lat1, lng1, lat2, lng2) {
+        var toRad = function (deg) { return (deg * Math.PI) / 180; };
+        var dLat = toRad(lat2 - lat1);
+        var dLng = toRad(lng2 - lng1);
+        var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+          Math.sin(dLng / 2) * Math.sin(dLng / 2);
+        return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(Math.max(0, 1 - a)));
+      }
+      function findNearestInCatalog(lat, lng) {
+        var countries = getCatalog().countries || [];
+        var best = null;
+        var bestDist = Infinity;
+        for (var i = 0; i < countries.length; i += 1) {
+          var cObj = countries[i];
+          var cCalc = cObj.calcMethod || resolveCalcMethodForCountry(cObj.code);
+          var provinces = cObj.provinces || [];
+          for (var j = 0; j < provinces.length; j += 1) {
+            var pObj = provinces[j];
+            var districts = pObj.districts || [];
+            if (districts.length > 0) {
+              for (var k = 0; k < districts.length; k += 1) {
+                var dObj = districts[k];
+                var dLat = typeof dObj.lat === 'number' ? dObj.lat : pObj.lat;
+                var dLng = typeof dObj.lng === 'number' ? dObj.lng : pObj.lng;
+                if (typeof dLat !== 'number' || typeof dLng !== 'number') continue;
+                var dist = haversineKm(lat, lng, dLat, dLng);
+                if (dist < bestDist) {
+                  bestDist = dist;
+                  best = {
+                    countryCode: cObj.code,
+                    countryNameTr: cObj.nameTr,
+                    countryNameEn: cObj.nameEn,
+                    province: pObj.name,
+                    district: dObj.name,
+                    lat: dLat,
+                    lng: dLng,
+                    tz: dObj.tz || pObj.tz,
+                    calcMethod: cCalc,
+                    isCustom: false
+                  };
+                }
+              }
+            } else if (typeof pObj.lat === 'number' && typeof pObj.lng === 'number') {
+              var pDist = haversineKm(lat, lng, pObj.lat, pObj.lng);
+              if (pDist < bestDist) {
+                bestDist = pDist;
+                best = {
+                  countryCode: cObj.code,
+                  countryNameTr: cObj.nameTr,
+                  countryNameEn: cObj.nameEn,
+                  province: pObj.name,
+                  district: pObj.name,
+                  lat: pObj.lat,
+                  lng: pObj.lng,
+                  tz: pObj.tz,
+                  calcMethod: cCalc,
+                  isCustom: false
+                };
+              }
+            }
+          }
+        }
+        return best;
+      }
+      return new Promise(function (resolve) {
+        try {
+          navigator.geolocation.getCurrentPosition(
+            function (pos) {
+              try {
+                var lat = pos && pos.coords ? Number(pos.coords.latitude) : NaN;
+                var lng = pos && pos.coords ? Number(pos.coords.longitude) : NaN;
+                var best = (!isNaN(lat) && !isNaN(lng)) ? findNearestInCatalog(lat, lng) : null;
+                if (!best) {
+                  resolve(finish({ ok: false, error: 'LOCATION_UNAVAILABLE' }));
+                  return;
+                }
+                var store = loadStore();
+                store.selectedLocation = best;
+                store.locationConfigured = true;
+                saveStore(store);
+                var effective = getEffectiveCalcMethod(store);
+                var todayIso = todayIsoInTimeZone(best.tz);
+                var times = calculateForDate(todayIso, best.lat, best.lng, best.tz, effective);
+                resolve(finish({
+                  ok: true,
+                  calcMethodMode: store.calcMethodMode,
+                  effectiveMethod: effective,
+                  location: store.selectedLocation,
+                  times: timesSummaryObj(times)
+                }));
+              } catch (e) {
+                resolve(finish({ ok: false, error: 'LOCATION_UNAVAILABLE' }));
+              }
+            },
+            function (err) {
+              var code = err && typeof err.code === 'number' ? err.code : 2;
+              var errKey = code === 1 ? 'PERMISSION_DENIED' : 'LOCATION_UNAVAILABLE';
+              resolve(finish({ ok: false, error: errKey }));
+            },
+            { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
+          );
+        } catch (e) {
+          resolve(finish({ ok: false, error: 'LOCATION_UNAVAILABLE' }));
+        }
       });
     },
     searchOfflineLocations: function (queryRaw) {
@@ -2460,6 +2688,33 @@
         profiles: list
       });
     },
+    markPrayerStart: function (vakitKeyRaw) {
+      try {
+        var vakitKey = String(vakitKeyRaw || '').trim().toLowerCase();
+        if (['sabah', 'ogle', 'ikindi', 'aksam', 'yatsi'].indexOf(vakitKey) === -1) return false;
+        var store = loadStore();
+        var loc = store.selectedLocation;
+        var effective = getEffectiveCalcMethod(store);
+        var nowMs = Date.now();
+        var effDate = resolveEffectiveDateIfWithinFirst30(vakitKey, loc.lat, loc.lng, loc.tz, effective, nowMs);
+        if (!effDate) return false;
+        if (!store.first30Starts || typeof store.first30Starts !== 'object') {
+          store.first30Starts = {};
+        }
+        var key = effDate + '_' + vakitKey;
+        if (!store.first30Starts[key] || nowMs < store.first30Starts[key]) {
+          store.first30Starts[key] = nowMs;
+          var cutoff = nowMs - 7 * 24 * 60 * 60 * 1000;
+          Object.keys(store.first30Starts).forEach(function (k) {
+            if (Number(store.first30Starts[k]) < cutoff) delete store.first30Starts[k];
+          });
+          saveStore(store);
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    },
     getPrayerEligibilityJson: function (codeRaw) {
       var code = String(codeRaw || '').trim();
       var store = loadStore();
@@ -2521,7 +2776,13 @@
       var hasProfile = store.profiles.some(function (p) { return p.code === code; });
       if (!hasProfile) return JSON.stringify({ ok: false, error: 'CODE_NOT_FOUND' });
 
-      var validation = validateAndEvaluatePrayer(vakitKey, dateIso, timeHm, loc.lat, loc.lng, loc.tz, effective, Date.now());
+      var evalNowMs = Date.now();
+      var eligForStart = getEligibilityForNow(loc.lat, loc.lng, loc.tz, effective, evalNowMs);
+      var startKey = (eligForStart.effectivePrayerDateIso || dateIso) + '_' + vakitKey;
+      var startedAt = (store.first30Starts && typeof store.first30Starts[startKey] === 'number')
+        ? store.first30Starts[startKey]
+        : null;
+      var validation = validateAndEvaluatePrayer(vakitKey, dateIso, timeHm, loc.lat, loc.lng, loc.tz, effective, evalNowMs, startedAt);
       if (!validation.ok) return JSON.stringify({ ok: false, error: validation.error });
 
       var evalRes = validation.eval;
@@ -3050,7 +3311,13 @@
         return;
       }
 
-      var validation = validateAndEvaluatePrayer(vakitKey, dateIso, timeHm, loc.lat, loc.lng, loc.tz, effective, Date.now());
+      var evalNowMs = Date.now();
+      var eligForStart = getEligibilityForNow(loc.lat, loc.lng, loc.tz, effective, evalNowMs);
+      var startKey = (eligForStart.effectivePrayerDateIso || dateIso) + '_' + vakitKey;
+      var startedAt = (store.first30Starts && typeof store.first30Starts[startKey] === 'number')
+        ? store.first30Starts[startKey]
+        : null;
+      var validation = validateAndEvaluatePrayer(vakitKey, dateIso, timeHm, loc.lat, loc.lng, loc.tz, effective, evalNowMs, startedAt);
       if (!validation.ok) {
         resolveWebCallback(callbackId, { ok: false, error: validation.error });
         return;
