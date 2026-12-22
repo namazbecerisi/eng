@@ -61,7 +61,6 @@
               <h2 class="home-heading">Vakit Seçin</h2>
               <p class="home-lede">Her yaştan herkes namazı kolayca kılsın diye...</p>
             </div>
-            <span id="homeProgressPill" class="progress-pill">0 / 5 farz</span>
           </div>
 
           <button id="resumeBanner" class="resume-banner hidden" type="button">
@@ -753,11 +752,9 @@
             </div>
           </div>
 
-          <div class="info-box">
-            <span class="setting-label">Kayıtlı İlerleme</span>
-            <p>Günlük kılınan her bir namaz için ana ekrandaki resmin etrafında yeşil bir kenar çizgisi belirir. Bu yeşil çizgiler, o gün kılınan namaz adedini gösterir. Buradan tamamlanan namaz kayıtlarını ve ilerlemenizi sıfırlayabilirsiniz.</p>
-            <button id="resetProgressBtn" class="danger-btn" type="button">İlerlemeyi Sıfırla</button>
-            <div id="resetStatus" class="status-toast" aria-live="polite"></div>
+          <div id="mezhepInfoBox" class="info-box mezhep-info-box">
+            <span class="setting-label">Mezhep Bilgisi</span>
+            <p class="mezhep-info-text">Uygulamamızın namaz kılma rehberi, özellikle namazla yeni tanışan kardeşlerimiz için hazırlanmıştır. Bu nedenle tek bir mezhep yerine tüm mezheplerin ortak uygulamaları esas alınmıştır. Puanlama ve takip sistemi ise büyük küçük herkes içindir; kişinin kendi ibadet düzenini görmesine ve namazı vaktinde kılma alışkanlığı kazanmasına yardımcı olur.</p>
           </div>
 
           <div class="info-box feedback-box">
@@ -919,7 +916,7 @@ window.NAMAZ_I18N = {
       }
     ],
     "ruku": {
-      "trans": "Sübhâne Rabbiye'l-Azîm (3 kez)",
+      "trans": "Sübhâne Rabbiye'l-Azîm",
       "meaning": "Yüce Rabbim her türlü eksiklikten münezzehtir."
     },
     "kavme": {
@@ -927,7 +924,7 @@ window.NAMAZ_I18N = {
       "meaning": "Allah, kendisine hamd edeni işitir. Rabbimiz, hamd sanadır."
     },
     "secde": {
-      "trans": "Sübhâne Rabbiye'l-A'lâ (3 kez)",
+      "trans": "Sübhâne Rabbiye'l-A'lâ",
       "meaning": "En yüce olan Rabbim her türlü eksiklikten münezzehtir."
     },
     "celse": {
@@ -1197,16 +1194,16 @@ window.NAMAZ_I18N = {
     "fatiha": "Fatiha Suresi",
     "kevser": "Kevser Suresi",
     "ihlas": "İhlas Suresi",
-    "rukuTekbir": "Rükûya Gidiş Tekbiri",
+    "rukuTekbir": "Rükû Tekbiri",
     "rukuTekbirMeaning": "Allâhü Ekber (Allah en büyüktür) diyerek rükûya eğilinir.",
     "ruku": "Rükû",
-    "kavme": "Rükûdan Doğrulma (Kavme)",
-    "secde1Tekbir": "1. Secdeye Gidiş Tekbiri",
+    "kavme": "Rükûdan Doğrulma (İtidal)",
+    "secde1Tekbir": "Secde Tekbiri",
     "secde1TekbirMeaning": "Allâhü Ekber (Allah en büyüktür) diyerek secdeye gidilir.",
     "secde1": "1. Secde",
-    "celseTekbir": "İki Secde Arası Oturuş Tekbiri (Celse)",
+    "celseTekbir": "Secde Arası Oturuş Tekbiri",
     "celseTekbirMeaning": "Allâhü Ekber (Allah en büyüktür) diyerek secdeden doğrulup iki secde arasında kısa süre oturulur.",
-    "secde2Tekbir": "2. Secdeye Gidiş Tekbiri",
+    "secde2Tekbir": "Secde Tekbiri",
     "secde2TekbirMeaning": "Allâhü Ekber (Allah en büyüktür) diyerek ikinci secdeye gidilir.",
     "secde2": "2. Secde",
     "rekat2End": "2. Rekat Sonu",
@@ -1222,10 +1219,10 @@ window.NAMAZ_I18N = {
     "selamSag": "Sağa Selam",
     "selamSol": "Sola Selam",
     "standNextLabelTpl": "{r}. Rekata Kalkış",
-    "standNextTekbirTpl": "{r}. Rekata Kalkış Tekbiri",
+    "standNextTekbirTpl": "{r}. Rekat Tekbiri",
     "standNextMeaningTpl": "Secdeden “Allâhü Ekber” (Allah en büyüktür) diyerek {r}. rekat için ayağa kalkılır.",
     "stand3Label": "3. Rekata Kalkış",
-    "stand3Tekbir": "3. Rekata Kalkış Tekbiri",
+    "stand3Tekbir": "3. Rekat Tekbiri",
     "stand3Meaning": "İlk oturuştan “Allâhü Ekber” (Allah en büyüktür) diyerek 3. rekat için ayağa kalkılır."
   },
   "methodShort": {
@@ -1256,7 +1253,7 @@ window.NAMAZ_I18N = {
     "TEHRAN": "Tahran"
   },
   "timeRows": {
-    "imsak": "İmsak (Sabah)",
+    "imsak": "İmsak",
     "gunes": "Güneş",
     "ogle": "Öğle",
     "ikindi": "İkindi",
@@ -1288,9 +1285,6 @@ window.NAMAZ_I18N = {
     "genderFemalePill": "Kızlar İçin",
     "copiedBtn": "Kopyalandı ✓",
     "copyBtn": "Kodu Kopyala",
-    "resetConfirmBtn": "Onaylamak için tekrar dokunun",
-    "resetBtn": "İlerlemeyi Sıfırla",
-    "resetDone": "Kaydedilen tüm ilerleme sıfırlandı.",
     "offlineFoundTpl": "{n} konum bulundu (çevrimdışı katalog). Daha küçük yerleşimler için \"Dünyada Ara\"ya basın.",
     "offlineNotFound": "Kayıtlı katalogda eşleşme bulunamadı. \"Dünyada Ara\" ile çevrimiçi arayabilirsiniz.",
     "searchMinChars": "Aramak için en az 2 karakter yazın.",

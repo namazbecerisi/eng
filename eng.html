@@ -61,7 +61,6 @@
               <h2 class="home-heading">Select Prayer</h2>
               <p class="home-lede">So that everyone of every age can pray with ease...</p>
             </div>
-            <span id="homeProgressPill" class="progress-pill">0 / 5 fard</span>
           </div>
 
           <button id="resumeBanner" class="resume-banner hidden" type="button">
@@ -753,11 +752,9 @@
             </div>
           </div>
 
-          <div class="info-box">
-            <span class="setting-label">Saved Progress</span>
-            <p>Each daily prayer performed is highlighted with a green border around its card on the main screen, indicating the total number of prayers completed that day. You can reset all completed prayer records here.</p>
-            <button id="resetProgressBtn" class="danger-btn" type="button">Reset Progress</button>
-            <div id="resetStatus" class="status-toast" aria-live="polite"></div>
+          <div id="mezhepInfoBox" class="info-box mezhep-info-box">
+            <span class="setting-label">Madhhab Information</span>
+            <p class="mezhep-info-text">Our app's prayer guide has been prepared especially for brothers and sisters who are just beginning to learn how to pray. Therefore, rather than following a single madhhab, it is based on the shared practices of all schools of thought. The scoring and tracking system is for everyone, young and old alike; it helps each person observe their own worship routine and build the habit of praying on time.</p>
           </div>
 
           <div class="info-box feedback-box">
@@ -919,7 +916,7 @@ window.NAMAZ_I18N = {
       }
     ],
     "ruku": {
-      "trans": "Subhana Rabbiyal-'Adhim (3 times)",
+      "trans": "Subhana Rabbiyal-'Adhim",
       "meaning": "Glory be to my Lord, the Supreme."
     },
     "kavme": {
@@ -927,7 +924,7 @@ window.NAMAZ_I18N = {
       "meaning": "Allah hears those who praise Him. Our Lord, to You belongs all praise."
     },
     "secde": {
-      "trans": "Subhana Rabbiyal-A'la (3 times)",
+      "trans": "Subhana Rabbiyal-A'la",
       "meaning": "Glory be to my Lord, the Most High."
     },
     "celse": {
@@ -1160,7 +1157,7 @@ window.NAMAZ_I18N = {
       "cue": "Bow forward with your back straight and hands on your knees."
     },
     "kavme": {
-      "title": "Standing after Ruku (Qawmah)",
+      "title": "Standing after Ruku (I'tidal)",
       "cue": "Rise from bowing to a completely upright standing position."
     },
     "secde": {
@@ -1197,16 +1194,16 @@ window.NAMAZ_I18N = {
     "fatiha": "Surah Al-Fatihah",
     "kevser": "Surah Al-Kawthar",
     "ihlas": "Surah Al-Ikhlas",
-    "rukuTekbir": "Takbir into Ruku (Bowing)",
+    "rukuTekbir": "Ruku Takbir",
     "rukuTekbirMeaning": "Say “Allahu Akbar” (Allah is the Greatest) and bow down into Ruku.",
     "ruku": "Bowing (Ruku)",
-    "kavme": "Rising from Ruku (Qawmah)",
-    "secde1Tekbir": "Takbir into 1st Prostration",
+    "kavme": "Rising from Ruku (I'tidal)",
+    "secde1Tekbir": "Sujud Takbir",
     "secde1TekbirMeaning": "Say “Allahu Akbar” (Allah is the Greatest) and go down into prostration.",
     "secde1": "1st Prostration (Sujud)",
-    "celseTekbir": "Takbir for Sitting Between Prostrations",
+    "celseTekbir": "Sitting Between Prostrations Takbir",
     "celseTekbirMeaning": "Say “Allahu Akbar” (Allah is the Greatest), rise from prostration, and sit calmly for a brief moment.",
-    "secde2Tekbir": "Takbir into 2nd Prostration",
+    "secde2Tekbir": "Sujud Takbir",
     "secde2TekbirMeaning": "Say “Allahu Akbar” (Allah is the Greatest) and go down into the second prostration.",
     "secde2": "2nd Prostration (Sujud)",
     "rekat2End": "End of Rakah 2",
@@ -1222,10 +1219,10 @@ window.NAMAZ_I18N = {
     "selamSag": "Salam to the Right",
     "selamSol": "Salam to the Left",
     "standNextLabelTpl": "Standing for Rakah {r}",
-    "standNextTekbirTpl": "Takbir to Stand for Rakah {r}",
+    "standNextTekbirTpl": "Rakah {r} Takbir",
     "standNextMeaningTpl": "Say “Allahu Akbar” (Allah is the Greatest) as you rise from prostration to stand for Rakah {r}.",
     "stand3Label": "Standing for Rakah 3",
-    "stand3Tekbir": "Takbir to Stand for Rakah 3",
+    "stand3Tekbir": "Rakah 3 Takbir",
     "stand3Meaning": "Say “Allahu Akbar” (Allah is the Greatest) as you rise from the first sitting to stand for Rakah 3."
   },
   "methodShort": {
@@ -1256,7 +1253,7 @@ window.NAMAZ_I18N = {
     "TEHRAN": "Tehran"
   },
   "timeRows": {
-    "imsak": "Fajr (Imsak)",
+    "imsak": "Fajr",
     "gunes": "Sunrise",
     "ogle": "Dhuhr",
     "ikindi": "Asr",
@@ -1288,9 +1285,6 @@ window.NAMAZ_I18N = {
     "genderFemalePill": "For Women",
     "copiedBtn": "Copied ✓",
     "copyBtn": "Copy Code",
-    "resetConfirmBtn": "Tap again to confirm",
-    "resetBtn": "Reset Progress",
-    "resetDone": "All saved progress has been reset.",
     "offlineFoundTpl": "{n} locations found (offline catalog). Press \"Search World\" for smaller towns.",
     "offlineNotFound": "No match in offline catalog. Press \"Search World\" to search online worldwide.",
     "searchMinChars": "Enter at least 2 characters to search.",
