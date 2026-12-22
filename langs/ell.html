@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="el" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Οδηγός Προσευχής</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="app" id="appRoot">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="backBtn" class="icon-btn hidden" type="button" aria-label="Επιστροφή">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+          </button>
+          <div class="topbar-title-group">
+            <span id="topbarEyebrow" class="topbar-eyebrow">Οδηγός βήμα-βήμα</span>
+            <h1 id="topbarTitle" class="topbar-title">Οδηγός Προσευχής</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button id="topVakitlerBtn" class="icon-btn" type="button" aria-label="Ώρες Προσευχής" title="Ώρες Προσευχής">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 15.5 14" />
+            </svg>
+          </button>
+          <button id="topEgitimciBtn" class="icon-btn" type="button" aria-label="Σελίδα Εκπαιδευτικού" title="Σελίδα Εκπαιδευτικού">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="12" rx="1.8" fill="#10b981" stroke="#065f46" stroke-width="1.6"/>
+              <path d="M7 10h6M7 13h4" stroke="#ecfdf5" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M8 16l-2 4M16 16l2 4M12 16v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button id="topSartlarBtn" class="icon-btn" type="button" aria-label="Πλύση και Προϋποθέσεις" title="Πλύση και Προϋποθέσεις">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7.5C4 6.7 4.7 6 5.5 6H12v9H5.5C4.7 15 4 14.3 4 13.5v-6z" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
+              <path d="M20 7.5C20 6.7 19.3 6 18.5 6H12v9h6.5c.8 0 1.5-.7 1.5-1.5v-6z" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>
+              <path d="M7 19l5-4 5 4" stroke="#78350f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button id="settingsBtn" class="icon-btn" type="button" aria-label="Ρυθμίσεις" title="Ρυθμίσεις">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent">
+        <section id="homeView" class="view" aria-label="Επιλογή προσευχής">
+          <div class="home-intro">
+            <div>
+              <h2 class="home-heading">Επιλέξτε Προσευχή</h2>
+              <p class="home-lede">Για να προσεύχεται εύκολα κάθε ηλικία...</p>
+            </div>
+          </div>
+
+          <button id="resumeBanner" class="resume-banner hidden" type="button">
+            <div>
+              <span class="resume-label">Εκεί που μείνατε</span>
+              <span id="resumeTitle" class="resume-title"></span>
+            </div>
+            <span class="resume-cta">Συνέχεια ›</span>
+          </button>
+
+          <div class="vakit-grid">
+            <button class="vakit-card" type="button" data-vakit="sabah">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gSabah" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#3b537d"/>
+                      <stop offset="50%" stop-color="#a291a8"/>
+                      <stop offset="82%" stop-color="#f2cba8"/>
+                      <stop offset="100%" stop-color="#fae4c4"/>
+                    </linearGradient>
+                    <radialGradient id="sSabah" cx="50%" cy="82%" r="36%">
+                      <stop offset="0%" stop-color="#fffef5"/>
+                      <stop offset="45%" stop-color="#fde39b" stop-opacity="0.85"/>
+                      <stop offset="100%" stop-color="#f5ba88" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gSabah)"/>
+                  <circle cx="60" cy="94" r="38" fill="url(#sSabah)"/>
+                  <circle cx="60" cy="96" r="14" fill="#fffdf0"/>
+                  <path d="M0 98 Q30 88 60 96 T120 94 L120 120 L0 120 Z" fill="#c7b8a8" opacity="0.55"/>
+                  <path d="M0 106 Q38 98 74 106 T120 104 L120 120 L0 120 Z" fill="#9d9087" opacity="0.65"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Φατζρ (Αυγή)</div>
+                <div class="vakit-sub">2 Ρακαάτ Φαρντ</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="ogle">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gOgle" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#b8d9eb"/>
+                      <stop offset="60%" stop-color="#e5f0ea"/>
+                      <stop offset="100%" stop-color="#f9edd2"/>
+                    </linearGradient>
+                    <radialGradient id="sOgle" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#fff6b8"/>
+                      <stop offset="55%" stop-color="#f6cc52"/>
+                      <stop offset="100%" stop-color="#f6cc52" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gOgle)"/>
+                  <circle cx="74" cy="36" r="24" fill="url(#sOgle)"/>
+                  <circle cx="74" cy="36" r="10.5" fill="#ffd95a"/>
+                  <path d="M12 48 Q26 40 42 46 Q52 42 60 48 L12 48 Z" fill="#ffffff" opacity="0.72"/>
+                  <path d="M72 68 Q86 60 100 66 Q110 62 118 68 L72 68 Z" fill="#ffffff" opacity="0.65"/>
+                  <path d="M0 90 Q28 70 58 88 T120 82 L120 120 L0 120 Z" fill="#e6cf9f"/>
+                  <path d="M0 102 Q44 86 82 104 T120 98 L120 120 L0 120 Z" fill="#d3b479"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Ντουχρ (Μεσημέρι)</div>
+                <div class="vakit-sub">4 Ρακαάτ Φαρντ</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="ikindi">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gIkindi" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#879da8"/>
+                      <stop offset="45%" stop-color="#e9b26a"/>
+                      <stop offset="100%" stop-color="#f7c873"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gIkindi)"/>
+                  <polygon points="78,34 14,92 38,98" fill="#ffe6a3" opacity="0.28"/>
+                  <polygon points="78,34 46,98 72,102" fill="#ffe6a3" opacity="0.22"/>
+                  <circle cx="78" cy="34" r="11" fill="#fff1b0"/>
+                  <path d="M8 52 Q24 42 42 50 Q56 44 68 54 L8 54 Z" fill="#f9d89c" opacity="0.6"/>
+                  <path d="M0 88 Q32 72 62 88 T120 82 L120 120 L0 120 Z" fill="#d48446"/>
+                  <path d="M0 100 Q40 84 78 100 T120 96 L120 120 L0 120 Z" fill="#9c4e2b"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Ασρ (Απόγευμα)</div>
+                <div class="vakit-sub">4 Ρακαάτ Φαρντ</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="aksam">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gAksam" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#6b5c82"/>
+                      <stop offset="45%" stop-color="#d26c68"/>
+                      <stop offset="85%" stop-color="#f59e56"/>
+                      <stop offset="100%" stop-color="#f7b963"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gAksam)"/>
+                  <circle cx="60" cy="72" r="18" fill="#ffd27d" opacity="0.45"/>
+                  <circle cx="60" cy="72" r="11.5" fill="#ffb84d"/>
+                  <path d="M0 80 Q28 68 58 80 T120 76 L120 120 L0 120 Z" fill="#a85354" opacity="0.72"/>
+                  <path d="M0 94 Q38 82 74 96 T120 92 L120 120 L0 120 Z" fill="#63324b" opacity="0.88"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Μαγκρίμπ (Δύση)</div>
+                <div class="vakit-sub">3 Ρακαάτ Φαρντ</div>
+              </div>
+            </button>
+
+            <button class="vakit-card yatsi" type="button" data-vakit="yatsi">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gYatsi" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#111830"/>
+                      <stop offset="60%" stop-color="#1e294b"/>
+                      <stop offset="100%" stop-color="#2c3a63"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gYatsi)"/>
+                  <path d="M40 24 A13 13 0 1 0 54 44 A10.5 10.5 0 1 1 40 24 Z" fill="#fcd34d"/>
+                  <circle cx="76" cy="28" r="1.4" fill="#fde68a"/>
+                  <circle cx="90" cy="44" r="1.2" fill="#e2e8f0"/>
+                  <circle cx="66" cy="50" r="1.1" fill="#fde68a"/>
+                  <circle cx="28" cy="56" r="1.2" fill="#cbd5e1"/>
+                  <circle cx="96" cy="64" r="1.3" fill="#fde68a"/>
+                  <path d="M0 90 Q34 74 68 88 T120 84 L120 120 L0 120 Z" fill="#17223e"/>
+                  <path d="M0 102 Q42 88 82 102 T120 98 L120 120 L0 120 Z" fill="#0d1326"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Ισά (Βράδυ)</div>
+                <div class="vakit-sub">4 Ρακαάτ Φαρντ</div>
+              </div>
+            </button>
+          </div>
+
+
+        </section>
+
+        <section id="prayerView" class="view hidden" aria-label="Οδηγός προσευχής">
+          <div class="prayer-top-strip">
+            <span id="prayerContextChip" class="prayer-context-chip">Φατζρ · 2 Ρακαάτ Φαρντ</span>
+            <div class="prayer-quick-actions">
+              <button id="stepListToggleBtn" class="chip-action-btn" type="button" aria-expanded="false"><span class="step-check-dot" aria-hidden="true"></span><span>Βήματα</span></button>
+              <span id="stepMeta" class="chip-action-btn" style="cursor:default;pointer-events:none;">Βήμα 1 / 1</span>
+            </div>
+          </div>
+
+          <div class="progress-strip" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+
+          <div id="stepDrawer" class="step-drawer hidden" aria-label="Λίστα βημάτων">
+            <div class="step-drawer-header">
+              <span class="step-drawer-title">Βήματα Προσευχής</span>
+              <div class="step-drawer-actions">
+                <button id="jumpToScoreStepBtn" class="step-score-pill-btn" type="button"><span class="step-check-dot" aria-hidden="true"></span><span>Βαθμοί</span></button>
+                <button id="closeDrawerBtn" class="chip-action-btn" type="button">Κλείσιμο</button>
+              </div>
+            </div>
+            <div id="stepDrawerList" style="display:flex;flex-direction:column;gap:var(--space-xs);"></div>
+          </div>
+
+          <div id="poseStage" class="pose-stage">
+            <div id="poseSvgWrap" class="pose-svg-wrap" aria-hidden="true"></div>
+            <div class="pose-info-col">
+              <span id="poseRekatTag" class="pose-rekat-tag">Έναρξη</span>
+              <div id="poseTitle" class="pose-title">Πρόθεση (Νίγια)</div>
+              <div id="poseCue" class="pose-cue">Στραφείτε προς την Κίμπλα και σχηματίστε πρόθεση στην καρδιά σας.</div>
+            </div>
+            <div class="step-timer-track">
+              <div id="stepTimerFill" class="step-timer-fill"></div>
+            </div>
+          </div>
+
+          <div id="stepBanner" class="step-banner">Εκφράζεται η Πρόθεση</div>
+
+          <div class="reading-stage">
+            <div id="arabicLine" class="arabic-text"></div>
+            <div id="transLine" class="trans-text"></div>
+            <div id="meaningLine" class="meaning-text"></div>
+          </div>
+
+          <div id="completeCard" class="complete-card hidden">
+            <div class="complete-title">Η ενότητα ολοκληρώθηκε</div>
+            <p style="margin:0;font-size:var(--label-size);color:var(--on-surface-variant);">
+              Μπορείτε να καταγράψετε την προσευχή σας στην εφαρμογή με τον 10ψήφιο προσωπικό σας κωδικό, να επαναλάβετε από την αρχή ή να επιστρέψετε στις προσευχές.
+            </p>
+            <div style="display:flex;flex-direction:column;gap:var(--space-sm);align-items:center;width:100%;">
+              <button id="openNamazKayitBtn" class="btn-primary" type="button" style="width:100%;">
+                Καταγραφή Προσευχής
+              </button>
+              <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;justify-content:center;width:100%;">
+                <button id="restartPrayerBtn" class="btn-secondary" type="button" style="flex:1;">Επανάληψη</button>
+                <button id="backToRekatBtn" class="btn-primary" type="button" style="flex:1;">Στις Προσευχές</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="sartlarView" class="view hidden" aria-label="Πλύση και Προϋποθέσεις Προσευχής">
+          <div class="sartlar-tab-container">
+            <div class="sartlar-sub-tab-bar">
+              <button id="sartlarMainTabBilgiler" class="sartlar-main-tab-btn" type="button">
+                <span>Σημαντικές Πληροφορίες</span>
+              </button>
+            </div>
+            <div class="sartlar-main-tab-bar">
+              <button id="sartlarMainTabAbdest" class="sartlar-main-tab-btn active" type="button">
+                <span>Πλύση (Ουντού)</span>
+              </button>
+              <button id="sartlarMainTabSartlar" class="sartlar-main-tab-btn" type="button">
+                <span>Προϋποθέσεις Προσευχής</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="sartlarAbdestContent">
+            <div id="abdestHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">ΠΡΟΕΤΟΙΜΑΣΙΑ ΠΡΙΝ ΤΗΝ ΠΡΟΣΕΥΧΗ</div>
+                <h2 class="abdest-header-title">Πώς γίνεται η Πλύση (Ουντού);</h2>
+                <p class="abdest-header-desc">Πριν ξεκινήσετε την πλύση (ουντού), σχηματίστε πρόθεση και πείτε «Μπισμιλλάχιρ-Ραχμάνιρ-Ραχίμ». Πλύνετε τα μέλη με τη σειρά ξεκινώντας από τη δεξιά πλευρά και αποφύγετε τη σπατάλη νερού.</p>
+              </div>
+            </div>
+            <div id="abdestStepsList" class="abdest-steps-list"></div>
+          </div>
+
+          <div id="sartlarNamazContent" class="hidden">
+            <div id="sartlarHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">12 ΒΑΣΙΚΟΙ ΠΥΛΩΝΕΣ &amp; ΠΡΟΫΠΟΘΕΣΕΙΣ</div>
+                <h2 class="abdest-header-title">Προϋποθέσεις Προσευχής</h2>
+                <p class="abdest-header-desc">Για να είναι έγκυρη η προσευχή, υπάρχουν έξι εξωτερικές προϋποθέσεις που εκπληρώνονται πριν την έναρξη και έξι εσωτερικοί πυλώνες που τηρούνται κατά τη διάρκειά της.</p>
+              </div>
+            </div>
+            <div id="sartlarList" class="abdest-steps-list"></div>
+          </div>
+
+          <div id="sartlarBilgilerContent" class="hidden">
+            <div id="bilgilerHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">ΟΔΗΓΙΕΣ &amp; ΣΗΜΕΙΩΣΕΙΣ</div>
+                <h2 class="abdest-header-title">Σημαντικές Πληροφορίες</h2>
+                <p class="abdest-header-desc">Σε αυτή τη σελίδα θα βρείτε σημαντικές πληροφορίες και βασικά σημεία προσοχής σχετικά με την πλύση (ουντού) και την προσευχή:</p>
+              </div>
+            </div>
+
+            <div class="abdest-steps-list">
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">1</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Κατά την προσκύνηση (σατζντά), το κάτω μέρος των δακτύλων των ποδιών πρέπει να ακουμπά στο έδαφος και να είναι στραμμένο προς την Κίμπλα.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">2</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Κατά την προσκύνηση, το μέτωπο πρέπει να είναι ακάλυπτο και να αγγίζει απευθείας το σημείο προσκύνησης.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">3</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Κατά την υπόκλιση (ρουκού) και την προσκύνηση (σατζντά), οι γυναίκες, σε αντίθεση με τους άνδρες, δεν ανοίγουν τους αγκώνες προς τα έξω, αλλά τους κρατούν κοντά στο σώμα.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">4</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Στην υπόκλιση, στην προσκύνηση και στα καθίσματα πρέπει να παραμένετε ακίνητοι τουλάχιστον όσο χρειάζεται για να πείτε μία φορά «Σουμπχαναλλάχ».</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">5</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Το εναρκτήριο τακμπίρ «Αλλάχου Άκμπαρ» πρέπει να λέγεται σε πλήρως όρθια στάση και όχι ενώ σκύβετε για υπόκλιση.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">6</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Το τακμπίρ, οι σούρες και οι δεήσεις δεν πρέπει να διαβάζονται μόνο νοερά, αλλά κινώντας τα χείλη τόσο ώστε να ακούει ο ίδιος ο προσευχόμενος τη φωνή του.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">7</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Κατά τη διάρκεια της προσκύνησης πρέπει να προσέχετε να μην σηκώνονται ταυτόχρονα και τα δύο πόδια από το έδαφος.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">8</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Το σημείο προσκύνησης δεν πρέπει να είναι υπερβολικά ψηλότερο από το επίπεδο των ποδιών και των γονάτων.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">9</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Αποφύγετε περιττές και διαδοχικές κινήσεις κατά τη διάρκεια της προσευχής.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">10</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Κατά την προσευχή το στήθος και ο κορμός δεν πρέπει να απομακρύνονται από την κατεύθυνση της Κίμπλα.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">11</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Η ομιλία, το δυνατό γέλιο καθώς και το φαγητό ή το ποτό κατά την προσευχή την ακυρώνουν.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">12</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Στο τελευταίο κάθισμα πρέπει να καθίσετε τουλάχιστον όσο χρειάζεται για την απαγγελία του «Ατ-ταχιγιάτ» και να ολοκληρώσετε με τον χαιρετισμό (σαλάμ).</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-warning-box">
+              <div class="warning-title-row">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <span>Σημαντική Σημείωση</span>
+              </div>
+              <p>Αυτή η εφαρμογή προορίζεται για εκπαιδευτικούς σκοπούς και μάθηση. Όταν μάθετε να προσεύχεστε μόνοι σας, δεν πρέπει να χρησιμοποιείτε την εφαρμογή ως οδηγό κατά τη διάρκεια της προσευχής.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="egitimciView" class="view hidden" aria-label="Οδηγός Εκπαιδευτικού και Γονέα">
+          <div class="abdest-header-card">
+            <div>
+              <div class="abdest-header-kicker">ΣΥΣΤΗΜΑ ΠΑΡΑΚΟΛΟΥΘΗΣΗΣ ΕΚΠΑΙΔΕΥΤΙΚΟΥ &amp; ΓΟΝΕΑ</div>
+              <h2 class="abdest-header-title">Σελίδα Εκπαιδευτικού &amp; Γονέα</h2>
+              <p class="abdest-header-desc">Δεν απαιτείται ξεχωριστός κωδικός πρόσβασης σελίδας. Ο 10ψήφιος προσωπικός αριθμός ανήκει μόνο στον χρήστη και στον εκπαιδευτικό ή γονέα με τον οποίο τον μοιράζεται. Εισαγάγετε τον 10ψήφιο κωδικό παρακάτω για να δείτε τις προσευχές, τις ώρες, τους βαθμούς και το σύνολο του μαθητή ή του παιδιού σας και να δημιουργήσετε αναφορά PDF.</p>
+            </div>
+            <div class="egitimci-avatar-badge" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+          </div>
+
+          <div class="info-box attention-box">
+            <span class="setting-label" style="color:var(--primary);">Προσοχή</span>
+            <p style="margin:0;">Όσοι προσεύχονται χωρίς τη βοήθεια της εφαρμογής μπορούν επίσης να συγκεντρώνουν βαθμούς μεταβαίνοντας απευθείας στο τελευταίο βήμα από την καρτέλα <strong>Βήματα</strong> σε οποιαδήποτε σελίδα προσευχής για να συμπληρώσουν τη φόρμα καταγραφής. Επομένως, η συμπλήρωση της φόρμας δεν σημαίνει απαραίτητα ότι η προσευχή εκτελέστηκε βήμα-βήμα με την εφαρμογή.</p>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Αναζήτηση με 10ψήφιο Κωδικό</span>
+            <p>Εισαγάγετε τον 10ψήφιο προσωπικό κωδικό του ατόμου που θέλετε να παρακολουθήσετε.</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="eduCodeInput">10ψήφιος Προσωπικός Κωδικός</label>
+                <div class="code-input-row">
+                  <input id="eduCodeInput" class="form-input" type="text" inputmode="numeric" maxlength="10" placeholder="Π.χ.: 4829103756">
+                  <button id="eduSearchBtn" class="btn-primary" type="button" style="flex-shrink:0;padding:0 18px;">Αναζήτηση</button>
+                </div>
+              </div>
+            </div>
+            <div id="eduError" class="error-toast" aria-live="polite"></div>
+            <div id="eduBatchSection" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--outline-variant);display:flex;flex-direction:column;gap:8px;">
+              <span class="setting-label" style="margin-bottom:0;">Μαζική Αναζήτηση για Εκπαιδευτικούς</span>
+              <p style="margin:0;font-size:var(--label-size);color:var(--on-surface-variant);line-height:1.45;">Εισαγάγετε τους 10ψήφιους προσωπικούς κωδικούς διαχωρισμένους με κόμμα (,). Όλοι οι μαθητές θα περιληφθούν σε ένα ενιαίο αρχείο PDF, ο καθένας από νέα σελίδα.</p>
+              <textarea id="eduBatchCodesInput" class="form-input" rows="3" placeholder="Π.χ.: 4829103756, 1928374650, 7391048265" aria-label="Μαζική Αναζήτηση για Εκπαιδευτικούς" style="width:100%;min-height:76px;padding:10px 12px;resize:vertical;font-family:inherit;line-height:1.45;box-sizing:border-box;"></textarea>
+              <button id="eduBatchSearchBtn" class="btn-primary" type="button" style="width:100%;">Μαζική Αναζήτηση</button>
+              <div id="eduBatchStatus" class="status-toast" style="margin-top:0;min-height:0;" aria-live="polite"></div>
+              <div id="eduBatchError" class="error-toast" style="margin-top:0;min-height:0;" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div id="eduReportCard" class="info-box hidden">
+            <div class="edu-report-header">
+              <div id="eduProfileSummary" style="min-width:0;display:flex;flex-direction:column;gap:2px;"></div>
+              <button id="eduPdfBtn" class="pdf-btn" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="12" y1="18" x2="12" y2="12"></line>
+                  <polyline points="9 15 12 18 15 15"></polyline>
+                </svg>
+                <span>Εξαγωγή PDF</span>
+              </button>
+            </div>
+            <div id="eduPdfStatus" class="status-toast" aria-live="polite"></div>
+            <div id="eduFilterTabs" class="edu-tabs-row" role="tablist" aria-label="Καρτέλες προσευχών"></div>
+            <div id="eduPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="Καρτέλες σελίδων"></div>
+            <div id="eduRecordsList" class="record-list"></div>
+            <div id="eduTotalScoreBar" class="total-score-bar"></div>
+          </div>
+        </section>
+
+        <section id="vakitlerView" class="view hidden" aria-label="Ώρες Προσευχής">
+          <div class="info-box">
+            <span class="setting-label">Επιλογή Τοποθεσίας (Χώρα / Περιφέρεια / Πόλη)</span>
+            <p>Επιλέξτε οποιαδήποτε χώρα, περιφέρεια ή πόλη παγκοσμίως ή χρησιμοποιήστε το πεδίο αναζήτησης για να βρείτε άμεσα την τοποθεσία σας.</p>
+            <div class="vakit-search-wrap">
+              <label class="form-label" for="vakitSearchInput">Γρήγορη Παγκόσμια Αναζήτηση (Περιφέρεια / Πόλη)</label>
+              <div class="vakit-search-row">
+                <input id="vakitSearchInput" class="form-input" type="search" placeholder="Π.χ.: Αθήνα, Κομοτηνή, Βερολίνο, Μέκκα...">
+                <button id="vakitSearchOnlineBtn" class="btn-secondary" type="button" style="flex-shrink:0;padding:0 12px;">Αναζήτηση</button>
+              </div>
+              <div id="vakitSearchStatus" class="vakit-search-status"></div>
+              <div id="vakitSearchResults" class="vakit-search-results hidden"></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="vakitCountrySelect">Χώρα</label>
+                <select id="vakitCountrySelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitProvinceSelect">Περιφέρεια / Νομός</label>
+                <select id="vakitProvinceSelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitDistrictSelect">Πόλη / Δήμος</label>
+                <select id="vakitDistrictSelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitMethodSelect">Μέθοδος Υπολογισμού</label>
+                <select id="vakitMethodSelect" class="form-select"></select>
+              </div>
+            </div>
+            <div id="vakitTzPill" class="tz-meta-pill">Ζώνη Ώρας: Europe/Athens</div>
+          </div>
+
+          <div class="info-box">
+            <div class="vakit-times-header">
+              <div>
+                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">Ημερήσιες Ώρες Προσευχής</span>
+                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+              </div>
+            </div>
+            <div id="vakitTimesList" class="vakit-times-list"></div>
+          </div>
+        </section>
+
+        <section id="namazKayitView" class="view hidden" aria-label="Καταγραφή Προσευχής">
+          <div class="info-box">
+            <span class="setting-label">Καταγραφή Προσευχής (με 10ψήφιο Κωδικό)</span>
+            <p>Επιλέξτε τον 10ψήφιο προσωπικό σας κωδικό από τη λίστα για να καταγράψετε την προσευχή σας. Η βαθμολογία υπολογίζεται βάσει των ωρών προσευχής της επιλεγμένης τοποθεσίας σας.</p>
+            <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">Βαθμολογία: Πρώτα 30 λεπτά 100 β., επόμενα 30 λεπτά 80 β., μετά από 1 ώρα 50 β.</div>
+            <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="kayitCodeSelect">10ψήφιος Προσωπικός Κωδικός (Λίστα)</label>
+                <div class="code-input-row">
+                  <select id="kayitCodeSelect" class="form-select" aria-label="10ψήφιος Προσωπικός Κωδικός" style="flex:1;min-width:0;">
+                    <option value="">Επιλέξτε</option>
+                  </select>
+                  <button id="kayitUserDeleteBtn" class="btn-danger-outline" type="button" disabled aria-label="Διαγραφή επιλεγμένου χρήστη">Διαγραφή Χρήστη</button>
+                </div>
+                <div id="kayitUserDeleteConfirmBox" class="delete-confirm-box hidden" role="alert">
+                  <div id="kayitUserDeleteConfirmText" style="font-size:var(--label-size);font-weight:600;color:var(--error);line-height:1.4;"></div>
+                  <div class="delete-confirm-actions">
+                    <button id="kayitUserDeleteCancelBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 12px;font-size:var(--label-size);">Ακύρωση</button>
+                    <button id="kayitUserDeleteConfirmBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 14px;font-size:var(--label-size);background:var(--error);color:#fff;border-color:var(--error);">Ναι, Διαγραφή</button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="kayitVakitSelect">Προσευχή</label>
+                <select id="kayitVakitSelect" class="form-select">
+                  <option value="sabah">Φατζρ (Αυγή)</option>
+                  <option value="ogle">Ντουχρ (Μεσημέρι)</option>
+                  <option value="ikindi">Ασρ (Απόγευμα)</option>
+                  <option value="aksam">Μαγκρίμπ (Δύση)</option>
+                  <option value="yatsi">Ισά (Βράδυ)</option>
+                </select>
+              </div>
+              <div class="two-col-row">
+                <div class="form-field">
+                  <label class="form-label" for="kayitDateInput">Ημερομηνία (Σήμερα)</label>
+                  <input id="kayitDateInput" class="form-input kayit-locked-input" type="date" readonly disabled aria-readonly="true" tabindex="-1">
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="kayitTimeInput">Ώρα</label>
+                  <input id="kayitTimeInput" class="form-input kayit-locked-input" type="time" readonly disabled aria-readonly="true" tabindex="-1">
+                </div>
+              </div>
+              <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">Αποθήκευση &amp; Βαθμολόγηση</button>
+            </div>
+            <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
+            <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Δεν έχετε 10ψήφιο Κωδικό; (Νέο Προφίλ)</span>
+            <p>Εισαγάγετε Όνομα Χρήστη και Ημερομηνία Γέννησης για να λάβετε έναν μοναδικό 10ψήφιο κωδικό καταγραφής και αναζήτησης.</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="regFullNameInput">Όνομα Χρήστη</label>
+                <input id="regFullNameInput" class="form-input" type="text" placeholder="Π.χ.: ahmad_k">
+              </div>
+              <div class="form-field">
+                <label class="form-label">Ημερομηνία Γέννησης (Ημέρα - Μήνας - Έτος)</label>
+                <div class="birth-row">
+                  <select id="regBirthDay" class="form-select" aria-label="Ημέρα γέννησης">
+                    <option value="">Ημέρα</option>
+                    <option value="01">1</option>
+                    <option value="02">2</option>
+                    <option value="03">3</option>
+                    <option value="04">4</option>
+                    <option value="05">5</option>
+                    <option value="06">6</option>
+                    <option value="07">7</option>
+                    <option value="08">8</option>
+                    <option value="09">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                    <option value="21">21</option>
+                    <option value="22">22</option>
+                    <option value="23">23</option>
+                    <option value="24">24</option>
+                    <option value="25">25</option>
+                    <option value="26">26</option>
+                    <option value="27">27</option>
+                    <option value="28">28</option>
+                    <option value="29">29</option>
+                    <option value="30">30</option>
+                    <option value="31">31</option>
+                  </select>
+                  <select id="regBirthMonth" class="form-select" aria-label="Μήνας γέννησης">
+                    <option value="">Μήνας</option>
+                    <option value="01">Ιανουάριος</option>
+                    <option value="02">Φεβρουάριος</option>
+                    <option value="03">Μάρτιος</option>
+                    <option value="04">Απρίλιος</option>
+                    <option value="05">Μάιος</option>
+                    <option value="06">Ιούνιος</option>
+                    <option value="07">Ιούλιος</option>
+                    <option value="08">Αύγουστος</option>
+                    <option value="09">Σεπτέμβριος</option>
+                    <option value="10">Οκτώβριος</option>
+                    <option value="11">Νοέμβριος</option>
+                    <option value="12">Δεκέμβριος</option>
+                  </select>
+                  <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="Έτος" aria-label="Έτος γέννησης">
+                </div>
+              </div>
+              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">Δημιουργία 10ψήφιου Κωδικού</button>
+            </div>
+            <div id="regError" class="error-toast" aria-live="polite"></div>
+            <div id="regResultBox" class="generated-code-box hidden">
+              <div style="font-size:var(--label-size);font-weight:600;color:var(--positive);">Ο 10ψήφιος Προσωπικός σας Κωδικός Δημιουργήθηκε</div>
+              <div id="regGeneratedCode" class="generated-code-value"></div>
+              <div style="font-size:var(--label-size);color:var(--on-surface-variant);">Αυτός ο αριθμός είναι ο κωδικός καταγραφής και αναζήτησής σας· μοιραστείτε τον μόνο με τον εκπαιδευτικό ή τον γονέα σας.</div>
+              <div id="regSyncHint" class="hidden" style="font-size:var(--label-size);color:#b45309;margin-top:4px;"></div>
+              <button id="regCopyCodeBtn" class="btn-secondary" type="button" style="margin-top:8px;min-height:36px;padding:4px 14px;font-size:var(--label-size);">Αντιγραφή Κωδικού</button>
+            </div>
+          </div>
+
+          <div id="kayitReportCard" class="info-box hidden">
+            <span class="setting-label">Προσωπικές Καταγραφές Προσευχών</span>
+            <div id="kayitProfileSummary" class="profile-summary-bar"></div>
+            <div id="kayitRecordsActionBar" class="records-action-bar">
+              <div id="kayitSelectHint" style="font-size:0.74rem;color:var(--on-surface-variant);flex:1;">Πατήστε στην καταγραφή που θέλετε να διαγράψετε και στη συνέχεια πατήστε «Διαγραφή».</div>
+              <button id="kayitDeleteBtn" class="btn-danger-outline" type="button" style="min-height:36px;padding:0 14px;">Διαγραφή</button>
+            </div>
+            <div id="kayitDeleteConfirmBox" class="delete-confirm-box hidden" role="alert" style="margin-top:0;margin-bottom:8px;">
+              <div id="kayitDeleteConfirmText" style="font-size:var(--label-size);font-weight:600;color:var(--error);line-height:1.4;"></div>
+              <div class="delete-confirm-actions">
+                <button id="kayitDeleteCancelBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 12px;font-size:var(--label-size);">Ακύρωση</button>
+                <button id="kayitDeleteConfirmBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 14px;font-size:var(--label-size);background:var(--error);color:#fff;border-color:var(--error);">Ναι, Διαγραφή</button>
+              </div>
+            </div>
+            <div id="kayitRecordStatus" class="status-toast" style="margin-top:0;margin-bottom:4px;" aria-live="polite"></div>
+            <div id="kayitRecordError" class="error-toast" style="margin-top:0;margin-bottom:4px;min-height:0;" aria-live="polite"></div>
+            <div id="kayitTotalScoreBar" class="total-score-bar" style="margin-top:0;margin-bottom:10px;"></div>
+            <div id="kayitRecordsList" class="record-list"></div>
+            <div id="kayitPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="Σελίδες προσωπικών καταγραφών" style="margin-top:8px;margin-bottom:4px;flex-wrap:wrap;"></div>
+          </div>
+        </section>
+
+        <section id="settingsView" class="view hidden" aria-label="Ρυθμίσεις">
+          <div class="info-box">
+            <span class="setting-label">Γλώσσα Εφαρμογής / Language</span>
+            <p>Επιλέξτε τη γλώσσα της εφαρμογής. Θα συνεχίσετε από τη σελίδα στην οποία βρίσκεστε.</p>
+            <div class="pill-row" id="langRow"></div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">ΘΕΜΑ (ΕΜΦΑΝΙΣΗ)</span>
+            <p>Επιλέξτε φωτεινή ή σκοτεινή (νυχτερινή) λειτουργία.</p>
+            <div class="pill-row" id="themeRow">
+              <button class="pill-btn active" type="button" data-theme="light">Φωτεινό</button>
+              <button class="pill-btn" type="button" data-theme="dark">Νυχτερινό</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">ΕΠΙΛΟΓΗ ΦΥΛΟΥ</span>
+            <p>Οι εικονογραφήσεις των στάσεων προσευχής προσαρμόζονται ανάλογα με την επιλογή σας.</p>
+            <div class="pill-row" id="genderRow">
+              <button class="pill-btn active" type="button" data-gender="e">Άνδρας</button>
+              <button class="pill-btn" type="button" data-gender="k">Γυναίκα</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Μέγεθος Γραμματοσειράς</span>
+            <p>Ρυθμίστε το μέγεθος των γραμμών προφοράς και ελληνικής μετάφρασης.</p>
+            <div class="pill-row" id="fontScaleRow">
+              <button class="pill-btn" type="button" data-scale="0.9">Μικρό</button>
+              <button class="pill-btn active" type="button" data-scale="1">Κανονικό</button>
+              <button class="pill-btn" type="button" data-scale="1.2">Μεγάλο</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Ηχητικός Οδηγός</span>
+            <p>Επιλέξτε φωνητική ανάγνωση ή απαλό ήχο μετάβασης μεταξύ των βημάτων.</p>
+            <div class="pill-row" id="audioModeRow">
+              <button class="pill-btn active" type="button" data-audio="voice">Φωνητική Ανάγνωση</button>
+              <button class="pill-btn" type="button" data-audio="chime">Ήχος Μετάβασης</button>
+              <button class="pill-btn" type="button" data-audio="silent">Σίγαση</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Ταχύτητα Αυτόματης Ροής</span>
+            <p>Ορίστε την ταχύτητα μετάβασης στο επόμενο βήμα όταν είναι ενεργή η αναπαραγωγή (▶).</p>
+            <div class="pill-row" id="speedSettingRow">
+              <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
+              <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
+              <button class="pill-btn" type="button" data-speed="1.25">1.25x</button>
+              <button class="pill-btn" type="button" data-speed="1.5">1.5x</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Επίπεδα Κειμένου</span>
+            <p>Επιλέξτε ποια κείμενα θα εμφανίζονται στην οθόνη βημάτων της προσευχής.</p>
+            <div class="toggle-list">
+              <div class="toggle-row">
+                <span class="toggle-text">Αραβικό Κείμενο</span>
+                <button id="toggleArabicBtn" class="switch-btn" type="button" role="switch" aria-checked="false" aria-label="Εμφάνιση αραβικού κειμένου"><span class="switch-thumb"></span></button>
+              </div>
+              <div class="toggle-row">
+                <span class="toggle-text">Ελληνική Προφορά</span>
+                <button id="toggleTransBtn" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="Εμφάνιση ελληνικής προφοράς"><span class="switch-thumb"></span></button>
+              </div>
+              <div class="toggle-row">
+                <span class="toggle-text">Ελληνική Μετάφραση</span>
+                <button id="toggleMeaningBtn" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="Εμφάνιση ελληνικής μετάφρασης"><span class="switch-thumb"></span></button>
+              </div>
+            </div>
+          </div>
+
+          <div id="mezhepInfoBox" class="info-box mezhep-info-box">
+            <span class="setting-label">Πληροφορίες Μαζχάμπ (Νομικής Σχολής)</span>
+            <p class="mezhep-info-text">Ο οδηγός προσευχής της εφαρμογής μας έχει σχεδιαστεί ιδιαίτερα για όσους κάνουν τα πρώτα τους βήματα στην προσευχή. Για τον λόγο αυτό βασίζεται στις κοινές πρακτικές όλων των νομικών σχολών (μαζχάμπ) αντί για μία μόνο σχολή. Το σύστημα βαθμολόγησης και παρακολούθησης απευθύνεται σε μικρούς και μεγάλους, βοηθώντας τον καθένα να παρακολουθεί τη συνέπειά του και να αποκτά τη συνήθεια της έγκαιρης προσευχής.</p>
+          </div>
+
+          <div class="info-box feedback-box">
+            <button id="feedbackToggleBtn" class="feedback-toggle-btn" type="button" aria-expanded="false" aria-controls="feedbackBody">
+              <span class="feedback-toggle-main">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span>Σχόλια &amp; Προτάσεις</span>
+              </span>
+              <svg class="feedback-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="feedbackBody" class="feedback-collapse" aria-hidden="true">
+              <div class="feedback-collapse-inner">
+                <textarea id="feedbackInput" class="form-input feedback-textarea" rows="4" maxlength="2000" aria-label="Σχόλια και Προτάσεις" placeholder="Μπορείτε να γράψετε εδώ τα σχόλια, τις προτάσεις σας ή κάποιο ζήτημα που συναντήσατε..."></textarea>
+                <button id="feedbackSendBtn" class="btn-primary feedback-send-btn" type="button">Αποστολή</button>
+                <div id="feedbackError" class="error-toast" aria-live="polite"></div>
+              </div>
+            </div>
+            <div id="feedbackStatus" class="status-toast" aria-live="polite"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="playerBar" class="player-bar hidden">
+        <button id="speedBtn" class="player-mini-btn" type="button" aria-label="Ταχύτητα αναπαραγωγής">1.0x</button>
+        <button id="prevStepBtn" class="player-mini-btn" type="button" aria-label="Προηγούμενο βήμα">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+        </button>
+        <button id="playToggleBtn" class="play-circle" type="button" aria-label="Αναπαραγωγή ή Παύση">
+          <svg id="playIconSvg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        </button>
+        <button id="nextStepBtn" class="player-mini-btn" type="button" aria-label="Επόμενο βήμα">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+        </button>
+        <button id="fontCycleBtn" class="player-mini-btn" type="button" aria-label="Αλλαγή μεγέθους γραμματοσειράς">Αα</button>
+      </footer>
+    </div>
+  </div>
+<script>
+window.NAMAZ_I18N = {
+  "lang": "el",
+  "locale": "el-GR",
+  "speechLang": "el-GR",
+  "isRootPage": false,
+  "assetBase": "../",
+  "langSelectAria": "Γλώσσα Εφαρμογής / Language",
+  "choosePlaceholder": "Επιλέξτε",
+  "topbar": {
+    "homeEyebrow": "Οδηγός βήμα-βήμα",
+    "homeTitle": "Οδηγός Προσευχής",
+    "rekatEyebrowTpl": "Ώρα {sub}",
+    "rekatTitleTpl": "Προσευχή {name}",
+    "prayerEyebrowTpl": "Προσευχή {name}",
+    "sartlarEyebrow": "Πλύση & Προϋποθέσεις",
+    "sartlarTitle": "Πλύση & Προϋποθέσεις",
+    "egitimciEyebrow": "Καθοδήγηση & Παρακολούθηση",
+    "egitimciTitle": "Σελίδα Εκπαιδευτικού",
+    "vakitlerEyebrow": "Τοποθεσία & Ζώνη Ώρας",
+    "vakitlerTitle": "Ώρες Προσευχής",
+    "kayitEyebrow": "Παρακολούθηση Βαθμών",
+    "kayitTitle": "Καταγραφή Προσευχής",
+    "settingsEyebrow": "Προτιμήσεις",
+    "settingsTitle": "Εμφάνιση & Ήχος"
+  },
+  "texts": {
+    "tekbir": {
+      "trans": "Αλλάχου Άκμπαρ",
+      "meaning": "Ο Αλλάχ είναι ο Μέγιστος."
+    },
+    "subhanekeParts": [
+      {
+        "trans": "Σουμπχάνακαλλάχουμμα ουα μπιχάμντικ",
+        "meaning": "Ω Αλλάχ, δόξα και αίνος σε Σένα· είσαι υπεράνω κάθε ατέλειας."
+      },
+      {
+        "trans": "Ουα ταμπαρακάσμουκ",
+        "meaning": "Ευλογημένο είναι το Όνομά Σου."
+      },
+      {
+        "trans": "Ουα ταάλα τζέντουκ",
+        "meaning": "Υψηλό είναι το Μεγαλείο Σου."
+      },
+      {
+        "trans": "Ουα λα ιλάχα γάιρουκ",
+        "meaning": "Και δεν υπάρχει άλλος θεός εκτός από Σένα."
+      }
+    ],
+    "euzu": {
+      "trans": "Αούδου μπιλλάχι μινεσ-σαϊτάνιρ-ρατζίμ",
+      "meaning": "Ζητώ καταφύγιο στον Αλλάχ από τον αποδιωγμένο Σατανά."
+    },
+    "besmele": {
+      "trans": "Μπισμιλλάχιρ-Ραχμάνιρ-Ραχίμ",
+      "meaning": "Στο όνομα του Αλλάχ, του Πολυεύσπλαχνου, του Ελεήμονος."
+    },
+    "fatihaParts": [
+      {
+        "trans": "Αλ-χάμντου λιλλάχι Ράμπιλ-αλαμίν",
+        "meaning": "Όλος ο έπαινος ανήκει στον Αλλάχ, τον Κύριο των κόσμων."
+      },
+      {
+        "trans": "Αρ-Ραχμάνιρ-Ραχίμ",
+        "meaning": "Τον Πολυεύσπλαχνο, τον Ελεήμονα."
+      },
+      {
+        "trans": "Μάλικι γιάουμιντ-ντιν",
+        "meaning": "Τον Κυρίαρχο της Ημέρας της Κρίσεως."
+      },
+      {
+        "trans": "Ιγιάκα να’μπουντού ουα ιγιάκα νασταΐν",
+        "meaning": "Μόνο Εσένα λατρεύουμε και μόνο από Εσένα ζητούμε βοήθεια."
+      },
+      {
+        "trans": "Ιχντίνας-σιράταλ-μουστακίμ",
+        "meaning": "Οδήγησέ μας στον ίσιο δρόμο·"
+      },
+      {
+        "trans": "Σιράταλλαδίνα αν’άμτα αλέιχιμ",
+        "meaning": "Στον δρόμο εκείνων που ευλόγησες με τη χάρη Σου·"
+      },
+      {
+        "trans": "Γάιριλ-μαγντούμπι αλέιχιμ ουα λαντ-νταλλίν",
+        "meaning": "Όχι εκείνων που προκάλεσαν την οργή Σου, ούτε εκείνων που πλανήθηκαν."
+      },
+      {
+        "trans": "Αμήν",
+        "meaning": "Κύριέ μας, δέξου την προσευχή μας."
+      }
+    ],
+    "kevserParts": [
+      {
+        "trans": "Ιννά α’τάινακαλ-κάουθαρ",
+        "meaning": "Αληθινά, Σου δώσαμε την αφθονία (Κάουθαρ)."
+      },
+      {
+        "trans": "Φασάλλι λιράμπικα ουάνχαρ",
+        "meaning": "Γι’ αυτό προσευχήσου στον Κύριό σου και πρόσφερε θυσία."
+      },
+      {
+        "trans": "Ίννα σάνιεκα χούουαλ-άμπταρ",
+        "meaning": "Αληθινά, εκείνος που σε μισεί θα μείνει χωρίς συνέχεια."
+      }
+    ],
+    "ihlasParts": [
+      {
+        "trans": "Κουλ χούουαλλάχου άχαντ",
+        "meaning": "Πες: Αυτός είναι ο Αλλάχ, ο Ένας."
+      },
+      {
+        "trans": "Αλλάχους-Σάμαντ",
+        "meaning": "Ο Αλλάχ, ο Αυτάρκης, από τον Οποίο εξαρτώνται τα πάντα."
+      },
+      {
+        "trans": "Λαμ γιαλίντ ουα λαμ γιούλαντ",
+        "meaning": "Δεν γέννησε και δεν γεννήθηκε."
+      },
+      {
+        "trans": "Ουα λαμ γιακούν λαχού κούφουουαν άχαντ",
+        "meaning": "Και κανένας δεν είναι όμοιος με Αυτόν."
+      }
+    ],
+    "ruku": {
+      "trans": "Σουμπχάνα Ράμπιγιαλ-Αζίμ",
+      "meaning": "Δόξα στον Μέγιστο Κύριό μου, που είναι υπεράνω κάθε ατέλειας."
+    },
+    "kavme": {
+      "trans": "Σαμιαλλάχου λιμάν χαμίνταχ. Ράμπανα λάκαλ-χαμντ.",
+      "meaning": "Ο Αλλάχ ακούει εκείνον που Τον δοξάζει. Κύριέ μας, σε Σένα ανήκει όλος ο έπαινος."
+    },
+    "secde": {
+      "trans": "Σουμπχάνα Ράμπιγιαλ-Α’λά",
+      "meaning": "Δόξα στον Ύψιστο Κύριό μου, που είναι υπεράνω κάθε ατέλειας."
+    },
+    "celse": {
+      "trans": "Αλλάχου Άκμπαρ (Σύντομο κάθισμα μεταξύ των δύο προσκυνήσεων)",
+      "meaning": "Σηκωνόμαστε από την προσκύνηση, καθόμαστε για μια σύντομη στιγμή και έπειτα προχωρούμε στη δεύτερη προσκύνηση."
+    },
+    "tahiyyatParts": [
+      {
+        "trans": "Ατ-ταχιγιάτου λιλλάχι ουασ-σαλαουάτου ουατ-ταγιμπάτ",
+        "meaning": "Όλοι οι χαιρετισμοί, οι προσευχές και οι αγαθές πράξεις ανήκουν στον Αλλάχ."
+      },
+      {
+        "trans": "Ασ-σαλάμου αλέικα αγιουχάν-ναμπίγιου ουα ραχματουλλάχι ουα μπαρακάτουχ",
+        "meaning": "Ειρήνη σε σένα, ω Προφήτη, καθώς και το έλεος και οι ευλογίες του Αλλάχ."
+      },
+      {
+        "trans": "Ασ-σαλάμου αλέινα ουα αλά ιμπάντιλλάχισ-σαλιχίν",
+        "meaning": "Ειρήνη σε εμάς και στους ενάρετους δούλους του Αλλάχ."
+      },
+      {
+        "trans": "Ασχάντου αν λα ιλάχα ιλλαλλάχ",
+        "meaning": "Μαρτυρώ ότι δεν υπάρχει άλλος θεός εκτός από τον Αλλάχ."
+      },
+      {
+        "trans": "Ουα ασχάντου άννα Μουχάμμανταν αμπντούχου ουα ρασούλουχ",
+        "meaning": "Και μαρτυρώ ότι ο Μουχάμμαντ είναι ο δούλος και ο αγγελιοφόρος Του."
+      }
+    ],
+    "salliParts": [
+      {
+        "trans": "Αλλάχουμμα σάλλι αλά Μουχάμμαντιν ουα αλά άλι Μουχάμμαντ",
+        "meaning": "Ω Αλλάχ, στείλε το έλεός Σου στον Μουχάμμαντ και στην οικογένεια του Μουχάμμαντ."
+      },
+      {
+        "trans": "Καμά σαλλέιτα αλά Ιμπραχίμα ουα αλά άλι Ιμπραχίμ",
+        "meaning": "Όπως έστειλες το έλεός Σου στον Ιμπραχίμ (Αβραάμ) και στην οικογένεια του Ιμπραχίμ."
+      },
+      {
+        "trans": "Ίννακα χαμίντουν ματζίντ",
+        "meaning": "Αληθινά, Εσύ είσαι Αξιέπαινος και Ένδοξος."
+      }
+    ],
+    "barikParts": [
+      {
+        "trans": "Αλλάχουμμα μπάρικ αλά Μουχάμμαντιν ουα αλά άλι Μουχάμμαντ",
+        "meaning": "Ω Αλλάχ, ευλόγησε τον Μουχάμμαντ και την οικογένεια του Μουχάμμαντ."
+      },
+      {
+        "trans": "Καμά μπαράκτα αλά Ιμπραχίμα ουα αλά άλι Ιμπραχίμ",
+        "meaning": "Όπως ευλόγησες τον Ιμπραχίμ (Αβραάμ) και την οικογένεια του Ιμπραχίμ."
+      },
+      {
+        "trans": "Ίννακα χαμίντουν ματζίντ",
+        "meaning": "Αληθινά, Εσύ είσαι Αξιέπαινος και Ένδοξος."
+      }
+    ],
+    "selamSag": {
+      "trans": "Ασ-σαλάμου αλέικουμ ουα ραχματουλλάχ (Δεξιά)",
+      "meaning": "Στρέφουμε το κεφάλι προς τον δεξιό ώμο και χαιρετάμε: Ειρήνη και έλεος του Αλλάχ σε εσάς."
+    },
+    "selamSol": {
+      "trans": "Ασ-σαλάμου αλέικουμ ουα ραχματουλλάχ (Αριστερά)",
+      "meaning": "Στρέφουμε το κεφάλι προς τον αριστερό ώμο και χαιρετάμε: Ειρήνη και έλεος του Αλλάχ σε εσάς."
+    }
+  },
+  "vakitler": {
+    "sabah": {
+      "name": "Φατζρ",
+      "sub": "Προσευχή της Αυγής (Φατζρ)",
+      "summary": "2 ρακαάτ φαρντ (υποχρεωτική προσευχή).",
+      "rekatLabel": "2 Ρακαάτ Φαρντ",
+      "niyet": "Έχω την πρόθεση να τελέσω τη σημερινή υποχρεωτική προσευχή Φατζρ (της Αυγής) για χάρη του Αλλάχ."
+    },
+    "ogle": {
+      "name": "Ντουχρ",
+      "sub": "Μεσημεριανή Προσευχή (Ντουχρ)",
+      "summary": "4 ρακαάτ φαρντ (υποχρεωτική προσευχή).",
+      "rekatLabel": "4 Ρακαάτ Φαρντ",
+      "niyet": "Έχω την πρόθεση να τελέσω τη σημερινή υποχρεωτική προσευχή Ντουχρ (του Μεσημεριού) για χάρη του Αλλάχ."
+    },
+    "ikindi": {
+      "name": "Ασρ",
+      "sub": "Απογευματινή Προσευχή (Ασρ)",
+      "summary": "4 ρακαάτ φαρντ (υποχρεωτική προσευχή).",
+      "rekatLabel": "4 Ρακαάτ Φαρντ",
+      "niyet": "Έχω την πρόθεση να τελέσω τη σημερινή υποχρεωτική προσευχή Ασρ (του Απογεύματος) για χάρη του Αλλάχ."
+    },
+    "aksam": {
+      "name": "Μαγκρίμπ",
+      "sub": "Προσευχή της Δύσης (Μαγκρίμπ)",
+      "summary": "3 ρακαάτ φαρντ (υποχρεωτική προσευχή).",
+      "rekatLabel": "3 Ρακαάτ Φαρντ",
+      "niyet": "Έχω την πρόθεση να τελέσω τη σημερινή υποχρεωτική προσευχή Μαγκρίμπ (της Δύσης) για χάρη του Αλλάχ."
+    },
+    "yatsi": {
+      "name": "Ισά",
+      "sub": "Βραδινή Προσευχή (Ισά)",
+      "summary": "4 ρακαάτ φαρντ (υποχρεωτική προσευχή).",
+      "rekatLabel": "4 Ρακαάτ Φαρντ",
+      "niyet": "Έχω την πρόθεση να τελέσω τη σημερινή υποχρεωτική προσευχή Ισά (του Βραδιού) για χάρη του Αλλάχ."
+    }
+  },
+  "abdestSteps": [
+    {
+      "title": "Πρόθεση και Μπασμαλά",
+      "farz": false,
+      "badge": "Σούννα",
+      "desc": "Σχηματίζουμε πρόθεση: «Έχω την πρόθεση να κάνω πλύση (ουντού) για χάρη του Αλλάχ» και λέμε «Μπισμιλλάχιρ-Ραχμάνιρ-Ραχίμ»."
+    },
+    {
+      "title": "Πλύσιμο Χεριών έως τους Καρπούς",
+      "farz": false,
+      "badge": "Σούννα",
+      "desc": "Πλένουμε και τα δύο χέρια έως τους καρπούς τρεις φορές, τρίβοντας ανάμεσα στα δάκτυλα."
+    },
+    {
+      "title": "Ξέπλυμα Στόματος (Μαντμαντά)",
+      "farz": false,
+      "badge": "Σούννα",
+      "desc": "Παίρνουμε νερό με τη δεξιά παλάμη και ξεπλένουμε καλά το στόμα τρεις φορές."
+    },
+    {
+      "title": "Καθαρισμός Μύτης (Ιστινσάκ)",
+      "farz": false,
+      "badge": "Σούννα",
+      "desc": "Τραβάμε νερό στη μύτη με τη δεξιά παλάμη τρεις φορές και την καθαρίζουμε με το αριστερό χέρι."
+    },
+    {
+      "title": "Πλύσιμο Προσώπου",
+      "farz": true,
+      "badge": "Φαρντ",
+      "desc": "Πλένουμε ολόκληρο το πρόσωπο τρεις φορές, από την κορυφή του μετώπου έως κάτω από το πηγούνι και από τον έναν λοβό του αυτιού έως τον άλλον. (Σύμφωνα με τη σχολή Σαφιί, η πρόθεση της πλύσης γίνεται κατά το πλύσιμο του προσώπου.)"
+    },
+    {
+      "title": "Πλύσιμο Χεριών έως τους Αγκώνες",
+      "farz": true,
+      "badge": "Φαρντ",
+      "desc": "Πλένουμε πρώτα το δεξί και έπειτα το αριστερό χέρι, συμπεριλαμβανομένων των αγκώνων, τρεις φορές χωρίς να μείνει στεγνό σημείο."
+    },
+    {
+      "title": "Επάλειψη Κεφαλιού (Μασχ)",
+      "farz": true,
+      "badge": "Φαρντ",
+      "desc": "Περνάμε τα βρεγμένα χέρια πάνω από τουλάχιστον το ένα τέταρτο του κεφαλιού."
+    },
+    {
+      "title": "Επάλειψη Αυτιών και Λαιμού",
+      "farz": false,
+      "badge": "Σούννα",
+      "desc": "Σκουπίζουμε το εσωτερικό των αυτιών με τα μικρά δάκτυλα, το πίσω μέρος με τους αντίχειρες και τον αυχένα με την εξωτερική πλευρά των χεριών."
+    },
+    {
+      "title": "Πλύσιμο Ποδιών έως τους Αστραγάλους",
+      "farz": true,
+      "badge": "Φαρντ",
+      "desc": "Πλένουμε πρώτα το δεξί και έπειτα το αριστερό πόδι, ξεκινώντας ανάμεσα από τα δάκτυλα και συμπεριλαμβάνοντας τους αστραγάλους, τρεις φορές."
+    }
+  ],
+  "sartlar": {
+    "disTitle": "6 Εξωτερικές Προϋποθέσεις (Προετοιμασία)",
+    "icTitle": "6 Εσωτερικοί Πυλώνες (Μέσα στην Προσευχή)",
+    "dis": [
+      {
+        "name": "Καθαρότητα από Τελετουργική Ακαθαρσία",
+        "desc": "Ο καθαρισμός από έλλειψη πλύσης (ουντού) ή μείζονα ακαθαρσία μέσω ουντού ή ολικού λουτρού (γουσλ)."
+      },
+      {
+        "name": "Καθαρότητα από Ορατή Ακαθαρσία",
+        "desc": "Το σώμα, τα ρούχα και ο χώρος προσευχής να είναι καθαρά από κάθε ορατή ακαθαρσία."
+      },
+      {
+        "name": "Κάλυψη του Σώματος (Αουρά)",
+        "desc": "Η κάλυψη των μερών του σώματος που απαιτείται θρησκευτικά να καλύπτονται κατά την προσευχή."
+      },
+      {
+        "name": "Στροφή προς την Κίμπλα",
+        "desc": "Η στροφή προς την κατεύθυνση της Κάαμπα στη Μέκκα (Κίμπλα) κατά την προσευχή."
+      },
+      {
+        "name": "Ώρα Προσευχής",
+        "desc": "Η τέλεση κάθε προσευχής αφού έχει εισέλθει η καθορισμένη της ώρα."
+      },
+      {
+        "name": "Πρόθεση (Νίγια)",
+        "desc": "Η εσωτερική επίγνωση της προσευχής που πρόκειται να τελεστεί με ειλικρίνεια για χάρη του Αλλάχ."
+      }
+    ],
+    "ic": [
+      {
+        "name": "Εναρκτήριο Τακμπίρ",
+        "desc": "Η είσοδος στην προσευχή λέγοντας «Αλλάχου Άκμπαρ»."
+      },
+      {
+        "name": "Όρθια Στάση (Κιγιάμ)",
+        "desc": "Η όρθια στάση κατά την προσευχή για όποιον έχει τη σωματική δυνατότητα."
+      },
+      {
+        "name": "Απαγγελία (Κιραάτ)",
+        "desc": "Η απαγγελία της σούρας Αλ-Φάτιχα και μίας ακόμη σούρας από το Ιερό Κοράνι σε όρθια στάση."
+      },
+      {
+        "name": "Υπόκλιση (Ρουκού)",
+        "desc": "Η υπόκλιση από τη μέση με τα χέρια στα γόνατα και σύντομη παύση σε αυτή τη στάση."
+      },
+      {
+        "name": "Προσκύνηση (Σατζντά)",
+        "desc": "Η πλήρης ταπείνωση με το μέτωπο, τη μύτη, τις παλάμες, τα γόνατα και τα δάκτυλα των ποδιών στο έδαφος."
+      },
+      {
+        "name": "Τελευταίο Κάθισμα (Κάαντα)",
+        "desc": "Το κάθισμα στο τέλος της προσευχής για όσο χρόνο απαιτείται ώστε να απαγγελθεί το Ατ-ταχιγιάτ."
+      }
+    ]
+  },
+  "poseMeta": {
+    "niyet": {
+      "title": "Πρόθεση (Νίγια)",
+      "cue": "Στραφείτε προς την Κίμπλα και σχηματίστε πρόθεση στην καρδιά σας."
+    },
+    "tekbir": {
+      "title": "Εναρκτήριο Τακμπίρ",
+      "cue": "Σηκώστε τα χέρια και πείτε το τακμπίρ."
+    },
+    "kiyam": {
+      "title": "Όρθια Στάση (Κιγιάμ)",
+      "cue": "Σταθείτε όρθιοι με τα χέρια δεμένα και απαγγείλετε."
+    },
+    "ruku": {
+      "title": "Υπόκλιση (Ρουκού)",
+      "cue": "Σκύψτε με την πλάτη ίσια και τοποθετήστε τα χέρια στα γόνατα."
+    },
+    "kavme": {
+      "title": "Ανύψωση από Υπόκλιση",
+      "cue": "Επιστρέψτε σε πλήρως όρθια στάση."
+    },
+    "secde": {
+      "title": "Προσκύνηση (Σατζντά)",
+      "cue": "Ακουμπήστε στο έδαφος μέτωπο, μύτη, παλάμες, γόνατα και δάκτυλα ποδιών."
+    },
+    "celse": {
+      "title": "Κάθισμα μεταξύ Προσκυνήσεων",
+      "cue": "Καθίστε για μια σύντομη στιγμή μεταξύ των δύο προσκυνήσεων."
+    },
+    "oturus": {
+      "title": "Κάθισμα (Κάαντα)",
+      "cue": "Καθίστε στα γόνατα με τα χέρια ακουμπισμένα στους μηρούς."
+    },
+    "selam_sag": {
+      "title": "Χαιρετισμός Δεξιά",
+      "cue": "Στρέψτε το κεφάλι προς τον δεξιό ώμο και χαιρετήστε."
+    },
+    "selam_sol": {
+      "title": "Χαιρετισμός Αριστερά",
+      "cue": "Στρέψτε το κεφάλι προς τον αριστερό ώμο και χαιρετήστε."
+    }
+  },
+  "steps": {
+    "prepLabel": "Προετοιμασία",
+    "niyetBanner": "Εκφράζεται η Πρόθεση",
+    "niyetMeaning": "Στρεφόμαστε προς την Κίμπλα και σχηματίζουμε εσωτερικά πρόθεση για την προσευχή.",
+    "startLabel": "Έναρξη",
+    "iftitahBanner": "Εναρκτήριο Τακμπίρ",
+    "rekatLabelTpl": "{r}ο Ρακαάτ",
+    "subhaneke": "Δέηση Σουμπχάνακα",
+    "euzu": "Αούδου",
+    "besmele": "Μπασμαλά",
+    "fatiha": "Σούρα Αλ-Φάτιχα",
+    "kevser": "Σούρα Αλ-Κάουθαρ",
+    "ihlas": "Σούρα Αλ-Ιχλάς",
+    "rukuTekbir": "Τακμπίρ Υπόκλισης",
+    "rukuTekbirMeaning": "Λέμε «Αλλάχου Άκμπαρ» (Ο Αλλάχ είναι ο Μέγιστος) και σκύβουμε για υπόκλιση.",
+    "ruku": "Υπόκλιση (Ρουκού)",
+    "kavme": "Ανύψωση από Υπόκλιση",
+    "secde1Tekbir": "Τακμπίρ Προσκύνησης",
+    "secde1TekbirMeaning": "Λέμε «Αλλάχου Άκμπαρ» (Ο Αλλάχ είναι ο Μέγιστος) και πηγαίνουμε σε προσκύνηση.",
+    "secde1": "1η Προσκύνηση",
+    "celseTekbir": "Τακμπίρ Καθίσματος",
+    "celseTekbirMeaning": "Λέμε «Αλλάχου Άκμπαρ» (Ο Αλλάχ είναι ο Μέγιστος), σηκωνόμαστε και καθόμαστε σύντομα μεταξύ των δύο προσκυνήσεων.",
+    "secde2Tekbir": "Τακμπίρ Προσκύνησης",
+    "secde2TekbirMeaning": "Λέμε «Αλλάχου Άκμπαρ» (Ο Αλλάχ είναι ο Μέγιστος) και πηγαίνουμε στη δεύτερη προσκύνηση.",
+    "secde2": "2η Προσκύνηση",
+    "rekat2End": "Τέλος 2ου Ρακαάτ",
+    "firstSitTekbir": "Τακμπίρ Πρώτου Καθίσματος",
+    "sitTekbirMeaning": "Καθώς περνάμε σε καθιστή στάση λέμε «Αλλάχου Άκμπαρ» (Ο Αλλάχ είναι ο Μέγιστος).",
+    "firstSitTahiyyat": "1ο Κάθισμα · Ατ-ταχιγιάτ",
+    "lastSitLabel": "Τελευταίο Κάθισμα",
+    "lastSitTekbir": "Τακμπίρ Τελευταίου Καθίσματος",
+    "lastSitTahiyyat": "Τελευταίο Κάθισμα · Ατ-ταχιγιάτ",
+    "salli": "Αλλάχουμμα Σάλλι",
+    "barik": "Αλλάχουμμα Μπάρικ",
+    "finishLabel": "Ολοκλήρωση",
+    "selamSag": "Χαιρετισμός Δεξιά",
+    "selamSol": "Χαιρετισμός Αριστερά",
+    "standNextLabelTpl": "Σήκωμα για το {r}ο Ρακαάτ",
+    "standNextTekbirTpl": "Τακμπίρ {r}ου Ρακαάτ",
+    "standNextMeaningTpl": "Σηκωνόμαστε από την προσκύνηση λέγοντας «Αλλάχου Άκμπαρ» (Ο Αλλάχ είναι ο Μέγιστος) για το {r}ο ρακαάτ.",
+    "stand3Label": "Σήκωμα για το 3ο Ρακαάτ",
+    "stand3Tekbir": "Τακμπίρ 3ου Ρακαάτ",
+    "stand3Meaning": "Σηκωνόμαστε από το πρώτο κάθισμα λέγοντας «Αλλάχου Άκμπαρ» (Ο Αλλάχ είναι ο Μέγιστος) για το 3ο ρακαάτ."
+  },
+  "methodShort": {
+    "DIYANET": "Ντιγιανέτ",
+    "MWL": "MWL",
+    "ISNA": "ISNA",
+    "UMM_AL_QURA": "Ουμ αλ-Κούρα",
+    "EGYPTIAN": "Αιγυπτιακή",
+    "KARACHI": "Καράτσι",
+    "SINGAPORE": "Σιγκαπούρη",
+    "DUBAI": "Ντουμπάι",
+    "KUWAIT": "Κουβέιτ",
+    "QATAR": "Κατάρ",
+    "TEHRAN": "Τεχεράνη"
+  },
+  "methodFull": {
+    "AUTO": "Αυτόματα (Βάσει Περιοχής)",
+    "DIYANET": "Διεύθυνση Θρησκευτικών Υποθέσεων (Diyanet)",
+    "MWL": "Παγκόσμιος Ισλαμικός Σύνδεσμος (MWL)",
+    "ISNA": "ISNA (Βόρεια Αμερική)",
+    "UMM_AL_QURA": "Ουμ αλ-Κούρα (Μέκκα)",
+    "EGYPTIAN": "Αιγυπτιακή Γενική Αρχή",
+    "KARACHI": "Πανεπιστήμιο Ισλαμικών Επιστημών Καράτσι",
+    "SINGAPORE": "Σιγκαπούρη / Μαλαισία (MUIS)",
+    "DUBAI": "Ντουμπάι / ΗΑΕ",
+    "KUWAIT": "Κουβέιτ",
+    "QATAR": "Κατάρ",
+    "TEHRAN": "Τεχεράνη"
+  },
+  "timeRows": {
+    "imsak": "Ιμσάκ",
+    "gunes": "Ανατολή",
+    "ogle": "Ντουχρ (Μεσημέρι)",
+    "ikindi": "Ασρ (Απόγευμα)",
+    "aksam": "Μαγκρίμπ (Δύση)",
+    "yatsi": "Ισά (Βράδυ)",
+    "nextBadge": "Επόμενη"
+  },
+  "vakitLabels": {
+    "sabah": "Φατζρ",
+    "ogle": "Ντουχρ",
+    "ikindi": "Ασρ",
+    "aksam": "Μαγκρίμπ",
+    "yatsi": "Ισά"
+  },
+  "statusLabels": {
+    "on_time_30": "Πρώτα 30 λ.",
+    "in_time": "31-60 λ.",
+    "qada": "60 λ.+"
+  },
+  "ui": {
+    "progressPillTpl": "{done} / {total} φαρντ",
+    "stepMetaTpl": "Βήμα {idx} / {total}",
+    "playAria": "Αναπαραγωγή",
+    "pauseAria": "Παύση",
+    "audioVoice": "Φωνή",
+    "audioChime": "Ήχος",
+    "audioSilent": "Σίγαση",
+    "genderMalePill": "Για Άνδρες",
+    "genderFemalePill": "Για Γυναίκες",
+    "copiedBtn": "Αντιγράφηκε ✓",
+    "copyBtn": "Αντιγραφή Κωδικού",
+    "offlineFoundTpl": "Βρέθηκαν {n} τοποθεσίες (κατάλογος εκτός σύνδεσης). Για μικρότερους οικισμούς πατήστε «Αναζήτηση».",
+    "offlineNotFound": "Δεν βρέθηκαν αποτελέσματα στον τοπικό κατάλογο. Μπορείτε να αναζητήσετε διαδικτυακά με το κουμπί «Αναζήτηση».",
+    "searchMinChars": "Πληκτρολογήστε τουλάχιστον 2 χαρακτήρες για αναζήτηση.",
+    "searchingOnline": "Παγκόσμια αναζήτηση...",
+    "onlineFoundTpl": "Βρέθηκαν {n} αποτελέσματα παγκοσμίως:",
+    "onlineNotFound": "Δεν βρέθηκαν διαδικτυακά αποτελέσματα. Ελέγξτε τη σύνδεσή σας στο διαδίκτυο.",
+    "searchError": "Παρουσιάστηκε σφάλμα κατά την αναζήτηση.",
+    "selectedLocTpl": "Επιλεγμένη τοποθεσία: {prov} / {dist}",
+    "selectedCustomLocTpl": "Επιλέχθηκε από παγκόσμια τοποθεσία: {prov} / {dist}",
+    "tzPillTpl": "Ζώνη Ώρας: {tz} · Μέθοδος: {method}",
+    "localTimeTpl": "Τοπική Ώρα: {hm}",
+    "syncOfflineTpl": "Λειτουργία εκτός σύνδεσης: {n} καταγραφές αναμένουν τοπικά. Θα συγχρονιστούν αυτόματα στο cloud μόλις υπάρξει σύνδεση.",
+    "syncPendingTpl": "Αναμονή συγχρονισμού στο cloud ({n} καταγραφές). Θα σταλούν αυτόματα μόλις αποκατασταθεί το διαδίκτυο.",
+    "syncSuccess": "Όλες οι εκκρεμείς τοπικές καταγραφές συγχρονίστηκαν επιτυχώς στο cloud ✓",
+    "optLoggedTpl": "{base} (Καταγράφηκε σήμερα)",
+    "optActiveTpl": "{base} (Ενεργή ώρα)",
+    "optQadaTpl": "{base} (Καντά · Προηγούμενη)",
+    "optClosedTpl": "{base} (Κλειστή)",
+    "errInvalidName": "Παρακαλούμε εισαγάγετε ένα έγκυρο Όνομα Χρήστη.",
+    "errBirthFormat": "Εισαγάγετε την ημερομηνία γέννησης με Ημέρα (2), Μήνα (2) και Έτος (4) ψηφία.",
+    "errBridgeUnavailable": "Δεν ήταν δυνατή η πρόσβαση στη γέφυρα δεδομένων της εφαρμογής.",
+    "errInvalidBirth": "Παρακαλούμε εισαγάγετε μια έγκυρη ημερομηνία γέννησης.",
+    "errProfileCreate": "Δεν ήταν δυνατή η δημιουργία προφίλ. Ελέγξτε τα στοιχεία σας.",
+    "regOfflineHint": "Αποθηκεύτηκε εκτός σύνδεσης· θα μεταφερθεί αυτόματα στο cloud μόλις υπάρξει σύνδεση στο διαδίκτυο.",
+    "errRegisterGeneric": "Παρουσιάστηκε σφάλμα κατά την εγγραφή.",
+    "errSelectCode": "Παρακαλούμε επιλέξτε τον 10ψήφιο προσωπικό σας κωδικό από τη λίστα.",
+    "errSelectCodeFirst": "Παρακαλούμε επιλέξτε πρώτα τον 10ψήφιο προσωπικό σας κωδικό από τη λίστα.",
+    "errCloudUnavailable": "Δεν ήταν δυνατή η πρόσβαση στη βάση cloud. Ελέγξτε τη σύνδεσή σας στο διαδίκτυο.",
+    "errCodeRecordsNotFound": "Δεν βρέθηκαν καταγραφές για αυτόν τον 10ψήφιο κωδικό.",
+    "errDateTimeRequired": "Παρακαλούμε επιλέξτε ημερομηνία και ώρα.",
+    "savingStatus": "Αποθήκευση...",
+    "errCodeNotFound": "Ο 10ψήφιος κωδικός δεν βρέθηκε. Μπορείτε να δημιουργήσετε νέο κωδικό παρακάτω.",
+    "errDuplicatePrayer": "Αυτή η προσευχή έχει ήδη καταγραφεί σήμερα· δεν επιτρέπεται δεύτερη καταχώριση για την ίδια ώρα.",
+    "errPastDate": "Δεν γίνονται δεκτές προσευχές από χθες ή προηγούμενες ημέρες.",
+    "errFutureDate": "Δεν επιτρέπεται η καταγραφή προσευχής για μελλοντική ημερομηνία.",
+    "errFutureTime": "Δεν επιτρέπεται η καταγραφή προσευχής για μελλοντική ώρα.",
+    "errFuturePrayer": "Δεν μπορούν να καταγραφούν επόμενες προσευχές των οποίων η ώρα δεν έχει εισέλθει ακόμη.",
+    "errOldQada": "Η ώρα αυτής της προσευχής έχει παρέλθει· μπορεί να καταγραφεί μόνο η τρέχουσα ενεργή ώρα.",
+    "errBeforeStart": "Η επιλεγμένη ώρα δεν μπορεί να είναι πριν από την έναρξη αυτής της προσευχής.",
+    "errInvalidDateTime": "Παρακαλούμε εισαγάγετε έγκυρη ημερομηνία και ώρα.",
+    "errCloudConnect": "Δεν ήταν δυνατή η σύνδεση στη βάση cloud. Ελέγξτε το διαδίκτυο και δοκιμάστε ξανά.",
+    "errSaveGeneric": "Δεν ήταν δυνατή η αποθήκευση της προσευχής. Ελέγξτε τα στοιχεία.",
+    "savedCloudTpl": "Η προσευχή {vakit} καταγράφηκε και συγχρονίστηκε στο cloud ({status}: +{score} β.).",
+    "savedLocalTpl": "Η προσευχή {vakit} αποθηκεύτηκε τοπικά ({status}: +{score} β.). Θα σταλεί αυτόματα στο cloud μόλις υπάρξει διαδίκτυο.",
+    "errSaveException": "Παρουσιάστηκε σφάλμα κατά την αποθήκευση.",
+    "errPickUserToDelete": "Παρακαλούμε επιλέξτε πρώτα από τη λίστα «Επιλέξτε» τον χρήστη που θέλετε να αφαιρέσετε.",
+    "errNoUsersToDelete": "Δεν υπάρχουν αποθηκευμένοι χρήστες προς διαγραφή.",
+    "confirmDeleteUserTpl": "Πρόκειται να αφαιρέσετε τον χρήστη {label} μόνο από την τοπική λίστα αυτής της συσκευής (τα δεδομένα στον διακομιστή διατηρούνται). Είστε σίγουροι;",
+    "deletingUserStatus": "Αφαίρεση χρήστη από την τοπική λίστα...",
+    "errDeleteUserFailed": "Δεν ήταν δυνατή η διαγραφή του χρήστη.",
+    "deletedUserDoneTpl": "Ο χρήστης {label} αφαιρέθηκε από την τοπική λίστα. Τα δεδομένα στον διακομιστή διατηρήθηκαν· αν δημιουργήσετε νέο χρήστη, θα δοθεί νέος 10ψήφιος κωδικός.",
+    "errDeleteUserException": "Παρουσιάστηκε σφάλμα κατά τη διαγραφή του χρήστη.",
+    "errPickRecordToDelete": "Παρακαλούμε πατήστε παρακάτω στην καταγραφή προσευχής που θέλετε να διαγράψετε.",
+    "confirmDeleteRecordTpl": "Θέλετε να διαγράψετε οριστικά την καταγραφή {date} · {vakit} · {time} ({score} β.);",
+    "deletingRecordStatus": "Διαγραφή καταγραφής...",
+    "errCloudPermDenied": "Απορρίφθηκε η άδεια διαγραφής στο cloud. Ελέγξτε τους κανόνες Firestore.",
+    "errDeleteRecordFailed": "Δεν ήταν δυνατή η διαγραφή της καταγραφής.",
+    "deletedRecordCloudTpl": "Η καταγραφή {date} · {vakit} διαγράφηκε τοπικά και από το cloud.",
+    "deletedRecordLocalTpl": "Η καταγραφή {date} · {vakit} διαγράφηκε τοπικά. Θα διαγραφεί και από το cloud μόλις υπάρξει διαδίκτυο.",
+    "errDeleteRecordException": "Παρουσιάστηκε σφάλμα κατά τη διαγραφή της καταγραφής.",
+    "profileMetaTpl": "Ημ. Γέννησης: {birth} · Κωδικός: {code}",
+    "noRecordsYet": "Δεν υπάρχουν ακόμη καταγραφές προσευχών.",
+    "localPendingBadge": "⏳ Τοπικό",
+    "ptsShortTpl": "{score} β.",
+    "pageAriaTpl": "Σελίδα {n}",
+    "totalScoreLeftTpl": "Σύνολο Βαθμών ({n} Προσευχές)",
+    "totalScoreRightTpl": "{score} Βαθμοί",
+    "errEnterFullCode": "Παρακαλούμε εισαγάγετε πλήρως τον 10ψήφιο προσωπικό κωδικό.",
+    "errUserNotFound": "Δεν βρέθηκε χρήστης για αυτόν τον 10ψήφιο κωδικό.",
+    "errQueryException": "Παρουσιάστηκε σφάλμα κατά την αναζήτηση.",
+    "tabAllTpl": "Όλες ({n})",
+    "tabPageTpl": "Καρτέλα {n}",
+    "noRecordsInTab": "Δεν υπάρχουν καταγραφές προσευχών σε αυτή την καρτέλα.",
+    "tabScoreLeftTpl": "Καρτέλα: {tabScore} β. · Γενικό Σύνολο",
+    "pdfNotReady": "Η δημιουργία PDF δεν είναι έτοιμη.",
+    "pdfPreparing": "Προετοιμασία PDF...",
+    "pdfCreated": "Η αναφορά PDF δημιουργήθηκε.",
+    "errCloudUserNotFound": "Δεν βρέθηκε χρήστης στο cloud για αυτόν τον 10ψήφιο κωδικό.",
+    "errPdfCreate": "Δεν ήταν δυνατή η δημιουργία PDF.",
+    "errPdfException": "Παρουσιάστηκε σφάλμα κατά τη δημιουργία PDF."
+  }
+};
+</script>
+<script src="../vendor/firebase/firebase-app-compat.js"></script>
+<script src="../vendor/firebase/firebase-auth-compat.js"></script>
+<script src="../vendor/firebase/firebase-firestore-compat.js"></script>
+<script src="../locations_data.js"></script>
+<script src="../namaz-web-bridge.js"></script>
+<script src="app-engine.js"></script>
+</body>
+</html>

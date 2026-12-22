@@ -61,7 +61,6 @@
               <h2 class="home-heading">Gebetszeit wählen</h2>
               <p class="home-lede">Damit Menschen jeden Alters das Gebet leicht verrichten können…</p>
             </div>
-            <span id="homeProgressPill" class="progress-pill">0 / 5 Fard</span>
           </div>
 
           <button id="resumeBanner" class="resume-banner hidden" type="button">
@@ -745,11 +744,9 @@
             </div>
           </div>
 
-          <div class="info-box">
-            <span class="setting-label">Gespeicherter Fortschritt</span>
-            <p>Für jedes heute verrichtete Gebet erscheint auf der Startseite eine grüne Umrandung um das jeweilige Bild. Diese grünen Rahmen zeigen an, wie viele Gebete an diesem Tag verrichtet wurden. Hier können Sie Ihre abgeschlossenen Gebetsmarkierungen und Ihren Fortschritt zurücksetzen.</p>
-            <button id="resetProgressBtn" class="danger-btn" type="button">Fortschritt zurücksetzen</button>
-            <div id="resetStatus" class="status-toast" aria-live="polite"></div>
+          <div id="mezhepInfoBox" class="info-box mezhep-info-box">
+            <span class="setting-label">Rechtsschulen-Hinweis</span>
+            <p class="mezhep-info-text">Der Gebetsleitfaden unserer App wurde besonders für unsere Geschwister erstellt, die das Gebet gerade erst kennenlernen. Daher stützt er sich nicht auf eine einzelne Rechtsschule (Madhhab), sondern auf die gemeinsamen Grundlagen aller Rechtsschulen. Das Punkte- und Verfolgungssystem hingegen ist für Jung und Alt gleichermaßen gedacht; es hilft dabei, die eigene Gebetsroutine im Blick zu behalten und die Gewohnheit zu entwickeln, das Gebet rechtzeitig zu verrichten.</p>
           </div>
         </section>
       </main>
@@ -836,7 +833,7 @@ window.NAMAZ_I18N = {
       { trans: "Wa lam yakun lahū kufuwan aḥad", meaning: "Und nichts ist Ihm ebenbürtig." }
     ],
     ruku: {
-      trans: "Subḥāna rabbiya l-ʿaẓīm (3-mal)",
+      trans: "Subḥāna rabbiya l-ʿaẓīm",
       meaning: "Mein erhabener Herr ist frei von jedem Mangel."
     },
     kavme: {
@@ -844,7 +841,7 @@ window.NAMAZ_I18N = {
       meaning: "Allah erhört den, der Ihn lobpreist. Unser Herr, Dir gebührt alles Lob."
     },
     secde: {
-      trans: "Subḥāna rabbiya l-aʿlā (3-mal)",
+      trans: "Subḥāna rabbiya l-aʿlā",
       meaning: "Mein allerhöchster Herr ist frei von jedem Mangel."
     },
     celse: {
@@ -945,16 +942,16 @@ window.NAMAZ_I18N = {
     fatiha: "Sure al-Fatiha",
     kevser: "Sure al-Kauthar",
     ihlas: "Sure al-Ichlas",
-    rukuTekbir: "Takbir zur Verbeugung (Ruku)",
+    rukuTekbir: "Ruku-Takbir",
     rukuTekbirMeaning: "Mit „Allāhu Akbar“ (Allah ist am größten) verbeugt man sich in den Ruku.",
     ruku: "Ruku (Verbeugung)",
-    kavme: "Aufrichten aus dem Ruku (Qawma)",
-    secde1Tekbir: "Takbir zur 1. Niederwerfung",
+    kavme: "Aufrichten aus dem Ruku (I'tidal)",
+    secde1Tekbir: "Sadschda-Takbir",
     secde1TekbirMeaning: "Mit „Allāhu Akbar“ (Allah ist am größten) begibt man sich in die Niederwerfung.",
     secde1: "1. Niederwerfung (Sudschud)",
-    celseTekbir: "Takbir zum Zwischensitzen (Dschalsa)",
+    celseTekbir: "Takbir zum Sitzen zwischen den Niederwerfungen",
     celseTekbirMeaning: "Mit „Allāhu Akbar“ (Allah ist am größten) richtet man sich aus der Niederwerfung auf und sitzt kurz zwischen den zwei Niederwerfungen.",
-    secde2Tekbir: "Takbir zur 2. Niederwerfung",
+    secde2Tekbir: "Sadschda-Takbir",
     secde2TekbirMeaning: "Mit „Allāhu Akbar“ (Allah ist am größten) begibt man sich in die zweite Niederwerfung.",
     secde2: "2. Niederwerfung (Sudschud)",
     rekat2End: "Ende der 2. Rakʿa",
@@ -970,10 +967,10 @@ window.NAMAZ_I18N = {
     selamSag: "Salam nach rechts",
     selamSol: "Salam nach links",
     standNextLabelTpl: "Aufstehen zur {r}. Rakʿa",
-    standNextTekbirTpl: "Takbir zum Aufstehen zur {r}. Rakʿa",
+    standNextTekbirTpl: "{r}. Rakʿa-Takbir",
     standNextMeaningTpl: "Man erhebt sich aus der Niederwerfung mit „Allāhu Akbar“ (Allah ist am größten) zur {r}. Rakʿa.",
     stand3Label: "Aufstehen zur 3. Rakʿa",
-    stand3Tekbir: "Takbir zum Aufstehen zur 3. Rakʿa",
+    stand3Tekbir: "3. Rakʿa-Takbir",
     stand3Meaning: "Man erhebt sich aus dem ersten Sitzen mit „Allāhu Akbar“ (Allah ist am größten) zur 3. Rakʿa."
   },
 
@@ -1007,7 +1004,7 @@ window.NAMAZ_I18N = {
   },
 
   timeRows: {
-    imsak: "Fadschr (Morgengebet)",
+    imsak: "Fadschr",
     gunes: "Sonnenaufgang",
     ogle: "Dhuhr (Mittagsgebet)",
     ikindi: "Asr (Nachmittagsgebet)",
@@ -1042,9 +1039,6 @@ window.NAMAZ_I18N = {
     genderFemalePill: "Für Frauen",
     copiedBtn: "Kopiert ✓",
     copyBtn: "Code kopieren",
-    resetConfirmBtn: "Zum Bestätigen erneut tippen",
-    resetBtn: "Fortschritt zurücksetzen",
-    resetDone: "Alle gespeicherten Fortschritte wurden zurückgesetzt.",
     offlineFoundTpl: "{n} Orte gefunden (Offline-Katalog). Für kleinere Ortschaften tippen Sie auf „Weltweit suchen“.",
     offlineNotFound: "Kein Treffer im gespeicherten Katalog. Sie können mit „Weltweit suchen“ online suchen.",
     searchMinChars: "Geben Sie mindestens 2 Zeichen für die Suche ein.",

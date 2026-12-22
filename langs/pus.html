@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>د لمانځه مهارت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="app" id="appRoot">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="backBtn" class="icon-btn hidden" type="button" aria-label="شاته تلل">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+          </button>
+          <div class="topbar-title-group">
+            <span id="topbarEyebrow" class="topbar-eyebrow">ګام په ګام لارښود</span>
+            <h1 id="topbarTitle" class="topbar-title">د لمانځه مهارت</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button id="topVakitlerBtn" class="icon-btn" type="button" aria-label="د لمانځه وختونه" title="د لمانځه وختونه">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 15.5 14" />
+            </svg>
+          </button>
+          <button id="topEgitimciBtn" class="icon-btn" type="button" aria-label="د ښوونکي پاڼه" title="د ښوونکي پاڼه">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="12" rx="1.8" fill="#10b981" stroke="#065f46" stroke-width="1.6"/>
+              <path d="M7 10h6M7 13h4" stroke="#ecfdf5" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M8 16l-2 4M16 16l2 4M12 16v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button id="topSartlarBtn" class="icon-btn" type="button" aria-label="د اودس او لمانځه شرطونه" title="د اودس او لمانځه شرطونه">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7.5C4 6.7 4.7 6 5.5 6H12v9H5.5C4.7 15 4 14.3 4 13.5v-6z" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
+              <path d="M20 7.5C20 6.7 19.3 6 18.5 6H12v9h6.5c.8 0 1.5-.7 1.5-1.5v-6z" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>
+              <path d="M7 19l5-4 5 4" stroke="#78350f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button id="settingsBtn" class="icon-btn" type="button" aria-label="تنظیمات" title="تنظیمات">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent">
+        <section id="homeView" class="view" aria-label="د وخت ټاکل">
+          <div class="home-intro">
+            <div>
+              <h2 class="home-heading">وخت وټاکئ</h2>
+              <p class="home-lede">د دې لپاره چې هر څوک په هر عمر کې لمونځ په اسانۍ ادا کړي...</p>
+            </div>
+          </div>
+
+          <button id="resumeBanner" class="resume-banner hidden" type="button">
+            <div>
+              <span class="resume-label">چېرته چې پاتې وئ</span>
+              <span id="resumeTitle" class="resume-title"></span>
+            </div>
+            <span class="resume-cta">دوام ورکړئ ‹</span>
+          </button>
+
+          <div class="vakit-grid">
+            <button class="vakit-card" type="button" data-vakit="sabah">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gSabah" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#3b537d"/>
+                      <stop offset="50%" stop-color="#a291a8"/>
+                      <stop offset="82%" stop-color="#f2cba8"/>
+                      <stop offset="100%" stop-color="#fae4c4"/>
+                    </linearGradient>
+                    <radialGradient id="sSabah" cx="50%" cy="82%" r="36%">
+                      <stop offset="0%" stop-color="#fffef5"/>
+                      <stop offset="45%" stop-color="#fde39b" stop-opacity="0.85"/>
+                      <stop offset="100%" stop-color="#f5ba88" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gSabah)"/>
+                  <circle cx="60" cy="94" r="38" fill="url(#sSabah)"/>
+                  <circle cx="60" cy="96" r="14" fill="#fffdf0"/>
+                  <path d="M0 98 Q30 88 60 96 T120 94 L120 120 L0 120 Z" fill="#c7b8a8" opacity="0.55"/>
+                  <path d="M0 106 Q38 98 74 106 T120 104 L120 120 L0 120 Z" fill="#9d9087" opacity="0.65"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">سهار</div>
+                <div class="vakit-sub">2 رکعته فرض</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="ogle">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gOgle" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#b8d9eb"/>
+                      <stop offset="60%" stop-color="#e5f0ea"/>
+                      <stop offset="100%" stop-color="#f9edd2"/>
+                    </linearGradient>
+                    <radialGradient id="sOgle" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#fff6b8"/>
+                      <stop offset="55%" stop-color="#f6cc52"/>
+                      <stop offset="100%" stop-color="#f6cc52" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gOgle)"/>
+                  <circle cx="74" cy="36" r="24" fill="url(#sOgle)"/>
+                  <circle cx="74" cy="36" r="10.5" fill="#ffd95a"/>
+                  <path d="M12 48 Q26 40 42 46 Q52 42 60 48 L12 48 Z" fill="#ffffff" opacity="0.72"/>
+                  <path d="M72 68 Q86 60 100 66 Q110 62 118 68 L72 68 Z" fill="#ffffff" opacity="0.65"/>
+                  <path d="M0 90 Q28 70 58 88 T120 82 L120 120 L0 120 Z" fill="#e6cf9f"/>
+                  <path d="M0 102 Q44 86 82 104 T120 98 L120 120 L0 120 Z" fill="#d3b479"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">ماسپښین</div>
+                <div class="vakit-sub">4 رکعته فرض</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="ikindi">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gIkindi" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#879da8"/>
+                      <stop offset="45%" stop-color="#e9b26a"/>
+                      <stop offset="100%" stop-color="#f7c873"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gIkindi)"/>
+                  <polygon points="78,34 14,92 38,98" fill="#ffe6a3" opacity="0.28"/>
+                  <polygon points="78,34 46,98 72,102" fill="#ffe6a3" opacity="0.22"/>
+                  <circle cx="78" cy="34" r="11" fill="#fff1b0"/>
+                  <path d="M8 52 Q24 42 42 50 Q56 44 68 54 L8 54 Z" fill="#f9d89c" opacity="0.6"/>
+                  <path d="M0 88 Q32 72 62 88 T120 82 L120 120 L0 120 Z" fill="#d48446"/>
+                  <path d="M0 100 Q40 84 78 100 T120 96 L120 120 L0 120 Z" fill="#9c4e2b"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">مازدیګر</div>
+                <div class="vakit-sub">4 رکعته فرض</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="aksam">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gAksam" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#6b5c82"/>
+                      <stop offset="45%" stop-color="#d26c68"/>
+                      <stop offset="85%" stop-color="#f59e56"/>
+                      <stop offset="100%" stop-color="#f7b963"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gAksam)"/>
+                  <circle cx="60" cy="72" r="18" fill="#ffd27d" opacity="0.45"/>
+                  <circle cx="60" cy="72" r="11.5" fill="#ffb84d"/>
+                  <path d="M0 80 Q28 68 58 80 T120 76 L120 120 L0 120 Z" fill="#a85354" opacity="0.72"/>
+                  <path d="M0 94 Q38 82 74 96 T120 92 L120 120 L0 120 Z" fill="#63324b" opacity="0.88"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">ماښام</div>
+                <div class="vakit-sub">3 رکعته فرض</div>
+              </div>
+            </button>
+
+            <button class="vakit-card yatsi" type="button" data-vakit="yatsi">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gYatsi" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#111830"/>
+                      <stop offset="60%" stop-color="#1e294b"/>
+                      <stop offset="100%" stop-color="#2c3a63"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gYatsi)"/>
+                  <path d="M40 24 A13 13 0 1 0 54 44 A10.5 10.5 0 1 1 40 24 Z" fill="#fcd34d"/>
+                  <circle cx="76" cy="28" r="1.4" fill="#fde68a"/>
+                  <circle cx="90" cy="44" r="1.2" fill="#e2e8f0"/>
+                  <circle cx="66" cy="50" r="1.1" fill="#fde68a"/>
+                  <circle cx="28" cy="56" r="1.2" fill="#cbd5e1"/>
+                  <circle cx="96" cy="64" r="1.3" fill="#fde68a"/>
+                  <path d="M0 90 Q34 74 68 88 T120 84 L120 120 L0 120 Z" fill="#17223e"/>
+                  <path d="M0 102 Q42 88 82 102 T120 98 L120 120 L0 120 Z" fill="#0d1326"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">ماسخوتن</div>
+                <div class="vakit-sub">4 رکعته فرض</div>
+              </div>
+            </button>
+          </div>
+
+
+        </section>
+
+        <section id="prayerView" class="view hidden" aria-label="د لمانځه مهارت">
+          <div class="prayer-top-strip">
+            <span id="prayerContextChip" class="prayer-context-chip">سهار · 2 رکعته فرض</span>
+            <div class="prayer-quick-actions">
+              <button id="stepListToggleBtn" class="chip-action-btn" type="button" aria-expanded="false"><span class="step-check-dot" aria-hidden="true"></span><span>ګامونه</span></button>
+              <span id="stepMeta" class="chip-action-btn" style="cursor:default;pointer-events:none;">ګام 1 / 1</span>
+            </div>
+          </div>
+
+          <div class="progress-strip" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+
+          <div id="stepDrawer" class="step-drawer hidden" aria-label="د ګامونو لېست">
+            <div class="step-drawer-header">
+              <span class="step-drawer-title">د لمانځه ګامونه</span>
+              <div class="step-drawer-actions">
+                <button id="jumpToScoreStepBtn" class="step-score-pill-btn" type="button"><span class="step-check-dot" aria-hidden="true"></span><span>نمرې</span></button>
+                <button id="closeDrawerBtn" class="chip-action-btn" type="button">تړل</button>
+              </div>
+            </div>
+            <div id="stepDrawerList" style="display:flex;flex-direction:column;gap:var(--space-xs);"></div>
+          </div>
+
+          <div id="poseStage" class="pose-stage">
+            <div id="poseSvgWrap" class="pose-svg-wrap" aria-hidden="true"></div>
+            <div class="pose-info-col">
+              <span id="poseRekatTag" class="pose-rekat-tag">پیل</span>
+              <div id="poseTitle" class="pose-title">نیت</div>
+              <div id="poseCue" class="pose-cue">قبلې ته مخ اړول کېږي او په زړه کې نیت کېږي.</div>
+            </div>
+            <div class="step-timer-track">
+              <div id="stepTimerFill" class="step-timer-fill"></div>
+            </div>
+          </div>
+
+          <div id="stepBanner" class="step-banner">نیت ویل کېږي</div>
+
+          <div class="reading-stage">
+            <div id="arabicLine" class="arabic-text"></div>
+            <div id="transLine" class="trans-text"></div>
+            <div id="meaningLine" class="meaning-text"></div>
+          </div>
+
+          <div id="completeCard" class="complete-card hidden">
+            <div class="complete-title">دا برخه بشپړه شوه</div>
+            <p style="margin:0;font-size:var(--label-size);color:var(--on-surface-variant);">
+              تاسو کولی شئ خپل ادا کړی لمونځ د خپل 10 عددي شخصي کوډ په مرسته په اپلیکیشن کې ثبت کړئ، له سره یې تکرار کړئ، یا د وختونو پاڼې ته ستانه شئ.
+            </p>
+            <div style="display:flex;flex-direction:column;gap:var(--space-sm);align-items:center;width:100%;">
+              <button id="openNamazKayitBtn" class="btn-primary" type="button" style="width:100%;">
+                خپل لمونځ ثبت کړئ
+              </button>
+              <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;justify-content:center;width:100%;">
+                <button id="restartPrayerBtn" class="btn-secondary" type="button" style="flex:1;">له سره تکرارول</button>
+                <button id="backToRekatBtn" class="btn-primary" type="button" style="flex:1;">وختونو ته ستنېدل</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="sartlarView" class="view hidden" aria-label="د اودس او لمانځه شرطونه">
+          <div class="sartlar-tab-container">
+            <div class="sartlar-sub-tab-bar">
+              <button id="sartlarMainTabBilgiler" class="sartlar-main-tab-btn" type="button">
+                <span>مهم معلومات</span>
+              </button>
+            </div>
+            <div class="sartlar-main-tab-bar">
+              <button id="sartlarMainTabAbdest" class="sartlar-main-tab-btn active" type="button">
+                <span>د اودس شرطونه</span>
+              </button>
+              <button id="sartlarMainTabSartlar" class="sartlar-main-tab-btn" type="button">
+                <span>د لمانځه شرطونه</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="sartlarAbdestContent">
+            <div id="abdestHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">له لمانځه مخکې چمتووالی</div>
+                <h2 class="abdest-header-title">اودس څنګه کېږي؟</h2>
+                <p class="abdest-header-desc">د اودس له پیل مخکې نیت کېږي او «بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیمْ» ویل کېږي. غړي له ښي لوري څخه په ترتیب سره مینځل کېږي او د اوبو له اسراف څخه ډډه کېږي.</p>
+              </div>
+            </div>
+            <div id="abdestStepsList" class="abdest-steps-list"></div>
+          </div>
+
+          <div id="sartlarNamazContent" class="hidden">
+            <div id="sartlarHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">12 بنسټیز رکنونه او چمتووالي</div>
+                <h2 class="abdest-header-title">د لمانځه شرطونه</h2>
+                <p class="abdest-header-desc">د لمانځه د صحت لپاره شپږ د چمتووالي (بهرني) شرطونه له لمانځه مخکې او شپږ د عملي کولو (داخلي) شرطونه د لمانځه په جریان کې پوره کول اړین دي.</p>
+              </div>
+            </div>
+            <div id="sartlarList" class="abdest-steps-list"></div>
+          </div>
+
+          <div id="sartlarBilgilerContent" class="hidden">
+            <div id="bilgilerHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">لارښود او یادونې</div>
+                <h2 class="abdest-header-title">مهم معلومات</h2>
+                <p class="abdest-header-desc">په دې پاڼه کې د اودس او لمانځه اړوند مهم معلومات او هغه ټکي راټول شوي چې باید پام ورته وشي. یو شمېر یې په لاندې ډول دي:</p>
+              </div>
+            </div>
+
+            <div class="abdest-steps-list">
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">1</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">په سجده کې د پښو د ګوتو لاندې برخه باید پر ځمکه ولګېږي او ګوتې قبلې ته نیغې وي.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">2</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">په سجده کې باید تندی خلاص وي او په مستقیم ډول د سجدې پر ځای ولګېږي.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">3</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">ښځې باید په رکوع او سجده کې د نارینه‌وو خلاف، خپلې څنګلې خواوو ته ونه غوړوي، بلکې خپل بدن ته نږدې وساتي.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">4</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">په رکوع، سجده او ناستو کې باید لږ تر لږه د یوه «سبحان الله» د ویلو په اندازه ارام او بې‌حرکته تم شي.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">5</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">د پیل تکبیر «الله اکبر» باید په بشپړ ولاړ حالت کې وویل شي، نه رکوع ته د ټیټېدو پر مهال.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">6</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">تکبیر، سورتونه او دعاګانې باید یوازې په زړه کې نه، بلکې د شونډو په خوځولو سره دومره وویل شي چې خپله یې واوري.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">7</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">د سجدې پر مهال باید پام وشي چې دواړه پښې یو ځای له ځمکې څخه پورته نه شي.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">8</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">د سجدې ځای باید د پښو او زنګنونو له کچې څخه ډېر لوړ نه وي.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">9</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">په لمانځه کې باید له بې‌ځایه او پرله‌پسې حرکتونو څخه ډډه وشي.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">10</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">د لمانځه پر مهال باید سینه او بدن د قبلې له لوري ونه اړول شي.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">11</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">په لمانځه کې خبرې کول، په لوړ غږ خندل او څه خوړل یا څښل لمونځ ماتوي.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">12</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">په وروستۍ ناسته کې باید لږ تر لږه د «التحیات» د لوستلو په اندازه کښېني او بیا په سلام ګرځولو سره له لمانځه ووځي.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-warning-box">
+              <div class="warning-title-row">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <span>مهم یادښت</span>
+              </div>
+              <p>د لمانځه دا اپلیکیشن د زده‌کړې او ښوونې په موخه کارول کېدای شي. کله چې تاسو په خپله د لمانځه ادا کول زده کړل، نو د لمانځه پر مهال باید دا اپلیکیشن د لارښود په توګه ونه کاروئ.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="egitimciView" class="view hidden" aria-label="د ښوونکي او ولي لارښود">
+          <div class="abdest-header-card">
+            <div>
+              <div class="abdest-header-kicker">د ښوونکي او ولي د تعقیب سیسټم</div>
+              <h2 class="abdest-header-title">د ښوونکي او ولي پاڼه</h2>
+              <p class="abdest-header-desc">په دې سیسټم کې د پاڼې جلا پټنوم نشته. کاروونکي ته ورکړل شوی 10 عددي شخصي شمېره یوازې له کاروونکي او هغه ښوونکي یا مور او پلار سره وي چې ده ورسره شریکه کړې وي. لاندې د 10 عددي شمېرې په داخلولو سره کولی شئ د خپل زده‌کوونکي/ماشوم ادا کړي لمونځونه، وختونه، نمرې او ټولیزې نمرې وګورئ او PDF راپور جوړ کړئ.</p>
+            </div>
+            <div class="egitimci-avatar-badge" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+          </div>
+
+          <div class="info-box attention-box">
+            <span class="setting-label" style="color:var(--primary);">پاملرنه</span>
+            <p style="margin:0;">هغه کسان چې له اپلیکیشن پرته لمونځ کوي هم کولی شي د نمرو ترلاسه کولو لپاره د هر لمانځه په پاڼه کې د <strong>ګامونه</strong> له برخې مستقیم وروستي ګام ته لاړ شي او د ثبت فورمه ډکه کړي. نو د فورمې ډکول په دې معنا نه دي چې لمونځ خامخا د اپلیکیشن په مرسته ګام په ګام ادا شوی دی.</p>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">د 10 عددي شمېرې له مخې پلټنه</span>
+            <p>د هغه کس 10 عددي شخصي شمېره ولیکئ چې غواړئ تعقیب یې کړئ.</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="eduCodeInput">10 عددي شخصي شمېره</label>
+                <div class="code-input-row">
+                  <input id="eduCodeInput" class="form-input" type="text" inputmode="numeric" maxlength="10" placeholder="لکه: 4829103756">
+                  <button id="eduSearchBtn" class="btn-primary" type="button" style="flex-shrink:0;padding:0 18px;">پلټنه</button>
+                </div>
+              </div>
+            </div>
+            <div id="eduError" class="error-toast" aria-live="polite"></div>
+            <div id="eduBatchSection" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--outline-variant);display:flex;flex-direction:column;gap:8px;">
+              <span class="setting-label" style="margin-bottom:0;">د ښوونکو لپاره ډله‌ییزه پلټنه</span>
+              <p style="margin:0;font-size:var(--label-size);color:var(--on-surface-variant);line-height:1.45;">10 عددي شخصي شمېرې د کامې (,) په واسطه جلا کړئ او ولیکئ. ټول زده‌کوونکي په یوه PDF فایل کې چمتو کېږي او هر یو له نوې پاڼې پیلېږي.</p>
+              <textarea id="eduBatchCodesInput" class="form-input" rows="3" placeholder="لکه: 4829103756, 1928374650, 7391048265" aria-label="د ښوونکو لپاره ډله‌ییزه پلټنه" style="width:100%;min-height:76px;padding:10px 12px;resize:vertical;font-family:inherit;line-height:1.45;box-sizing:border-box;"></textarea>
+              <button id="eduBatchSearchBtn" class="btn-primary" type="button" style="width:100%;">ډله‌ییزه پلټنه</button>
+              <div id="eduBatchStatus" class="status-toast" style="margin-top:0;min-height:0;" aria-live="polite"></div>
+              <div id="eduBatchError" class="error-toast" style="margin-top:0;min-height:0;" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div id="eduReportCard" class="info-box hidden">
+            <div class="edu-report-header">
+              <div id="eduProfileSummary" style="min-width:0;display:flex;flex-direction:column;gap:2px;"></div>
+              <button id="eduPdfBtn" class="pdf-btn" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="12" y1="18" x2="12" y2="12"></line>
+                  <polyline points="9 15 12 18 15 15"></polyline>
+                </svg>
+                <span>PDF ته اړول</span>
+              </button>
+            </div>
+            <div id="eduPdfStatus" class="status-toast" aria-live="polite"></div>
+            <div id="eduFilterTabs" class="edu-tabs-row" role="tablist" aria-label="د لمانځه ټبونه"></div>
+            <div id="eduPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="د پاڼو ټبونه"></div>
+            <div id="eduRecordsList" class="record-list"></div>
+            <div id="eduTotalScoreBar" class="total-score-bar"></div>
+          </div>
+        </section>
+
+        <section id="vakitlerView" class="view hidden" aria-label="د لمانځه وختونه">
+          <div class="info-box">
+            <span class="setting-label">د موقعیت ټاکل (هېواد / ولایت / ولسوالي / ټوله نړۍ)</span>
+            <p>تاسو کولی شئ د نړۍ له ټولو هېوادونو او ښارونو او همدارنګه د ترکیې له ټولو 81 ولایتونو او 973 ولسوالیو څخه خپل ځای وټاکئ، یا د لټون بکس له لارې هره سیمه سمدلاسه ومومئ.</p>
+            <div class="vakit-search-wrap">
+              <label class="form-label" for="vakitSearchInput">په ټوله نړۍ کې د موقعیت چټک لټون (ولایت / ولسوالي / ښار)</label>
+              <div class="vakit-search-row">
+                <input id="vakitSearchInput" class="form-input" type="search" placeholder="لکه: کابل، کندهار، مکه، استانبول...">
+                <button id="vakitSearchOnlineBtn" class="btn-secondary" type="button" style="flex-shrink:0;padding:0 12px;">په نړۍ کې پلټل</button>
+              </div>
+              <div id="vakitSearchStatus" class="vakit-search-status"></div>
+              <div id="vakitSearchResults" class="vakit-search-results hidden"></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="vakitCountrySelect">هېواد</label>
+                <select id="vakitCountrySelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitProvinceSelect">ولایت / سیمه</label>
+                <select id="vakitProvinceSelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitDistrictSelect">ولسوالي / ښار</label>
+                <select id="vakitDistrictSelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitMethodSelect">د وخت د محاسبې معیار</label>
+                <select id="vakitMethodSelect" class="form-select"></select>
+              </div>
+            </div>
+            <div id="vakitTzPill" class="tz-meta-pill">د وخت سیمه: Asia/Kabul</div>
+          </div>
+
+          <div class="info-box">
+            <div class="vakit-times-header">
+              <div>
+                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">د ورځې د لمانځه وختونه</span>
+                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+              </div>
+            </div>
+            <div id="vakitTimesList" class="vakit-times-list"></div>
+          </div>
+        </section>
+
+        <section id="namazKayitView" class="view hidden" aria-label="د لمانځه وروسته ثبتول">
+          <div class="info-box">
+            <span class="setting-label">د لمانځه د ثبت پاڼه (په 10 عددي کوډ سره)</span>
+            <p>له لېست څخه خپله 10 عددي شخصي شمېره وټاکئ او خپل ادا کړی لمونځ ثبت کړئ. نمرې ستاسو د ټاکل شوي موقعیت د لمانځه وختونو له مخې محاسبه کېږي.</p>
+            <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">نمرې ورکول: په لومړیو 30 دقیقو کې 100 نمرې، په راتلونکو 30 دقیقو کې 80 نمرې، او له 1 ساعت وروسته 50 نمرې.</div>
+            <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="kayitCodeSelect">10 عددي شخصي شمېره (د انتخاب لېست)</label>
+                <div class="code-input-row">
+                  <select id="kayitCodeSelect" class="form-select" aria-label="10 عددي شخصي شمېره" style="flex:1;min-width:0;">
+                    <option value="">وټاکئ</option>
+                  </select>
+                  <button id="kayitUserDeleteBtn" class="btn-danger-outline" type="button" disabled aria-label="ټاکل شوی کاروونکی پاکول">کاروونکی پاکول</button>
+                </div>
+                <div id="kayitUserDeleteConfirmBox" class="delete-confirm-box hidden" role="alert">
+                  <div id="kayitUserDeleteConfirmText" style="font-size:var(--label-size);font-weight:600;color:var(--error);line-height:1.4;"></div>
+                  <div class="delete-confirm-actions">
+                    <button id="kayitUserDeleteCancelBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 12px;font-size:var(--label-size);">لغوه کول</button>
+                    <button id="kayitUserDeleteConfirmBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 14px;font-size:var(--label-size);background:var(--error);color:#fff;border-color:var(--error);">هو، پاک یې کړه</button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="kayitVakitSelect">ادا شوی لمونځ</label>
+                <select id="kayitVakitSelect" class="form-select">
+                  <option value="sabah">سهار</option>
+                  <option value="ogle">ماسپښین</option>
+                  <option value="ikindi">مازدیګر</option>
+                  <option value="aksam">ماښام</option>
+                  <option value="yatsi">ماسخوتن</option>
+                </select>
+              </div>
+              <div class="two-col-row">
+                <div class="form-field">
+                  <label class="form-label" for="kayitDateInput">نېټه (نن)</label>
+                  <input id="kayitDateInput" class="form-input kayit-locked-input" type="date" readonly disabled aria-readonly="true" tabindex="-1">
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="kayitTimeInput">وخت</label>
+                  <input id="kayitTimeInput" class="form-input kayit-locked-input" type="time" readonly disabled aria-readonly="true" tabindex="-1">
+                </div>
+              </div>
+              <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">لمونځ ثبت او نمرې محاسبه کړئ</button>
+            </div>
+            <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
+            <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">10 عددي شمېره نه لرئ؟ (نوی پروفایل)</span>
+            <p>د کارن نوم او د زېږېدنې نېټې په لیکلو سره کولی شئ د خپل ځان لپاره ځانګړې 10 عددي د ثبت او پلټنې شمېره ترلاسه کړئ.</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="regFullNameInput">کارن نوم</label>
+                <input id="regFullNameInput" class="form-input" type="text" placeholder="لکه: ahmad_khan">
+              </div>
+              <div class="form-field">
+                <label class="form-label">د زېږېدنې نېټه (ورځ - میاشت - کال)</label>
+                <div class="birth-row">
+                  <select id="regBirthDay" class="form-select" aria-label="د زېږېدنې ورځ">
+                    <option value="">ورځ</option>
+                    <option value="01">1</option>
+                    <option value="02">2</option>
+                    <option value="03">3</option>
+                    <option value="04">4</option>
+                    <option value="05">5</option>
+                    <option value="06">6</option>
+                    <option value="07">7</option>
+                    <option value="08">8</option>
+                    <option value="09">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                    <option value="21">21</option>
+                    <option value="22">22</option>
+                    <option value="23">23</option>
+                    <option value="24">24</option>
+                    <option value="25">25</option>
+                    <option value="26">26</option>
+                    <option value="27">27</option>
+                    <option value="28">28</option>
+                    <option value="29">29</option>
+                    <option value="30">30</option>
+                    <option value="31">31</option>
+                  </select>
+                  <select id="regBirthMonth" class="form-select" aria-label="د زېږېدنې میاشت">
+                    <option value="">میاشت</option>
+                    <option value="01">جنوري</option>
+                    <option value="02">فبروري</option>
+                    <option value="03">مارچ</option>
+                    <option value="04">اپرېل</option>
+                    <option value="05">مې</option>
+                    <option value="06">جون</option>
+                    <option value="07">جولای</option>
+                    <option value="08">اګست</option>
+                    <option value="09">سپتمبر</option>
+                    <option value="10">اکتوبر</option>
+                    <option value="11">نومبر</option>
+                    <option value="12">دسمبر</option>
+                  </select>
+                  <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="کال" aria-label="د زېږېدنې کال">
+                </div>
+              </div>
+              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">10 عددي شخصي شمېره جوړه کړئ</button>
+            </div>
+            <div id="regError" class="error-toast" aria-live="polite"></div>
+            <div id="regResultBox" class="generated-code-box hidden">
+              <div style="font-size:var(--label-size);font-weight:600;color:var(--positive);">ستاسو 10 عددي شخصي شمېره جوړه شوه</div>
+              <div id="regGeneratedCode" class="generated-code-value"></div>
+              <div style="font-size:var(--label-size);color:var(--on-surface-variant);">دا شمېره ستاسو د ثبت او پلټنې کوډ دی؛ یوازې له خپل ښوونکي یا ولي سره یې شریکه کړئ.</div>
+              <div id="regSyncHint" class="hidden" style="font-size:var(--label-size);color:#b45309;margin-top:4px;"></div>
+              <button id="regCopyCodeBtn" class="btn-secondary" type="button" style="margin-top:8px;min-height:36px;padding:4px 14px;font-size:var(--label-size);">کوډ کاپي کړئ</button>
+            </div>
+          </div>
+
+          <div id="kayitReportCard" class="info-box hidden">
+            <span class="setting-label">د لمانځه شخصي ثبتونه</span>
+            <div id="kayitProfileSummary" class="profile-summary-bar"></div>
+            <div id="kayitRecordsActionBar" class="records-action-bar">
+              <div id="kayitSelectHint" style="font-size:0.74rem;color:var(--on-surface-variant);flex:1;">هغه ثبت لمس کړئ چې پاکول یې غواړئ، بیا د «پاکول» تڼۍ کېکاږئ.</div>
+              <button id="kayitDeleteBtn" class="btn-danger-outline" type="button" style="min-height:36px;padding:0 14px;">پاکول</button>
+            </div>
+            <div id="kayitDeleteConfirmBox" class="delete-confirm-box hidden" role="alert" style="margin-top:0;margin-bottom:8px;">
+              <div id="kayitDeleteConfirmText" style="font-size:var(--label-size);font-weight:600;color:var(--error);line-height:1.4;"></div>
+              <div class="delete-confirm-actions">
+                <button id="kayitDeleteCancelBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 12px;font-size:var(--label-size);">لغوه کول</button>
+                <button id="kayitDeleteConfirmBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 14px;font-size:var(--label-size);background:var(--error);color:#fff;border-color:var(--error);">هو، پاک یې کړه</button>
+              </div>
+            </div>
+            <div id="kayitRecordStatus" class="status-toast" style="margin-top:0;margin-bottom:4px;" aria-live="polite"></div>
+            <div id="kayitRecordError" class="error-toast" style="margin-top:0;margin-bottom:4px;min-height:0;" aria-live="polite"></div>
+            <div id="kayitTotalScoreBar" class="total-score-bar" style="margin-top:0;margin-bottom:10px;"></div>
+            <div id="kayitRecordsList" class="record-list"></div>
+            <div id="kayitPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="د شخصي ثبتونو پاڼې" style="margin-top:8px;margin-bottom:4px;flex-wrap:wrap;"></div>
+          </div>
+        </section>
+
+        <section id="settingsView" class="view hidden" aria-label="تنظیمات">
+          <div class="info-box">
+            <span class="setting-label">د اپلیکیشن ژبه / Language</span>
+            <p>د اپلیکیشن ژبه وټاکئ. د ژبې له بدلولو وروسته به په همدې پاڼه کې پاتې شئ.</p>
+            <div class="pill-row" id="langRow"></div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">بڼه (تیم)</span>
+            <p>روښانه بڼه یا تیاره (د شپې) حالت وټاکئ.</p>
+            <div class="pill-row" id="themeRow">
+              <button class="pill-btn active" type="button" data-theme="light">روښانه حالت</button>
+              <button class="pill-btn" type="button" data-theme="dark">د شپې حالت</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">جنسیت وټاکئ</span>
+            <p>د لمانځه د حرکاتو انځورونه ستاسو د ټاکلي جنسیت له مخې ښودل کېږي.</p>
+            <div class="pill-row" id="genderRow">
+              <button class="pill-btn active" type="button" data-gender="e">نارینه</button>
+              <button class="pill-btn" type="button" data-gender="k">ښځینه</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">د لیک اندازه</span>
+            <p>د لوستلو بڼې او پښتو ژباړې د لیک اندازه تنظیم کړئ.</p>
+            <div class="pill-row" id="fontScaleRow">
+              <button class="pill-btn" type="button" data-scale="0.9">کوچنی</button>
+              <button class="pill-btn active" type="button" data-scale="1">منځنی</button>
+              <button class="pill-btn" type="button" data-scale="1.2">لوی</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">غږیز لارښود</span>
+            <p>د ګامونو د بدلېدو پر مهال غږیز لوستل یا نرم خبرتیا غږ وټاکئ.</p>
+            <div class="pill-row" id="audioModeRow">
+              <button class="pill-btn active" type="button" data-audio="voice">غږیز لوستل</button>
+              <button class="pill-btn" type="button" data-audio="chime">د بدلون غږ</button>
+              <button class="pill-btn" type="button" data-audio="silent">بې‌غږه</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">د اتومات جریان چټکتیا</span>
+            <p>کله چې د چلولو (▶) تڼۍ فعاله وي، بل ګام ته د تلو چټکتیا وټاکئ.</p>
+            <div class="pill-row" id="speedSettingRow">
+              <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
+              <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
+              <button class="pill-btn" type="button" data-speed="1.25">1.25x</button>
+              <button class="pill-btn" type="button" data-speed="1.5">1.5x</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">د ښودلو برخې</span>
+            <p>وټاکئ چې د لمانځه د ګامونو پر پرده کوم متنونه وښودل شي.</p>
+            <div class="toggle-list">
+              <div class="toggle-row">
+                <span class="toggle-text">عربي متن</span>
+                <button id="toggleArabicBtn" class="switch-btn" type="button" role="switch" aria-checked="false" aria-label="عربي متن ښودل"><span class="switch-thumb"></span></button>
+              </div>
+              <div class="toggle-row">
+                <span class="toggle-text">د لوستلو بڼه (تلفظ)</span>
+                <button id="toggleTransBtn" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="د لوستلو بڼه ښودل"><span class="switch-thumb"></span></button>
+              </div>
+              <div class="toggle-row">
+                <span class="toggle-text">پښتو ژباړه (معنا)</span>
+                <button id="toggleMeaningBtn" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="پښتو ژباړه ښودل"><span class="switch-thumb"></span></button>
+              </div>
+            </div>
+          </div>
+
+          <div id="mezhepInfoBox" class="info-box mezhep-info-box">
+            <span class="setting-label">د مذهب معلومات</span>
+            <p class="mezhep-info-text">زموږ د اپلیکیشن د لمانځه لارښود په ځانګړي ډول د هغو وروڼو او خویندو لپاره چمتو شوی چې تازه د لمانځه زده‌کړه پیلوي. له همدې امله د یوه ځانګړي مذهب پر ځای د ټولو مذهبونو ګډ بنسټیز عملونه په پام کې نیول شوي دي. د نمرو او تعقیب سیسټم د لویانو او کوچنیانو ټولو لپاره دی؛ تر څو هر کس خپل عبادتي نظم وګوري او پر خپل وخت د لمانځه کولو عادت خپل کړي.</p>
+          </div>
+
+          <div class="info-box feedback-box">
+            <button id="feedbackToggleBtn" class="feedback-toggle-btn" type="button" aria-expanded="false" aria-controls="feedbackBody">
+              <span class="feedback-toggle-main">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span>نظر او وړاندیز</span>
+              </span>
+              <svg class="feedback-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="feedbackBody" class="feedback-collapse" aria-hidden="true">
+              <div class="feedback-collapse-inner">
+                <textarea id="feedbackInput" class="form-input feedback-textarea" rows="4" maxlength="2000" aria-label="نظر او وړاندیز" placeholder="خپل نظر، وړاندیز یا کومه ستونزه چې ورسره مخ شوي یاست دلته ولیکئ..."></textarea>
+                <button id="feedbackSendBtn" class="btn-primary feedback-send-btn" type="button">لېږل</button>
+                <div id="feedbackError" class="error-toast" aria-live="polite"></div>
+              </div>
+            </div>
+            <div id="feedbackStatus" class="status-toast" aria-live="polite"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="playerBar" class="player-bar hidden">
+        <button id="speedBtn" class="player-mini-btn" type="button" aria-label="د چلولو چټکتیا">1.0x</button>
+        <button id="prevStepBtn" class="player-mini-btn" type="button" aria-label="مخکینی ګام">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+        </button>
+        <button id="playToggleBtn" class="play-circle" type="button" aria-label="چلول یا درول">
+          <svg id="playIconSvg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        </button>
+        <button id="nextStepBtn" class="player-mini-btn" type="button" aria-label="راتلونکی ګام">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+        </button>
+        <button id="fontCycleBtn" class="player-mini-btn" type="button" aria-label="د لیک اندازه بدلول">Aa</button>
+      </footer>
+    </div>
+  </div>
+<script>
+window.NAMAZ_I18N = {
+  "lang": "ps",
+  "locale": "ps-AF",
+  "speechLang": "ps-AF",
+  "isRootPage": false,
+  "assetBase": "../",
+  "langSelectAria": "د اپلیکیشن ژبه / Language",
+  "choosePlaceholder": "وټاکئ",
+  "topbar": {
+    "homeEyebrow": "ګام په ګام لارښود",
+    "homeTitle": "د لمانځه مهارت",
+    "rekatEyebrowTpl": "د {sub} وخت",
+    "rekatTitleTpl": "د {name} لمونځ",
+    "prayerEyebrowTpl": "د {name} لمونځ",
+    "sartlarEyebrow": "بنسټیز شرطونه او اودس",
+    "sartlarTitle": "د اودس او لمانځه شرطونه",
+    "egitimciEyebrow": "لارښوونه او تعقیب",
+    "egitimciTitle": "د ښوونکي پاڼه",
+    "vakitlerEyebrow": "موقعیت او د وخت سیمه",
+    "vakitlerTitle": "د لمانځه وختونه",
+    "kayitEyebrow": "د نمرو تعقیب",
+    "kayitTitle": "د لمانځه ثبت پاڼه",
+    "settingsEyebrow": "غوره توبونه",
+    "settingsTitle": "د بڼې او غږ تنظیمات"
+  },
+  "texts": {
+    "tekbir": {
+      "trans": "اَللّٰهُ اَکْبَرْ",
+      "meaning": "الله تر ټولو لوی دی."
+    },
+    "subhanekeParts": [
+      {
+        "trans": "سُبْحَانَکَ اللّٰهُمَّ وَبِحَمْدِکْ",
+        "meaning": "ای الله! ته له هر ډول نیمګړتیا پاک یې، او زه ستا په ستاینې سره ستا پاکی بیانوم."
+      },
+      {
+        "trans": "وَتَبَارَکَ اسْمُکْ",
+        "meaning": "او ستا نوم ډېر برکتناک دی."
+      },
+      {
+        "trans": "وَتَعَالٰی جَدُّکْ",
+        "meaning": "او ستا شان او عظمت ډېر لوړ دی."
+      },
+      {
+        "trans": "وَلَا اِلٰهَ غَیْرُکْ",
+        "meaning": "او له تا پرته بل هېڅ معبود نشته."
+      }
+    ],
+    "euzu": {
+      "trans": "اَعُوذُ بِاللّٰهِ مِنَ الشَّیْطَانِ الرَّجِیمْ",
+      "meaning": "له رټل شوي شیطان څخه پر الله پناه غواړم."
+    },
+    "besmele": {
+      "trans": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیمْ",
+      "meaning": "د الله په نوم، چې ډېر مهربان او بې‌حده رحم کوونکی دی."
+    },
+    "fatihaParts": [
+      {
+        "trans": "اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِینْ",
+        "meaning": "ټوله ستاینه هغه الله ته ده چې د ټولو عالمونو پالونکی دی."
+      },
+      {
+        "trans": "اَلرَّحْمٰنِ الرَّحِیمْ",
+        "meaning": "هغه ډېر مهربان او بې‌حده رحم کوونکی دی."
+      },
+      {
+        "trans": "مَالِکِ یَوْمِ الدِّینْ",
+        "meaning": "د جزا او حساب د ورځې مالک دی."
+      },
+      {
+        "trans": "اِیَّاکَ نَعْبُدُ وَاِیَّاکَ نَسْتَعِینْ",
+        "meaning": "موږ یوازې ستا عبادت کوو او یوازې له تا څخه مرسته غواړو."
+      },
+      {
+        "trans": "اِهْدِنَا الصِّرَاطَ الْمُسْتَقِیمْ",
+        "meaning": "موږ ته پر سمه او مستقیمه لاره هدایت وکړه؛"
+      },
+      {
+        "trans": "صِرَاطَ الَّذِینَ اَنْعَمْتَ عَلَیْهِمْ",
+        "meaning": "د هغو کسانو پر لاره چې تا پرې انعام کړی دی؛"
+      },
+      {
+        "trans": "غَیْرِ الْمَغْضُوبِ عَلَیْهِمْ وَلَا الضَّالِّینْ",
+        "meaning": "نه د هغو کسانو پر لاره چې ستا غضب پرې شوی او نه د بې‌لارې شویو پر لاره."
+      },
+      {
+        "trans": "آمِینْ",
+        "meaning": "ای زموږ ربه! زموږ دعا قبوله کړه."
+      }
+    ],
+    "kevserParts": [
+      {
+        "trans": "اِنَّا اَعْطَیْنَاکَ الْکَوْثَرْ",
+        "meaning": "بېشکه موږ تا ته کوثر (بې‌حده خیر) درکړی دی."
+      },
+      {
+        "trans": "فَصَلِّ لِرَبِّکَ وَانْحَرْ",
+        "meaning": "نو د خپل رب لپاره لمونځ کوه او قرباني کوه."
+      },
+      {
+        "trans": "اِنَّ شَانِئَکَ هُوَ الْاَبْتَرْ",
+        "meaning": "بېشکه ستا دښمن همدا بې‌نومه او پرې شوی دی."
+      }
+    ],
+    "ihlasParts": [
+      {
+        "trans": "قُلْ هُوَ اللّٰهُ اَحَدْ",
+        "meaning": "ووایه: هغه الله یو دی."
+      },
+      {
+        "trans": "اَللّٰهُ الصَّمَدْ",
+        "meaning": "الله بې‌نیازه دی (هر څه هغه ته اړ دي)."
+      },
+      {
+        "trans": "لَمْ یَلِدْ وَلَمْ یُولَدْ",
+        "meaning": "نه یې څوک زېږولی او نه له چا زېږېدلی دی."
+      },
+      {
+        "trans": "وَلَمْ یَکُنْ لَهُ کُفُوًا اَحَدْ",
+        "meaning": "او هېڅوک د هغه سیال او برابر نشته."
+      }
+    ],
+    "ruku": {
+      "trans": "سُبْحَانَ رَبِّیَ الْعَظِیمْ",
+      "meaning": "زما لوی رب له هر ډول نیمګړتیا پاک دی."
+    },
+    "kavme": {
+      "trans": "سَمِعَ اللّٰهُ لِمَنْ حَمِدَهْ. رَبَّنَا لَکَ الْحَمْدْ.",
+      "meaning": "الله د هغه چا خبره اوري چې ستاینه یې کوي. ای زموږ ربه! ټوله ستاینه تا ته ده."
+    },
+    "secde": {
+      "trans": "سُبْحَانَ رَبِّیَ الْاَعْلٰی",
+      "meaning": "زما تر ټولو لوړ رب له هر ډول نیمګړتیا پاک دی."
+    },
+    "celse": {
+      "trans": "اَللّٰهُ اَکْبَرْ (د دوو سجدو تر منځ لنډه ناسته)",
+      "meaning": "له سجدې راپورته کېږي، د یوې تسبیح په اندازه کښېني او بیا دویمې سجدې ته ځي."
+    },
+    "tahiyyatParts": [
+      {
+        "trans": "اَلتَّحِیَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّیِّبَاتْ",
+        "meaning": "ټول قولي، بدني او مالي عبادتونه یوازې الله ته ځانګړي دي."
+      },
+      {
+        "trans": "اَلسَّلَامُ عَلَیْکَ اَیُّهَا النَّبِیُّ وَرَحْمَةُ اللّٰهِ وَبَرَکَاتُهْ",
+        "meaning": "ای نبي! پر تا دې د الله سلام، رحمت او برکتونه وي."
+      },
+      {
+        "trans": "اَلسَّلَامُ عَلَیْنَا وَعَلٰی عِبَادِ اللّٰهِ الصَّالِحِینْ",
+        "meaning": "سلام دې وي پر موږ او د الله پر نېکو بندګانو."
+      },
+      {
+        "trans": "اَشْهَدُ اَنْ لَا اِلٰهَ اِلَّا اللّٰهْ",
+        "meaning": "زه شاهدي ورکوم چې له الله پرته بل هېڅ معبود نشته."
+      },
+      {
+        "trans": "وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهْ",
+        "meaning": "او شاهدي ورکوم چې محمد د هغه بنده او استازی دی."
+      }
+    ],
+    "salliParts": [
+      {
+        "trans": "اَللّٰهُمَّ صَلِّ عَلٰی مُحَمَّدٍ وَعَلٰی آلِ مُحَمَّدْ",
+        "meaning": "ای الله! پر محمد او د محمد پر آل رحمت نازل کړه."
+      },
+      {
+        "trans": "کَمَا صَلَّیْتَ عَلٰی اِبْرَاهِیمَ وَعَلٰی آلِ اِبْرَاهِیمْ",
+        "meaning": "لکه څنګه چې دې پر ابراهیم او د ابراهیم پر آل رحمت نازل کړی دی."
+      },
+      {
+        "trans": "اِنَّکَ حَمِیدٌ مَجِیدْ",
+        "meaning": "بېشکه ته د ستاینې وړ او د لوی شان خاوند یې."
+      }
+    ],
+    "barikParts": [
+      {
+        "trans": "اَللّٰهُمَّ بَارِکْ عَلٰی مُحَمَّدٍ وَعَلٰی آلِ مُحَمَّدْ",
+        "meaning": "ای الله! پر محمد او د محمد پر آل برکت نازل کړه."
+      },
+      {
+        "trans": "کَمَا بَارَکْتَ عَلٰی اِبْرَاهِیمَ وَعَلٰی آلِ اِبْرَاهِیمْ",
+        "meaning": "لکه څنګه چې دې پر ابراهیم او د ابراهیم پر آل برکت نازل کړی دی."
+      },
+      {
+        "trans": "اِنَّکَ حَمِیدٌ مَجِیدْ",
+        "meaning": "بېشکه ته د ستاینې وړ او د لوی شان خاوند یې."
+      }
+    ],
+    "selamSag": {
+      "trans": "اَلسَّلَامُ عَلَیْکُمْ وَرَحْمَةُ اللّٰهْ (ښي لوري ته)",
+      "meaning": "سر ښي اوږې ته اړول کېږي او سلام ویل کېږي: پر تاسو دې د الله سلام او رحمت وي."
+    },
+    "selamSol": {
+      "trans": "اَلسَّلَامُ عَلَیْکُمْ وَرَحْمَةُ اللّٰهْ (کیڼ لوري ته)",
+      "meaning": "سر کیڼ اوږې ته اړول کېږي او سلام ویل کېږي: پر تاسو دې د الله سلام او رحمت وي."
+    }
+  },
+  "vakitler": {
+    "sabah": {
+      "name": "سهار",
+      "sub": "د سهار لمونځ",
+      "summary": "2 رکعته فرض لمونځ.",
+      "rekatLabel": "2 رکعته فرض",
+      "niyet": "نیت مې وکړ چې د الله د رضا لپاره د نن ورځې د سهار فرض لمونځ ادا کړم."
+    },
+    "ogle": {
+      "name": "ماسپښین",
+      "sub": "د ماسپښین لمونځ",
+      "summary": "4 رکعته فرض لمونځ.",
+      "rekatLabel": "4 رکعته فرض",
+      "niyet": "نیت مې وکړ چې د الله د رضا لپاره د نن ورځې د ماسپښین فرض لمونځ ادا کړم."
+    },
+    "ikindi": {
+      "name": "مازدیګر",
+      "sub": "د مازدیګر لمونځ",
+      "summary": "4 رکعته فرض لمونځ.",
+      "rekatLabel": "4 رکعته فرض",
+      "niyet": "نیت مې وکړ چې د الله د رضا لپاره د نن ورځې د مازدیګر فرض لمونځ ادا کړم."
+    },
+    "aksam": {
+      "name": "ماښام",
+      "sub": "د ماښام لمونځ",
+      "summary": "3 رکعته فرض لمونځ.",
+      "rekatLabel": "3 رکعته فرض",
+      "niyet": "نیت مې وکړ چې د الله د رضا لپاره د نن ورځې د ماښام فرض لمونځ ادا کړم."
+    },
+    "yatsi": {
+      "name": "ماسخوتن",
+      "sub": "د ماسخوتن لمونځ",
+      "summary": "4 رکعته فرض لمونځ.",
+      "rekatLabel": "4 رکعته فرض",
+      "niyet": "نیت مې وکړ چې د الله د رضا لپاره د نن ورځې د ماسخوتن فرض لمونځ ادا کړم."
+    }
+  },
+  "abdestSteps": [
+    {
+      "title": "نیت او بسم الله",
+      "farz": false,
+      "badge": "سنت",
+      "desc": "په دې ډول نیت کېږي: «نیت مې وکړ د الله د رضا لپاره اودس کوم» او «بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیمْ» ویل کېږي."
+    },
+    {
+      "title": "د لاسونو تر مړوندونو مینځل",
+      "farz": false,
+      "badge": "سنت",
+      "desc": "د ګوتو تر منځ په خِلالولو سره دواړه لاسونه تر مړوندونو پورې درې ځله مینځل کېږي."
+    },
+    {
+      "title": "خولې ته اوبه ورکول (مضمضه)",
+      "farz": false,
+      "badge": "سنت",
+      "desc": "په ښي لاس خولې ته درې ځله اوبه اچول کېږي او خوله پرې غرغره/پاکېږي."
+    },
+    {
+      "title": "پزې ته اوبه کشول (استنشاق)",
+      "farz": false,
+      "badge": "سنت",
+      "desc": "په ښي لاس پزې ته درې ځله اوبه کشول کېږي او په کیڼ لاس پاکېږي."
+    },
+    {
+      "title": "د مخ مینځل",
+      "farz": true,
+      "badge": "فرض",
+      "desc": "د تندي له پورتنۍ برخې د زنې تر لاندې پورې او له یوه غوږ څخه تر بل غوږه پورې ټول مخ درې ځله مینځل کېږي. (د شافعي مذهب له مخې د مخ مینځلو پر مهال هم د اودس نیت کول اړین دي.)"
+    },
+    {
+      "title": "د لاسونو تر څنګلو پورې مینځل",
+      "farz": true,
+      "badge": "فرض",
+      "desc": "لومړی ښی او بیا کیڼ لاس له څنګلو سره یو ځای داسې درې درې ځله مینځل کېږي چې هېڅ ځای وچ پاتې نه شي."
+    },
+    {
+      "title": "د سر مسح کول",
+      "farz": true,
+      "badge": "فرض",
+      "desc": "په لمدو لاسونو د سر لږ تر لږه څلورمه برخه مسح کېږي."
+    },
+    {
+      "title": "د غوږونو او غاړې مسح کول",
+      "farz": false,
+      "badge": "سنت",
+      "desc": "په شهادت ګوتو د غوږونو دننه برخه، په غټو ګوتو د غوږونو شا او د لاسونو په شا سره غاړه مسح کېږي."
+    },
+    {
+      "title": "د پښو تر بجلکو پورې مینځل",
+      "farz": true,
+      "badge": "فرض",
+      "desc": "لومړی ښۍ او بیا کیڼه پښه د ګوتو له منځه پیل تر بجلکو پورې درې درې ځله مینځل کېږي."
+    }
+  ],
+  "sartlar": {
+    "disTitle": "6 بهرني شرطونه (د چمتووالي شرطونه)",
+    "icTitle": "6 داخلي شرطونه (د لمانځه رکنونه)",
+    "dis": [
+      {
+        "name": "له حدث څخه پاکوالی",
+        "desc": "د بې‌اودسۍ یا جنابت په څېر له حکمي ناپاکۍ څخه په اودس یا غسل سره پاکېدل دي."
+      },
+      {
+        "name": "له نجاست څخه پاکوالی",
+        "desc": "د لمانځه د ځای، بدن او جامو پاکوالی له ظاهري خیرې او نجاست څخه دی."
+      },
+      {
+        "name": "د عورت پټول",
+        "desc": "په لمانځه کې د بدن د هغو برخو پټول دي چې پټول یې په شریعت کې لازم دي."
+      },
+      {
+        "name": "قبلې ته مخ کول",
+        "desc": "د لمانځه پر مهال په مکه مکرمه کې د کعبې شريفې لوري (قبلې) ته مخ اړول دي."
+      },
+      {
+        "name": "وخت",
+        "desc": "هر لمونځ د هغه د ټاکلي وخت له داخلېدو وروسته ادا کول دي."
+      },
+      {
+        "name": "نیت",
+        "desc": "په زړه کې دا اراده او پوهه لرل چې کوم لمونځ کوي او د الله د رضا لپاره ورته مخ کول دي."
+      }
+    ],
+    "ic": [
+      {
+        "name": "تکبیر تحریمه",
+        "desc": "د «اَللّٰهُ اَکْبَرْ» په ویلو سره د پیل په تکبیر لمانځه ته داخلېدل دي."
+      },
+      {
+        "name": "قیام (ولارېدل)",
+        "desc": "د توان لرونکي کس لپاره په لمانځه کې پر پښو ولاړ پاتې کېدل دي."
+      },
+      {
+        "name": "قرائت",
+        "desc": "په قیام کې له قرآن کریم څخه سورة الفاتحه او بل سورت لوستل دي."
+      },
+      {
+        "name": "رکوع",
+        "desc": "داسې له ملا څخه ټیټېدل چې لاسونه زنګنونو ته ورسېږي او لږه شېبه تم کېدل دي."
+      },
+      {
+        "name": "سجده",
+        "desc": "تندی، پزه، لاسونه، زنګنونه او د پښو ګوتې پر ځمکه اېښودل او په بشپړ تسلیمۍ ټیټېدل دي."
+      },
+      {
+        "name": "وروستۍ ناسته (قعده اخیره)",
+        "desc": "د لمانځه په پای کې لږ تر لږه د التحیات د لوستلو په اندازه په وروستۍ ناسته کې کښېناستل دي."
+      }
+    ]
+  },
+  "poseMeta": {
+    "niyet": {
+      "title": "نیت",
+      "cue": "قبلې ته مخ اړول کېږي او په زړه کې نیت کېږي."
+    },
+    "tekbir": {
+      "title": "تکبیر تحریمه",
+      "cue": "لاسونه پورته کېږي او تکبیر ویل کېږي."
+    },
+    "kiyam": {
+      "title": "قیام",
+      "cue": "په ولاړه لاسونه تړل کېږي او قرائت لوستل کېږي."
+    },
+    "ruku": {
+      "title": "رکوع",
+      "cue": "شا سمه او هواره ساتل کېږي، ملا ټیټېږي او لاسونه پر زنګنونو اېښودل کېږي."
+    },
+    "kavme": {
+      "title": "قومه",
+      "cue": "له رکوع څخه بېرته په بشپړ ډول نیغ درېدل کېږي."
+    },
+    "secde": {
+      "title": "سجده",
+      "cue": "تندی، پزه، لاسونه، زنګنونه او پښې پر ځمکه اېښودل کېږي."
+    },
+    "celse": {
+      "title": "جلسه (د سجدو تر منځ)",
+      "cue": "د دوو سجدو تر منځ لږه شېبه کښېناستل کېږي."
+    },
+    "oturus": {
+      "title": "ناسته (قعده)",
+      "cue": "پر زنګنونو کښېناستل کېږي او لاسونه پر ورنونو/زنګنونو اېښودل کېږي."
+    },
+    "selam_sag": {
+      "title": "ښي لوري ته سلام",
+      "cue": "سر ښي اوږې ته اړول کېږي او سلام ویل کېږي."
+    },
+    "selam_sol": {
+      "title": "کیڼ لوري ته سلام",
+      "cue": "سر کیڼ اوږې ته اړول کېږي او سلام ویل کېږي."
+    }
+  },
+  "steps": {
+    "prepLabel": "چمتووالی",
+    "niyetBanner": "نیت ویل کېږي",
+    "niyetMeaning": "قبلې ته مخ اړول کېږي او د ادا کېدونکي لمانځه لپاره په زړه کې نیت کېږي.",
+    "startLabel": "پیل",
+    "iftitahBanner": "تکبیر تحریمه",
+    "rekatLabelTpl": "{r}. رکعت",
+    "subhaneke": "د ثناء (سبحانک) دعا",
+    "euzu": "تعوذ (اعوذ)",
+    "besmele": "تسمیه (بسم الله)",
+    "fatiha": "سورة الفاتحه",
+    "kevser": "سورة الکوثر",
+    "ihlas": "سورة الاخلاص",
+    "rukuTekbir": "د رکوع تکبیر",
+    "rukuTekbirMeaning": "د «اَللّٰهُ اَکْبَرْ» (الله تر ټولو لوی دی) په ویلو سره رکوع ته ټیټېږي.",
+    "ruku": "رکوع",
+    "kavme": "له رکوع راپورته کېدل (قومه)",
+    "secde1Tekbir": "د سجدې تکبیر",
+    "secde1TekbirMeaning": "د «اَللّٰهُ اَکْبَرْ» (الله تر ټولو لوی دی) په ویلو سره سجدې ته ځي.",
+    "secde1": "1. سجده",
+    "celseTekbir": "د سجدو تر منځ د ناستې تکبیر",
+    "celseTekbirMeaning": "د «اَللّٰهُ اَکْبَرْ» (الله تر ټولو لوی دی) په ویلو سره له سجدې راپورته کېږي او د دوو سجدو تر منځ لږه شېبه کښېني.",
+    "secde2Tekbir": "د سجدې تکبیر",
+    "secde2TekbirMeaning": "د «اَللّٰهُ اَکْبَرْ» (الله تر ټولو لوی دی) په ویلو سره دویمې سجدې ته ځي.",
+    "secde2": "2. سجده",
+    "rekat2End": "د 2. رکعت پای",
+    "firstSitTekbir": "د لومړۍ ناستې تکبیر",
+    "sitTekbirMeaning": "د ناستې حالت ته د تلو پر مهال «اَللّٰهُ اَکْبَرْ» (الله تر ټولو لوی دی) ویل کېږي.",
+    "firstSitTahiyyat": "لومړۍ ناسته · التحیات",
+    "lastSitLabel": "وروستۍ ناسته",
+    "lastSitTekbir": "د وروستۍ ناستې تکبیر",
+    "lastSitTahiyyat": "وروستۍ ناسته · التحیات",
+    "salli": "درود شریف (اللهم صل)",
+    "barik": "درود شریف (اللهم بارک)",
+    "finishLabel": "بشپړېدل",
+    "selamSag": "ښي لوري ته سلام",
+    "selamSol": "کیڼ لوري ته سلام",
+    "standNextLabelTpl": "{r}. رکعت ته پاڅېدل",
+    "standNextTekbirTpl": "د {r}. رکعت تکبیر",
+    "standNextMeaningTpl": "له سجدې څخه د «اَللّٰهُ اَکْبَرْ» (الله تر ټولو لوی دی) په ویلو سره د {r}. رکعت لپاره پاڅېږي.",
+    "stand3Label": "3. رکعت ته پاڅېدل",
+    "stand3Tekbir": "د 3. رکعت تکبیر",
+    "stand3Meaning": "له لومړۍ ناستې څخه د «اَللّٰهُ اَکْبَرْ» (الله تر ټولو لوی دی) په ویلو سره د 3. رکعت لپاره پاڅېږي."
+  },
+  "methodShort": {
+    "DIYANET": "دیانت",
+    "MWL": "MWL",
+    "ISNA": "ISNA",
+    "UMM_AL_QURA": "ام‌القری",
+    "EGYPTIAN": "مصر",
+    "KARACHI": "کراچي",
+    "SINGAPORE": "سینګاپور",
+    "DUBAI": "دوبۍ",
+    "KUWAIT": "کوېټ",
+    "QATAR": "قطر",
+    "TEHRAN": "تهران"
+  },
+  "methodFull": {
+    "AUTO": "اتومات (د سیمې له مخې)",
+    "DIYANET": "د ترکیې د دیانت ریاست",
+    "MWL": "د اسلامي نړۍ رابطه (MWL)",
+    "ISNA": "ISNA (شمالي امریکا)",
+    "UMM_AL_QURA": "ام‌القری (مکه مکرمه)",
+    "EGYPTIAN": "د مصر عمومي اداره",
+    "KARACHI": "د کراچي اسلامي علومو پوهنتون",
+    "SINGAPORE": "سینګاپور / مالیزیا (MUIS)",
+    "DUBAI": "دوبۍ / متحده عربي امارات",
+    "KUWAIT": "کوېټ",
+    "QATAR": "قطر",
+    "TEHRAN": "تهران"
+  },
+  "timeRows": {
+    "imsak": "امساک",
+    "gunes": "لمر خاته",
+    "ogle": "ماسپښین",
+    "ikindi": "مازدیګر",
+    "aksam": "ماښام",
+    "yatsi": "ماسخوتن",
+    "nextBadge": "راتلونکی"
+  },
+  "vakitLabels": {
+    "sabah": "سهار",
+    "ogle": "ماسپښین",
+    "ikindi": "مازدیګر",
+    "aksam": "ماښام",
+    "yatsi": "ماسخوتن"
+  },
+  "statusLabels": {
+    "on_time_30": "لومړۍ 30 دق",
+    "in_time": "31-60 دق",
+    "qada": "له 60 دق زیات"
+  },
+  "ui": {
+    "progressPillTpl": "{done} / {total} فرض",
+    "stepMetaTpl": "ګام {idx} / {total}",
+    "playAria": "چلول",
+    "pauseAria": "درول",
+    "audioVoice": "غږیز",
+    "audioChime": "خبرتیا",
+    "audioSilent": "بې‌غږه",
+    "genderMalePill": "د نارینه‌وو لپاره",
+    "genderFemalePill": "د ښځینه‌وو لپاره",
+    "copiedBtn": "کاپي شو ✓",
+    "copyBtn": "کوډ کاپي کړئ",
+    "offlineFoundTpl": "{n} موقعیتونه وموندل شول (آفلاین لېست). د وړو سیمو لپاره «په نړۍ کې پلټل» کېکاږئ.",
+    "offlineNotFound": "په ثبت شوي لېست کې ورته ځای ونه موندل شو. د «په نړۍ کې پلټل» له لارې آنلاین پلټنه کولی شئ.",
+    "searchMinChars": "د لټون لپاره لږ تر لږه 2 توري ولیکئ.",
+    "searchingOnline": "په ټوله نړۍ کې پلټنه روانه ده...",
+    "onlineFoundTpl": "په ټوله نړۍ کې {n} پایلې وموندل شوې:",
+    "onlineNotFound": "آنلاین پایله ترلاسه نه شوه یا ورته ځای ونه موندل شو. خپل انټرنېټ وګورئ.",
+    "searchError": "د لټون پر مهال تېروتنه رامنځته شوه.",
+    "selectedLocTpl": "ټاکل شوی موقعیت: {prov} / {dist}",
+    "selectedCustomLocTpl": "د نړۍ له موقعیتونو وټاکل شو: {prov} / {dist}",
+    "tzPillTpl": "د وخت سیمه: {tz} · معیار: {method}",
+    "localTimeTpl": "سیمه‌ییز وخت: {hm}",
+    "syncOfflineTpl": "آفلاین حالت: {n} ثبتونه په سیمه‌ییزه حافظه کې منتظر دي. د انټرنېټ له وصلېدو سره به په اتومات ډول کلاوډ ته ولېږل شي.",
+    "syncPendingTpl": "د کلاوډ همغږۍ ته منتظر ({n} ثبتونه). د انټرنېټ له وصلېدو سره به په اتومات ډول واستول شي.",
+    "syncSuccess": "ټول منتظر سیمه‌ییز ثبتونه په بریالیتوب سره کلاوډ ته همغږي شول ✓",
+    "optLoggedTpl": "{base} (نن ثبت شوی)",
+    "optActiveTpl": "{base} (فعال وخت)",
+    "optQadaTpl": "{base} (قضا · مخکینی وخت)",
+    "optClosedTpl": "{base} (تړلی)",
+    "errInvalidName": "مهرباني وکړئ یو سم کارن نوم ولیکئ.",
+    "errBirthFormat": "د زېږېدنې نېټه د ورځې (2)، میاشتې (2) او کال (4) په شمېرو سره ولیکئ.",
+    "errBridgeUnavailable": "د اپلیکیشن د معلوماتو له اړیکې سره وصل کېدل ممکن نه شول.",
+    "errInvalidBirth": "مهرباني وکړئ د زېږېدنې یوه سمه نېټه ولیکئ.",
+    "errProfileCreate": "پروفایل جوړ نه شو. خپل معلومات وګورئ.",
+    "regOfflineHint": "په آفلاین ډول خوندي شو؛ کله چې انټرنېټ وصل شي په اتومات ډول به کلاوډ ته ولېږل شي.",
+    "errRegisterGeneric": "د ثبت پر مهال تېروتنه رامنځته شوه.",
+    "errSelectCode": "مهرباني وکړئ له لېست څخه خپله 10 عددي شخصي شمېره وټاکئ.",
+    "errSelectCodeFirst": "مهرباني وکړئ لومړی له لېست څخه خپله 10 عددي شخصي شمېره وټاکئ.",
+    "errCloudUnavailable": "کلاوډ ډېټابېس ته لاسرسی ونه شو. خپل انټرنېټ وګورئ.",
+    "errCodeRecordsNotFound": "د دې 10 عددي شمېرې لپاره هېڅ ثبت ونه موندل شو.",
+    "errDateTimeRequired": "مهرباني وکړئ نېټه او وخت وټاکئ.",
+    "savingStatus": "ثبتېږي...",
+    "errCodeNotFound": "10 عددي شمېره ونه موندل شوه. لومړی کولی شئ له لاندې برخې نوې شمېره جوړه کړئ.",
+    "errDuplicatePrayer": "د دې وخت لپاره نن لا دمخه ثبت شوی دی؛ د همدې وخت لپاره دویم ثبت نه منل کېږي.",
+    "errPastDate": "د پرون او تېرو ورځو لمونځونه نه منل کېږي.",
+    "errFutureDate": "د راتلونکې نېټې لپاره د لمانځه ثبت نه شي کېدای.",
+    "errFutureTime": "د راتلونکي ساعت لپاره د لمانځه ثبت نه شي کېدای.",
+    "errFuturePrayer": "هغه راتلونکي لمونځونه چې وخت یې لا نه دی داخل شوی نه شي ثبتېدای.",
+    "errOldQada": "د دې لمانځه وخت تېر شوی دی؛ یوازې روان فعال وخت ثبتېدای شي.",
+    "errBeforeStart": "ټاکل شوی وخت د دې لمانځه د پیل له وخت څخه مخکې نه شي کېدای.",
+    "errInvalidDateTime": "مهرباني وکړئ یوه سمه نېټه او وخت ولیکئ.",
+    "errCloudConnect": "کلاوډ ډېټابېس سره اړیکه ونه نیول شوه. خپل انټرنېټ وګورئ او بیا هڅه وکړئ.",
+    "errSaveGeneric": "لمونځ ثبت نه شو. خپل معلومات وګورئ.",
+    "savedCloudTpl": "د {vakit} لمونځ ثبت شو او کلاوډ ته واستول شو ({status}: +{score} نمرې).",
+    "savedLocalTpl": "د {vakit} لمونځ په سیمه‌ییزه حافظه کې خوندي شو ({status}: +{score} نمرې). د انټرنېټ له وصلېدو سره به په اتومات ډول کلاوډ ته واستول شي.",
+    "errSaveException": "د ثبت پر مهال تېروتنه رامنځته شوه.",
+    "errPickUserToDelete": "مهرباني وکړئ لومړی د «وټاکئ» له لېست څخه هغه کاروونکی وټاکئ چې لرې کول یې غواړئ.",
+    "errNoUsersToDelete": "په سیسټم کې د پاکولو لپاره هېڅ ثبت شوی کاروونکی نشته.",
+    "confirmDeleteUserTpl": "تاسو غواړئ کاروونکی {label} یوازې د دې آلې له سیمه‌ییز لېست څخه لرې کړئ (په سرور کې ثبتونه خوندي پاتې کېږي). ایا ډاډه یاست؟",
+    "deletingUserStatus": "کاروونکی له سیمه‌ییز لېست څخه لرې کېږي...",
+    "errDeleteUserFailed": "کاروونکی پاک نه شو.",
+    "deletedUserDoneTpl": "کاروونکی {label} له سیمه‌ییز لېست څخه لرې شو. پر سرور معلومات خوندي دي؛ که نوی کاروونکی جوړ کړئ، نو نوې 10 عددي شمېره به درکړل شي.",
+    "errDeleteUserException": "د کاروونکي د پاکولو پر مهال تېروتنه رامنځته شوه.",
+    "errPickRecordToDelete": "مهرباني وکړئ له لاندې لېست څخه هغه د لمانځه ثبت لمس او وټاکئ چې پاکول یې غواړئ.",
+    "confirmDeleteRecordTpl": "ایا غواړئ د {date} · {vakit} · {time} ({score} نمرې) ثبت د تل لپاره پاک کړئ؟",
+    "deletingRecordStatus": "ثبت پاکېږي...",
+    "errCloudPermDenied": "د کلاوډ د پاکولو اجازه رد شوه. د Firestore قواعد وګورئ.",
+    "errDeleteRecordFailed": "ثبت پاک نه شو.",
+    "deletedRecordCloudTpl": "د {date} · {vakit} ثبت له سیمه‌ییزې حافظې او کلاوډ څخه پاک شو.",
+    "deletedRecordLocalTpl": "د {date} · {vakit} ثبت له سیمه‌ییزې حافظې پاک شو. د انټرنېټ له وصلېدو سره به له کلاوډ څخه هم پاک شي.",
+    "errDeleteRecordException": "د ثبت د پاکولو پر مهال تېروتنه رامنځته شوه.",
+    "profileMetaTpl": "د زېږېدنې نېټه: {birth} · کوډ: {code}",
+    "noRecordsYet": "تر اوسه د لمانځه هېڅ ثبت نشته.",
+    "localPendingBadge": "⏳ سیمه‌ییز",
+    "ptsShortTpl": "{score} ن",
+    "pageAriaTpl": "پاڼه {n}",
+    "totalScoreLeftTpl": "ټولیزې نمرې ({n} لمونځونه)",
+    "totalScoreRightTpl": "{score} نمرې",
+    "errEnterFullCode": "مهرباني وکړئ 10 عددي شخصي شمېره په بشپړ ډول ولیکئ.",
+    "errUserNotFound": "د دې 10 عددي شمېرې اړوند هېڅ کاروونکی ونه موندل شو.",
+    "errQueryException": "د پلټنې پر مهال تېروتنه رامنځته شوه.",
+    "tabAllTpl": "ټول ({n})",
+    "tabPageTpl": "ټب {n}",
+    "noRecordsInTab": "په دې ټب کې د لمانځه هېڅ ثبت نشته.",
+    "tabScoreLeftTpl": "ټب: {tabScore} نمرې · عمومي مجموعه",
+    "pdfNotReady": "د PDF جوړوونکی چمتو نه دی.",
+    "pdfPreparing": "PDF چمتو کېږي...",
+    "pdfCreated": "د PDF راپور جوړ شو.",
+    "errCloudUserNotFound": "د دې 10 عددي شمېرې اړوند کاروونکی په کلاوډ کې ونه موندل شو.",
+    "errPdfCreate": "PDF جوړ نه شو.",
+    "errPdfException": "د PDF جوړولو پر مهال تېروتنه رامنځته شوه."
+  }
+};
+</script>
+<script src="../vendor/firebase/firebase-app-compat.js"></script>
+<script src="../vendor/firebase/firebase-auth-compat.js"></script>
+<script src="../vendor/firebase/firebase-firestore-compat.js"></script>
+<script src="../locations_data.js"></script>
+<script src="../namaz-web-bridge.js"></script>
+<script src="app-engine.js"></script>
+</body>
+</html>

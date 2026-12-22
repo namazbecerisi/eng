@@ -61,7 +61,6 @@
               <h2 class="home-heading">选择礼拜</h2>
               <p class="home-lede">让各个年龄段的人都能轻松学会礼拜……</p>
             </div>
-            <span id="homeProgressPill" class="progress-pill">0 / 5 项主命</span>
           </div>
 
           <button id="resumeBanner" class="resume-banner hidden" type="button">
@@ -745,11 +744,9 @@
             </div>
           </div>
 
-          <div class="info-box">
-            <span class="setting-label">已保存进度</span>
-            <p>每日每完成一番礼拜，主界面对应图标周围就会出现一条绿色边框，绿色边框的数量代表当天已完成的礼拜次数。您可以在此处重置已完成的礼拜记录和学习进度。</p>
-            <button id="resetProgressBtn" class="danger-btn" type="button">重置进度</button>
-            <div id="resetStatus" class="status-toast" aria-live="polite"></div>
+          <div id="mezhepInfoBox" class="info-box mezhep-info-box">
+            <span class="setting-label">教法学派说明</span>
+            <p class="mezhep-info-text">本应用的礼拜指南特别为刚开始学习礼拜的兄弟姐妹们准备。因此，本指南不局限于单一教法学派，而是以各大学派共通的礼拜规范为基础。积分与记录系统则面向所有年龄段的用户，无论长幼皆适用，旨在帮助个人了解自己的礼拜规律，养成按时礼拜的良好习惯。</p>
           </div>
         </section>
       </main>
@@ -836,7 +833,7 @@ window.NAMAZ_I18N = {
       { trans: "沃·莱姆·耶昆·莱胡·库富万·艾哈德 (Wa lam yakun lahū kufuwan aḥad)", meaning: "没有任何物可以做他的匹敌。" }
     ],
     ruku: {
-      trans: "苏布哈奈·赖比耶勒-阿齐姆 (Subḥāna Rabbiyal-ʿAẓīm)（念3遍）",
+      trans: "苏布哈奈·赖比耶勒-阿齐姆 (Subḥāna Rabbiyal-ʿAẓīm)",
       meaning: "赞颂我伟大的主超绝于一切缺陷。"
     },
     kavme: {
@@ -844,7 +841,7 @@ window.NAMAZ_I18N = {
       meaning: "安拉确已听闻赞颂他者的声音。我们的主啊，一切赞颂全归于你。"
     },
     secde: {
-      trans: "苏布哈奈·赖比耶勒-艾尔俩 (Subḥāna Rabbiyal-Aʿlā)（念3遍）",
+      trans: "苏布哈奈·赖比耶勒-艾尔俩 (Subḥāna Rabbiyal-Aʿlā)",
       meaning: "赞颂我至高的主超绝于一切缺陷。"
     },
     celse: {
@@ -948,13 +945,13 @@ window.NAMAZ_I18N = {
     rukuTekbir: "鞠躬大赞",
     rukuTekbirMeaning: "诵念“安拉胡·艾克拜尔”（安拉至大）并弯腰鞠躬。",
     ruku: "鞠躬",
-    kavme: "鞠躬后起身站直",
-    secde1Tekbir: "第一次叩头大赞",
+    kavme: "鞠躬后起身站直 (伊提达勒)",
+    secde1Tekbir: "叩头大赞",
     secde1TekbirMeaning: "诵念“安拉胡·艾克拜尔”（安拉至大）并俯身叩头。",
     secde1: "第一次叩头",
-    celseTekbir: "两次叩头间起身短坐大赞",
+    celseTekbir: "叩头间短坐大赞",
     celseTekbirMeaning: "诵念“安拉胡·艾克拜尔”（安拉至大），从叩头起身并在两次叩头间短坐片刻。",
-    secde2Tekbir: "第二次叩头大赞",
+    secde2Tekbir: "叩头大赞",
     secde2TekbirMeaning: "诵念“安拉胡·艾克拜尔”（安拉至大）并进入第二次叩头。",
     secde2: "第二次叩头",
     rekat2End: "第 2 拜结束",
@@ -970,10 +967,10 @@ window.NAMAZ_I18N = {
     selamSag: "向右道安",
     selamSol: "向左道安",
     standNextLabelTpl: "起立进入第 {r} 拜",
-    standNextTekbirTpl: "起立进入第 {r} 拜大赞",
+    standNextTekbirTpl: "第 {r} 拜大赞",
     standNextMeaningTpl: "从叩头诵念“安拉胡·艾克拜尔”（安拉至大）起立，开始第 {r} 拜。",
     stand3Label: "起立进入第 3 拜",
-    stand3Tekbir: "起立进入第 3 拜大赞",
+    stand3Tekbir: "第 3 拜大赞",
     stand3Meaning: "从中坐诵念“安拉胡·艾克拜尔”（安拉至大）起立，开始第 3 拜。"
   },
 
@@ -1007,7 +1004,7 @@ window.NAMAZ_I18N = {
   },
 
   timeRows: {
-    imsak: "晨礼（拂晓）",
+    imsak: "晨礼",
     gunes: "日出",
     ogle: "晌礼",
     ikindi: "晡礼",
@@ -1042,9 +1039,6 @@ window.NAMAZ_I18N = {
     genderFemalePill: "女性适用",
     copiedBtn: "已复制 ✓",
     copyBtn: "复制编号",
-    resetConfirmBtn: "再次点击以确认",
-    resetBtn: "重置进度",
-    resetDone: "所有已保存的进度均已重置。",
     offlineFoundTpl: "找到 {n} 个地点（离线目录）。如需查找较小城镇，请点击“全球搜索”。",
     offlineNotFound: "离线目录中未找到匹配项。您可点击“全球搜索”进行在线查找。",
     searchMinChars: "请至少输入 2 个字符进行搜索。",

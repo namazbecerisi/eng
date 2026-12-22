@@ -61,7 +61,6 @@
               <h2 class="home-heading">Choisissez une prière</h2>
               <p class="home-lede">Pour que chacun, à tout âge, puisse accomplir la prière facilement...</p>
             </div>
-            <span id="homeProgressPill" class="progress-pill">0 / 5 fard</span>
           </div>
 
           <button id="resumeBanner" class="resume-banner hidden" type="button">
@@ -745,11 +744,9 @@
             </div>
           </div>
 
-          <div class="info-box">
-            <span class="setting-label">Progression enregistrée</span>
-            <p>Pour chaque prière quotidienne accomplie, une bordure verte apparaît autour de son illustration sur l'écran d'accueil. Ces bordures vertes indiquent le nombre de prières accomplies ce jour-là. Vous pouvez réinitialiser ici les prières terminées et votre progression.</p>
-            <button id="resetProgressBtn" class="danger-btn" type="button">Réinitialiser la progression</button>
-            <div id="resetStatus" class="status-toast" aria-live="polite"></div>
+          <div id="mezhepInfoBox" class="info-box mezhep-info-box">
+            <span class="setting-label">Information sur l'école juridique (Madhhab)</span>
+            <p class="mezhep-info-text">Le guide de prière de notre application a été conçu tout particulièrement pour nos frères et sœurs qui découvrent la prière. C'est pourquoi, plutôt que de suivre une seule école juridique, il s'appuie sur les pratiques communes à toutes les écoles. Quant au système de points et de suivi, il s'adresse à tous, petits et grands ; il aide chacun à observer la régularité de son adoration et à prendre l'habitude d'accomplir la prière à l'heure.</p>
           </div>
         </section>
       </main>
@@ -837,7 +834,7 @@ window.NAMAZ_I18N = {
       { trans: "Wa lam yakoun lahoû koufouwan ahad", meaning: "Et rien ne Lui est égal." }
     ],
     ruku: {
-      trans: "Soubhâna Rabbiyal-'Azîm (3 fois)",
+      trans: "Soubhâna Rabbiyal-'Azîm",
       meaning: "Gloire à mon Seigneur l'Immense, exempt de toute imperfection."
     },
     kavme: {
@@ -845,7 +842,7 @@ window.NAMAZ_I18N = {
       meaning: "Allah entend celui qui Le loue. Ô notre Seigneur, à Toi la louange."
     },
     secde: {
-      trans: "Soubhâna Rabbiyal-A'lâ (3 fois)",
+      trans: "Soubhâna Rabbiyal-A'lâ",
       meaning: "Gloire à mon Seigneur le Très-Haut, exempt de toute imperfection."
     },
     celse: {
@@ -946,16 +943,16 @@ window.NAMAZ_I18N = {
     fatiha: "Sourate Al-Fatiha",
     kevser: "Sourate Al-Kawthar",
     ihlas: "Sourate Al-Ikhlas",
-    rukuTekbir: "Takbir vers le Roukou'",
+    rukuTekbir: "Takbir du Roukou'",
     rukuTekbirMeaning: "On s'incline en roukou' en disant « Allâhou Akbar » (Allah est le Plus Grand).",
     ruku: "Roukou' (Inclinaison)",
-    kavme: "Redressement du Roukou' (Qawma)",
-    secde1Tekbir: "Takbir vers la 1re Prosternation",
+    kavme: "Redressement du Roukou' (I'tidal)",
+    secde1Tekbir: "Takbir de Prosternation",
     secde1TekbirMeaning: "On descend en prosternation en disant « Allâhou Akbar » (Allah est le Plus Grand).",
     secde1: "1re Prosternation (Soujoud)",
-    celseTekbir: "Takbir d'assise entre les deux prosternations (Jalsa)",
+    celseTekbir: "Takbir d'assise entre les prosternations",
     celseTekbirMeaning: "On se redresse de la prosternation en disant « Allâhou Akbar » (Allah est le Plus Grand) pour s'asseoir brièvement entre les deux prosternations.",
-    secde2Tekbir: "Takbir vers la 2e Prosternation",
+    secde2Tekbir: "Takbir de Prosternation",
     secde2TekbirMeaning: "On descend pour la deuxième prosternation en disant « Allâhou Akbar » (Allah est le Plus Grand).",
     secde2: "2e Prosternation (Soujoud)",
     rekat2End: "Fin de la 2e Rak'a",
@@ -971,10 +968,10 @@ window.NAMAZ_I18N = {
     selamSag: "Salam à droite",
     selamSol: "Salam à gauche",
     standNextLabelTpl: "Lever pour la rak'a {r}",
-    standNextTekbirTpl: "Takbir de lever pour la rak'a {r}",
+    standNextTekbirTpl: "Takbir de la rak'a {r}",
     standNextMeaningTpl: "On se lève de la prosternation pour la rak'a {r} en disant « Allâhou Akbar » (Allah est le Plus Grand).",
     stand3Label: "Lever pour la 3e rak'a",
-    stand3Tekbir: "Takbir de lever pour la 3e rak'a",
+    stand3Tekbir: "Takbir de la 3e rak'a",
     stand3Meaning: "On se lève de la première assise pour la 3e rak'a en disant « Allâhou Akbar » (Allah est le Plus Grand)."
   },
 
@@ -1008,7 +1005,7 @@ window.NAMAZ_I18N = {
   },
 
   timeRows: {
-    imsak: "Imsak (Fajr / Aube)",
+    imsak: "Imsak",
     gunes: "Lever du soleil",
     ogle: "Dhuhr (Midi)",
     ikindi: "Asr (Après-midi)",
@@ -1043,9 +1040,6 @@ window.NAMAZ_I18N = {
     genderFemalePill: "Pour les femmes",
     copiedBtn: "Copié ✓",
     copyBtn: "Copier le code",
-    resetConfirmBtn: "Appuyez à nouveau pour confirmer",
-    resetBtn: "Réinitialiser la progression",
-    resetDone: "Toute la progression enregistrée a été réinitialisée.",
     offlineFoundTpl: "{n} lieu(x) trouvé(s) (catalogue hors ligne). Pour les plus petites localités, appuyez sur \"Rechercher dans le monde\".",
     offlineNotFound: "Aucune correspondance trouvée dans le catalogue hors ligne. Vous pouvez rechercher en ligne avec \"Rechercher dans le monde\".",
     searchMinChars: "Saisissez au moins 2 caractères pour rechercher.",

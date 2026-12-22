@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="ky" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Намаз жөндөмү</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="app" id="appRoot">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="backBtn" class="icon-btn hidden" type="button" aria-label="Артка кайтуу">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+          </button>
+          <div class="topbar-title-group">
+            <span id="topbarEyebrow" class="topbar-eyebrow">Кадам-кадам колдонмо</span>
+            <h1 id="topbarTitle" class="topbar-title">Намаз жөндөмү</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button id="topVakitlerBtn" class="icon-btn" type="button" aria-label="Намаз убакыттары" title="Намаз убакыттары">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 15.5 14" />
+            </svg>
+          </button>
+          <button id="topEgitimciBtn" class="icon-btn" type="button" aria-label="Мугалим барагы" title="Мугалим барагы">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="12" rx="1.8" fill="#10b981" stroke="#065f46" stroke-width="1.6"/>
+              <path d="M7 10h6M7 13h4" stroke="#ecfdf5" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M8 16l-2 4M16 16l2 4M12 16v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button id="topSartlarBtn" class="icon-btn" type="button" aria-label="Даарат жана намаздын шарттары" title="Даарат жана намаздын шарттары">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7.5C4 6.7 4.7 6 5.5 6H12v9H5.5C4.7 15 4 14.3 4 13.5v-6z" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
+              <path d="M20 7.5C20 6.7 19.3 6 18.5 6H12v9h6.5c.8 0 1.5-.7 1.5-1.5v-6z" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>
+              <path d="M7 19l5-4 5 4" stroke="#78350f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button id="settingsBtn" class="icon-btn" type="button" aria-label="Жөндөөлөр" title="Жөндөөлөр">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent">
+        <section id="homeView" class="view" aria-label="Намаз убактысын тандоо">
+          <div class="home-intro">
+            <div>
+              <h2 class="home-heading">Убакыт тандаңыз</h2>
+              <p class="home-lede">Бардык курактагы ар бир адам намазды оңой окушу үчүн...</p>
+            </div>
+          </div>
+
+          <button id="resumeBanner" class="resume-banner hidden" type="button">
+            <div>
+              <span class="resume-label">Токтогон жериңиз</span>
+              <span id="resumeTitle" class="resume-title"></span>
+            </div>
+            <span class="resume-cta">Улантуу ›</span>
+          </button>
+
+          <div class="vakit-grid">
+            <button class="vakit-card" type="button" data-vakit="sabah">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gSabah" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#3b537d"/>
+                      <stop offset="50%" stop-color="#a291a8"/>
+                      <stop offset="82%" stop-color="#f2cba8"/>
+                      <stop offset="100%" stop-color="#fae4c4"/>
+                    </linearGradient>
+                    <radialGradient id="sSabah" cx="50%" cy="82%" r="36%">
+                      <stop offset="0%" stop-color="#fffef5"/>
+                      <stop offset="45%" stop-color="#fde39b" stop-opacity="0.85"/>
+                      <stop offset="100%" stop-color="#f5ba88" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gSabah)"/>
+                  <circle cx="60" cy="94" r="38" fill="url(#sSabah)"/>
+                  <circle cx="60" cy="96" r="14" fill="#fffdf0"/>
+                  <path d="M0 98 Q30 88 60 96 T120 94 L120 120 L0 120 Z" fill="#c7b8a8" opacity="0.55"/>
+                  <path d="M0 106 Q38 98 74 106 T120 104 L120 120 L0 120 Z" fill="#9d9087" opacity="0.65"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Багымдат</div>
+                <div class="vakit-sub">2 рекет парз</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="ogle">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gOgle" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#b8d9eb"/>
+                      <stop offset="60%" stop-color="#e5f0ea"/>
+                      <stop offset="100%" stop-color="#f9edd2"/>
+                    </linearGradient>
+                    <radialGradient id="sOgle" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#fff6b8"/>
+                      <stop offset="55%" stop-color="#f6cc52"/>
+                      <stop offset="100%" stop-color="#f6cc52" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gOgle)"/>
+                  <circle cx="74" cy="36" r="24" fill="url(#sOgle)"/>
+                  <circle cx="74" cy="36" r="10.5" fill="#ffd95a"/>
+                  <path d="M12 48 Q26 40 42 46 Q52 42 60 48 L12 48 Z" fill="#ffffff" opacity="0.72"/>
+                  <path d="M72 68 Q86 60 100 66 Q110 62 118 68 L72 68 Z" fill="#ffffff" opacity="0.65"/>
+                  <path d="M0 90 Q28 70 58 88 T120 82 L120 120 L0 120 Z" fill="#e6cf9f"/>
+                  <path d="M0 102 Q44 86 82 104 T120 98 L120 120 L0 120 Z" fill="#d3b479"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Бешим</div>
+                <div class="vakit-sub">4 рекет парз</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="ikindi">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gIkindi" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#879da8"/>
+                      <stop offset="45%" stop-color="#e9b26a"/>
+                      <stop offset="100%" stop-color="#f7c873"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gIkindi)"/>
+                  <polygon points="78,34 14,92 38,98" fill="#ffe6a3" opacity="0.28"/>
+                  <polygon points="78,34 46,98 72,102" fill="#ffe6a3" opacity="0.22"/>
+                  <circle cx="78" cy="34" r="11" fill="#fff1b0"/>
+                  <path d="M8 52 Q24 42 42 50 Q56 44 68 54 L8 54 Z" fill="#f9d89c" opacity="0.6"/>
+                  <path d="M0 88 Q32 72 62 88 T120 82 L120 120 L0 120 Z" fill="#d48446"/>
+                  <path d="M0 100 Q40 84 78 100 T120 96 L120 120 L0 120 Z" fill="#9c4e2b"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Аср</div>
+                <div class="vakit-sub">4 рекет парз</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="aksam">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gAksam" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#6b5c82"/>
+                      <stop offset="45%" stop-color="#d26c68"/>
+                      <stop offset="85%" stop-color="#f59e56"/>
+                      <stop offset="100%" stop-color="#f7b963"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gAksam)"/>
+                  <circle cx="60" cy="72" r="18" fill="#ffd27d" opacity="0.45"/>
+                  <circle cx="60" cy="72" r="11.5" fill="#ffb84d"/>
+                  <path d="M0 80 Q28 68 58 80 T120 76 L120 120 L0 120 Z" fill="#a85354" opacity="0.72"/>
+                  <path d="M0 94 Q38 82 74 96 T120 92 L120 120 L0 120 Z" fill="#63324b" opacity="0.88"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Шам</div>
+                <div class="vakit-sub">3 рекет парз</div>
+              </div>
+            </button>
+
+            <button class="vakit-card yatsi" type="button" data-vakit="yatsi">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gYatsi" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#111830"/>
+                      <stop offset="60%" stop-color="#1e294b"/>
+                      <stop offset="100%" stop-color="#2c3a63"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gYatsi)"/>
+                  <path d="M40 24 A13 13 0 1 0 54 44 A10.5 10.5 0 1 1 40 24 Z" fill="#fcd34d"/>
+                  <circle cx="76" cy="28" r="1.4" fill="#fde68a"/>
+                  <circle cx="90" cy="44" r="1.2" fill="#e2e8f0"/>
+                  <circle cx="66" cy="50" r="1.1" fill="#fde68a"/>
+                  <circle cx="28" cy="56" r="1.2" fill="#cbd5e1"/>
+                  <circle cx="96" cy="64" r="1.3" fill="#fde68a"/>
+                  <path d="M0 90 Q34 74 68 88 T120 84 L120 120 L0 120 Z" fill="#17223e"/>
+                  <path d="M0 102 Q42 88 82 102 T120 98 L120 120 L0 120 Z" fill="#0d1326"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Куптан</div>
+                <div class="vakit-sub">4 рекет парз</div>
+              </div>
+            </button>
+          </div>
+
+
+        </section>
+
+        <section id="prayerView" class="view hidden" aria-label="Намаз жөндөмү">
+          <div class="prayer-top-strip">
+            <span id="prayerContextChip" class="prayer-context-chip">Багымдат · 2 рекет парз</span>
+            <div class="prayer-quick-actions">
+              <button id="stepListToggleBtn" class="chip-action-btn" type="button" aria-expanded="false"><span class="step-check-dot" aria-hidden="true"></span><span>Кадамдар</span></button>
+              <span id="stepMeta" class="chip-action-btn" style="cursor:default;pointer-events:none;">Кадам 1 / 1</span>
+            </div>
+          </div>
+
+          <div class="progress-strip" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+
+          <div id="stepDrawer" class="step-drawer hidden" aria-label="Кадамдар тизмеси">
+            <div class="step-drawer-header">
+              <span class="step-drawer-title">Намаз кадамдары</span>
+              <div class="step-drawer-actions">
+                <button id="jumpToScoreStepBtn" class="step-score-pill-btn" type="button"><span class="step-check-dot" aria-hidden="true"></span><span>Упай</span></button>
+                <button id="closeDrawerBtn" class="chip-action-btn" type="button">Жабуу</button>
+              </div>
+            </div>
+            <div id="stepDrawerList" style="display:flex;flex-direction:column;gap:var(--space-xs);"></div>
+          </div>
+
+          <div id="poseStage" class="pose-stage">
+            <div id="poseSvgWrap" class="pose-svg-wrap" aria-hidden="true"></div>
+            <div class="pose-info-col">
+              <span id="poseRekatTag" class="pose-rekat-tag">Башталышы</span>
+              <div id="poseTitle" class="pose-title">Ниет</div>
+              <div id="poseCue" class="pose-cue">Кыбылага жүздөнүп, жүрөк менен ниет кылынат.</div>
+            </div>
+            <div class="step-timer-track">
+              <div id="stepTimerFill" class="step-timer-fill"></div>
+            </div>
+          </div>
+
+          <div id="stepBanner" class="step-banner">Ниет айтылат</div>
+
+          <div class="reading-stage">
+            <div id="arabicLine" class="arabic-text"></div>
+            <div id="transLine" class="trans-text"></div>
+            <div id="meaningLine" class="meaning-text"></div>
+          </div>
+
+          <div id="completeCard" class="complete-card hidden">
+            <div class="complete-title">Бул бөлүм аяктады</div>
+            <p style="margin:0;font-size:var(--label-size);color:var(--on-surface-variant);">
+              Окуган намазыңызды 10 орундуу жеке кодуңуз менен колдонмонун ичине сактап, башынан кайталап же убакыттар барагына кайта аласыз.
+            </p>
+            <div style="display:flex;flex-direction:column;gap:var(--space-sm);align-items:center;width:100%;">
+              <button id="openNamazKayitBtn" class="btn-primary" type="button" style="width:100%;">
+                Намазымды сактоо
+              </button>
+              <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;justify-content:center;width:100%;">
+                <button id="restartPrayerBtn" class="btn-secondary" type="button" style="flex:1;">Башынан кайталоо</button>
+                <button id="backToRekatBtn" class="btn-primary" type="button" style="flex:1;">Убакыттарга кайтуу</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="sartlarView" class="view hidden" aria-label="Даарат жана намаздын шарттары">
+          <div class="sartlar-tab-container">
+            <div class="sartlar-sub-tab-bar">
+              <button id="sartlarMainTabBilgiler" class="sartlar-main-tab-btn" type="button">
+                <span>Маанилүү маалыматтар</span>
+              </button>
+            </div>
+            <div class="sartlar-main-tab-bar">
+              <button id="sartlarMainTabAbdest" class="sartlar-main-tab-btn active" type="button">
+                <span>Даараттын шарттары</span>
+              </button>
+              <button id="sartlarMainTabSartlar" class="sartlar-main-tab-btn" type="button">
+                <span>Намаздын шарттары</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="sartlarAbdestContent">
+            <div id="abdestHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">НАМАЗГА ЧЕЙИНКИ ДАЯРДЫК</div>
+                <h2 class="abdest-header-title">Даарат кантип алынат?</h2>
+                <p class="abdest-header-desc">Даарат алууну баштаардан мурун ниет кылынып, «Бисмиллаахир-Рахмаанир-Рахиим» деп айтылат. Дене мүчөлөрү оң жактан баштап ирети менен жуулат; сууну ысырап кылбоого көңүл бурулат.</p>
+              </div>
+            </div>
+            <div id="abdestStepsList" class="abdest-steps-list"></div>
+          </div>
+
+          <div id="sartlarNamazContent" class="hidden">
+            <div id="sartlarHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">12 НЕГИЗГИ ТҮРКҮК ЖАНА ДАЯРДЫК</div>
+                <h2 class="abdest-header-title">Намаздын шарттары</h2>
+                <p class="abdest-header-desc">Намаздын туура (сахих) болушу үчүн баштаардан мурун аткарылуучу алты даярдык (сырткы) шарты жана намаздын ичинде аткарылуучу алты негизги (ички) шарты бар.</p>
+              </div>
+            </div>
+            <div id="sartlarList" class="abdest-steps-list"></div>
+          </div>
+
+          <div id="sartlarBilgilerContent" class="hidden">
+            <div id="bilgilerHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">КОЛДОНМО ЖАНА ЭСКЕРТҮҮЛӨР</div>
+                <h2 class="abdest-header-title">Маанилүү маалыматтар</h2>
+                <p class="abdest-header-desc">Бул баракта даарат жана намаз тууралуу маанилүү маалыматтар жана көңүл буруу керек болгон айрым жагдайлар келтирилген. Алардын айрымдары төмөнкүлөр:</p>
+              </div>
+            </div>
+
+            <div class="abdest-steps-list">
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">1</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Саждада бут манжаларынын алды жерге тийип, тик бүгүлгөн абалда болушу керек.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">2</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Саждада чеке ачык болуп, сажда кылынган жерге түз тийиши керек.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">3</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Аялдар рүкүдө жана саждада эркектерден айырмаланып, чыканактарын капталга жайбай, денесине жакын кармашы керек.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">4</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Рүкүдө, саждада жана отурууларда жок дегенде бир жолу «Субхааналлах» дегенчелик убакыт кыймылсыз туруу керек.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">5</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Баштапкы такбир «Аллааху Акбар» толук тик турган абалда айтылышы керек, рүкүгө эңкейип жатканда айтылбайт.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">6</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Такбир, сүрөлөр жана дубалар ичтен гана ойлонулбастан, эриндер кыймылдап, адам өзү уга тургандай деңгээлде окулушу керек.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">7</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Сажда учурунда эки буттун тең бир убакта жерден көтөрүлүп кетпешине көңүл буруу керек.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">8</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Сажда кылынган жер бут жана тизе деңгээлинен өтө бийик болбошу керек.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">9</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Намазда ашыкча жана удаа-удаа кыймылдардан сактануу керек.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">10</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Намаз учурунда көкүрөк жана дене кыбыла тараптан бурулбашы керек.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">11</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Намазда сүйлөө, үн чыгарып күлүү жана бир нерсе жеп-ичүү намазды бузат.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">12</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Акыркы отурууда жок дегенде «Ат-тахиййаату» окугудай убакыт отуруп, салам берип намаздан чыгуу керек.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-warning-box">
+              <div class="warning-title-row">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <span>Маанилүү эскертүү</span>
+              </div>
+              <p>Бул намаз колдонмосу окуу жана үйрөнүү максатында колдонулушу мүмкүн. Эгер өз алдынча намаз окууну үйрөнгөн болсоңуз, намаз окуп жатканда колдонмону жетекчи катары колдонбошуңуз керек.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="egitimciView" class="view hidden" aria-label="Мугалим жана ата-эне колдонмосу">
+          <div class="abdest-header-card">
+            <div>
+              <div class="abdest-header-kicker">МУГАЛИМ ЖАНА АТА-ЭНЕ КӨЗӨМӨЛ СИСТЕМАСЫ</div>
+              <h2 class="abdest-header-title">Мугалим жана ата-эне барагы</h2>
+              <p class="abdest-header-desc">Бул системада бөлөк барак сырсөзү жок. Колдонуучуга берилген 10 орундуу жеке номер колдонуучунун өзүндө жана ал бөлүшкөн мугалим же ата-энеде гана болот. Төмөнгө 10 орундуу номерди киргизүү менен окуучуңуздун/балаңыздын окуган намаздарын, сааттарын, упайларын жана жалпы упайын көрүп, PDF отчёт түзө аласыз.</p>
+            </div>
+            <div class="egitimci-avatar-badge" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+          </div>
+
+          <div class="info-box attention-box">
+            <span class="setting-label" style="color:var(--primary);">Көңүл буруңуз</span>
+            <p style="margin:0;">Колдонмону колдонбой намаз окугандар да упай топтоо үчүн каалаган намаз барагындагы <strong>Кадамдар</strong> бөлүмүнөн түз эле акыркы кадамга өтүп, каттоо формасын толтура алышат. Ошондуктан форманын толтурулушу намаз колдонмонун коштоосунда кадам-кадам окулду дегенди билдирбейт.</p>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">10 орундуу номер аркылуу издөө</span>
+            <p>Көзөмөлдөгүңүз келген адамдын 10 цифралуу жеке номерин киргизиңиз.</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="eduCodeInput">10 орундуу жеке номер</label>
+                <div class="code-input-row">
+                  <input id="eduCodeInput" class="form-input" type="text" inputmode="numeric" maxlength="10" placeholder="Мисалы: 4829103756">
+                  <button id="eduSearchBtn" class="btn-primary" type="button" style="flex-shrink:0;padding:0 18px;">Издөө</button>
+                </div>
+              </div>
+            </div>
+            <div id="eduError" class="error-toast" aria-live="polite"></div>
+            <div id="eduBatchSection" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--outline-variant);display:flex;flex-direction:column;gap:8px;">
+              <span class="setting-label" style="margin-bottom:0;">Мугалимдер үчүн топтук издөө</span>
+              <p style="margin:0;font-size:var(--label-size);color:var(--on-surface-variant);line-height:1.45;">10 орундуу жеке номерлерди арасына үтүр (,) коюп жазыңыз. Бардык окуучулар бир PDF файлында, ар бири жаңы барактан баштала тургандай даярдалат.</p>
+              <textarea id="eduBatchCodesInput" class="form-input" rows="3" placeholder="Мисалы: 4829103756, 1928374650, 7391048265" aria-label="Мугалимдер үчүн топтук издөө" style="width:100%;min-height:76px;padding:10px 12px;resize:vertical;font-family:inherit;line-height:1.45;box-sizing:border-box;"></textarea>
+              <button id="eduBatchSearchBtn" class="btn-primary" type="button" style="width:100%;">Топтук издөө</button>
+              <div id="eduBatchStatus" class="status-toast" style="margin-top:0;min-height:0;" aria-live="polite"></div>
+              <div id="eduBatchError" class="error-toast" style="margin-top:0;min-height:0;" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div id="eduReportCard" class="info-box hidden">
+            <div class="edu-report-header">
+              <div id="eduProfileSummary" style="min-width:0;display:flex;flex-direction:column;gap:2px;"></div>
+              <button id="eduPdfBtn" class="pdf-btn" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="12" y1="18" x2="12" y2="12"></line>
+                  <polyline points="9 15 12 18 15 15"></polyline>
+                </svg>
+                <span>PDFке айландыруу</span>
+              </button>
+            </div>
+            <div id="eduPdfStatus" class="status-toast" aria-live="polite"></div>
+            <div id="eduFilterTabs" class="edu-tabs-row" role="tablist" aria-label="Намаз өтмөктөрү"></div>
+            <div id="eduPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="Барак өтмөктөрү"></div>
+            <div id="eduRecordsList" class="record-list"></div>
+            <div id="eduTotalScoreBar" class="total-score-bar"></div>
+          </div>
+        </section>
+
+        <section id="vakitlerView" class="view hidden" aria-label="Намаз убакыттары">
+          <div class="info-box">
+            <span class="setting-label">Жайгашкан жерди тандоо (Өлкө / Облус / Шаар / Дүйнө жүзү)</span>
+            <p>Дүйнө жүзүндөгү бардык өлкөлөрдөн, облустардан жана шаарлардан тандап же издөө талаасы аркылуу каалаган жерди дароо таба аласыз.</p>
+            <div class="vakit-search-wrap">
+              <label class="form-label" for="vakitSearchInput">Дүйнө боюнча тез издөө (Облус / Район / Шаар)</label>
+              <div class="vakit-search-row">
+                <input id="vakitSearchInput" class="form-input" type="search" placeholder="Мисалы: Бишкек, Ош, Берлин, Мекке, Токио...">
+                <button id="vakitSearchOnlineBtn" class="btn-secondary" type="button" style="flex-shrink:0;padding:0 12px;">Дүйнөдөн издөө</button>
+              </div>
+              <div id="vakitSearchStatus" class="vakit-search-status"></div>
+              <div id="vakitSearchResults" class="vakit-search-results hidden"></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="vakitCountrySelect">Өлкө</label>
+                <select id="vakitCountrySelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitProvinceSelect">Облус / Аймак</label>
+                <select id="vakitProvinceSelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitDistrictSelect">Район / Шаар</label>
+                <select id="vakitDistrictSelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitMethodSelect">Убакыт эсептөө стандарты</label>
+                <select id="vakitMethodSelect" class="form-select"></select>
+              </div>
+            </div>
+            <div id="vakitTzPill" class="tz-meta-pill">Убакыт алкагы: Asia/Bishkek</div>
+          </div>
+
+          <div class="info-box">
+            <div class="vakit-times-header">
+              <div>
+                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">Күнүмдүк намаз убакыттары</span>
+                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+              </div>
+            </div>
+            <div id="vakitTimesList" class="vakit-times-list"></div>
+          </div>
+        </section>
+
+        <section id="namazKayitView" class="view hidden" aria-label="Намаз соңунда каттоо">
+          <div class="info-box">
+            <span class="setting-label">Намаз каттоо экраны (10 орундуу код менен)</span>
+            <p>Ачылма тизмеден 10 цифралуу жеке номериңизди тандап, окуган намазыңызды белгилеңиз. Упайлоо сиз тандаган жердин намаз убакыттарына ылайык эсептелет.</p>
+            <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">Упайлоо: Алгачкы 30 мүнөттө 100 упай, кийинки 30 мүнөттө 80 упай, 1 сааттан кийин 50 упай.</div>
+            <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="kayitCodeSelect">10 орундуу жеке номер (Тизме)</label>
+                <div class="code-input-row">
+                  <select id="kayitCodeSelect" class="form-select" aria-label="10 орундуу жеке номер" style="flex:1;min-width:0;">
+                    <option value="">Тандаңыз</option>
+                  </select>
+                  <button id="kayitUserDeleteBtn" class="btn-danger-outline" type="button" disabled aria-label="Тандалган колдонуучуну өчүрүү">Колдонуучуну өчүрүү</button>
+                </div>
+                <div id="kayitUserDeleteConfirmBox" class="delete-confirm-box hidden" role="alert">
+                  <div id="kayitUserDeleteConfirmText" style="font-size:var(--label-size);font-weight:600;color:var(--error);line-height:1.4;"></div>
+                  <div class="delete-confirm-actions">
+                    <button id="kayitUserDeleteCancelBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 12px;font-size:var(--label-size);">Жокко чыгаруу</button>
+                    <button id="kayitUserDeleteConfirmBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 14px;font-size:var(--label-size);background:var(--error);color:#fff;border-color:var(--error);">Ооба, өчүрүү</button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="kayitVakitSelect">Окулган намаз</label>
+                <select id="kayitVakitSelect" class="form-select">
+                  <option value="sabah">Багымдат</option>
+                  <option value="ogle">Бешим</option>
+                  <option value="ikindi">Аср</option>
+                  <option value="aksam">Шам</option>
+                  <option value="yatsi">Куптан</option>
+                </select>
+              </div>
+              <div class="two-col-row">
+                <div class="form-field">
+                  <label class="form-label" for="kayitDateInput">Күнү (Бүгүн)</label>
+                  <input id="kayitDateInput" class="form-input kayit-locked-input" type="date" readonly disabled aria-readonly="true" tabindex="-1">
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="kayitTimeInput">Сааты</label>
+                  <input id="kayitTimeInput" class="form-input kayit-locked-input" type="time" readonly disabled aria-readonly="true" tabindex="-1">
+                </div>
+              </div>
+              <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">Намазды сактоо жана упайлоо</button>
+            </div>
+            <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
+            <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">10 орундуу номериңиз жокпу? (Жаңы профиль)</span>
+            <p>Колдонуучу атын жана туулган күнүн киргизүү менен өзүңүзгө гана тиешелүү, уникалдуу 10 цифралуу каттоо/издөө номерин ала аласыз.</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="regFullNameInput">Колдонуучу аты</label>
+                <input id="regFullNameInput" class="form-input" type="text" placeholder="Мисалы: azamat_aliev">
+              </div>
+              <div class="form-field">
+                <label class="form-label">Туулган күнү (Күн - Ай - Жыл)</label>
+                <div class="birth-row">
+                  <select id="regBirthDay" class="form-select" aria-label="Туулган күн">
+                    <option value="">Күн</option>
+                    <option value="01">1</option>
+                    <option value="02">2</option>
+                    <option value="03">3</option>
+                    <option value="04">4</option>
+                    <option value="05">5</option>
+                    <option value="06">6</option>
+                    <option value="07">7</option>
+                    <option value="08">8</option>
+                    <option value="09">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                    <option value="21">21</option>
+                    <option value="22">22</option>
+                    <option value="23">23</option>
+                    <option value="24">24</option>
+                    <option value="25">25</option>
+                    <option value="26">26</option>
+                    <option value="27">27</option>
+                    <option value="28">28</option>
+                    <option value="29">29</option>
+                    <option value="30">30</option>
+                    <option value="31">31</option>
+                  </select>
+                  <select id="regBirthMonth" class="form-select" aria-label="Туулган ай">
+                    <option value="">Ай</option>
+                    <option value="01">Январь</option>
+                    <option value="02">Февраль</option>
+                    <option value="03">Март</option>
+                    <option value="04">Апрель</option>
+                    <option value="05">Май</option>
+                    <option value="06">Июнь</option>
+                    <option value="07">Июль</option>
+                    <option value="08">Август</option>
+                    <option value="09">Сентябрь</option>
+                    <option value="10">Октябрь</option>
+                    <option value="11">Ноябрь</option>
+                    <option value="12">Декабрь</option>
+                  </select>
+                  <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="Жыл" aria-label="Туулган жыл">
+                </div>
+              </div>
+              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">10 орундуу жеке номер түзүү</button>
+            </div>
+            <div id="regError" class="error-toast" aria-live="polite"></div>
+            <div id="regResultBox" class="generated-code-box hidden">
+              <div style="font-size:var(--label-size);font-weight:600;color:var(--positive);">10 орундуу жеке номериңиз түзүлдү</div>
+              <div id="regGeneratedCode" class="generated-code-value"></div>
+              <div style="font-size:var(--label-size);color:var(--on-surface-variant);">Бул номер маалымат киргизүү жана издөө сырсөзүңүз; аны мугалимиңиз же ата-энеңиз менен гана бөлүшүңүз.</div>
+              <div id="regSyncHint" class="hidden" style="font-size:var(--label-size);color:#b45309;margin-top:4px;"></div>
+              <button id="regCopyCodeBtn" class="btn-secondary" type="button" style="margin-top:8px;min-height:36px;padding:4px 14px;font-size:var(--label-size);">Кодду көчүрүү</button>
+            </div>
+          </div>
+
+          <div id="kayitReportCard" class="info-box hidden">
+            <span class="setting-label">Жеке намаз жазуулары</span>
+            <div id="kayitProfileSummary" class="profile-summary-bar"></div>
+            <div id="kayitRecordsActionBar" class="records-action-bar">
+              <div id="kayitSelectHint" style="font-size:0.74rem;color:var(--on-surface-variant);flex:1;">Өчүргүңүз келген жазууга тийип тандаңыз, андан соң «Өчүрүү» баскычын басыңыз.</div>
+              <button id="kayitDeleteBtn" class="btn-danger-outline" type="button" style="min-height:36px;padding:0 14px;">Өчүрүү</button>
+            </div>
+            <div id="kayitDeleteConfirmBox" class="delete-confirm-box hidden" role="alert" style="margin-top:0;margin-bottom:8px;">
+              <div id="kayitDeleteConfirmText" style="font-size:var(--label-size);font-weight:600;color:var(--error);line-height:1.4;"></div>
+              <div class="delete-confirm-actions">
+                <button id="kayitDeleteCancelBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 12px;font-size:var(--label-size);">Жокко чыгаруу</button>
+                <button id="kayitDeleteConfirmBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 14px;font-size:var(--label-size);background:var(--error);color:#fff;border-color:var(--error);">Ооба, өчүрүү</button>
+              </div>
+            </div>
+            <div id="kayitRecordStatus" class="status-toast" style="margin-top:0;margin-bottom:4px;" aria-live="polite"></div>
+            <div id="kayitRecordError" class="error-toast" style="margin-top:0;margin-bottom:4px;min-height:0;" aria-live="polite"></div>
+            <div id="kayitTotalScoreBar" class="total-score-bar" style="margin-top:0;margin-bottom:10px;"></div>
+            <div id="kayitRecordsList" class="record-list"></div>
+            <div id="kayitPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="Жеке жазуу барактары" style="margin-top:8px;margin-bottom:4px;flex-wrap:wrap;"></div>
+          </div>
+        </section>
+
+        <section id="settingsView" class="view hidden" aria-label="Жөндөөлөр">
+          <div class="info-box">
+            <span class="setting-label">Колдонмонун тили / Language</span>
+            <p>Колдонмонун тилин тандаңыз. Тил өзгөргөндө турган барагыңызда улантасыз.</p>
+            <div class="pill-row" id="langRow"></div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">ТЕМА (КӨРҮНҮШ)</span>
+            <p>Жарык тема же караңгы (түнкү) режимди тандаңыз.</p>
+            <div class="pill-row" id="themeRow">
+              <button class="pill-btn active" type="button" data-theme="light">Жарык режим</button>
+              <button class="pill-btn" type="button" data-theme="dark">Түнкү режим</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">ЖЫНЫСТЫ ТАНДОО</span>
+            <p>Намаз кыймылдарынын сүрөттөрү сиз тандаган жыныска жараша көрсөтүлөт.</p>
+            <div class="pill-row" id="genderRow">
+              <button class="pill-btn active" type="button" data-gender="e">Эркек</button>
+              <button class="pill-btn" type="button" data-gender="k">Аял</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Ариптин өлчөмү</span>
+            <p>Окулуш жана кыргызча маани саптарынын өлчөмүн тууралаңыз.</p>
+            <div class="pill-row" id="fontScaleRow">
+              <button class="pill-btn" type="button" data-scale="0.9">Кичине</button>
+              <button class="pill-btn active" type="button" data-scale="1">Орточо</button>
+              <button class="pill-btn" type="button" data-scale="1.2">Чоң</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Үндүү жетекчи</span>
+            <p>Кадамдар алмашканда үн менен окуу же жумшак эскертүү үнүн тандаңыз.</p>
+            <div class="pill-row" id="audioModeRow">
+              <button class="pill-btn active" type="button" data-audio="voice">Үндүү окуу</button>
+              <button class="pill-btn" type="button" data-audio="chime">Өтүү үнү</button>
+              <button class="pill-btn" type="button" data-audio="silent">Үнсүз</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Автоматтык өтүү ылдамдыгы</span>
+            <p>Ойнотуу (▶) баскычы күйүп турганда кийинки кадамга өтүү ылдамдыгын белгилеңиз.</p>
+            <div class="pill-row" id="speedSettingRow">
+              <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
+              <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
+              <button class="pill-btn" type="button" data-speed="1.25">1.25x</button>
+              <button class="pill-btn" type="button" data-speed="1.5">1.5x</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Көрүнүш катмарлары</span>
+            <p>Намаз кадамы экранында кайсы тексттер көрсөтүлөрүн тандаңыз.</p>
+            <div class="toggle-list">
+              <div class="toggle-row">
+                <span class="toggle-text">Арабча жазылышы</span>
+                <button id="toggleArabicBtn" class="switch-btn" type="button" role="switch" aria-checked="false" aria-label="Арабча жазылышын көрсөтүү"><span class="switch-thumb"></span></button>
+              </div>
+              <div class="toggle-row">
+                <span class="toggle-text">Кыргызча окулушу</span>
+                <button id="toggleTransBtn" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="Кыргызча окулушун көрсөтүү"><span class="switch-thumb"></span></button>
+              </div>
+              <div class="toggle-row">
+                <span class="toggle-text">Кыргызча мааниси</span>
+                <button id="toggleMeaningBtn" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="Кыргызча маанисин көрсөтүү"><span class="switch-thumb"></span></button>
+              </div>
+            </div>
+          </div>
+
+          <div id="mezhepInfoBox" class="info-box mezhep-info-box">
+            <span class="setting-label">Мазхаб тууралуу маалымат</span>
+            <p class="mezhep-info-text">Колдонмобуздун намаз окуу жетекчиси өзгөчө намазды жаңы үйрөнүп жаткан бир туугандарыбыз үчүн даярдалган. Ошондуктан бир гана мазхабдын ордуна бардык мазхабдардын орток эрежелери негиз кылып алынган. Ал эми упайлоо жана көзөмөлдөө системасы чоң-кичине баарына арналган; ар бир адамга өзүнүн ибадат тартибин көрүүгө жана намазды өз убагында окуу адатын калыптандырууга жардам берет.</p>
+          </div>
+
+          <div class="info-box feedback-box">
+            <button id="feedbackToggleBtn" class="feedback-toggle-btn" type="button" aria-expanded="false" aria-controls="feedbackBody">
+              <span class="feedback-toggle-main">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span>Пикир жана сунуш</span>
+              </span>
+              <svg class="feedback-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="feedbackBody" class="feedback-collapse" aria-hidden="true">
+              <div class="feedback-collapse-inner">
+                <textarea id="feedbackInput" class="form-input feedback-textarea" rows="4" maxlength="2000" aria-label="Пикир жана сунуш" placeholder="Пикириңизди, сунушуңузду же байкаган көйгөйдү бул жерге жазсаңыз болот..."></textarea>
+                <button id="feedbackSendBtn" class="btn-primary feedback-send-btn" type="button">Жөнөтүү</button>
+                <div id="feedbackError" class="error-toast" aria-live="polite"></div>
+              </div>
+            </div>
+            <div id="feedbackStatus" class="status-toast" aria-live="polite"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="playerBar" class="player-bar hidden">
+        <button id="speedBtn" class="player-mini-btn" type="button" aria-label="Ойнотуу ылдамдыгы">1.0x</button>
+        <button id="prevStepBtn" class="player-mini-btn" type="button" aria-label="Мурунку кадам">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+        </button>
+        <button id="playToggleBtn" class="play-circle" type="button" aria-label="Ойнотуу же тындыруу">
+          <svg id="playIconSvg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        </button>
+        <button id="nextStepBtn" class="player-mini-btn" type="button" aria-label="Кийинки кадам">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+        </button>
+        <button id="fontCycleBtn" class="player-mini-btn" type="button" aria-label="Арип өлчөмүн өзгөртүү">Аа</button>
+      </footer>
+    </div>
+  </div>
+<script>
+window.NAMAZ_I18N = {
+  "lang": "ky",
+  "locale": "ky-KG",
+  "speechLang": "ky-KG",
+  "isRootPage": false,
+  "assetBase": "../",
+  "langSelectAria": "Колдонмонун тили / Language",
+  "choosePlaceholder": "Тандаңыз",
+  "topbar": {
+    "homeEyebrow": "Кадам-кадам колдонмо",
+    "homeTitle": "Намаз жөндөмү",
+    "rekatEyebrowTpl": "{sub} убактысы",
+    "rekatTitleTpl": "{name} намазы",
+    "prayerEyebrowTpl": "{name} намазы",
+    "sartlarEyebrow": "Негизги шарттар жана даарат",
+    "sartlarTitle": "Даарат жана намаздын шарттары",
+    "egitimciEyebrow": "Жетектөө жана көзөмөл",
+    "egitimciTitle": "Мугалим барагы",
+    "vakitlerEyebrow": "Жайгашкан жер жана убакыт алкагы",
+    "vakitlerTitle": "Намаз убакыттары",
+    "kayitEyebrow": "Упайлуу көзөмөл",
+    "kayitTitle": "Намаз каттоо экраны",
+    "settingsEyebrow": "Тандоолор",
+    "settingsTitle": "Көрүнүш жана үн жөндөөлөрү"
+  },
+  "texts": {
+    "tekbir": {
+      "trans": "Аллааху Акбар",
+      "meaning": "Аллах эң улуу."
+    },
+    "subhanekeParts": [
+      {
+        "trans": "Субхаанакал-лаахумма ва бихамдик",
+        "meaning": "Оо, Аллахым! Сен бардык кемчиликтерден аруусуң, Сага мактоо айтып даңктаймын."
+      },
+      {
+        "trans": "Ва табааракасмук",
+        "meaning": "Сенин ысымың куттуу-берекелүү."
+      },
+      {
+        "trans": "Ва тааалаа жаддук",
+        "meaning": "Сенин улуулугуң бийик."
+      },
+      {
+        "trans": "Ва лаа илааха гайрук",
+        "meaning": "Сенден башка кудай жок."
+      }
+    ],
+    "euzu": {
+      "trans": "Ауузу биллаахи минаш-шайтаанир-ражиим",
+      "meaning": "Куулган шайтандан Аллахка корголоймун."
+    },
+    "besmele": {
+      "trans": "Бисмиллаахир-Рахмаанир-Рахиим",
+      "meaning": "Мээримдүү жана Ырайымдуу Аллахтын ысымы менен."
+    },
+    "fatihaParts": [
+      {
+        "trans": "Алхамду лиллаахи Раббил-ааламиин",
+        "meaning": "Бардык мактоолор ааламдардын Раббиси Аллахка гана таандык."
+      },
+      {
+        "trans": "Ар-Рахмаанир-Рахиим",
+        "meaning": "Ал — Мээримдүү, Ырайымдуу."
+      },
+      {
+        "trans": "Маалики явмид-диин",
+        "meaning": "Кыямат (эсеп-кысап) күнүнүн ээси."
+      },
+      {
+        "trans": "Иййаака на’буду ва иййаака настаиин",
+        "meaning": "Сага гана ибадат кылабыз жана Сенден гана жардам сурайбыз."
+      },
+      {
+        "trans": "Ихдинас-сыраатал-мустакиим",
+        "meaning": "Бизди туура жолго баштагын;"
+      },
+      {
+        "trans": "Сыраатал-лазиина ан’амта алайхим",
+        "meaning": "Өзүң нээмат (жакшылык) бергендердин жолуна;"
+      },
+      {
+        "trans": "Гайрил-магдууби алайхим ва лад-дааллиин",
+        "meaning": "Каарыңа калгандардын жана адашкандардын жолуна эмес."
+      },
+      {
+        "trans": "Аамиин",
+        "meaning": "Оо, Раббибиз, дубабызды кабыл кылгын."
+      }
+    ],
+    "kevserParts": [
+      {
+        "trans": "Иннаа а’тайнаакал-каусар",
+        "meaning": "Акыйкатта, Биз сага Каусарды бердик."
+      },
+      {
+        "trans": "Фасалли лираббика ванхар",
+        "meaning": "Эми Раббиң үчүн намаз оку жана курмандык чал."
+      },
+      {
+        "trans": "Инна шааниака хувал-абтар",
+        "meaning": "Чындыгында, сага кек сактагандын өзү тукумсуз (арты үзүлгөн)."
+      }
+    ],
+    "ihlasParts": [
+      {
+        "trans": "Кул хувал-лааху ахад",
+        "meaning": "Айткын: Ал — Аллах, Жалгыз."
+      },
+      {
+        "trans": "Аллаахус-самад",
+        "meaning": "Аллах — Самад (эч нерсеге муктаж эмес, баары Ага муктаж)."
+      },
+      {
+        "trans": "Лам ялид ва лам йуулад",
+        "meaning": "Ал төрөбөгөн жана төрөлбөгөн."
+      },
+      {
+        "trans": "Ва лам якун лахуу куфуван ахад",
+        "meaning": "Жана Ага теңдеш эч ким жок."
+      }
+    ],
+    "ruku": {
+      "trans": "Субхаана Раббиял-Азиим",
+      "meaning": "Улуу Раббим бардык кемчиликтерден аруу."
+    },
+    "kavme": {
+      "trans": "Самиал-лааху лиман хамидах. Раббанаа лакал-хамд.",
+      "meaning": "Аллах Өзүнө мактоо айтканды угат. Оо, Раббибиз, бардык мактоо Сага таандык."
+    },
+    "secde": {
+      "trans": "Субхаана Раббиял-А’лаа",
+      "meaning": "Эң бийик Раббим бардык кемчиликтерден аруу."
+    },
+    "celse": {
+      "trans": "Аллааху Акбар (Эки сажда ортосунда кыска отуруу)",
+      "meaning": "Саждадан баш көтөрүп, бир тасбих айтканчалык убакыт отурулат, андан соң экинчи саждага барылат."
+    },
+    "tahiyyatParts": [
+      {
+        "trans": "Ат-тахиййаату лиллаахи вас-салаваату ват-таййибаат",
+        "meaning": "Бардык сөз, дене жана мал-мүлк менен кылынган ибадаттар Аллахка гана таандык."
+      },
+      {
+        "trans": "Ас-салааму алайка аййухан-набиййу ва рахматуллаахи ва баракаатух",
+        "meaning": "Оо, Пайгамбар! Сага Аллахтын саламы, ырайымы жана берекеси болсун."
+      },
+      {
+        "trans": "Ас-салааму алайнаа ва алаа ибаадиллаахис-саалихиин",
+        "meaning": "Салам бизге жана Аллахтын салих пенделерине болсун."
+      },
+      {
+        "trans": "Ашхаду ан лаа илааха иллаллаах",
+        "meaning": "Аллахтан башка кудай жок экенине күбөлүк беремин."
+      },
+      {
+        "trans": "Ва ашхаду анна Мухаммадан абдухуу ва расуулух",
+        "meaning": "Жана Мухаммад Анын пендеси жана элчиси экенине күбөлүк беремин."
+      }
+    ],
+    "salliParts": [
+      {
+        "trans": "Аллаахумма салли алаа Мухаммадин ва алаа аали Мухаммад",
+        "meaning": "Оо, Аллахым! Мухаммадга жана Мухаммаддын үй-бүлөсүнө (үммөтүнө) ырайым кыл."
+      },
+      {
+        "trans": "Камаа саллайта алаа Ибраахиима ва алаа аали Ибраахиим",
+        "meaning": "Ибрахимге жана Ибрахимдин үй-бүлөсүнө ырайым кылганыңдай."
+      },
+      {
+        "trans": "Иннака хамиидун мажиид",
+        "meaning": "Акыйкатта, Сен мактоого татыктуусуң жана даңкың улуу."
+      }
+    ],
+    "barikParts": [
+      {
+        "trans": "Аллаахумма баарик алаа Мухаммадин ва алаа аали Мухаммад",
+        "meaning": "Оо, Аллахым! Мухаммадга жана Мухаммаддын үй-бүлөсүнө (үммөтүнө) береке бер."
+      },
+      {
+        "trans": "Камаа бааракта алаа Ибраахиима ва алаа аали Ибраахиим",
+        "meaning": "Ибрахимге жана Ибрахимдин үй-бүлөсүнө береке бергениңдей."
+      },
+      {
+        "trans": "Иннака хамиидун мажиид",
+        "meaning": "Акыйкатта, Сен мактоого татыктуусуң жана даңкың улуу."
+      }
+    ],
+    "selamSag": {
+      "trans": "Ас-салааму алайкум ва рахматуллаах (Оңго)",
+      "meaning": "Баш оң ийинге бурулуп салам берилет: Аллахтын саламы жана ырайымы силерге болсун."
+    },
+    "selamSol": {
+      "trans": "Ас-салааму алайкум ва рахматуллаах (Солго)",
+      "meaning": "Баш сол ийинге бурулуп салам берилет: Аллахтын саламы жана ырайымы силерге болсун."
+    }
+  },
+  "vakitler": {
+    "sabah": {
+      "name": "Багымдат",
+      "sub": "Багымдат намазы",
+      "summary": "2 рекет парз намазы.",
+      "rekatLabel": "2 рекет парз",
+      "niyet": "Аллах ыраазычылыгы үчүн бүгүнкү багымдат намазынын парзын окууга ниет кылдым."
+    },
+    "ogle": {
+      "name": "Бешим",
+      "sub": "Бешим намазы",
+      "summary": "4 рекет парз намазы.",
+      "rekatLabel": "4 рекет парз",
+      "niyet": "Аллах ыраазычылыгы үчүн бүгүнкү бешим намазынын парзын окууга ниет кылдым."
+    },
+    "ikindi": {
+      "name": "Аср",
+      "sub": "Аср (Дигер) намазы",
+      "summary": "4 рекет парз намазы.",
+      "rekatLabel": "4 рекет парз",
+      "niyet": "Аллах ыраазычылыгы үчүн бүгүнкү аср (дигер) намазынын парзын окууга ниет кылдым."
+    },
+    "aksam": {
+      "name": "Шам",
+      "sub": "Шам намазы",
+      "summary": "3 рекет парз намазы.",
+      "rekatLabel": "3 рекет парз",
+      "niyet": "Аллах ыраазычылыгы үчүн бүгүнкү шам намазынын парзын окууга ниет кылдым."
+    },
+    "yatsi": {
+      "name": "Куптан",
+      "sub": "Куптан намазы",
+      "summary": "4 рекет парз намазы.",
+      "rekatLabel": "4 рекет парз",
+      "niyet": "Аллах ыраазычылыгы үчүн бүгүнкү куптан намазынын парзын окууга ниет кылдым."
+    }
+  },
+  "abdestSteps": [
+    {
+      "title": "Ниет жана Бисмиллах",
+      "farz": false,
+      "badge": "Сүннөт",
+      "desc": "«Аллах ыраазычылыгы үчүн даарат алууга ниет кылдым» деп ниет кылынат жана «Бисмиллаахир-Рахмаанир-Рахиим» деп айтылат."
+    },
+    {
+      "title": "Колду билекке чейин жуу",
+      "farz": false,
+      "badge": "Сүннөт",
+      "desc": "Манжалардын арасы жышылып, эки кол тең билекке чейин үч жолудан жуулат."
+    },
+    {
+      "title": "Оозду чайкоо (Мазмаза)",
+      "farz": false,
+      "badge": "Сүннөт",
+      "desc": "Оң алакан менен оозго үч жолу суу алып чайкалат."
+    },
+    {
+      "title": "Мурунга суу алуу (Истиншак)",
+      "farz": false,
+      "badge": "Сүннөт",
+      "desc": "Оң алакан менен мурунга үч жолу суу тартылып, сол кол менен тазаланат."
+    },
+    {
+      "title": "Бетти жуу",
+      "farz": true,
+      "badge": "Парз",
+      "desc": "Чекенин чач чыккан жеринен ээктин астына чейин, бир кулактын жумшагынан экинчисине чейин бет үч жолу жуулат. (Шафии мазхабы боюнча бетти жууп жатканда да даарат ниетин келтирүү зарыл.)"
+    },
+    {
+      "title": "Колдорду чыканак менен кошо жуу",
+      "farz": true,
+      "badge": "Парз",
+      "desc": "Алгач оң, андан соң сол кол чыканагы менен кошо кургак жер калтырбай үч жолудан жуулат."
+    },
+    {
+      "title": "Башка масх тартуу",
+      "farz": true,
+      "badge": "Парз",
+      "desc": "Сууланган колдор менен баштын жок дегенде төрттөн бир бөлүгүнө масх тартылат."
+    },
+    {
+      "title": "Кулактарга жана моюнга масх тартуу",
+      "farz": false,
+      "badge": "Сүннөт",
+      "desc": "Сөөмөй же чыпалак манжалар менен кулактын ичи, баш бармактар менен кулактын арты, ал эми колдун сырты менен моюн сыланат."
+    },
+    {
+      "title": "Буттарды кызыл ашык менен кошо жуу",
+      "farz": true,
+      "badge": "Парз",
+      "desc": "Алгач оң, андан соң сол бут манжалардын арасынан баштап кызыл ашыгы менен кошо үч жолудан жуулат."
+    }
+  ],
+  "sartlar": {
+    "disTitle": "Сырткы 6 шарт (Даярдык шарттары)",
+    "icTitle": "Ички 6 шарт (Намаздын түркүктөрү)",
+    "dis": [
+      {
+        "name": "Хадастан тазалануу",
+        "desc": "Дааратсыздык же жунуптук сыяктуу рухий булганычтан даарат же гусул алуу аркылуу тазалануу."
+      },
+      {
+        "name": "Нажасаттан тазалануу",
+        "desc": "Намаз окулуучу жердин, дененин жана кийимдин көзгө көрүнгөн кир жана нажасаттан таза болушу."
+      },
+      {
+        "name": "Аврат жерди жабуу (Сатр-и аврат)",
+        "desc": "Намазда жабылуусу шарият боюнча милдеттүү болгон дене мүчөлөрүн жабуу."
+      },
+      {
+        "name": "Кыбылага жүздөнүү (Истикбал-и кыбыла)",
+        "desc": "Намаз окуп жатканда Меккедеги Кааба тарапка (Кыбылага) жүздөнүп туруу."
+      },
+      {
+        "name": "Убакыт",
+        "desc": "Ар бир намазды өзүнүн белгиленген убактысы киргенден кийин окуу."
+      },
+      {
+        "name": "Ниет",
+        "desc": "Кайсы намазды окуп жатканын жүрөк менен билүү жана Аллах ыраазычылыгы үчүн жүздөнүү."
+      }
+    ],
+    "ic": [
+      {
+        "name": "Ифтитах такбири",
+        "desc": "Намазга «Аллааху Акбар» деп баштапкы такбир айтуу менен кирүү."
+      },
+      {
+        "name": "Кыям",
+        "desc": "Күчү жеткен адамдын намазда тик турушу."
+      },
+      {
+        "name": "Кыраат",
+        "desc": "Кыямда турганда Курандан Фатиха жана кошумча сүрө окуу."
+      },
+      {
+        "name": "Рүкү",
+        "desc": "Колдор тизеге жеткидей кылып белден эңкейип, кыска убакытка туруу."
+      },
+      {
+        "name": "Сажда",
+        "desc": "Чекени, мурунду, колдорду, тизелерди жана бут манжаларынын учун жерге коюп, толук моюн сунуу менен эңкейүү."
+      },
+      {
+        "name": "Каада-и ахира (Акыркы отуруу)",
+        "desc": "Намаздын аягында «Ат-тахиййаату» окугудай убакыт акыркы отурууда отуруу."
+      }
+    ]
+  },
+  "poseMeta": {
+    "niyet": {
+      "title": "Ниет",
+      "cue": "Кыбылага жүздөнүп, жүрөк менен ниет кылынат."
+    },
+    "tekbir": {
+      "title": "Ифтитах такбири",
+      "cue": "Колдор көтөрүлүп, такбир айтылат."
+    },
+    "kiyam": {
+      "title": "Кыям",
+      "cue": "Тик туруп, колдор байланып кыраат окулат."
+    },
+    "ruku": {
+      "title": "Рүкү",
+      "cue": "Бел түз болгудай эңкейип, колдор тизеге коюлат."
+    },
+    "kavme": {
+      "title": "Кавма",
+      "cue": "Рүкүдөн толук тик абалга түзөлөт."
+    },
+    "secde": {
+      "title": "Сажда",
+      "cue": "Чеке, мурун, колдор, тизелер жана буттар жерге коюлат."
+    },
+    "celse": {
+      "title": "Жалса (Сажда арасы)",
+      "cue": "Эки сажда ортосунда кыска убакыт отурулат."
+    },
+    "oturus": {
+      "title": "Отуруу (Каада)",
+      "cue": "Тизелердин үстүнө отуруп, колдор тизеге коюлат."
+    },
+    "selam_sag": {
+      "title": "Оңго салам",
+      "cue": "Баш оң ийинге бурулуп салам берилет."
+    },
+    "selam_sol": {
+      "title": "Солго салам",
+      "cue": "Баш сол ийинге бурулуп салам берилет."
+    }
+  },
+  "steps": {
+    "prepLabel": "Даярдык",
+    "niyetBanner": "Ниет айтылат",
+    "niyetMeaning": "Кыбылага жүздөнүп, окула турган намазга жүрөк менен ниет кылынат.",
+    "startLabel": "Башталышы",
+    "iftitahBanner": "Ифтитах такбири",
+    "rekatLabelTpl": "{r}-рекет",
+    "subhaneke": "Субханака дубасы",
+    "euzu": "Ауузу",
+    "besmele": "Бисмиллах",
+    "fatiha": "Фатиха сүрөсү",
+    "kevser": "Каусар сүрөсү",
+    "ihlas": "Ихлас сүрөсү",
+    "rukuTekbir": "Рүкү такбири",
+    "rukuTekbirMeaning": "«Аллааху Акбар» (Аллах эң улуу) деп рүкүгө эңкейилет.",
+    "ruku": "Рүкү",
+    "kavme": "Рүкүдөн түзөлүү (Итидал)",
+    "secde1Tekbir": "Сажда такбири",
+    "secde1TekbirMeaning": "«Аллааху Акбар» (Аллах эң улуу) деп саждага барылат.",
+    "secde1": "1-сажда",
+    "celseTekbir": "Сажда арасы отуруу такбири",
+    "celseTekbirMeaning": "«Аллааху Акбар» (Аллах эң улуу) деп саждадан көтөрүлүп, эки сажда ортосунда кыска убакыт отурулат.",
+    "secde2Tekbir": "Сажда такбири",
+    "secde2TekbirMeaning": "«Аллааху Акбар» (Аллах эң улуу) деп экинчи саждага барылат.",
+    "secde2": "2-сажда",
+    "rekat2End": "2-рекеттин аягы",
+    "firstSitTekbir": "Биринчи отуруу такбири",
+    "sitTekbirMeaning": "Отуруу абалына өткөндө «Аллааху Акбар» (Аллах эң улуу) деп айтылат.",
+    "firstSitTahiyyat": "Биринчи отуруу · Ат-тахиййаату",
+    "lastSitLabel": "Акыркы отуруу",
+    "lastSitTekbir": "Акыркы отуруу такбири",
+    "lastSitTahiyyat": "Акыркы отуруу · Ат-тахиййаату",
+    "salli": "Аллаахумма салли",
+    "barik": "Аллаахумма баарик",
+    "finishLabel": "Аяктоо",
+    "selamSag": "Оңго салам",
+    "selamSol": "Солго салам",
+    "standNextLabelTpl": "{r}-рекетке туруу",
+    "standNextTekbirTpl": "{r}-рекет такбири",
+    "standNextMeaningTpl": "Саждадан «Аллааху Акбар» (Аллах эң улуу) деп {r}-рекет үчүн ордунан турулат.",
+    "stand3Label": "3-рекетке туруу",
+    "stand3Tekbir": "3-рекет такбири",
+    "stand3Meaning": "Биринчи отуруудан «Аллааху Акбар» (Аллах эң улуу) деп 3-рекет үчүн ордунан турулат."
+  },
+  "methodShort": {
+    "DIYANET": "Диянет",
+    "MWL": "MWL",
+    "ISNA": "ISNA",
+    "UMM_AL_QURA": "Уммул-Кура",
+    "EGYPTIAN": "Египет",
+    "KARACHI": "Карачи",
+    "SINGAPORE": "Сингапур",
+    "DUBAI": "Дубай",
+    "KUWAIT": "Кувейт",
+    "QATAR": "Катар",
+    "TEHRAN": "Тегеран"
+  },
+  "methodFull": {
+    "AUTO": "Автоматтык (Аймак боюнча)",
+    "DIYANET": "Түркия Диянет башкармалыгы",
+    "MWL": "Бүткүл дүйнөлүк Ислам лигасы (MWL)",
+    "ISNA": "ISNA (Түндүк Америка)",
+    "UMM_AL_QURA": "Уммул-Кура (Мекке)",
+    "EGYPTIAN": "Египет башкы башкармалыгы",
+    "KARACHI": "Карачи Ислам илимдер университети",
+    "SINGAPORE": "Сингапур / Малайзия (MUIS)",
+    "DUBAI": "Дубай / БАЭ",
+    "KUWAIT": "Кувейт",
+    "QATAR": "Катар",
+    "TEHRAN": "Тегеран"
+  },
+  "timeRows": {
+    "imsak": "Имсак",
+    "gunes": "Күн чыгуу",
+    "ogle": "Бешим",
+    "ikindi": "Аср",
+    "aksam": "Шам",
+    "yatsi": "Куптан",
+    "nextBadge": "Кийинки"
+  },
+  "vakitLabels": {
+    "sabah": "Багымдат",
+    "ogle": "Бешим",
+    "ikindi": "Аср",
+    "aksam": "Шам",
+    "yatsi": "Куптан"
+  },
+  "statusLabels": {
+    "on_time_30": "Алгачкы 30 мүн",
+    "in_time": "31–60 мүн",
+    "qada": "60 мүн+"
+  },
+  "ui": {
+    "progressPillTpl": "{done} / {total} парз",
+    "stepMetaTpl": "Кадам {idx} / {total}",
+    "playAria": "Ойнотуу",
+    "pauseAria": "Тындыруу",
+    "audioVoice": "Үндүү",
+    "audioChime": "Эскертүү",
+    "audioSilent": "Үнсүз",
+    "genderMalePill": "Эркектер үчүн",
+    "genderFemalePill": "Аялдар үчүн",
+    "copiedBtn": "Көчүрүлдү ✓",
+    "copyBtn": "Кодду көчүрүү",
+    "offlineFoundTpl": "{n} жер табылды (офлайн каталог). Майда калктуу конуштар үчүн «Дүйнөдөн издөө» баскычын басыңыз.",
+    "offlineNotFound": "Сакталган каталогдо дал келүү табылган жок. «Дүйнөдөн издөө» аркылуу онлайн издей аласыз.",
+    "searchMinChars": "Издөө үчүн жок дегенде 2 белги жазыңыз.",
+    "searchingOnline": "Дүйнө жүзү боюнча изделүүдө...",
+    "onlineFoundTpl": "Дүйнө боюнча {n} натыйжа табылды:",
+    "onlineNotFound": "Онлайн натыйжа алынган жок же дал келүү табылбады. Интернет байланышыңызды текшериңиз.",
+    "searchError": "Издөө учурунда ката кетти.",
+    "selectedLocTpl": "Тандалган жер: {prov} / {dist}",
+    "selectedCustomLocTpl": "Дүйнөлүк тизмеден тандалды: {prov} / {dist}",
+    "tzPillTpl": "Убакыт алкагы: {tz} · Стандарт: {method}",
+    "localTimeTpl": "Жергиликтүү убакыт: {hm}",
+    "syncOfflineTpl": "Офлайн режим: {n} жазуу жергиликтүү эс тутумда күтүүдө. Интернет туташканда булутка автоматтык жөнөтүлөт.",
+    "syncPendingTpl": "Булут менен шайкештештирүү күтүлүүдө ({n} жазуу). Интернет байланышы орногондо автоматтык өткөрүлөт.",
+    "syncSuccess": "Күтүп турган бардык жергиликтүү жазуулар булутка ийгиликтүү шайкештештирилди ✓",
+    "optLoggedTpl": "{base} (Бүгүн катталды)",
+    "optActiveTpl": "{base} (Учурдагы убакыт)",
+    "optQadaTpl": "{base} (Каза · Мурунку убакыт)",
+    "optClosedTpl": "{base} (Жабык)",
+    "errInvalidName": "Жарактуу колдонуучу атын киргизиңиз.",
+    "errBirthFormat": "Туулган күндү Күн (2), Ай (2) жана Жыл (4) цифра түрүндө киргизиңиз.",
+    "errBridgeUnavailable": "Колдонмонун маалымат көпүрөсүнө жетүү мүмкүн болбоду.",
+    "errInvalidBirth": "Жарактуу туулган күндү киргизиңиз.",
+    "errProfileCreate": "Профиль түзүлгөн жок. Маалыматтарды текшериңиз.",
+    "regOfflineHint": "Офлайн сакталды; интернет байланышы болгондо булутка автоматтык жөнөтүлөт.",
+    "errRegisterGeneric": "Катталуу учурунда ката кетти.",
+    "errSelectCode": "Ачылма тизмеден 10 орундуу жеке номериңизди тандаңыз.",
+    "errSelectCodeFirst": "Алгач ачылма тизмеден 10 орундуу жеке номериңизди тандаңыз.",
+    "errCloudUnavailable": "Булут маалымат базасына жетүү мүмкүн болбоду. Интернет байланышыңызды текшериңиз.",
+    "errCodeRecordsNotFound": "Бул 10 орундуу номер боюнча жазуу табылган жок.",
+    "errDateTimeRequired": "Күнү жана сааты тууралуу маалыматты тандаңыз.",
+    "savingStatus": "Сакталууда...",
+    "errCodeNotFound": "10 орундуу номер табылган жок. Алгач төмөндөн жаңы номер түзсөңүз болот.",
+    "errDuplicatePrayer": "Бул убакыт үчүн бүгүн жазуу буга чейин киргизилген; бир эле убакыт үчүн экинчи жазуу кабыл алынбайт.",
+    "errPastDate": "Кечээки жана өткөн күндөрдүн намаздары кабыл алынбайт.",
+    "errFutureDate": "Келечектеги күнгө намаз каттоого болбойт.",
+    "errFutureTime": "Алдыдагы саатка намаз каттоого болбойт.",
+    "errFuturePrayer": "Убактысы али кире элек кийинки намаздарды каттоого болбойт.",
+    "errOldQada": "Бул намаздын убактысы өтүп кеткен; учурдагы активдүү убакыт гана катталат.",
+    "errBeforeStart": "Тандалган саат бул намаздын башталуу убактысынан эрте боло албайт.",
+    "errInvalidDateTime": "Жарактуу күн жана саат киргизиңиз.",
+    "errCloudConnect": "Булут маалымат базасына туташуу мүмкүн болбоду. Интернет байланышыңызды текшерип кайра аракет кылыңыз.",
+    "errSaveGeneric": "Намаз сакталган жок. Маалыматтарды текшериңиз.",
+    "savedCloudTpl": "{vakit} намазы сакталды жана булутка өткөрүлдү ({status}: +{score} упай).",
+    "savedLocalTpl": "{vakit} намазы жергиликтүү эс тутумга сакталды ({status}: +{score} упай). Интернет болгондо булутка автоматтык жөнөтүлөт.",
+    "errSaveException": "Сактоо учурунда ката кетти.",
+    "errPickUserToDelete": "Алгач «Тандаңыз» тизмесинен алып салгыңыз келген колдонуучуну тандаңыз.",
+    "errNoUsersToDelete": "Системада өчүрүлө турган катталган колдонуучу жок.",
+    "confirmDeleteUserTpl": "{label} колдонуучусун бул түзмөктөгү жергиликтүү тизмеден гана алып салуу алдында турасыз (сервердеги жазуулар сакталат). Ишенимдүүсүзбү?",
+    "deletingUserStatus": "Колдонуучу жергиликтүү тизмеден алынып салынууда...",
+    "errDeleteUserFailed": "Колдонуучу өчүрүлгөн жок.",
+    "deletedUserDoneTpl": "{label} колдонуучусу жергиликтүү тизмеден алынды. Сервердеги маалыматтар сакталды; жаңы колдонуучу түзсөңүз жаңы 10 орундуу номер берилет.",
+    "errDeleteUserException": "Колдонуучуну өчүрүүдө ката кетти.",
+    "errPickRecordToDelete": "Алгач төмөндөн өчүргүңүз келген намаз жазуусуна тийип тандаңыз.",
+    "confirmDeleteRecordTpl": "{date} · {vakit} · {time} ({score} упай) жазуусун биротоло өчүргүңүз келеби?",
+    "deletingRecordStatus": "Жазуу өчүрүлүүдө...",
+    "errCloudPermDenied": "Булуттан өчүрүү укугу четке кагылды. Firestore эрежелерин текшериңиз.",
+    "errDeleteRecordFailed": "Жазуу өчүрүлгөн жок.",
+    "deletedRecordCloudTpl": "{date} · {vakit} жазуусу жергиликтүү эс тутумдан жана булуттан өчүрүлдү.",
+    "deletedRecordLocalTpl": "{date} · {vakit} жазуусу жергиликтүү эс тутумдан өчүрүлдү. Интернет болгондо булуттан да өчүрүлөт.",
+    "errDeleteRecordException": "Жазууну өчүрүүдө ката кетти.",
+    "profileMetaTpl": "Туулган күнү: {birth} · Код: {code}",
+    "noRecordsYet": "Азырынча намаз жазуусу жок.",
+    "localPendingBadge": "⏳ Жергиликтүү",
+    "ptsShortTpl": "{score} у",
+    "pageAriaTpl": "Барак {n}",
+    "totalScoreLeftTpl": "Жалпы упай ({n} намаз)",
+    "totalScoreRightTpl": "{score} упай",
+    "errEnterFullCode": "10 орундуу жеке номерди толук киргизиңиз.",
+    "errUserNotFound": "Бул 10 орундуу номер боюнча колдонуучу табылган жок.",
+    "errQueryException": "Издөө учурунда ката кетти.",
+    "tabAllTpl": "Баары ({n})",
+    "tabPageTpl": "Бөлүм {n}",
+    "noRecordsInTab": "Бул бөлүмдө намаз жазуусу жок.",
+    "tabScoreLeftTpl": "Бөлүм: {tabScore} упай · Жалпы сумма",
+    "pdfNotReady": "PDF түзгүч даяр эмес.",
+    "pdfPreparing": "PDF даярдалууда...",
+    "pdfCreated": "PDF отчёт түзүлдү.",
+    "errCloudUserNotFound": "Бул 10 орундуу номер боюнча колдонуучу булуттан табылган жок.",
+    "errPdfCreate": "PDF түзүлгөн жок.",
+    "errPdfException": "PDF түзүүдө ката кетти."
+  }
+};
+</script>
+<script src="../vendor/firebase/firebase-app-compat.js"></script>
+<script src="../vendor/firebase/firebase-auth-compat.js"></script>
+<script src="../vendor/firebase/firebase-firestore-compat.js"></script>
+<script src="../locations_data.js"></script>
+<script src="../namaz-web-bridge.js"></script>
+<script src="app-engine.js"></script>
+</body>
+</html>

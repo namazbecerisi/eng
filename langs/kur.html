@@ -61,7 +61,6 @@
               <h2 class="home-heading">Demekê Hilbijêre</h2>
               <p class="home-lede">Ji bo ku her kes ji her temenî bi hêsanî nimêj bike...</p>
             </div>
-            <span id="homeProgressPill" class="progress-pill">0 / 5 ferz</span>
           </div>
 
           <button id="resumeBanner" class="resume-banner hidden" type="button">
@@ -745,11 +744,9 @@
             </div>
           </div>
 
-          <div class="info-box">
-            <span class="setting-label">Pêşketina Tomarkirî</span>
-            <p>Ji bo her nimêja rojane ya ku tê kirin, li dora wêneyê li ekrana sereke xêzeke kesk derdikeve. Ev xêzên kesk hejmara nimêjên wê rojê nîşan didin. Hûn dikarin ji vir tomarên nimêjên qedandî û pêşketina xwe ji nû ve bikin sifir.</p>
-            <button id="resetProgressBtn" class="danger-btn" type="button">Pêşketinê Sifir Bike</button>
-            <div id="resetStatus" class="status-toast" aria-live="polite"></div>
+          <div id="mezhepInfoBox" class="info-box mezhep-info-box">
+            <span class="setting-label">Agahiya Mezhebê</span>
+            <p class="mezhep-info-text">Rêbera nimêjkirinê ya sepana me bi taybetî ji bo xwişk û birayên me yên ku nû bi nimêjê re dibin nas hatiye amadekirin. Ji ber vê yekê, li şûna yek mezhebekî tenê, kiryarên hevpar ên hemû mezheban wek bingeh hatine girtin. Pergala pûandan û şopandinê jî ji bo her kesî ye, mezin û biçûk; alîkariya mirov dike ku rêkûpêkiya îbadeta xwe bibîne û xûya kirina nimêjê di wextê wê de bi dest bixe.</p>
           </div>
         </section>
       </main>
@@ -836,7 +833,7 @@ window.NAMAZ_I18N = {
       { trans: "We lem yekun lehû kufuwen ehed", meaning: "Tu tişt ne wekî Wî ye." }
     ],
     ruku: {
-      trans: "Subhane Rebbiyel-Ezîm (3 caran)",
+      trans: "Subhane Rebbiyel-Ezîm",
       meaning: "Rebbê min ê Mezin ji hemû kêmasiyan pak û munezzeh e."
     },
     kavme: {
@@ -844,7 +841,7 @@ window.NAMAZ_I18N = {
       meaning: "Xwedê dengê yê ku hemda Wî dike dibihîze. Rebbê me, hemd ji bo Te ye."
     },
     secde: {
-      trans: "Subhane Rebbiyel-E'la (3 caran)",
+      trans: "Subhane Rebbiyel-E'la",
       meaning: "Rebbê min ê Herî Bilind ji hemû kêmasiyan pak û munezzeh e."
     },
     celse: {
@@ -945,16 +942,16 @@ window.NAMAZ_I18N = {
     fatiha: "Sureya Fatîhe",
     kevser: "Sureya Kewser",
     ihlas: "Sureya Îxlas",
-    rukuTekbir: "Tekbîra Çûna Rikûyê",
+    rukuTekbir: "Tekbîra Rikûyê",
     rukuTekbirMeaning: "Bi gotina Ellahu Ekber (Xwedê herî mezin e) ber bi rikûyê ve xwar dibin.",
     ruku: "Rikû",
-    kavme: "Rastbûna ji Rikûyê (Qewme)",
-    secde1Tekbir: "Tekbîra Çûna Secdeya 1.",
+    kavme: "Rastbûna ji Rikûyê (Îtîdal)",
+    secde1Tekbir: "Tekbîra Secdeyê",
     secde1TekbirMeaning: "Bi gotina Ellahu Ekber (Xwedê herî mezin e) diçin secdeyê.",
     secde1: "Secdeya 1.",
-    celseTekbir: "Tekbîra Rûniştina Navbera Du Secdeyan (Celse)",
+    celseTekbir: "Tekbîra Rûniştina Navbera Secdeyan",
     celseTekbirMeaning: "Bi gotina Ellahu Ekber (Xwedê herî mezin e) ji secdeyê radibin û di navbera du secdeyan de demek kurt rûdinin.",
-    secde2Tekbir: "Tekbîra Çûna Secdeya 2.",
+    secde2Tekbir: "Tekbîra Secdeyê",
     secde2TekbirMeaning: "Bi gotina Ellahu Ekber (Xwedê herî mezin e) diçin secdeya duyemîn.",
     secde2: "Secdeya 2.",
     rekat2End: "Dawiya Rekata 2.",
@@ -970,10 +967,10 @@ window.NAMAZ_I18N = {
     selamSag: "Silava Rastê",
     selamSol: "Silava Çepê",
     standNextLabelTpl: "Rabûna Rekata {r}.",
-    standNextTekbirTpl: "Tekbîra Rabûna Rekata {r}.",
+    standNextTekbirTpl: "Tekbîra Rekata {r}.",
     standNextMeaningTpl: "Ji secdeyê bi gotina “Ellahu Ekber” (Xwedê herî mezin e) ji bo rekata {r}. radibin ser piyan.",
     stand3Label: "Rabûna Rekata 3.",
-    stand3Tekbir: "Tekbîra Rabûna Rekata 3.",
+    stand3Tekbir: "Tekbîra Rekata 3.",
     stand3Meaning: "Ji rûniştina yekem bi gotina “Ellahu Ekber” (Xwedê herî mezin e) ji bo rekata 3. radibin ser piyan."
   },
 
@@ -1007,7 +1004,7 @@ window.NAMAZ_I18N = {
   },
 
   timeRows: {
-    imsak: "Îmsak (Sibeh)",
+    imsak: "Îmsak",
     gunes: "Roj",
     ogle: "Nîvro",
     ikindi: "Esir",
@@ -1042,9 +1039,6 @@ window.NAMAZ_I18N = {
     genderFemalePill: "Ji bo Jinan",
     copiedBtn: "Hat Kopîkirin ✓",
     copyBtn: "Kodê Kopî Bike",
-    resetConfirmBtn: "Ji bo erêkirinê dîsa bitikînin",
-    resetBtn: "Pêşketinê Sifir Bike",
-    resetDone: "Hemû pêşketina tomarkirî hat sifirkirin.",
     offlineFoundTpl: "{n} cih hatin dîtin (kataloga bêînternet). Ji bo cihên biçûktir li \"Li Cîhanê Bigere\" bixin.",
     offlineNotFound: "Di kataloga tomarkirî de tu encam nehat dîtin. Hûn dikarin bi \"Li Cîhanê Bigere\" serhêl bigerin.",
     searchMinChars: "Ji bo lêgerînê herî kêm 2 tîpan binivîsin.",

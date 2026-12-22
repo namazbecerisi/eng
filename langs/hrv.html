@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="hr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vještina namaza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="app" id="appRoot">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="backBtn" class="icon-btn hidden" type="button" aria-label="Natrag">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+          </button>
+          <div class="topbar-title-group">
+            <span id="topbarEyebrow" class="topbar-eyebrow">Vodič korak po korak</span>
+            <h1 id="topbarTitle" class="topbar-title">Vještina namaza</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button id="topVakitlerBtn" class="icon-btn" type="button" aria-label="Namaska vremena" title="Namaska vremena">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 15.5 14" />
+            </svg>
+          </button>
+          <button id="topEgitimciBtn" class="icon-btn" type="button" aria-label="Stranica za odgajatelje" title="Stranica za odgajatelje">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="12" rx="1.8" fill="#10b981" stroke="#065f46" stroke-width="1.6"/>
+              <path d="M7 10h6M7 13h4" stroke="#ecfdf5" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M8 16l-2 4M16 16l2 4M12 16v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button id="topSartlarBtn" class="icon-btn" type="button" aria-label="Abdest i uvjeti namaza" title="Abdest i uvjeti namaza">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7.5C4 6.7 4.7 6 5.5 6H12v9H5.5C4.7 15 4 14.3 4 13.5v-6z" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
+              <path d="M20 7.5C20 6.7 19.3 6 18.5 6H12v9h6.5c.8 0 1.5-.7 1.5-1.5v-6z" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>
+              <path d="M7 19l5-4 5 4" stroke="#78350f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button id="settingsBtn" class="icon-btn" type="button" aria-label="Postavke" title="Postavke">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent">
+        <section id="homeView" class="view" aria-label="Odabir namaza">
+          <div class="home-intro">
+            <div>
+              <h2 class="home-heading">Odaberite namaz</h2>
+              <p class="home-lede">Kako bi svatko, bez obzira na dob, lako klanjao namaz...</p>
+            </div>
+          </div>
+
+          <button id="resumeBanner" class="resume-banner hidden" type="button">
+            <div>
+              <span class="resume-label">Gdje ste stali</span>
+              <span id="resumeTitle" class="resume-title"></span>
+            </div>
+            <span class="resume-cta">Nastavi ›</span>
+          </button>
+
+          <div class="vakit-grid">
+            <button class="vakit-card" type="button" data-vakit="sabah">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gSabah" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#3b537d"/>
+                      <stop offset="50%" stop-color="#a291a8"/>
+                      <stop offset="82%" stop-color="#f2cba8"/>
+                      <stop offset="100%" stop-color="#fae4c4"/>
+                    </linearGradient>
+                    <radialGradient id="sSabah" cx="50%" cy="82%" r="36%">
+                      <stop offset="0%" stop-color="#fffef5"/>
+                      <stop offset="45%" stop-color="#fde39b" stop-opacity="0.85"/>
+                      <stop offset="100%" stop-color="#f5ba88" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gSabah)"/>
+                  <circle cx="60" cy="94" r="38" fill="url(#sSabah)"/>
+                  <circle cx="60" cy="96" r="14" fill="#fffdf0"/>
+                  <path d="M0 98 Q30 88 60 96 T120 94 L120 120 L0 120 Z" fill="#c7b8a8" opacity="0.55"/>
+                  <path d="M0 106 Q38 98 74 106 T120 104 L120 120 L0 120 Z" fill="#9d9087" opacity="0.65"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Sabah</div>
+                <div class="vakit-sub">2 rekata farza</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="ogle">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gOgle" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#b8d9eb"/>
+                      <stop offset="60%" stop-color="#e5f0ea"/>
+                      <stop offset="100%" stop-color="#f9edd2"/>
+                    </linearGradient>
+                    <radialGradient id="sOgle" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#fff6b8"/>
+                      <stop offset="55%" stop-color="#f6cc52"/>
+                      <stop offset="100%" stop-color="#f6cc52" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gOgle)"/>
+                  <circle cx="74" cy="36" r="24" fill="url(#sOgle)"/>
+                  <circle cx="74" cy="36" r="10.5" fill="#ffd95a"/>
+                  <path d="M12 48 Q26 40 42 46 Q52 42 60 48 L12 48 Z" fill="#ffffff" opacity="0.72"/>
+                  <path d="M72 68 Q86 60 100 66 Q110 62 118 68 L72 68 Z" fill="#ffffff" opacity="0.65"/>
+                  <path d="M0 90 Q28 70 58 88 T120 82 L120 120 L0 120 Z" fill="#e6cf9f"/>
+                  <path d="M0 102 Q44 86 82 104 T120 98 L120 120 L0 120 Z" fill="#d3b479"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Podne</div>
+                <div class="vakit-sub">4 rekata farza</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="ikindi">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gIkindi" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#879da8"/>
+                      <stop offset="45%" stop-color="#e9b26a"/>
+                      <stop offset="100%" stop-color="#f7c873"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gIkindi)"/>
+                  <polygon points="78,34 14,92 38,98" fill="#ffe6a3" opacity="0.28"/>
+                  <polygon points="78,34 46,98 72,102" fill="#ffe6a3" opacity="0.22"/>
+                  <circle cx="78" cy="34" r="11" fill="#fff1b0"/>
+                  <path d="M8 52 Q24 42 42 50 Q56 44 68 54 L8 54 Z" fill="#f9d89c" opacity="0.6"/>
+                  <path d="M0 88 Q32 72 62 88 T120 82 L120 120 L0 120 Z" fill="#d48446"/>
+                  <path d="M0 100 Q40 84 78 100 T120 96 L120 120 L0 120 Z" fill="#9c4e2b"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Ikindija</div>
+                <div class="vakit-sub">4 rekata farza</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="aksam">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gAksam" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#6b5c82"/>
+                      <stop offset="45%" stop-color="#d26c68"/>
+                      <stop offset="85%" stop-color="#f59e56"/>
+                      <stop offset="100%" stop-color="#f7b963"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gAksam)"/>
+                  <circle cx="60" cy="72" r="18" fill="#ffd27d" opacity="0.45"/>
+                  <circle cx="60" cy="72" r="11.5" fill="#ffb84d"/>
+                  <path d="M0 80 Q28 68 58 80 T120 76 L120 120 L0 120 Z" fill="#a85354" opacity="0.72"/>
+                  <path d="M0 94 Q38 82 74 96 T120 92 L120 120 L0 120 Z" fill="#63324b" opacity="0.88"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Akšam</div>
+                <div class="vakit-sub">3 rekata farza</div>
+              </div>
+            </button>
+
+            <button class="vakit-card yatsi" type="button" data-vakit="yatsi">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gYatsi" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#111830"/>
+                      <stop offset="60%" stop-color="#1e294b"/>
+                      <stop offset="100%" stop-color="#2c3a63"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gYatsi)"/>
+                  <path d="M40 24 A13 13 0 1 0 54 44 A10.5 10.5 0 1 1 40 24 Z" fill="#fcd34d"/>
+                  <circle cx="76" cy="28" r="1.4" fill="#fde68a"/>
+                  <circle cx="90" cy="44" r="1.2" fill="#e2e8f0"/>
+                  <circle cx="66" cy="50" r="1.1" fill="#fde68a"/>
+                  <circle cx="28" cy="56" r="1.2" fill="#cbd5e1"/>
+                  <circle cx="96" cy="64" r="1.3" fill="#fde68a"/>
+                  <path d="M0 90 Q34 74 68 88 T120 84 L120 120 L0 120 Z" fill="#17223e"/>
+                  <path d="M0 102 Q42 88 82 102 T120 98 L120 120 L0 120 Z" fill="#0d1326"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Jacija</div>
+                <div class="vakit-sub">4 rekata farza</div>
+              </div>
+            </button>
+          </div>
+
+
+        </section>
+
+        <section id="prayerView" class="view hidden" aria-label="Vještina namaza">
+          <div class="prayer-top-strip">
+            <span id="prayerContextChip" class="prayer-context-chip">Sabah · 2 rekata farza</span>
+            <div class="prayer-quick-actions">
+              <button id="stepListToggleBtn" class="chip-action-btn" type="button" aria-expanded="false"><span class="step-check-dot" aria-hidden="true"></span><span>Koraci</span></button>
+              <span id="stepMeta" class="chip-action-btn" style="cursor:default;pointer-events:none;">Korak 1 / 1</span>
+            </div>
+          </div>
+
+          <div class="progress-strip" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+
+          <div id="stepDrawer" class="step-drawer hidden" aria-label="Popis koraka">
+            <div class="step-drawer-header">
+              <span class="step-drawer-title">Koraci namaza</span>
+              <div class="step-drawer-actions">
+                <button id="jumpToScoreStepBtn" class="step-score-pill-btn" type="button"><span class="step-check-dot" aria-hidden="true"></span><span>Bodovi</span></button>
+                <button id="closeDrawerBtn" class="chip-action-btn" type="button">Zatvori</button>
+              </div>
+            </div>
+            <div id="stepDrawerList" style="display:flex;flex-direction:column;gap:var(--space-xs);"></div>
+          </div>
+
+          <div id="poseStage" class="pose-stage">
+            <div id="poseSvgWrap" class="pose-svg-wrap" aria-hidden="true"></div>
+            <div class="pose-info-col">
+              <span id="poseRekatTag" class="pose-rekat-tag">Početak</span>
+              <div id="poseTitle" class="pose-title">Nijet</div>
+              <div id="poseCue" class="pose-cue">Okreće se prema Kibli i srcem donosi nijet.</div>
+            </div>
+            <div class="step-timer-track">
+              <div id="stepTimerFill" class="step-timer-fill"></div>
+            </div>
+          </div>
+
+          <div id="stepBanner" class="step-banner">Izgovara se nijet</div>
+
+          <div class="reading-stage">
+            <div id="arabicLine" class="arabic-text"></div>
+            <div id="transLine" class="trans-text"></div>
+            <div id="meaningLine" class="meaning-text"></div>
+          </div>
+
+          <div id="completeCard" class="complete-card hidden">
+            <div class="complete-title">Ovaj dio je dovršen</div>
+            <p style="margin:0;font-size:var(--label-size);color:var(--on-surface-variant);">
+              Klanjani namaz možete spremiti u aplikaciju pomoću svojeg 10-znamenkastog osobnog koda, ponoviti od početka ili se vratiti na zaslon namaza.
+            </p>
+            <div style="display:flex;flex-direction:column;gap:var(--space-sm);align-items:center;width:100%;">
+              <button id="openNamazKayitBtn" class="btn-primary" type="button" style="width:100%;">
+                Spremi moj namaz
+              </button>
+              <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;justify-content:center;width:100%;">
+                <button id="restartPrayerBtn" class="btn-secondary" type="button" style="flex:1;">Ponovi od početka</button>
+                <button id="backToRekatBtn" class="btn-primary" type="button" style="flex:1;">Povratak na namaze</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="sartlarView" class="view hidden" aria-label="Abdest i uvjeti namaza">
+          <div class="sartlar-tab-container">
+            <div class="sartlar-sub-tab-bar">
+              <button id="sartlarMainTabBilgiler" class="sartlar-main-tab-btn" type="button">
+                <span>Važne informacije</span>
+              </button>
+            </div>
+            <div class="sartlar-main-tab-bar">
+              <button id="sartlarMainTabAbdest" class="sartlar-main-tab-btn active" type="button">
+                <span>Uvjeti abdesta</span>
+              </button>
+              <button id="sartlarMainTabSartlar" class="sartlar-main-tab-btn" type="button">
+                <span>Uvjeti namaza</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="sartlarAbdestContent">
+            <div id="abdestHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">PRIPREMA PRIJE NAMAZA</div>
+                <h2 class="abdest-header-title">Kako se uzima abdest?</h2>
+                <p class="abdest-header-desc">Prije početka abdesta donosi se nijet i izgovara „Bismillahir-rahmanir-rahim”. Dijelovi tijela peru se redom počevši od desne strane, pazeći da se voda ne rasipa.</p>
+              </div>
+            </div>
+            <div id="abdestStepsList" class="abdest-steps-list"></div>
+          </div>
+
+          <div id="sartlarNamazContent" class="hidden">
+            <div id="sartlarHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">12 TEMELJNIH UVJETA I SASTAVNIH DIJELOVA</div>
+                <h2 class="abdest-header-title">Uvjeti namaza</h2>
+                <p class="abdest-header-desc">Da bi namaz bio ispravan, potrebno je ispuniti šest pripremnih (vanjskih) uvjeta prije početka namaza te šest sastavnih (unutarnjih) uvjeta tijekom samoga namaza.</p>
+              </div>
+            </div>
+            <div id="sartlarList" class="abdest-steps-list"></div>
+          </div>
+
+          <div id="sartlarBilgilerContent" class="hidden">
+            <div id="bilgilerHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">SMJERNICE I NAPOMENE</div>
+                <h2 class="abdest-header-title">Važne informacije</h2>
+                <p class="abdest-header-desc">Na ovoj se stranici nalaze važne informacije i napomene na koje treba obratiti pozornost kod abdesta i namaza. Neke od njih su sljedeće:</p>
+              </div>
+            </div>
+
+            <div class="abdest-steps-list">
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">1</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Na sedždi donji dio nožnih prstiju treba dodirivati tlo i biti uspravan (savijen prema Kibli).</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">2</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Na sedždi čelo treba biti otkriveno i izravno dodirivati mjesto sedžde.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">3</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Žene na rukuu i sedždi, za razliku od muškaraca, ne šire laktove u stranu, već ih drže blizu tijela.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">4</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Na rukuu, sedždi i sjedenjima treba ostati miran najmanje onoliko koliko je potrebno da se izgovori jedan „Subhanallah”.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">5</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Početni tekbir „Allahu ekber” izgovara se dok se stoji potpuno uspravno, a ne tijekom pregibanja na ruku.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">6</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Tekbir, sure i dove ne uče se samo u mislima, nego pomicanjem usana dovoljno glasno da osoba čuje samu sebe.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">7</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Tijekom sedžde treba paziti da se oba stopala istodobno ne odvoje od tla.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">8</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Mjesto na kojem se čini sedžda ne smije biti pretjerano uzdignuto u odnosu na razinu stopala i koljena.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">9</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">U namazu treba izbjegavati nepotrebne i uzastopne pokrete.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">10</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Tijekom namaza prsa i trup ne smiju se okretati od smjera Kible.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">11</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Govorenje, glasno smijanje te jedenje ili pijenje tijekom namaza kvari namaz.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">12</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Na posljednjem sjedenju treba sjediti najmanje koliko traje učenje „Et-tehijjatu” te završiti namaz davanjem selama.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-warning-box">
+              <div class="warning-title-row">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <span>Važna napomena</span>
+              </div>
+              <p>Ova aplikacija za namaz može se koristiti u svrhe obrazovanja i učenja. Ako ste već naučili samostalno klanjati namaz, tijekom obavljanja namaza nemojte koristiti aplikaciju kao vodič.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="egitimciView" class="view hidden" aria-label="Vodič za odgajatelje i roditelje">
+          <div class="abdest-header-card">
+            <div>
+              <div class="abdest-header-kicker">SUSTAV PRAĆENJA ZA ODGAJATELJE I RODITELJE</div>
+              <h2 class="abdest-header-title">Stranica za odgajatelje i roditelje</h2>
+              <p class="abdest-header-desc">Ovaj sustav nema zasebnu lozinku za stranicu. 10-znamenkasti osobni broj dodijeljen korisniku posjeduje samo korisnik te učitelj ili roditelj s kojim ga je podijelio. Unosom 10-znamenkastog broja u nastavku možete pregledati klanjane namaze, vremena, bodove i ukupne bodove svojeg učenika ili djeteta te izraditi PDF izvješće.</p>
+            </div>
+            <div class="egitimci-avatar-badge" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+          </div>
+
+          <div class="info-box attention-box">
+            <span class="setting-label" style="color:var(--primary);">Pozor</span>
+            <p style="margin:0;">Osobe koje klanjaju namaz bez upotrebe aplikacije također mogu prikupljati bodove tako da na bilo kojoj stranici namaza putem kartice <strong>Koraci</strong> prijeđu izravno na posljednji korak i ispune obrazac za zapis. Stoga ispunjavanje obrasca ne znači nužno da je namaz klanjan korak po korak uz aplikaciju.</p>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Pretraživanje po 10-znamenkastom broju</span>
+            <p>Unesite 10-znamenkasti osobni broj osobe koju želite pratiti.</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="eduCodeInput">10-znamenkasti osobni broj</label>
+                <div class="code-input-row">
+                  <input id="eduCodeInput" class="form-input" type="text" inputmode="numeric" maxlength="10" placeholder="Npr.: 4829103756">
+                  <button id="eduSearchBtn" class="btn-primary" type="button" style="flex-shrink:0;padding:0 18px;">Pretraži</button>
+                </div>
+              </div>
+            </div>
+            <div id="eduError" class="error-toast" aria-live="polite"></div>
+            <div id="eduBatchSection" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--outline-variant);display:flex;flex-direction:column;gap:8px;">
+              <span class="setting-label" style="margin-bottom:0;">Skupno pretraživanje za odgajatelje</span>
+              <p style="margin:0;font-size:var(--label-size);color:var(--on-surface-variant);line-height:1.45;">Unesite 10-znamenkaste osobne brojeve odvojene zarezom (,). Svi učenici bit će pripremljeni u jednoj PDF datoteci, pri čemu svaki započinje na novoj stranici.</p>
+              <textarea id="eduBatchCodesInput" class="form-input" rows="3" placeholder="Npr.: 4829103756, 1928374650, 7391048265" aria-label="Skupno pretraživanje za odgajatelje" style="width:100%;min-height:76px;padding:10px 12px;resize:vertical;font-family:inherit;line-height:1.45;box-sizing:border-box;"></textarea>
+              <button id="eduBatchSearchBtn" class="btn-primary" type="button" style="width:100%;">Skupno pretraži</button>
+              <div id="eduBatchStatus" class="status-toast" style="margin-top:0;min-height:0;" aria-live="polite"></div>
+              <div id="eduBatchError" class="error-toast" style="margin-top:0;min-height:0;" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div id="eduReportCard" class="info-box hidden">
+            <div class="edu-report-header">
+              <div id="eduProfileSummary" style="min-width:0;display:flex;flex-direction:column;gap:2px;"></div>
+              <button id="eduPdfBtn" class="pdf-btn" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="12" y1="18" x2="12" y2="12"></line>
+                  <polyline points="9 15 12 18 15 15"></polyline>
+                </svg>
+                <span>Izvezi u PDF</span>
+              </button>
+            </div>
+            <div id="eduPdfStatus" class="status-toast" aria-live="polite"></div>
+            <div id="eduFilterTabs" class="edu-tabs-row" role="tablist" aria-label="Kartice namaza"></div>
+            <div id="eduPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="Kartice stranica"></div>
+            <div id="eduRecordsList" class="record-list"></div>
+            <div id="eduTotalScoreBar" class="total-score-bar"></div>
+          </div>
+        </section>
+
+        <section id="vakitlerView" class="view hidden" aria-label="Namaska vremena">
+          <div class="info-box">
+            <span class="setting-label">Odabir lokacije (Država / Regija / Grad / Cijeli svijet)</span>
+            <p>Možete birati između svih država i gradova diljem svijeta ili odmah pronaći bilo koje mjesto pomoću okvira za pretraživanje.</p>
+            <div class="vakit-search-wrap">
+              <label class="form-label" for="vakitSearchInput">Brza pretraga lokacije u svijetu (Regija / Grad / Mjesto)</label>
+              <div class="vakit-search-row">
+                <input id="vakitSearchInput" class="form-input" type="search" placeholder="Npr.: Zagreb, Sarajevo, Berlin, Meka, Tokio...">
+                <button id="vakitSearchOnlineBtn" class="btn-secondary" type="button" style="flex-shrink:0;padding:0 12px;">Traži u svijetu</button>
+              </div>
+              <div id="vakitSearchStatus" class="vakit-search-status"></div>
+              <div id="vakitSearchResults" class="vakit-search-results hidden"></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="vakitCountrySelect">Država</label>
+                <select id="vakitCountrySelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitProvinceSelect">Županija / Regija</label>
+                <select id="vakitProvinceSelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitDistrictSelect">Grad / Općina</label>
+                <select id="vakitDistrictSelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitMethodSelect">Metoda izračuna namaskih vremena</label>
+                <select id="vakitMethodSelect" class="form-select"></select>
+              </div>
+            </div>
+            <div id="vakitTzPill" class="tz-meta-pill">Vremenska zona: Europe/Zagreb</div>
+          </div>
+
+          <div class="info-box">
+            <div class="vakit-times-header">
+              <div>
+                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">Dnevna namaska vremena</span>
+                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+              </div>
+            </div>
+            <div id="vakitTimesList" class="vakit-times-list"></div>
+          </div>
+        </section>
+
+        <section id="namazKayitView" class="view hidden" aria-label="Zapis nakon namaza">
+          <div class="info-box">
+            <span class="setting-label">Zapis namaza (s 10-znamenkastim kodom)</span>
+            <p>Odaberite svoj 10-znamenkasti osobni broj s padajućeg izbornika kako biste zabilježili klanjani namaz. Bodovanje se izračunava prema namaskim vremenima vaše odabrane lokacije.</p>
+            <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">Bodovanje: prvih 30 minuta 100 bodova, sljedećih 30 minuta 80 bodova, nakon 1 sata 50 bodova.</div>
+            <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="kayitCodeSelect">10-znamenkasti osobni broj (padajući izbornik)</label>
+                <div class="code-input-row">
+                  <select id="kayitCodeSelect" class="form-select" aria-label="10-znamenkasti osobni broj" style="flex:1;min-width:0;">
+                    <option value="">Odaberite</option>
+                  </select>
+                  <button id="kayitUserDeleteBtn" class="btn-danger-outline" type="button" disabled aria-label="Ukloni odabranog korisnika">Ukloni korisnika</button>
+                </div>
+                <div id="kayitUserDeleteConfirmBox" class="delete-confirm-box hidden" role="alert">
+                  <div id="kayitUserDeleteConfirmText" style="font-size:var(--label-size);font-weight:600;color:var(--error);line-height:1.4;"></div>
+                  <div class="delete-confirm-actions">
+                    <button id="kayitUserDeleteCancelBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 12px;font-size:var(--label-size);">Odustani</button>
+                    <button id="kayitUserDeleteConfirmBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 14px;font-size:var(--label-size);background:var(--error);color:#fff;border-color:var(--error);">Da, ukloni</button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="kayitVakitSelect">Klanjani namaz</label>
+                <select id="kayitVakitSelect" class="form-select">
+                  <option value="sabah">Sabah</option>
+                  <option value="ogle">Podne</option>
+                  <option value="ikindi">Ikindija</option>
+                  <option value="aksam">Akšam</option>
+                  <option value="yatsi">Jacija</option>
+                </select>
+              </div>
+              <div class="two-col-row">
+                <div class="form-field">
+                  <label class="form-label" for="kayitDateInput">Datum (Danas)</label>
+                  <input id="kayitDateInput" class="form-input kayit-locked-input" type="date" readonly disabled aria-readonly="true" tabindex="-1">
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="kayitTimeInput">Vrijeme</label>
+                  <input id="kayitTimeInput" class="form-input kayit-locked-input" type="time" readonly disabled aria-readonly="true" tabindex="-1">
+                </div>
+              </div>
+              <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">Spremi namaz i dodijeli bodove</button>
+            </div>
+            <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
+            <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Nemate 10-znamenkasti broj? (Novi profil)</span>
+            <p>Unesite korisničko ime i datum rođenja kako biste dobili svoj jedinstveni 10-znamenkasti broj za unos i provjeru podataka.</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="regFullNameInput">Korisničko ime</label>
+                <input id="regFullNameInput" class="form-input" type="text" placeholder="Npr.: tarik_kovac">
+              </div>
+              <div class="form-field">
+                <label class="form-label">Datum rođenja (Dan - Mjesec - Godina)</label>
+                <div class="birth-row">
+                  <select id="regBirthDay" class="form-select" aria-label="Dan rođenja">
+                    <option value="">Dan</option>
+                    <option value="01">1</option>
+                    <option value="02">2</option>
+                    <option value="03">3</option>
+                    <option value="04">4</option>
+                    <option value="05">5</option>
+                    <option value="06">6</option>
+                    <option value="07">7</option>
+                    <option value="08">8</option>
+                    <option value="09">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                    <option value="21">21</option>
+                    <option value="22">22</option>
+                    <option value="23">23</option>
+                    <option value="24">24</option>
+                    <option value="25">25</option>
+                    <option value="26">26</option>
+                    <option value="27">27</option>
+                    <option value="28">28</option>
+                    <option value="29">29</option>
+                    <option value="30">30</option>
+                    <option value="31">31</option>
+                  </select>
+                  <select id="regBirthMonth" class="form-select" aria-label="Mjesec rođenja">
+                    <option value="">Mjesec</option>
+                    <option value="01">Siječanj</option>
+                    <option value="02">Veljača</option>
+                    <option value="03">Ožujak</option>
+                    <option value="04">Travanj</option>
+                    <option value="05">Svibanj</option>
+                    <option value="06">Lipanj</option>
+                    <option value="07">Srpanj</option>
+                    <option value="08">Kolovoz</option>
+                    <option value="09">Rujan</option>
+                    <option value="10">Listopad</option>
+                    <option value="11">Studeni</option>
+                    <option value="12">Prosinac</option>
+                  </select>
+                  <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="Godina" aria-label="Godina rođenja">
+                </div>
+              </div>
+              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">Izradi 10-znamenkasti osobni broj</button>
+            </div>
+            <div id="regError" class="error-toast" aria-live="polite"></div>
+            <div id="regResultBox" class="generated-code-box hidden">
+              <div style="font-size:var(--label-size);font-weight:600;color:var(--positive);">Vaš 10-znamenkasti osobni broj je izrađen</div>
+              <div id="regGeneratedCode" class="generated-code-value"></div>
+              <div style="font-size:var(--label-size);color:var(--on-surface-variant);">Ovaj je broj vaša lozinka za unos i provjeru podataka; dijelite ga samo sa svojim učiteljem ili roditeljem.</div>
+              <div id="regSyncHint" class="hidden" style="font-size:var(--label-size);color:#b45309;margin-top:4px;"></div>
+              <button id="regCopyCodeBtn" class="btn-secondary" type="button" style="margin-top:8px;min-height:36px;padding:4px 14px;font-size:var(--label-size);">Kopiraj kod</button>
+            </div>
+          </div>
+
+          <div id="kayitReportCard" class="info-box hidden">
+            <span class="setting-label">Osobni zapisi namaza</span>
+            <div id="kayitProfileSummary" class="profile-summary-bar"></div>
+            <div id="kayitRecordsActionBar" class="records-action-bar">
+              <div id="kayitSelectHint" style="font-size:0.74rem;color:var(--on-surface-variant);flex:1;">Dodirnite zapis koji želite izbrisati, a zatim pritisnite gumb „Izbriši”.</div>
+              <button id="kayitDeleteBtn" class="btn-danger-outline" type="button" style="min-height:36px;padding:0 14px;">Izbriši</button>
+            </div>
+            <div id="kayitDeleteConfirmBox" class="delete-confirm-box hidden" role="alert" style="margin-top:0;margin-bottom:8px;">
+              <div id="kayitDeleteConfirmText" style="font-size:var(--label-size);font-weight:600;color:var(--error);line-height:1.4;"></div>
+              <div class="delete-confirm-actions">
+                <button id="kayitDeleteCancelBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 12px;font-size:var(--label-size);">Odustani</button>
+                <button id="kayitDeleteConfirmBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 14px;font-size:var(--label-size);background:var(--error);color:#fff;border-color:var(--error);">Da, izbriši</button>
+              </div>
+            </div>
+            <div id="kayitRecordStatus" class="status-toast" style="margin-top:0;margin-bottom:4px;" aria-live="polite"></div>
+            <div id="kayitRecordError" class="error-toast" style="margin-top:0;margin-bottom:4px;min-height:0;" aria-live="polite"></div>
+            <div id="kayitTotalScoreBar" class="total-score-bar" style="margin-top:0;margin-bottom:10px;"></div>
+            <div id="kayitRecordsList" class="record-list"></div>
+            <div id="kayitPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="Stranice osobnih zapisa" style="margin-top:8px;margin-bottom:4px;flex-wrap:wrap;"></div>
+          </div>
+        </section>
+
+        <section id="settingsView" class="view hidden" aria-label="Postavke">
+          <div class="info-box">
+            <span class="setting-label">Jezik aplikacije / Language</span>
+            <p>Odaberite jezik aplikacije. Nakon promjene jezika nastavljate na stranici na kojoj se nalazite.</p>
+            <div class="pill-row" id="langRow"></div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">TEMA (IZGLED)</span>
+            <p>Odaberite svijetlu temu ili tamni (noćni) način prikaza.</p>
+            <div class="pill-row" id="themeRow">
+              <button class="pill-btn active" type="button" data-theme="light">Svijetli način</button>
+              <button class="pill-btn" type="button" data-theme="dark">Noćni način</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">ODABIR SPOLA</span>
+            <p>Prikazi položaja u namazu prilagođavaju se odabranom spolu.</p>
+            <div class="pill-row" id="genderRow">
+              <button class="pill-btn active" type="button" data-gender="e">Muškarac</button>
+              <button class="pill-btn" type="button" data-gender="k">Žena</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Veličina teksta</span>
+            <p>Prilagodite veličinu redaka za izgovor i hrvatski prijevod.</p>
+            <div class="pill-row" id="fontScaleRow">
+              <button class="pill-btn" type="button" data-scale="0.9">Mala</button>
+              <button class="pill-btn active" type="button" data-scale="1">Normalna</button>
+              <button class="pill-btn" type="button" data-scale="1.2">Velika</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Glasovni vodič</span>
+            <p>Odaberite glasovno čitanje ili blagi zvučni signal pri prijelazu na sljedeći korak.</p>
+            <div class="pill-row" id="audioModeRow">
+              <button class="pill-btn active" type="button" data-audio="voice">Glasovno čitanje</button>
+              <button class="pill-btn" type="button" data-audio="chime">Zvuk prijelaza</button>
+              <button class="pill-btn" type="button" data-audio="silent">Bez zvuka</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Brzina automatskog tijeka</span>
+            <p>Odredite brzinu prelaska na sljedeći korak dok je gumb za reprodukciju (▶) aktivan.</p>
+            <div class="pill-row" id="speedSettingRow">
+              <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
+              <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
+              <button class="pill-btn" type="button" data-speed="1.25">1.25x</button>
+              <button class="pill-btn" type="button" data-speed="1.5">1.5x</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Slojevi prikaza</span>
+            <p>Odaberite koji će se tekstovi prikazivati na zaslonu koraka namaza.</p>
+            <div class="toggle-list">
+              <div class="toggle-row">
+                <span class="toggle-text">Arapski tekst</span>
+                <button id="toggleArabicBtn" class="switch-btn" type="button" role="switch" aria-checked="false" aria-label="Prikaži arapski tekst"><span class="switch-thumb"></span></button>
+              </div>
+              <div class="toggle-row">
+                <span class="toggle-text">Hrvatski izgovor</span>
+                <button id="toggleTransBtn" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="Prikaži hrvatski izgovor"><span class="switch-thumb"></span></button>
+              </div>
+              <div class="toggle-row">
+                <span class="toggle-text">Hrvatski prijevod (značenje)</span>
+                <button id="toggleMeaningBtn" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="Prikaži hrvatski prijevod"><span class="switch-thumb"></span></button>
+              </div>
+            </div>
+          </div>
+
+          <div id="mezhepInfoBox" class="info-box mezhep-info-box">
+            <span class="setting-label">Informacije o mezhebu</span>
+            <p class="mezhep-info-text">Vodič za obavljanje namaza u našoj aplikaciji osmišljen je ponajprije za braću i sestre koji tek uče klanjati. Stoga se umjesto samo jednog mezheba temelji na zajedničkim praksama svih mezheba. Sustav bodovanja i praćenja namijenjen je svima, mladima i starijima; pomaže u praćenju vlastitog ritma ibadeta i stjecanju navike klanjanja namaza na vrijeme.</p>
+          </div>
+
+          <div class="info-box feedback-box">
+            <button id="feedbackToggleBtn" class="feedback-toggle-btn" type="button" aria-expanded="false" aria-controls="feedbackBody">
+              <span class="feedback-toggle-main">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span>Mišljenja i prijedlozi</span>
+              </span>
+              <svg class="feedback-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="feedbackBody" class="feedback-collapse" aria-hidden="true">
+              <div class="feedback-collapse-inner">
+                <textarea id="feedbackInput" class="form-input feedback-textarea" rows="4" maxlength="2000" aria-label="Mišljenja i prijedlozi" placeholder="Ovdje možete napisati svoje mišljenje, prijedlog ili poteškoću na koju ste naišli..."></textarea>
+                <button id="feedbackSendBtn" class="btn-primary feedback-send-btn" type="button">Pošalji</button>
+                <div id="feedbackError" class="error-toast" aria-live="polite"></div>
+              </div>
+            </div>
+            <div id="feedbackStatus" class="status-toast" aria-live="polite"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="playerBar" class="player-bar hidden">
+        <button id="speedBtn" class="player-mini-btn" type="button" aria-label="Brzina reprodukcije">1.0x</button>
+        <button id="prevStepBtn" class="player-mini-btn" type="button" aria-label="Prethodni korak">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+        </button>
+        <button id="playToggleBtn" class="play-circle" type="button" aria-label="Reproduciraj ili pauziraj">
+          <svg id="playIconSvg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        </button>
+        <button id="nextStepBtn" class="player-mini-btn" type="button" aria-label="Sljedeći korak">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+        </button>
+        <button id="fontCycleBtn" class="player-mini-btn" type="button" aria-label="Promijeni veličinu teksta">Aa</button>
+      </footer>
+    </div>
+  </div>
+<script>
+window.NAMAZ_I18N = {
+  "lang": "hr",
+  "locale": "hr-HR",
+  "speechLang": "hr-HR",
+  "isRootPage": false,
+  "assetBase": "../",
+  "langSelectAria": "Jezik aplikacije / Language",
+  "choosePlaceholder": "Odaberite",
+  "topbar": {
+    "homeEyebrow": "Vodič korak po korak",
+    "homeTitle": "Vještina namaza",
+    "rekatEyebrowTpl": "Vrijeme za {sub}",
+    "rekatTitleTpl": "{name}-namaz",
+    "prayerEyebrowTpl": "{name}-namaz",
+    "sartlarEyebrow": "Temeljni uvjeti i abdest",
+    "sartlarTitle": "Abdest i uvjeti namaza",
+    "egitimciEyebrow": "Vođenje i praćenje",
+    "egitimciTitle": "Stranica za odgajatelje",
+    "vakitlerEyebrow": "Lokacija i vremenska zona",
+    "vakitlerTitle": "Namaska vremena",
+    "kayitEyebrow": "Praćenje s bodovima",
+    "kayitTitle": "Zapis namaza",
+    "settingsEyebrow": "Postavke",
+    "settingsTitle": "Izgled i postavke zvuka"
+  },
+  "texts": {
+    "tekbir": {
+      "trans": "Allahu ekber",
+      "meaning": "Allah je najveći."
+    },
+    "subhanekeParts": [
+      {
+        "trans": "Subhanekellahumme ve bi hamdike",
+        "meaning": "Slavljen neka si, Allahu moj, i Tebi pripada svaka hvala."
+      },
+      {
+        "trans": "Ve tebarekesmuke",
+        "meaning": "Blagoslovljeno je Tvoje ime."
+      },
+      {
+        "trans": "Ve teala džedduke",
+        "meaning": "Uzvišena je Tvoja veličina."
+      },
+      {
+        "trans": "Ve la ilahe gajruke",
+        "meaning": "Nema drugog boga osim Tebe."
+      }
+    ],
+    "euzu": {
+      "trans": "Euzu billahi mineš-šejtanir-radžim",
+      "meaning": "Utječem se Allahu od prokletog šejtana."
+    },
+    "besmele": {
+      "trans": "Bismillahir-rahmanir-rahim",
+      "meaning": "U ime Allaha, Milostivog, Samilosnog."
+    },
+    "fatihaParts": [
+      {
+        "trans": "El-hamdu lillahi rabbil-alemin",
+        "meaning": "Hvala Allahu, Gospodaru svjetova,"
+      },
+      {
+        "trans": "Er-rahmanir-rahim",
+        "meaning": "Milostivom, Samilosnom,"
+      },
+      {
+        "trans": "Maliki jevmid-din",
+        "meaning": "Vladaru Dana sudnjeg."
+      },
+      {
+        "trans": "Ijjake na'budu ve ijjake neste'in",
+        "meaning": "Samo Tebi robujemo i samo od Tebe pomoć tražimo."
+      },
+      {
+        "trans": "Ihdines-siratal-mustekim",
+        "meaning": "Uputi nas na Pravi put,"
+      },
+      {
+        "trans": "Siratal-lezine en'amte alejhim",
+        "meaning": "na put onih kojima si blagodati Svoje darovao,"
+      },
+      {
+        "trans": "Gajril-magdubi alejhim ve led-dallin",
+        "meaning": "a ne onih koji su protiv sebe srdžbu izazvali, niti onih koji su zalutali."
+      },
+      {
+        "trans": "Amin",
+        "meaning": "Uslišaj, Gospodaru naš."
+      }
+    ],
+    "kevserParts": [
+      {
+        "trans": "Inna e'atajnakel-kevser",
+        "meaning": "Mi smo ti, uistinu, mnogo dobro (Kevser) dali,"
+      },
+      {
+        "trans": "Fe salli li rabbike venhar",
+        "meaning": "zato se Gospodaru svome moli i kurban kolji."
+      },
+      {
+        "trans": "Inne šanieke huvel-ebter",
+        "meaning": "Onaj koji tebe mrzi sigurno će bez spomena ostati."
+      }
+    ],
+    "ihlasParts": [
+      {
+        "trans": "Kul huvallahu ehad",
+        "meaning": "Reci: On je Allah – Jedan!"
+      },
+      {
+        "trans": "Allahus-samed",
+        "meaning": "Allah je Utočište svakom!"
+      },
+      {
+        "trans": "Lem jelid ve lem juled",
+        "meaning": "Nije rodio i rođen nije,"
+      },
+      {
+        "trans": "Ve lem jekun lehu kufuven ehad",
+        "meaning": "i nitko Mu ravan nije."
+      }
+    ],
+    "ruku": {
+      "trans": "Subhane rabbijel-azim",
+      "meaning": "Slavljen neka je moj Uzvišeni Gospodar."
+    },
+    "kavme": {
+      "trans": "Semi'allahu limen hamideh. Rabbena lekel-hamd.",
+      "meaning": "Allah čuje onoga tko Mu zahvaljuje. Gospodaru naš, Tebi pripada hvala."
+    },
+    "secde": {
+      "trans": "Subhane rabbijel-e'ala",
+      "meaning": "Slavljen neka je moj Svevišnji Gospodar."
+    },
+    "celse": {
+      "trans": "Allahu ekber (Kratko sjedenje između dviju sedždi)",
+      "meaning": "Uspravlja se sa sedžde, nakratko sjedi u trajanju jednog tesbiha, a zatim se čini druga sedžda."
+    },
+    "tahiyyatParts": [
+      {
+        "trans": "Et-tehijjatu lillahi ves-salavatu vet-tajjibat",
+        "meaning": "Najljepši pozdravi, molitve i sva dobra djela pripadaju Allahu."
+      },
+      {
+        "trans": "Es-selamu alejke ejjuhen-nebijju ve rahmetullahi ve berekatuhu",
+        "meaning": "Neka je mir, Allahova milost i blagoslov na tebe, o Vjerovjesniče."
+      },
+      {
+        "trans": "Es-selamu alejna ve ala ibadillahis-salihin",
+        "meaning": "Neka je mir na nas i na sve dobre Allahove robove."
+      },
+      {
+        "trans": "Ešhedu en la ilahe illallah",
+        "meaning": "Svjedočim da nema drugog boga osim Allaha,"
+      },
+      {
+        "trans": "Ve ešhedu enne Muhammeden abduhu ve resuluhu",
+        "meaning": "i svjedočim da je Muhammed Njegov rob i poslanik."
+      }
+    ],
+    "salliParts": [
+      {
+        "trans": "Allahumme salli ala Muhammedin ve ala ali Muhammed",
+        "meaning": "Allahu moj, smiluj se Muhammedu i njegovoj obitelji i sljedbenicima,"
+      },
+      {
+        "trans": "Kema sallejte ala Ibrahime ve ala ali Ibrahim",
+        "meaning": "kao što si se smilovao Ibrahimu i njegovoj obitelji i sljedbenicima."
+      },
+      {
+        "trans": "Inneke hamidun medžid",
+        "meaning": "Uistinu si Ti hvaljen i slavljen."
+      }
+    ],
+    "barikParts": [
+      {
+        "trans": "Allahumme barik ala Muhammedin ve ala ali Muhammed",
+        "meaning": "Allahu moj, blagoslovi Muhammeda i njegovu obitelj i sljedbenike,"
+      },
+      {
+        "trans": "Kema barekte ala Ibrahime ve ala ali Ibrahim",
+        "meaning": "kao što si blagoslovio Ibrahima i njegovu obitelj i sljedbenike."
+      },
+      {
+        "trans": "Inneke hamidun medžid",
+        "meaning": "Uistinu si Ti hvaljen i slavljen."
+      }
+    ],
+    "selamSag": {
+      "trans": "Es-selamu alejkum ve rahmetullah (Udesno)",
+      "meaning": "Glava se okreće prema desnom ramenu i daje selam: Neka je na vas mir i Allahova milost."
+    },
+    "selamSol": {
+      "trans": "Es-selamu alejkum ve rahmetullah (Ulijevo)",
+      "meaning": "Glava se okreće prema lijevom ramenu i daje selam: Neka je na vas mir i Allahova milost."
+    }
+  },
+  "vakitler": {
+    "sabah": {
+      "name": "Sabah",
+      "sub": "Sabah-namaz",
+      "summary": "2 rekata farz-namaza.",
+      "rekatLabel": "2 rekata farza",
+      "niyet": "Odlučih u ime Allaha klanjati današnji sabahski farz-namaz."
+    },
+    "ogle": {
+      "name": "Podne",
+      "sub": "Podne-namaz",
+      "summary": "4 rekata farz-namaza.",
+      "rekatLabel": "4 rekata farza",
+      "niyet": "Odlučih u ime Allaha klanjati današnji podnevski farz-namaz."
+    },
+    "ikindi": {
+      "name": "Ikindija",
+      "sub": "Ikindija-namaz",
+      "summary": "4 rekata farz-namaza.",
+      "rekatLabel": "4 rekata farza",
+      "niyet": "Odlučih u ime Allaha klanjati današnji ikindijski farz-namaz."
+    },
+    "aksam": {
+      "name": "Akšam",
+      "sub": "Akšam-namaz",
+      "summary": "3 rekata farz-namaza.",
+      "rekatLabel": "3 rekata farza",
+      "niyet": "Odlučih u ime Allaha klanjati današnji akšamski farz-namaz."
+    },
+    "yatsi": {
+      "name": "Jacija",
+      "sub": "Jacija-namaz",
+      "summary": "4 rekata farz-namaza.",
+      "rekatLabel": "4 rekata farza",
+      "niyet": "Odlučih u ime Allaha klanjati današnji jacijski farz-namaz."
+    }
+  },
+  "abdestSteps": [
+    {
+      "title": "Nijet i Bismilla",
+      "farz": false,
+      "badge": "Sunnet",
+      "desc": "Donosi se nijet: „Odlučih u ime Allaha uzeti abdest” i izgovara se „Bismillahir-rahmanir-rahim”."
+    },
+    {
+      "title": "Pranje ruku do zglobova",
+      "farz": false,
+      "badge": "Sunnet",
+      "desc": "Obje se ruke peru tri puta do ručnih zglobova, uz trljanje između prstiju."
+    },
+    {
+      "title": "Ispiranje usta (Madmada)",
+      "farz": false,
+      "badge": "Sunnet",
+      "desc": "Desnom se šakom tri puta uzima voda u usta i usta se temeljito ispiru."
+    },
+    {
+      "title": "Ispiranje nosa (Istinšak)",
+      "farz": false,
+      "badge": "Sunnet",
+      "desc": "Desnom se šakom tri puta ušmrkne voda u nos, a lijevom rukom ispuhne i očisti."
+    },
+    {
+      "title": "Pranje lica",
+      "farz": true,
+      "badge": "Farz",
+      "desc": "Lice se pere tri puta od vrha čela do ispod brade i od jedne ušne resice do druge. (Prema šafijskom mezhebu nijet za abdest donosi se pri pranju lica.)"
+    },
+    {
+      "title": "Pranje ruku s laktovima",
+      "farz": true,
+      "badge": "Farz",
+      "desc": "Prvo desna, a zatim lijeva ruka peru se po tri puta uključujući laktove, tako da ne ostane suho mjesto."
+    },
+    {
+      "title": "Potiranje glave (Mesh)",
+      "farz": true,
+      "badge": "Farz",
+      "desc": "Mokrim se rukama potire najmanje četvrtina glave."
+    },
+    {
+      "title": "Potiranje ušiju i vrata",
+      "farz": false,
+      "badge": "Sunnet",
+      "desc": "Kažiprstima ili malim prstima potire se unutrašnjost ušiju, palčevima stražnja strana ušiju, a vanjskom stranom prstiju vrat."
+    },
+    {
+      "title": "Pranje nogu do iznad gležnjeva",
+      "farz": true,
+      "badge": "Farz",
+      "desc": "Prvo desna, a zatim lijeva noga peru se po tri puta počevši između prstiju, uključujući i gležnjeve."
+    }
+  ],
+  "sartlar": {
+    "disTitle": "6 vanjskih uvjeta (Priprema za namaz)",
+    "icTitle": "6 unutarnjih uvjeta (Sastavni dijelovi namaza)",
+    "dis": [
+      {
+        "name": "Čistoća od obredne nečistoće (Hadesten taharet)",
+        "desc": "Čišćenje od stanja bez abdesta ili džunupluka uzimanjem abdesta odnosno gusla."
+      },
+      {
+        "name": "Čistoća tijela, odjeće i mjesta (Nedžasetten taharet)",
+        "desc": "Da tijelo, odjeća i mjesto na kojem se klanja budu čisti od vidljive nečistoće."
+      },
+      {
+        "name": "Propisno odijevanje (Setri-avret)",
+        "desc": "Pokrivanje dijelova tijela koje je po propisima islama obvezno pokriti u namazu."
+      },
+      {
+        "name": "Okretanje prema Kibli (Istikbali-kibla)",
+        "desc": "Okretanje licem i tijelom prema Kabi u Meki (smjeru Kible) prilikom klanjanja."
+      },
+      {
+        "name": "Namasko vrijeme (Vakit)",
+        "desc": "Klanjanje svakoga namaza tek nakon što nastupi njegovo propisano vrijeme."
+      },
+      {
+        "name": "Nijet (Namjera)",
+        "desc": "Svjesna namjera u srcu koji se namaz klanja, iskreno u ime Allaha."
+      }
+    ],
+    "ic": [
+      {
+        "name": "Početni tekbir (Iftitahi-tekbir)",
+        "desc": "Stupanje u namaz izgovaranjem početnog tekbira „Allahu ekber”."
+      },
+      {
+        "name": "Stajanje (Kijam)",
+        "desc": "Uspravno stajanje u namazu za osobu koja je za to sposobna."
+      },
+      {
+        "name": "Učenje Kur'ana (Kiraet)",
+        "desc": "Učenje sure Fatiha i dodatne sure iz Kur'ana tijekom stajanja."
+      },
+      {
+        "name": "Pregibanje (Ruku)",
+        "desc": "Pregibanje u struku tako da dlanovi dosegnu koljena i kratko zadržavanje u tom položaju."
+      },
+      {
+        "name": "Sedžda",
+        "desc": "Spuštanje čela, nosa, dlanova, koljena i vrhova stopala na tlo u potpunoj predanosti Bogu."
+      },
+      {
+        "name": "Posljednje sjedenje (Kadei-ehire)",
+        "desc": "Sjedenje na kraju namaza najmanje onoliko koliko je potrebno za učenje „Et-tehijjatu”."
+      }
+    ]
+  },
+  "poseMeta": {
+    "niyet": {
+      "title": "Nijet",
+      "cue": "Okreće se prema Kibli i srcem donosi nijet."
+    },
+    "tekbir": {
+      "title": "Početni tekbir",
+      "cue": "Podižu se ruke i izgovara tekbir."
+    },
+    "kiyam": {
+      "title": "Stajanje (Kijam)",
+      "cue": "Stoji se uspravno s povezanim rukama i uči kiraet."
+    },
+    "ruku": {
+      "title": "Ruku",
+      "cue": "Pregiba se ravnih leđa, dlanovi se stavljaju na koljena."
+    },
+    "kavme": {
+      "title": "Uspravljanje (Kavma)",
+      "cue": "Potpuno se uspravlja s rukua."
+    },
+    "secde": {
+      "title": "Sedžda",
+      "cue": "Čelo, nos, dlanovi, koljena i stopala spuštaju se na tlo."
+    },
+    "celse": {
+      "title": "Sjedenje između sedždi (Dželsa)",
+      "cue": "Nakratko se sjedi između dviju sedždi."
+    },
+    "oturus": {
+      "title": "Sjedenje (Kade)",
+      "cue": "Sjedi se na koljenima, dlanovi su položeni na bedra."
+    },
+    "selam_sag": {
+      "title": "Selam udesno",
+      "cue": "Glava se okreće prema desnom ramenu i daje selam."
+    },
+    "selam_sol": {
+      "title": "Selam ulijevo",
+      "cue": "Glava se okreće prema lijevom ramenu i daje selam."
+    }
+  },
+  "steps": {
+    "prepLabel": "Priprema",
+    "niyetBanner": "Izgovara se nijet",
+    "niyetMeaning": "Okreće se prema Kibli i u srcu donosi nijet za namaz koji se klanja.",
+    "startLabel": "Početak",
+    "iftitahBanner": "Početni tekbir",
+    "rekatLabelTpl": "{r}. rekat",
+    "subhaneke": "Dova Subhaneke",
+    "euzu": "Euza",
+    "besmele": "Bismilla",
+    "fatiha": "Sura Fatiha",
+    "kevser": "Sura Kevser",
+    "ihlas": "Sura Ihlas",
+    "rukuTekbir": "Tekbir za ruku",
+    "rukuTekbirMeaning": "Izgovarajući „Allahu ekber” (Allah je najveći), pregiba se na ruku.",
+    "ruku": "Ruku",
+    "kavme": "Uspravljanje s rukua (Kavma)",
+    "secde1Tekbir": "Tekbir za sedždu",
+    "secde1TekbirMeaning": "Izgovarajući „Allahu ekber” (Allah je najveći), spušta se na sedždu.",
+    "secde1": "1. sedžda",
+    "celseTekbir": "Tekbir za sjedenje između sedždi",
+    "celseTekbirMeaning": "Izgovarajući „Allahu ekber” (Allah je najveći), uspravlja se sa sedžde i nakratko sjedi između dviju sedždi.",
+    "secde2Tekbir": "Tekbir za sedždu",
+    "secde2TekbirMeaning": "Izgovarajući „Allahu ekber” (Allah je najveći), spušta se na drugu sedždu.",
+    "secde2": "2. sedžda",
+    "rekat2End": "Kraj 2. rekata",
+    "firstSitTekbir": "Tekbir za prvo sjedenje",
+    "sitTekbirMeaning": "Pri prelasku u sjedeći položaj izgovara se „Allahu ekber” (Allah je najveći).",
+    "firstSitTahiyyat": "Prvo sjedenje · Et-tehijjatu",
+    "lastSitLabel": "Posljednje sjedenje",
+    "lastSitTekbir": "Tekbir za posljednje sjedenje",
+    "lastSitTahiyyat": "Posljednje sjedenje · Et-tehijjatu",
+    "salli": "Allahumme salli",
+    "barik": "Allahumme barik",
+    "finishLabel": "Završetak",
+    "selamSag": "Selam udesno",
+    "selamSol": "Selam ulijevo",
+    "standNextLabelTpl": "Ustajanje na {r}. rekat",
+    "standNextTekbirTpl": "Tekbir za {r}. rekat",
+    "standNextMeaningTpl": "Izgovarajući „Allahu ekber” (Allah je najveći), ustaje se sa sedžde na {r}. rekat.",
+    "stand3Label": "Ustajanje na 3. rekat",
+    "stand3Tekbir": "Tekbir za 3. rekat",
+    "stand3Meaning": "Izgovarajući „Allahu ekber” (Allah je najveći), ustaje se s prvog sjedenja na 3. rekat."
+  },
+  "methodShort": {
+    "DIYANET": "Diyanet",
+    "MWL": "MWL",
+    "ISNA": "ISNA",
+    "UMM_AL_QURA": "Umm al-Qura",
+    "EGYPTIAN": "Egipatska",
+    "KARACHI": "Karachi",
+    "SINGAPORE": "Singapur",
+    "DUBAI": "Dubai",
+    "KUWAIT": "Kuvajt",
+    "QATAR": "Katar",
+    "TEHRAN": "Teheran"
+  },
+  "methodFull": {
+    "AUTO": "Automatski (prema regiji)",
+    "DIYANET": "Uprava za vjerske poslove (Diyanet)",
+    "MWL": "Svjetska muslimanska liga (MWL)",
+    "ISNA": "ISNA (Sjeverna Amerika)",
+    "UMM_AL_QURA": "Umm al-Qura (Meka)",
+    "EGYPTIAN": "Egipatska opća uprava",
+    "KARACHI": "Sveučilište islamskih znanosti, Karachi",
+    "SINGAPORE": "Singapur / Malezija (MUIS)",
+    "DUBAI": "Dubai / UAE",
+    "KUWAIT": "Kuvajt",
+    "QATAR": "Katar",
+    "TEHRAN": "Teheran"
+  },
+  "timeRows": {
+    "imsak": "Imsak",
+    "gunes": "Izlazak sunca",
+    "ogle": "Podne",
+    "ikindi": "Ikindija",
+    "aksam": "Akšam",
+    "yatsi": "Jacija",
+    "nextBadge": "Sljedeći"
+  },
+  "vakitLabels": {
+    "sabah": "Sabah",
+    "ogle": "Podne",
+    "ikindi": "Ikindija",
+    "aksam": "Akšam",
+    "yatsi": "Jacija"
+  },
+  "statusLabels": {
+    "on_time_30": "Prvih 30 min",
+    "in_time": "31–60 min",
+    "qada": "60+ min"
+  },
+  "ui": {
+    "progressPillTpl": "{done} / {total} farzova",
+    "stepMetaTpl": "Korak {idx} / {total}",
+    "playAria": "Reproduciraj",
+    "pauseAria": "Pauziraj",
+    "audioVoice": "Glas",
+    "audioChime": "Signal",
+    "audioSilent": "Tiho",
+    "genderMalePill": "Za muškarce",
+    "genderFemalePill": "Za žene",
+    "copiedBtn": "Kopirano ✓",
+    "copyBtn": "Kopiraj kod",
+    "offlineFoundTpl": "Pronađeno lokacija: {n} (izvanmrežni katalog). Za manja mjesta pritisnite „Traži u svijetu”.",
+    "offlineNotFound": "Nema podudaranja u lokalnom katalogu. Možete pretražiti na mreži putem „Traži u svijetu”.",
+    "searchMinChars": "Upišite najmanje 2 znaka za pretraživanje.",
+    "searchingOnline": "Pretraživanje diljem svijeta...",
+    "onlineFoundTpl": "Pronađeno rezultata u svijetu: {n}:",
+    "onlineNotFound": "Nema mrežnih rezultata ili podudaranja. Provjerite internetsku vezu.",
+    "searchError": "Došlo je do pogreške pri pretraživanju.",
+    "selectedLocTpl": "Odabrana lokacija: {prov} / {dist}",
+    "selectedCustomLocTpl": "Odabrano iz svjetskih lokacija: {prov} / {dist}",
+    "tzPillTpl": "Vremenska zona: {tz} · Metoda: {method}",
+    "localTimeTpl": "Lokalno vrijeme: {hm}",
+    "syncOfflineTpl": "Izvanmrežni način: {n} zapisa čeka u memoriji uređaja. Bit će automatski poslani u oblak kada veza bude dostupna.",
+    "syncPendingTpl": "Čeka sinkronizaciju s oblakom ({n} zapisa). Automatski će se poslati kad se uspostavi internetska veza.",
+    "syncSuccess": "Svi lokalni zapisi na čekanju uspješno su sinkronizirani s oblakom ✓",
+    "optLoggedTpl": "{base} (Danas zabilježeno)",
+    "optActiveTpl": "{base} (Aktivno vrijeme)",
+    "optQadaTpl": "{base} (Kaza · Prethodno vrijeme)",
+    "optClosedTpl": "{base} (Zatvoreno)",
+    "errInvalidName": "Unesite valjano korisničko ime.",
+    "errBirthFormat": "Unesite datum rođenja kao Dan (2), Mjesec (2) i Godina (4) znamenke.",
+    "errBridgeUnavailable": "Podatkovni most aplikacije nije dostupan.",
+    "errInvalidBirth": "Unesite valjan datum rođenja.",
+    "errProfileCreate": "Nije moguće izraditi profil. Provjerite unesene podatke.",
+    "regOfflineHint": "Spremljeno izvan mreže; bit će automatski preneseno u oblak čim internetska veza bude dostupna.",
+    "errRegisterGeneric": "Došlo je do pogreške tijekom registracije.",
+    "errSelectCode": "Odaberite svoj 10-znamenkasti osobni broj s padajućeg izbornika.",
+    "errSelectCodeFirst": "Najprije odaberite svoj 10-znamenkasti osobni broj s padajućeg izbornika.",
+    "errCloudUnavailable": "Baza podataka u oblaku nije dostupna. Provjerite internetsku vezu.",
+    "errCodeRecordsNotFound": "Nisu pronađeni zapisi za ovaj 10-znamenkasti broj.",
+    "errDateTimeRequired": "Odaberite datum i vrijeme.",
+    "savingStatus": "Spremanje...",
+    "errCodeNotFound": "10-znamenkasti broj nije pronađen. Možete najprije izraditi novi broj u nastavku.",
+    "errDuplicatePrayer": "Za ovo namasko vrijeme već postoji današnji zapis; drugi unos za isto vrijeme nije dopušten.",
+    "errPastDate": "Namazi za jučerašnji i protekle dane nisu prihvaćeni.",
+    "errFutureDate": "Nije moguće spremiti namaz za budući datum.",
+    "errFutureTime": "Nije moguće spremiti namaz za buduće vrijeme.",
+    "errFuturePrayer": "Sljedeći namazi čije vrijeme još nije nastupilo ne mogu se spremiti.",
+    "errOldQada": "Vrijeme ovog namaza je isteklo; može se spremiti samo trenutačno aktivno namasko vrijeme.",
+    "errBeforeStart": "Odabrano vrijeme ne može biti prije početka ovog namaskog vremena.",
+    "errInvalidDateTime": "Unesite valjan datum i vrijeme.",
+    "errCloudConnect": "Povezivanje s bazom podataka u oblaku nije uspjelo. Provjerite internetsku vezu i pokušajte ponovno.",
+    "errSaveGeneric": "Namaz nije spremljen. Provjerite podatke.",
+    "savedCloudTpl": "{vakit} je spremljen i prenesen u oblak ({status}: +{score} bodova).",
+    "savedLocalTpl": "{vakit} je spremljen u lokalnu memoriju ({status}: +{score} bodova). Bit će automatski poslan u oblak kad se povežete na internet.",
+    "errSaveException": "Došlo je do pogreške prilikom spremanja.",
+    "errPickUserToDelete": "Najprije odaberite korisnika kojeg želite ukloniti s popisa „Odaberite”.",
+    "errNoUsersToDelete": "U sustavu nema spremljenih korisnika za uklanjanje.",
+    "confirmDeleteUserTpl": "Upravo ćete ukloniti korisnika {label} samo s lokalnog popisa na ovom uređaju (zapisi na poslužitelju ostaju sačuvani). Jeste li sigurni?",
+    "deletingUserStatus": "Uklanjanje korisnika s lokalnog popisa...",
+    "errDeleteUserFailed": "Nije moguće ukloniti korisnika.",
+    "deletedUserDoneTpl": "Korisnik {label} uklonjen je s lokalnog popisa. Podaci na poslužitelju su sačuvani; ako izradite novog korisnika, dobit će novi 10-znamenkasti broj.",
+    "errDeleteUserException": "Došlo je do pogreške prilikom uklanjanja korisnika.",
+    "errPickRecordToDelete": "Dodirnite zapis namaza u nastavku koji želite izbrisati.",
+    "confirmDeleteRecordTpl": "Želite li trajno izbrisati zapis {date} · {vakit} · {time} ({score} bodova)?",
+    "deletingRecordStatus": "Brisanje zapisa...",
+    "errCloudPermDenied": "Dopuštenje za brisanje u oblaku je odbijeno. Provjerite Firestore pravila.",
+    "errDeleteRecordFailed": "Zapis nije moguće izbrisati.",
+    "deletedRecordCloudTpl": "Zapis {date} · {vakit} izbrisan je lokalno i iz oblaka.",
+    "deletedRecordLocalTpl": "Zapis {date} · {vakit} izbrisan je lokalno. Bit će izbrisan i iz oblaka kad se povežete na internet.",
+    "errDeleteRecordException": "Došlo je do pogreške prilikom brisanja zapisa.",
+    "profileMetaTpl": "Datum rođenja: {birth} · Kod: {code}",
+    "noRecordsYet": "Još nema zapisa namaza.",
+    "localPendingBadge": "⏳ Lokalno",
+    "ptsShortTpl": "{score} b",
+    "pageAriaTpl": "Stranica {n}",
+    "totalScoreLeftTpl": "Ukupni bodovi ({n} namaza)",
+    "totalScoreRightTpl": "{score} bodova",
+    "errEnterFullCode": "Unesite potpun 10-znamenkasti osobni broj.",
+    "errUserNotFound": "Nije pronađen korisnik za ovaj 10-znamenkasti broj.",
+    "errQueryException": "Došlo je do pogreške tijekom pretraživanja.",
+    "tabAllTpl": "Sve ({n})",
+    "tabPageTpl": "Kartica {n}",
+    "noRecordsInTab": "Na ovoj kartici nema zapisa namaza.",
+    "tabScoreLeftTpl": "Kartica: {tabScore} bodova · Ukupno",
+    "pdfNotReady": "Alat za izradu PDF-a nije spreman.",
+    "pdfPreparing": "Priprema PDF-a...",
+    "pdfCreated": "PDF izvješće je izrađeno.",
+    "errCloudUserNotFound": "Korisnik s ovim 10-znamenkastim brojem nije pronađen u oblaku.",
+    "errPdfCreate": "Nije moguće izraditi PDF.",
+    "errPdfException": "Došlo je do pogreške prilikom izrade PDF-a."
+  }
+};
+</script>
+<script src="../vendor/firebase/firebase-app-compat.js"></script>
+<script src="../vendor/firebase/firebase-auth-compat.js"></script>
+<script src="../vendor/firebase/firebase-firestore-compat.js"></script>
+<script src="../locations_data.js"></script>
+<script src="../namaz-web-bridge.js"></script>
+<script src="app-engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>礼拝の学び</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="app" id="appRoot">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="backBtn" class="icon-btn hidden" type="button" aria-label="戻る">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+          </button>
+          <div class="topbar-title-group">
+            <span id="topbarEyebrow" class="topbar-eyebrow">ステップガイド</span>
+            <h1 id="topbarTitle" class="topbar-title">礼拝の学び</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button id="topVakitlerBtn" class="icon-btn" type="button" aria-label="礼拝時間" title="礼拝時間">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 15.5 14" />
+            </svg>
+          </button>
+          <button id="topEgitimciBtn" class="icon-btn" type="button" aria-label="指導者ページ" title="指導者ページ">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="12" rx="1.8" fill="#10b981" stroke="#065f46" stroke-width="1.6"/>
+              <path d="M7 10h6M7 13h4" stroke="#ecfdf5" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M8 16l-2 4M16 16l2 4M12 16v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button id="topSartlarBtn" class="icon-btn" type="button" aria-label="ウドゥーと礼拝の条件" title="ウドゥーと礼拝の条件">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7.5C4 6.7 4.7 6 5.5 6H12v9H5.5C4.7 15 4 14.3 4 13.5v-6z" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
+              <path d="M20 7.5C20 6.7 19.3 6 18.5 6H12v9h6.5c.8 0 1.5-.7 1.5-1.5v-6z" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>
+              <path d="M7 19l5-4 5 4" stroke="#78350f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button id="settingsBtn" class="icon-btn" type="button" aria-label="設定" title="設定">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent">
+        <section id="homeView" class="view" aria-label="礼拝の選択">
+          <div class="home-intro">
+            <div>
+              <h2 class="home-heading">礼拝を選ぶ</h2>
+              <p class="home-lede">年齢を問わず、誰もが無理なく礼拝を学べるように…</p>
+            </div>
+          </div>
+
+          <button id="resumeBanner" class="resume-banner hidden" type="button">
+            <div>
+              <span class="resume-label">前回の続き</span>
+              <span id="resumeTitle" class="resume-title"></span>
+            </div>
+            <span class="resume-cta">続ける ›</span>
+          </button>
+
+          <div class="vakit-grid">
+            <button class="vakit-card" type="button" data-vakit="sabah">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gSabah" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#3b537d"/>
+                      <stop offset="50%" stop-color="#a291a8"/>
+                      <stop offset="82%" stop-color="#f2cba8"/>
+                      <stop offset="100%" stop-color="#fae4c4"/>
+                    </linearGradient>
+                    <radialGradient id="sSabah" cx="50%" cy="82%" r="36%">
+                      <stop offset="0%" stop-color="#fffef5"/>
+                      <stop offset="45%" stop-color="#fde39b" stop-opacity="0.85"/>
+                      <stop offset="100%" stop-color="#f5ba88" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gSabah)"/>
+                  <circle cx="60" cy="94" r="38" fill="url(#sSabah)"/>
+                  <circle cx="60" cy="96" r="14" fill="#fffdf0"/>
+                  <path d="M0 98 Q30 88 60 96 T120 94 L120 120 L0 120 Z" fill="#c7b8a8" opacity="0.55"/>
+                  <path d="M0 106 Q38 98 74 106 T120 104 L120 120 L0 120 Z" fill="#9d9087" opacity="0.65"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">ファジュル（夜明け）</div>
+                <div class="vakit-sub">2ラカアト（義務）</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="ogle">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gOgle" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#b8d9eb"/>
+                      <stop offset="60%" stop-color="#e5f0ea"/>
+                      <stop offset="100%" stop-color="#f9edd2"/>
+                    </linearGradient>
+                    <radialGradient id="sOgle" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#fff6b8"/>
+                      <stop offset="55%" stop-color="#f6cc52"/>
+                      <stop offset="100%" stop-color="#f6cc52" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gOgle)"/>
+                  <circle cx="74" cy="36" r="24" fill="url(#sOgle)"/>
+                  <circle cx="74" cy="36" r="10.5" fill="#ffd95a"/>
+                  <path d="M12 48 Q26 40 42 46 Q52 42 60 48 L12 48 Z" fill="#ffffff" opacity="0.72"/>
+                  <path d="M72 68 Q86 60 100 66 Q110 62 118 68 L72 68 Z" fill="#ffffff" opacity="0.65"/>
+                  <path d="M0 90 Q28 70 58 88 T120 82 L120 120 L0 120 Z" fill="#e6cf9f"/>
+                  <path d="M0 102 Q44 86 82 104 T120 98 L120 120 L0 120 Z" fill="#d3b479"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">ズフル（正午）</div>
+                <div class="vakit-sub">4ラカアト（義務）</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="ikindi">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gIkindi" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#879da8"/>
+                      <stop offset="45%" stop-color="#e9b26a"/>
+                      <stop offset="100%" stop-color="#f7c873"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gIkindi)"/>
+                  <polygon points="78,34 14,92 38,98" fill="#ffe6a3" opacity="0.28"/>
+                  <polygon points="78,34 46,98 72,102" fill="#ffe6a3" opacity="0.22"/>
+                  <circle cx="78" cy="34" r="11" fill="#fff1b0"/>
+                  <path d="M8 52 Q24 42 42 50 Q56 44 68 54 L8 54 Z" fill="#f9d89c" opacity="0.6"/>
+                  <path d="M0 88 Q32 72 62 88 T120 82 L120 120 L0 120 Z" fill="#d48446"/>
+                  <path d="M0 100 Q40 84 78 100 T120 96 L120 120 L0 120 Z" fill="#9c4e2b"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">アスル（午後）</div>
+                <div class="vakit-sub">4ラカアト（義務）</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="aksam">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gAksam" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#6b5c82"/>
+                      <stop offset="45%" stop-color="#d26c68"/>
+                      <stop offset="85%" stop-color="#f59e56"/>
+                      <stop offset="100%" stop-color="#f7b963"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gAksam)"/>
+                  <circle cx="60" cy="72" r="18" fill="#ffd27d" opacity="0.45"/>
+                  <circle cx="60" cy="72" r="11.5" fill="#ffb84d"/>
+                  <path d="M0 80 Q28 68 58 80 T120 76 L120 120 L0 120 Z" fill="#a85354" opacity="0.72"/>
+                  <path d="M0 94 Q38 82 74 96 T120 92 L120 120 L0 120 Z" fill="#63324b" opacity="0.88"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">マグリブ（日没）</div>
+                <div class="vakit-sub">3ラカアト（義務）</div>
+              </div>
+            </button>
+
+            <button class="vakit-card yatsi" type="button" data-vakit="yatsi">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gYatsi" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#111830"/>
+                      <stop offset="60%" stop-color="#1e294b"/>
+                      <stop offset="100%" stop-color="#2c3a63"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gYatsi)"/>
+                  <path d="M40 24 A13 13 0 1 0 54 44 A10.5 10.5 0 1 1 40 24 Z" fill="#fcd34d"/>
+                  <circle cx="76" cy="28" r="1.4" fill="#fde68a"/>
+                  <circle cx="90" cy="44" r="1.2" fill="#e2e8f0"/>
+                  <circle cx="66" cy="50" r="1.1" fill="#fde68a"/>
+                  <circle cx="28" cy="56" r="1.2" fill="#cbd5e1"/>
+                  <circle cx="96" cy="64" r="1.3" fill="#fde68a"/>
+                  <path d="M0 90 Q34 74 68 88 T120 84 L120 120 L0 120 Z" fill="#17223e"/>
+                  <path d="M0 102 Q42 88 82 102 T120 98 L120 120 L0 120 Z" fill="#0d1326"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">イシャー（夜）</div>
+                <div class="vakit-sub">4ラカアト（義務）</div>
+              </div>
+            </button>
+          </div>
+
+
+        </section>
+
+        <section id="prayerView" class="view hidden" aria-label="礼拝の学び">
+          <div class="prayer-top-strip">
+            <span id="prayerContextChip" class="prayer-context-chip">ファジュル · 2ラカアト（義務）</span>
+            <div class="prayer-quick-actions">
+              <button id="stepListToggleBtn" class="chip-action-btn" type="button" aria-expanded="false"><span class="step-check-dot" aria-hidden="true"></span><span>手順</span></button>
+              <span id="stepMeta" class="chip-action-btn" style="cursor:default;pointer-events:none;">手順 1 / 1</span>
+            </div>
+          </div>
+
+          <div class="progress-strip" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+
+          <div id="stepDrawer" class="step-drawer hidden" aria-label="手順一覧">
+            <div class="step-drawer-header">
+              <span class="step-drawer-title">礼拝の手順</span>
+              <div class="step-drawer-actions">
+                <button id="jumpToScoreStepBtn" class="step-score-pill-btn" type="button"><span class="step-check-dot" aria-hidden="true"></span><span>スコア</span></button>
+                <button id="closeDrawerBtn" class="chip-action-btn" type="button">閉じる</button>
+              </div>
+            </div>
+            <div id="stepDrawerList" style="display:flex;flex-direction:column;gap:var(--space-xs);"></div>
+          </div>
+
+          <div id="poseStage" class="pose-stage">
+            <div id="poseSvgWrap" class="pose-svg-wrap" aria-hidden="true"></div>
+            <div class="pose-info-col">
+              <span id="poseRekatTag" class="pose-rekat-tag">開始</span>
+              <div id="poseTitle" class="pose-title">意図（ニッヤ）</div>
+              <div id="poseCue" class="pose-cue">キブラ（メッカの方向）に向き、心の中で意図を定めます。</div>
+            </div>
+            <div class="step-timer-track">
+              <div id="stepTimerFill" class="step-timer-fill"></div>
+            </div>
+          </div>
+
+          <div id="stepBanner" class="step-banner">意図を定める</div>
+
+          <div class="reading-stage">
+            <div id="arabicLine" class="arabic-text"></div>
+            <div id="transLine" class="trans-text"></div>
+            <div id="meaningLine" class="meaning-text"></div>
+          </div>
+
+          <div id="completeCard" class="complete-card hidden">
+            <div class="complete-title">この礼拝が完了しました</div>
+            <p style="margin:0;font-size:var(--label-size);color:var(--on-surface-variant);">
+              10桁の個人コードを使って今回の礼拝をアプリ内に記録したり、最初からやり直したり、礼拝一覧へ戻ったりできます。
+            </p>
+            <div style="display:flex;flex-direction:column;gap:var(--space-sm);align-items:center;width:100%;">
+              <button id="openNamazKayitBtn" class="btn-primary" type="button" style="width:100%;">
+                礼拝を記録する
+              </button>
+              <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;justify-content:center;width:100%;">
+                <button id="restartPrayerBtn" class="btn-secondary" type="button" style="flex:1;">最初から繰り返す</button>
+                <button id="backToRekatBtn" class="btn-primary" type="button" style="flex:1;">礼拝一覧へ戻る</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="sartlarView" class="view hidden" aria-label="ウドゥーと礼拝の条件">
+          <div class="sartlar-tab-container">
+            <div class="sartlar-sub-tab-bar">
+              <button id="sartlarMainTabBilgiler" class="sartlar-main-tab-btn" type="button">
+                <span>大切なポイント</span>
+              </button>
+            </div>
+            <div class="sartlar-main-tab-bar">
+              <button id="sartlarMainTabAbdest" class="sartlar-main-tab-btn active" type="button">
+                <span>ウドゥーの手順</span>
+              </button>
+              <button id="sartlarMainTabSartlar" class="sartlar-main-tab-btn" type="button">
+                <span>礼拝の条件</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="sartlarAbdestContent">
+            <div id="abdestHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">礼拝前の清め</div>
+                <h2 class="abdest-header-title">ウドゥー（清め）の行い方</h2>
+                <p class="abdest-header-desc">ウドゥーを始める前に心で意図（ニッヤ）を定め、「ビッスミッラーヒッラフマーニッラヒーム」と唱えます。右側から順番に洗い、水を無駄遣いしないよう心がけます。</p>
+              </div>
+            </div>
+            <div id="abdestStepsList" class="abdest-steps-list"></div>
+          </div>
+
+          <div id="sartlarNamazContent" class="hidden">
+            <div id="sartlarHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">12の基本条件と柱</div>
+                <h2 class="abdest-header-title">礼拝の条件</h2>
+                <p class="abdest-header-desc">礼拝が正しく成立するためには、開始前に満たすべき6つの準備条件（礼拝の外の条件）と、礼拝中に行うべき6つの必須動作（礼拝の内の柱）があります。</p>
+              </div>
+            </div>
+            <div id="sartlarList" class="abdest-steps-list"></div>
+          </div>
+
+          <div id="sartlarBilgilerContent" class="hidden">
+            <div id="bilgilerHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">ガイドと注意点</div>
+                <h2 class="abdest-header-title">大切なポイント</h2>
+                <p class="abdest-header-desc">このページでは、ウドゥーと礼拝において特に気をつけたい大切なポイントをまとめています。</p>
+              </div>
+            </div>
+
+            <div class="abdest-steps-list">
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">1</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">スジュード（平伏）の際は、両足の指の腹を床につけて立てるようにします。</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">2</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">スジュードの際は、額を覆わずに直接礼拝場所（床やマット）につけます。</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">3</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">女性は男性とは異なり、ルクー（立礼）やスジュードの際に肘を外へ広げず、体に近づけて保ちます。</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">4</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">ルクー、スジュード、座礼の姿勢では、少なくとも「スブハーナッラー」と一度唱える間は静止します。</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">5</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">開始のタクビール「アッラーフ・アクバル」はまっすぐ立った状態で唱え、お辞儀をしながら唱えないようにします。</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">6</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">タクビールやスーラ（章）、ドゥアー（祈り）は心の中だけで唱えるのではなく、唇を動かし自分に聞こえる程度の小声で唱えます。</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">7</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">スジュードの間、両足が同時に床から浮かないよう注意します。</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">8</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">額をつける場所は、足や膝の位置より極端に高くないようにします。</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">9</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">礼拝中は、不要な動きや連続した大きな動作を避けます。</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">10</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">礼拝中、胸や胴体をキブラ（メッカ）の方向から逸らさないようにします。</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">11</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">礼拝中に私語をする、声を出して笑う、飲食をすると礼拝は無効になります。</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">12</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">最後の座礼では、少なくとも「アッタヒッヤートゥ」を唱える時間座り、サラーム（挨拶）をして礼拝を終えます。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-warning-box">
+              <div class="warning-title-row">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <span>重要なお知らせ</span>
+              </div>
+              <p>このアプリは礼拝の学習・練習を目的としています。お一人で礼拝を行えるようになりましたら、実際の礼拝中にガイドとしてアプリを使用しないでください。</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="egitimciView" class="view hidden" aria-label="指導者・保護者ガイド">
+          <div class="abdest-header-card">
+            <div>
+              <div class="abdest-header-kicker">指導者・保護者向け確認システム</div>
+              <h2 class="abdest-header-title">指導者・保護者ページ</h2>
+              <p class="abdest-header-desc">このページに個別のパスワードはありません。ユーザーに発行される10桁の個人番号は、本人と共有先の指導者・保護者のみが知ることができます。以下に10桁の番号を入力すると、礼拝記録、時刻、スコア、合計スコアを確認し、PDFレポートを作成できます。</p>
+            </div>
+            <div class="egitimci-avatar-badge" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+          </div>
+
+          <div class="info-box attention-box">
+            <span class="setting-label" style="color:var(--primary);">ご注意</span>
+            <p style="margin:0;">アプリを使わずに礼拝を行った方も、任意の礼拝画面の<strong>手順</strong>タブから直接最後のステップへ進んで記録を登録できます。そのため、記録があることがアプリを見ながら一歩ずつ礼拝したことを意味するわけではありません。</p>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">10桁の番号で照会</span>
+            <p>確認したい方の10桁の個人番号を入力してください。</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="eduCodeInput">10桁の個人番号</label>
+                <div class="code-input-row">
+                  <input id="eduCodeInput" class="form-input" type="text" inputmode="numeric" maxlength="10" placeholder="例：4829103756">
+                  <button id="eduSearchBtn" class="btn-primary" type="button" style="flex-shrink:0;padding:0 18px;">照会</button>
+                </div>
+              </div>
+            </div>
+            <div id="eduError" class="error-toast" aria-live="polite"></div>
+            <div id="eduBatchSection" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--outline-variant);display:flex;flex-direction:column;gap:8px;">
+              <span class="setting-label" style="margin-bottom:0;">指導者向け一括照会</span>
+              <p style="margin:0;font-size:var(--label-size);color:var(--on-surface-variant);line-height:1.45;">10桁の個人番号をカンマ（,）区切りで入力してください。すべての受講者が1つのPDFファイルに、1名ずつ新しいページから作成されます。</p>
+              <textarea id="eduBatchCodesInput" class="form-input" rows="3" placeholder="例：4829103756, 1928374650, 7391048265" aria-label="指導者向け一括照会" style="width:100%;min-height:76px;padding:10px 12px;resize:vertical;font-family:inherit;line-height:1.45;box-sizing:border-box;"></textarea>
+              <button id="eduBatchSearchBtn" class="btn-primary" type="button" style="width:100%;">一括照会</button>
+              <div id="eduBatchStatus" class="status-toast" style="margin-top:0;min-height:0;" aria-live="polite"></div>
+              <div id="eduBatchError" class="error-toast" style="margin-top:0;min-height:0;" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div id="eduReportCard" class="info-box hidden">
+            <div class="edu-report-header">
+              <div id="eduProfileSummary" style="min-width:0;display:flex;flex-direction:column;gap:2px;"></div>
+              <button id="eduPdfBtn" class="pdf-btn" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="12" y1="18" x2="12" y2="12"></line>
+                  <polyline points="9 15 12 18 15 15"></polyline>
+                </svg>
+                <span>PDF作成</span>
+              </button>
+            </div>
+            <div id="eduPdfStatus" class="status-toast" aria-live="polite"></div>
+            <div id="eduFilterTabs" class="edu-tabs-row" role="tablist" aria-label="礼拝タブ"></div>
+            <div id="eduPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="ページタブ"></div>
+            <div id="eduRecordsList" class="record-list"></div>
+            <div id="eduTotalScoreBar" class="total-score-bar"></div>
+          </div>
+        </section>
+
+        <section id="vakitlerView" class="view hidden" aria-label="礼拝時間">
+          <div class="info-box">
+            <span class="setting-label">地域選択（国・地域・都市 / 世界対応）</span>
+            <p>世界中の国や都市・地域から選択するか、検索ボックスでご希望の地域をすぐに見つけることができます。</p>
+            <div class="vakit-search-wrap">
+              <label class="form-label" for="vakitSearchInput">世界中の地域をクイック検索（都道府県・都市名）</label>
+              <div class="vakit-search-row">
+                <input id="vakitSearchInput" class="form-input" type="search" placeholder="例：東京、大阪、マッカ、イスタンブール...">
+                <button id="vakitSearchOnlineBtn" class="btn-secondary" type="button" style="flex-shrink:0;padding:0 12px;">世界を検索</button>
+              </div>
+              <div id="vakitSearchStatus" class="vakit-search-status"></div>
+              <div id="vakitSearchResults" class="vakit-search-results hidden"></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="vakitCountrySelect">国</label>
+                <select id="vakitCountrySelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitProvinceSelect">都道府県 / 州・地域</label>
+                <select id="vakitProvinceSelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitDistrictSelect">市区町村 / 都市</label>
+                <select id="vakitDistrictSelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitMethodSelect">計算基準</label>
+                <select id="vakitMethodSelect" class="form-select"></select>
+              </div>
+            </div>
+            <div id="vakitTzPill" class="tz-meta-pill">タイムゾーン: Asia/Tokyo</div>
+          </div>
+
+          <div class="info-box">
+            <div class="vakit-times-header">
+              <div>
+                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">本日の礼拝時間</span>
+                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+              </div>
+            </div>
+            <div id="vakitTimesList" class="vakit-times-list"></div>
+          </div>
+        </section>
+
+        <section id="namazKayitView" class="view hidden" aria-label="礼拝の記録">
+          <div class="info-box">
+            <span class="setting-label">礼拝記録画面（10桁コード）</span>
+            <p>メニューから10桁の個人番号を選択して礼拝を記録してください。スコアは選択中の地域の礼拝時間に基づいて自動計算されます。</p>
+            <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">スコア基準：開始後30分以内 100点、31〜60分 80点、60分以降 50点。</div>
+            <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="kayitCodeSelect">10桁の個人番号（選択メニュー）</label>
+                <div class="code-input-row">
+                  <select id="kayitCodeSelect" class="form-select" aria-label="10桁の個人番号" style="flex:1;min-width:0;">
+                    <option value="">選択してください</option>
+                  </select>
+                  <button id="kayitUserDeleteBtn" class="btn-danger-outline" type="button" disabled aria-label="選択したユーザーを削除">ユーザー削除</button>
+                </div>
+                <div id="kayitUserDeleteConfirmBox" class="delete-confirm-box hidden" role="alert">
+                  <div id="kayitUserDeleteConfirmText" style="font-size:var(--label-size);font-weight:600;color:var(--error);line-height:1.4;"></div>
+                  <div class="delete-confirm-actions">
+                    <button id="kayitUserDeleteCancelBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 12px;font-size:var(--label-size);">キャンセル</button>
+                    <button id="kayitUserDeleteConfirmBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 14px;font-size:var(--label-size);background:var(--error);color:#fff;border-color:var(--error);">はい、削除</button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="kayitVakitSelect">行った礼拝</label>
+                <select id="kayitVakitSelect" class="form-select">
+                  <option value="sabah">ファジュル（夜明け）</option>
+                  <option value="ogle">ズフル（正午）</option>
+                  <option value="ikindi">アスル（午後）</option>
+                  <option value="aksam">マグリブ（日没）</option>
+                  <option value="yatsi">イシャー（夜）</option>
+                </select>
+              </div>
+              <div class="two-col-row">
+                <div class="form-field">
+                  <label class="form-label" for="kayitDateInput">日付（本日）</label>
+                  <input id="kayitDateInput" class="form-input kayit-locked-input" type="date" readonly disabled aria-readonly="true" tabindex="-1">
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="kayitTimeInput">時刻</label>
+                  <input id="kayitTimeInput" class="form-input kayit-locked-input" type="time" readonly disabled aria-readonly="true" tabindex="-1">
+                </div>
+              </div>
+              <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">礼拝を記録して採点する</button>
+            </div>
+            <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
+            <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">10桁の番号をお持ちでない方（新規プロフィール）</span>
+            <p>ユーザー名と生年月日を入力すると、記録と照会に使える専用の10桁番号を作成できます。</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="regFullNameInput">ユーザー名</label>
+                <input id="regFullNameInput" class="form-input" type="text" placeholder="例：taro_yamada">
+              </div>
+              <div class="form-field">
+                <label class="form-label">生年月日（日・月・年）</label>
+                <div class="birth-row">
+                  <select id="regBirthDay" class="form-select" aria-label="誕生の日">
+                    <option value="">日</option>
+                    <option value="01">1</option>
+                    <option value="02">2</option>
+                    <option value="03">3</option>
+                    <option value="04">4</option>
+                    <option value="05">5</option>
+                    <option value="06">6</option>
+                    <option value="07">7</option>
+                    <option value="08">8</option>
+                    <option value="09">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                    <option value="21">21</option>
+                    <option value="22">22</option>
+                    <option value="23">23</option>
+                    <option value="24">24</option>
+                    <option value="25">25</option>
+                    <option value="26">26</option>
+                    <option value="27">27</option>
+                    <option value="28">28</option>
+                    <option value="29">29</option>
+                    <option value="30">30</option>
+                    <option value="31">31</option>
+                  </select>
+                  <select id="regBirthMonth" class="form-select" aria-label="誕生月">
+                    <option value="">月</option>
+                    <option value="01">1月</option>
+                    <option value="02">2月</option>
+                    <option value="03">3月</option>
+                    <option value="04">4月</option>
+                    <option value="05">5月</option>
+                    <option value="06">6月</option>
+                    <option value="07">7月</option>
+                    <option value="08">8月</option>
+                    <option value="09">9月</option>
+                    <option value="10">10月</option>
+                    <option value="11">11月</option>
+                    <option value="12">12月</option>
+                  </select>
+                  <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="年" aria-label="誕生年">
+                </div>
+              </div>
+              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">10桁の個人番号を作成</button>
+            </div>
+            <div id="regError" class="error-toast" aria-live="polite"></div>
+            <div id="regResultBox" class="generated-code-box hidden">
+              <div style="font-size:var(--label-size);font-weight:600;color:var(--positive);">10桁の個人番号が作成されました</div>
+              <div id="regGeneratedCode" class="generated-code-value"></div>
+              <div style="font-size:var(--label-size);color:var(--on-surface-variant);">この番号は記録・照会用のコードです。指導者や保護者の方にのみ共有してください。</div>
+              <div id="regSyncHint" class="hidden" style="font-size:var(--label-size);color:#b45309;margin-top:4px;"></div>
+              <button id="regCopyCodeBtn" class="btn-secondary" type="button" style="margin-top:8px;min-height:36px;padding:4px 14px;font-size:var(--label-size);">コードをコピー</button>
+            </div>
+          </div>
+
+          <div id="kayitReportCard" class="info-box hidden">
+            <span class="setting-label">個人の礼拝記録</span>
+            <div id="kayitProfileSummary" class="profile-summary-bar"></div>
+            <div id="kayitRecordsActionBar" class="records-action-bar">
+              <div id="kayitSelectHint" style="font-size:0.74rem;color:var(--on-surface-variant);flex:1;">削除したい記録をタップして選び、「削除」ボタンを押してください。</div>
+              <button id="kayitDeleteBtn" class="btn-danger-outline" type="button" style="min-height:36px;padding:0 14px;">削除</button>
+            </div>
+            <div id="kayitDeleteConfirmBox" class="delete-confirm-box hidden" role="alert" style="margin-top:0;margin-bottom:8px;">
+              <div id="kayitDeleteConfirmText" style="font-size:var(--label-size);font-weight:600;color:var(--error);line-height:1.4;"></div>
+              <div class="delete-confirm-actions">
+                <button id="kayitDeleteCancelBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 12px;font-size:var(--label-size);">キャンセル</button>
+                <button id="kayitDeleteConfirmBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 14px;font-size:var(--label-size);background:var(--error);color:#fff;border-color:var(--error);">はい、削除</button>
+              </div>
+            </div>
+            <div id="kayitRecordStatus" class="status-toast" style="margin-top:0;margin-bottom:4px;" aria-live="polite"></div>
+            <div id="kayitRecordError" class="error-toast" style="margin-top:0;margin-bottom:4px;min-height:0;" aria-live="polite"></div>
+            <div id="kayitTotalScoreBar" class="total-score-bar" style="margin-top:0;margin-bottom:10px;"></div>
+            <div id="kayitRecordsList" class="record-list"></div>
+            <div id="kayitPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="個人記録ページ" style="margin-top:8px;margin-bottom:4px;flex-wrap:wrap;"></div>
+          </div>
+        </section>
+
+        <section id="settingsView" class="view hidden" aria-label="設定">
+          <div class="info-box">
+            <span class="setting-label">アプリの言語 / Language</span>
+            <p>表示言語を選択してください。切り替えても現在のページからそのまま続けられます。</p>
+            <div class="pill-row" id="langRow"></div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">テーマ（外観）</span>
+            <p>ライトモードまたはダークモードを選択してください。</p>
+            <div class="pill-row" id="themeRow">
+              <button class="pill-btn active" type="button" data-theme="light">ライト</button>
+              <button class="pill-btn" type="button" data-theme="dark">ダーク</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">性別の選択</span>
+            <p>選択した性別に合わせて礼拝姿勢のイラストが表示されます。</p>
+            <div class="pill-row" id="genderRow">
+              <button class="pill-btn active" type="button" data-gender="e">男性</button>
+              <button class="pill-btn" type="button" data-gender="k">女性</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">文字サイズ</span>
+            <p>読み方と日本語訳の文字サイズを調整します。</p>
+            <div class="pill-row" id="fontScaleRow">
+              <button class="pill-btn" type="button" data-scale="0.9">小</button>
+              <button class="pill-btn active" type="button" data-scale="1">標準</button>
+              <button class="pill-btn" type="button" data-scale="1.2">大</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">音声ガイド</span>
+            <p>ステップ切り替え時の音声読み上げ、通知音、消音を選択してください。</p>
+            <div class="pill-row" id="audioModeRow">
+              <button class="pill-btn active" type="button" data-audio="voice">音声読み上げ</button>
+              <button class="pill-btn" type="button" data-audio="chime">切替音</button>
+              <button class="pill-btn" type="button" data-audio="silent">消音</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">自動再生速度</span>
+            <p>再生（▶）ボタンを押したときに次の手順へ進む速度を設定します。</p>
+            <div class="pill-row" id="speedSettingRow">
+              <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
+              <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
+              <button class="pill-btn" type="button" data-speed="1.25">1.25x</button>
+              <button class="pill-btn" type="button" data-speed="1.5">1.5x</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">表示テキスト</span>
+            <p>礼拝ステップ画面に表示するテキストを選択してください。</p>
+            <div class="toggle-list">
+              <div class="toggle-row">
+                <span class="toggle-text">アラビア語原文</span>
+                <button id="toggleArabicBtn" class="switch-btn" type="button" role="switch" aria-checked="false" aria-label="アラビア語原文を表示"><span class="switch-thumb"></span></button>
+              </div>
+              <div class="toggle-row">
+                <span class="toggle-text">カタカナ読み</span>
+                <button id="toggleTransBtn" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="カタカナ読みを表示"><span class="switch-thumb"></span></button>
+              </div>
+              <div class="toggle-row">
+                <span class="toggle-text">日本語訳</span>
+                <button id="toggleMeaningBtn" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="日本語訳を表示"><span class="switch-thumb"></span></button>
+              </div>
+            </div>
+          </div>
+
+          <div id="mezhepInfoBox" class="info-box mezhep-info-box">
+            <span class="setting-label">法学派（マズハブ）について</span>
+            <p class="mezhep-info-text">本アプリの礼拝ガイドは、特に初めて礼拝を学ぶ方のために作成されています。そのため特定の1つの法学派に偏らず、各法学派に共通する基本作法を採用しています。スコアおよび記録機能は年齢を問わずどなたでもご利用いただけ、日々の礼拝習慣を確認し、時間通りに礼拝を行う習慣づくりに役立ちます。</p>
+          </div>
+
+          <div class="info-box feedback-box">
+            <button id="feedbackToggleBtn" class="feedback-toggle-btn" type="button" aria-expanded="false" aria-controls="feedbackBody">
+              <span class="feedback-toggle-main">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span>ご意見・ご要望</span>
+              </span>
+              <svg class="feedback-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="feedbackBody" class="feedback-collapse" aria-hidden="true">
+              <div class="feedback-collapse-inner">
+                <textarea id="feedbackInput" class="form-input feedback-textarea" rows="4" maxlength="2000" aria-label="ご意見・ご要望" placeholder="ご意見・ご提案や不具合などがありましたらこちらにご記入ください..."></textarea>
+                <button id="feedbackSendBtn" class="btn-primary feedback-send-btn" type="button">送信</button>
+                <div id="feedbackError" class="error-toast" aria-live="polite"></div>
+              </div>
+            </div>
+            <div id="feedbackStatus" class="status-toast" aria-live="polite"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="playerBar" class="player-bar hidden">
+        <button id="speedBtn" class="player-mini-btn" type="button" aria-label="再生速度">1.0x</button>
+        <button id="prevStepBtn" class="player-mini-btn" type="button" aria-label="前の手順">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+        </button>
+        <button id="playToggleBtn" class="play-circle" type="button" aria-label="再生または一時停止">
+          <svg id="playIconSvg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        </button>
+        <button id="nextStepBtn" class="player-mini-btn" type="button" aria-label="次の手順">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+        </button>
+        <button id="fontCycleBtn" class="player-mini-btn" type="button" aria-label="文字サイズを変更">Aa</button>
+      </footer>
+    </div>
+  </div>
+<script>
+window.NAMAZ_I18N = {
+  "lang": "ja",
+  "locale": "ja-JP",
+  "speechLang": "ja-JP",
+  "isRootPage": false,
+  "assetBase": "../",
+  "langSelectAria": "アプリの言語 / Language",
+  "choosePlaceholder": "選択してください",
+  "topbar": {
+    "homeEyebrow": "ステップガイド",
+    "homeTitle": "礼拝の学び",
+    "rekatEyebrowTpl": "{sub}の時間",
+    "rekatTitleTpl": "{name}の礼拝",
+    "prayerEyebrowTpl": "{name}の礼拝",
+    "sartlarEyebrow": "基本条件とウドゥー",
+    "sartlarTitle": "ウドゥーと礼拝の条件",
+    "egitimciEyebrow": "指導と確認",
+    "egitimciTitle": "指導者ページ",
+    "vakitlerEyebrow": "地域とタイムゾーン",
+    "vakitlerTitle": "礼拝時間",
+    "kayitEyebrow": "スコア記録",
+    "kayitTitle": "礼拝記録",
+    "settingsEyebrow": "環境設定",
+    "settingsTitle": "表示・音声設定"
+  },
+  "texts": {
+    "tekbir": {
+      "trans": "アッラーフ・アクバル",
+      "meaning": "アッラーは最も偉大なり。"
+    },
+    "subhanekeParts": [
+      {
+        "trans": "スブハーナカッラーフンマ・ワ・ビハムディカ",
+        "meaning": "アッラーよ、あなたに栄光あれ。あなたを称賛いたします。"
+      },
+      {
+        "trans": "ワ・タバーラカスムカ",
+        "meaning": "あなたの御名は祝福されています。"
+      },
+      {
+        "trans": "ワ・タアーラー・ジャッドゥカ",
+        "meaning": "あなたの威厳はいと高きものです。"
+      },
+      {
+        "trans": "ワ・ラー・イラーハ・ガイルカ",
+        "meaning": "あなたの他に崇拝に値する神はいません。"
+      }
+    ],
+    "euzu": {
+      "trans": "アウーズ・ビッラーヒ・ミナッシャイターニッラジーム",
+      "meaning": "追放された悪魔（シャイターン）からアッラーのご加護を求めます。"
+    },
+    "besmele": {
+      "trans": "ビッスミッラーヒッラフマーニッラヒーム",
+      "meaning": "慈悲あまねく慈愛深きアッラーの御名において。"
+    },
+    "fatihaParts": [
+      {
+        "trans": "アルハムドゥ・リッラーヒ・ラッビル・アーラミーン",
+        "meaning": "すべての称賛は、万有の主アッラーにこそ属します。"
+      },
+      {
+        "trans": "アッラフマーニッラヒーム",
+        "meaning": "慈悲あまねく慈愛深き御方、"
+      },
+      {
+        "trans": "マーリキ・ヤウミッディーン",
+        "meaning": "審判の日の主宰者であられる御方。"
+      },
+      {
+        "trans": "イッヤーカ・ナアブドゥ・ワ・イッヤーカ・ナスタイーン",
+        "meaning": "わたしたちはあなたのみを崇拝し、あなたのみに助けを求めます。"
+      },
+      {
+        "trans": "イフディナッスィラータル・ムスタキーム",
+        "meaning": "わたしたちを正しい道へと導いてください。"
+      },
+      {
+        "trans": "スィラータッラズィーナ・アンアムタ・アライヒム",
+        "meaning": "あなたが恩恵を授けられた人々の道へ、"
+      },
+      {
+        "trans": "ガイリル・マグドゥービ・アライヒム・ワ・ラッダーッリーン",
+        "meaning": "あなたの怒りを受けた人々や、迷い込んだ人々の道ではなく。"
+      },
+      {
+        "trans": "アーミーン",
+        "meaning": "主よ、わたしたちの祈りをお聞き入れください。"
+      }
+    ],
+    "kevserParts": [
+      {
+        "trans": "インナー・アアタイナーカル・カウサル",
+        "meaning": "まことに、わたしたちはあなたにカウサル（豊かな恩恵）を授けた。"
+      },
+      {
+        "trans": "ファサッリ・リラッビカ・ワンハル",
+        "meaning": "それゆえ、あなたの主のために礼拝し、犠牲を捧げなさい。"
+      },
+      {
+        "trans": "インナ・シャーニアカ・フワル・アブタル",
+        "meaning": "まことに、あなたを憎む者こそ、後を絶たれる者である。"
+      }
+    ],
+    "ihlasParts": [
+      {
+        "trans": "クル・フワッラーフ・アハド",
+        "meaning": "言いなさい。「かれは唯一なるアッラーであられる。"
+      },
+      {
+        "trans": "アッラーフッサマド",
+        "meaning": "アッラーは永遠に自存される御方（すべての存在がかれに依存する御方）であられる。"
+      },
+      {
+        "trans": "ラム・ヤリド・ワ・ラム・ユーラド",
+        "meaning": "産み給わず、また産まれ給わず、"
+      },
+      {
+        "trans": "ワ・ラム・ヤクン・ラフー・クフワン・アハド",
+        "meaning": "かれに匹敵するものは何一つ存在しない。」"
+      }
+    ],
+    "ruku": {
+      "trans": "スブハーナ・ラッビヤル・アズィーム",
+      "meaning": "偉大なるわたしの主は、あらゆる欠点を超越されています。"
+    },
+    "kavme": {
+      "trans": "サミアッラーフ・リマン・ハミダ。ラッバナー・ラカル・ハムド。",
+      "meaning": "アッラーは、かれを称賛する者の声を聞き届けられます。わたしたちの主よ、すべての称賛はあなたに属します。"
+    },
+    "secde": {
+      "trans": "スブハーナ・ラッビヤル・アアラー",
+      "meaning": "いと高きわたしの主は、あらゆる欠点を超越されています。"
+    },
+    "celse": {
+      "trans": "アッラーフ・アクバル（2つのスジュードの間の短い座礼）",
+      "meaning": "スジュード（平伏）から身を起こし、ひと息つくほど（タスビーフ1回分）座ってから、2回目のスジュードに移ります。"
+    },
+    "tahiyyatParts": [
+      {
+        "trans": "アッタヒッヤートゥ・リッラーヒ・ワッサラワートゥ・ワッタッイバート",
+        "meaning": "すべての言葉、行い、施しによる崇拝はアッラーに属します。"
+      },
+      {
+        "trans": "アッサラーム・アライカ・アイユハンナビッユ・ワ・ラフマトゥッラーヒ・ワ・バラカートゥフ",
+        "meaning": "おお預言者よ、あなたの上に平安とアッラーの慈悲と祝福がありますように。"
+      },
+      {
+        "trans": "アッサラーム・アライナー・ワ・アラー・イバーディッラーヒッサーリヒーン",
+        "meaning": "わたしたちの上にも、またアッラーの敬虔なしもべたちの上にも平安がありますように。"
+      },
+      {
+        "trans": "アシュハドゥ・アン・ラー・イラーハ・イッラッラーフ",
+        "meaning": "わたしはアッラーの他に神はないことを証言します。"
+      },
+      {
+        "trans": "ワ・アシュハドゥ・アンナ・ムハンマダン・アブドゥフー・ワ・ラスールフ",
+        "meaning": "そしてムハンマドがかれのしもべであり使徒であることを証言します。"
+      }
+    ],
+    "salliParts": [
+      {
+        "trans": "アッラーフンマ・サッリ・アラー・ムハンマディン・ワ・アラー・アーリ・ムハンマド",
+        "meaning": "アッラーよ、ムハンマドとムハンマドの一族（共同体）に祝福と慈悲をお与えください。"
+      },
+      {
+        "trans": "カマー・サッライタ・アラー・イブラーヒーマ・ワ・アラー・アーリ・イブラーヒーム",
+        "meaning": "イブラーヒームとイブラーヒームの一族に慈悲をお与えになったように。"
+      },
+      {
+        "trans": "インナカ・ハミードゥン・マジード",
+        "meaning": "まことに、あなたは称賛されるべき御方、栄光に満ちた御方です。"
+      }
+    ],
+    "barikParts": [
+      {
+        "trans": "アッラーフンマ・バーリク・アラー・ムハンマディン・ワ・アラー・アーリ・ムハンマド",
+        "meaning": "アッラーよ、ムハンマドとムハンマドの一族（共同体）に豊かな祝福をお授けください。"
+      },
+      {
+        "trans": "カマー・バーラクタ・アラー・イブラーヒーマ・ワ・アラー・アーリ・イブラーヒーム",
+        "meaning": "イブラーヒームとイブラーヒームの一族を祝福されたように。"
+      },
+      {
+        "trans": "インナカ・ハミードゥン・マジード",
+        "meaning": "まことに、あなたは称賛されるべき御方、栄光に満ちた御方です。"
+      }
+    ],
+    "selamSag": {
+      "trans": "アッサラーム・アライクム・ワ・ラフマトゥッラー（右へ）",
+      "meaning": "顔を右肩の方へ向けながら挨拶（サラーム）します。「あなたがたの上に平安とアッラーの慈悲がありますように。」"
+    },
+    "selamSol": {
+      "trans": "アッサラーム・アライクム・ワ・ラフマトゥッラー（左へ）",
+      "meaning": "顔を左肩の方へ向けながら挨拶（サラーム）します。「あなたがたの上に平安とアッラーの慈悲がありますように。」"
+    }
+  },
+  "vakitler": {
+    "sabah": {
+      "name": "ファジュル（夜明け）",
+      "sub": "ファジュル礼拝",
+      "summary": "2ラカアトの義務礼拝（ファルド）です。",
+      "rekatLabel": "2ラカアト（義務）",
+      "niyet": "アッラーのご満悦を願い、本日のファジュル（夜明け）の義務礼拝を行うことを意図します。"
+    },
+    "ogle": {
+      "name": "ズフル（正午）",
+      "sub": "ズフル礼拝",
+      "summary": "4ラカアトの義務礼拝（ファルド）です。",
+      "rekatLabel": "4ラカアト（義務）",
+      "niyet": "アッラーのご満悦を願い、本日のズフル（正午）の義務礼拝を行うことを意図します。"
+    },
+    "ikindi": {
+      "name": "アスル（午後）",
+      "sub": "アスル礼拝",
+      "summary": "4ラカアトの義務礼拝（ファルド）です。",
+      "rekatLabel": "4ラカアト（義務）",
+      "niyet": "アッラーのご満悦を願い、本日のアスル（午後）の義務礼拝を行うことを意図します。"
+    },
+    "aksam": {
+      "name": "マグリブ（日没）",
+      "sub": "マグリブ礼拝",
+      "summary": "3ラカアトの義務礼拝（ファルド）です。",
+      "rekatLabel": "3ラカアト（義務）",
+      "niyet": "アッラーのご満悦を願い、本日のマグリブ（日没）の義務礼拝を行うことを意図します。"
+    },
+    "yatsi": {
+      "name": "イシャー（夜）",
+      "sub": "イシャー礼拝",
+      "summary": "4ラカアトの義務礼拝（ファルド）です。",
+      "rekatLabel": "4ラカアト（義務）",
+      "niyet": "アッラーのご満悦を願い、本日のイシャー（夜）の義務礼拝を行うことを意図します。"
+    }
+  },
+  "abdestSteps": [
+    {
+      "title": "意図（ニッヤ）とバスマラ",
+      "farz": false,
+      "badge": "スンナ",
+      "desc": "「アッラーのご満悦を願い、ウドゥー（清め）を行います」と心で意図を定め、「ビッスミッラーヒッラフマーニッラヒーム」と唱えます。"
+    },
+    {
+      "title": "両手を手首まで洗う",
+      "farz": false,
+      "badge": "スンナ",
+      "desc": "指の間まで丁寧にこすりながら、両手を手首まで3回洗います。"
+    },
+    {
+      "title": "口をすすぐ（マドマダ）",
+      "farz": false,
+      "badge": "スンナ",
+      "desc": "右手のひらに水をすくい、口の中を3回すすぎます。"
+    },
+    {
+      "title": "鼻をすすぐ（イスティンシャーク）",
+      "farz": false,
+      "badge": "スンナ",
+      "desc": "右手のひらで水を鼻に3回吸い込み、左手を使ってきれいに洗い出します。"
+    },
+    {
+      "title": "顔を洗う",
+      "farz": true,
+      "badge": "義務",
+      "desc": "髪の生え際からあごの下まで、左右の耳たぶの間を含めて顔全体を3回洗います。（シャーフィイー法学派では、顔を洗う際にもウドゥーの意図を伴わせることが必要とされます。）"
+    },
+    {
+      "title": "両腕を肘まで洗う",
+      "farz": true,
+      "badge": "義務",
+      "desc": "まず右腕、次に左腕を、肘を含めて乾いた部分が残らないようにそれぞれ3回ずつ洗います。"
+    },
+    {
+      "title": "頭を撫でる（マスフ）",
+      "farz": true,
+      "badge": "義務",
+      "desc": "濡れた手で頭の少なくとも4分の1以上を撫でます。"
+    },
+    {
+      "title": "耳と首を撫でる（マスフ）",
+      "farz": false,
+      "badge": "スンナ",
+      "desc": "小指（または人差し指）で耳の内側、親指で耳の裏側、手の甲で首の後ろを撫でます。"
+    },
+    {
+      "title": "両足をくるぶしまで洗う",
+      "farz": true,
+      "badge": "義務",
+      "desc": "まず右足、次に左足を、足の指の間から始めてくるぶしを含めてそれぞれ3回ずつ洗います。"
+    }
+  ],
+  "sartlar": {
+    "disTitle": "礼拝の外の6条件（事前準備）",
+    "icTitle": "礼拝の内の6条件（礼拝の柱）",
+    "dis": [
+      {
+        "name": "儀礼的な清め（ハダスからの浄化）",
+        "desc": "ウドゥーが解けた状態や大不浄（ジュヌブ）などから、ウドゥーまたはグスル（沐浴）によって清めることです。"
+      },
+      {
+        "name": "物理的な清め（ナジャーサからの浄化）",
+        "desc": "礼拝する場所、身体、衣服に目に見える汚れや不浄物がない状態に保つことです。"
+      },
+      {
+        "name": "身体を覆うこと（サトル・アウラ）",
+        "desc": "礼拝において宗教上覆うことが義務づけられている身体の部位を適切に覆うことです。"
+      },
+      {
+        "name": "キブラに向くこと（イスティクバール・キブラ）",
+        "desc": "礼拝の際、メッカのカアバ神殿の方向（キブラ）に身体を向けることです。"
+      },
+      {
+        "name": "礼拝時間（ワクト）",
+        "desc": "それぞれの礼拝を、定められた時間に入ってから行うことです。"
+      },
+      {
+        "name": "意図（ニッヤ）",
+        "desc": "どの礼拝を行うかを心の中で明確にし、アッラーのご満悦を願って向き合うことです。"
+      }
+    ],
+    "ic": [
+      {
+        "name": "開始のタクビール（イフティターフ）",
+        "desc": "「アッラーフ・アクバル」と唱えて開始のタクビールで礼拝に入ることです。"
+      },
+      {
+        "name": "起立（キヤーム）",
+        "desc": "立つことができる人が礼拝中にまっすぐ起立することです。"
+      },
+      {
+        "name": "クルアーン朗誦（キラーア）",
+        "desc": "起立した状態で、開端章（アル＝ファーティハ）と別のスーラ（章）を朗誦することです。"
+      },
+      {
+        "name": "立礼・お辞儀（ルクー）",
+        "desc": "両手を膝に置き、背中を平らにして腰から深くお辞儀をし、少し静止することです。"
+      },
+      {
+        "name": "平伏（スジュード）",
+        "desc": "額、鼻、両手、両膝、両足のつま先を床につけ、完全な服従をもって平伏することです。"
+      },
+      {
+        "name": "最後の座礼（カアダ・アーヒラ）",
+        "desc": "礼拝の最後に、アッタヒッヤートゥ（タシャッフド）を唱える時間だけ座ることです。"
+      }
+    ]
+  },
+  "poseMeta": {
+    "niyet": {
+      "title": "意図（ニッヤ）",
+      "cue": "キブラに向き、心の中で意図を定めます。"
+    },
+    "tekbir": {
+      "title": "開始のタクビール",
+      "cue": "両手を上げてタクビールを唱えます。"
+    },
+    "kiyam": {
+      "title": "起立（キヤーム）",
+      "cue": "立って両手を組み、クルアーンを朗誦します。"
+    },
+    "ruku": {
+      "title": "立礼（ルクー）",
+      "cue": "背中をまっすぐにお辞儀し、両手を膝に置きます。"
+    },
+    "kavme": {
+      "title": "立ち上がり（カウマ）",
+      "cue": "ルクーからまっすぐ直立姿勢に戻ります。"
+    },
+    "secde": {
+      "title": "平伏（スジュード）",
+      "cue": "額、鼻、両手、両膝、両足を床につけます。"
+    },
+    "celse": {
+      "title": "間の座礼（ジャルサ）",
+      "cue": "2回のスジュードの間、短く座ります。"
+    },
+    "oturus": {
+      "title": "座礼（カアダ）",
+      "cue": "正座のように座り、両手を太もも・膝の上に置きます。"
+    },
+    "selam_sag": {
+      "title": "右へのサラーム",
+      "cue": "顔を右肩へ向けて挨拶（サラーム）します。"
+    },
+    "selam_sol": {
+      "title": "左へのサラーム",
+      "cue": "顔を左肩へ向けて挨拶（サラーム）します。"
+    }
+  },
+  "steps": {
+    "prepLabel": "準備",
+    "niyetBanner": "意図を定める",
+    "niyetMeaning": "キブラに向き、行う礼拝について心の中で意図を定めます。",
+    "startLabel": "開始",
+    "iftitahBanner": "開始のタクビール",
+    "rekatLabelTpl": "第{r}ラカアト",
+    "subhaneke": "スブハーナカの祈り",
+    "euzu": "アウーズ（庇護祈願）",
+    "besmele": "バスマラ",
+    "fatiha": "ファーティハ章（開端章）",
+    "kevser": "カウサル章",
+    "ihlas": "イフラース章（純正章）",
+    "rukuTekbir": "ルクーのタクビール",
+    "rukuTekbirMeaning": "「アッラーフ・アクバル」（アッラーは最も偉大なり）と唱えながらルクーへお辞儀します。",
+    "ruku": "ルクー（立礼）",
+    "kavme": "ルクーからの立ち上がり",
+    "secde1Tekbir": "スジュードのタクビール",
+    "secde1TekbirMeaning": "「アッラーフ・アクバル」（アッラーは最も偉大なり）と唱えながらスジュードへ移ります。",
+    "secde1": "1回目のスジュード",
+    "celseTekbir": "間の座礼のタクビール",
+    "celseTekbirMeaning": "「アッラーフ・アクバル」（アッラーは最も偉大なり）と唱えながら身を起こし、2回のスジュードの間を短く座ります。",
+    "secde2Tekbir": "スジュードのタクビール",
+    "secde2TekbirMeaning": "「アッラーフ・アクバル」（アッラーは最も偉大なり）と唱えながら2回目のスジュードへ移ります。",
+    "secde2": "2回目のスジュード",
+    "rekat2End": "第2ラカアト終了",
+    "firstSitTekbir": "最初の座礼のタクビール",
+    "sitTekbirMeaning": "座礼の姿勢に移りながら「アッラーフ・アクバル」（アッラーは最も偉大なり）と唱えます。",
+    "firstSitTahiyyat": "最初の座礼 · アッタヒッヤートゥ",
+    "lastSitLabel": "最後の座礼",
+    "lastSitTekbir": "最後の座礼のタクビール",
+    "lastSitTahiyyat": "最後の座礼 · アッタヒッヤートゥ",
+    "salli": "アッラーフンマ・サッリ",
+    "barik": "アッラーフンマ・バーリク",
+    "finishLabel": "結び",
+    "selamSag": "右へのサラーム",
+    "selamSol": "左へのサラーム",
+    "standNextLabelTpl": "第{r}ラカアトへ起立",
+    "standNextTekbirTpl": "第{r}ラカアトのタクビール",
+    "standNextMeaningTpl": "スジュードから「アッラーフ・アクバル」（アッラーは最も偉大なり）と唱えながら第{r}ラカアトのために立ち上がります。",
+    "stand3Label": "第3ラカアトへ起立",
+    "stand3Tekbir": "第3ラカアトのタクビール",
+    "stand3Meaning": "最初の座礼から「アッラーフ・アクバル」（アッラーは最も偉大なり）と唱えながら第3ラカアトのために立ち上がります。"
+  },
+  "methodShort": {
+    "DIYANET": "ディヤーネト",
+    "MWL": "MWL",
+    "ISNA": "ISNA",
+    "UMM_AL_QURA": "ウンム・アル＝クラー",
+    "EGYPTIAN": "エジプト",
+    "KARACHI": "カラチ",
+    "SINGAPORE": "シンガポール",
+    "DUBAI": "ドバイ",
+    "KUWAIT": "クウェート",
+    "QATAR": "カタール",
+    "TEHRAN": "テヘラン"
+  },
+  "methodFull": {
+    "AUTO": "自動（地域に合わせる）",
+    "DIYANET": "トルコ宗務庁（ディヤーネト）",
+    "MWL": "世界イスラム連盟（MWL）",
+    "ISNA": "ISNA（北米イスラム協会）",
+    "UMM_AL_QURA": "ウンム・アル＝クラー（メッカ）",
+    "EGYPTIAN": "エジプト測量総局",
+    "KARACHI": "カラチ・イスラム科学大学",
+    "SINGAPORE": "シンガポール / マレーシア（MUIS）",
+    "DUBAI": "ドバイ / UAE",
+    "KUWAIT": "クウェート",
+    "QATAR": "カタール",
+    "TEHRAN": "テヘラン"
+  },
+  "timeRows": {
+    "imsak": "イムサーク",
+    "gunes": "日の出",
+    "ogle": "ズフル（正午）",
+    "ikindi": "アスル（午後）",
+    "aksam": "マグリブ（日没）",
+    "yatsi": "イシャー（夜）",
+    "nextBadge": "次の礼拝"
+  },
+  "vakitLabels": {
+    "sabah": "ファジュル",
+    "ogle": "ズフル",
+    "ikindi": "アスル",
+    "aksam": "マグリブ",
+    "yatsi": "イシャー"
+  },
+  "statusLabels": {
+    "on_time_30": "30分以内",
+    "in_time": "31〜60分",
+    "qada": "60分以降"
+  },
+  "ui": {
+    "progressPillTpl": "{done} / {total} 義務礼拝",
+    "stepMetaTpl": "手順 {idx} / {total}",
+    "playAria": "再生",
+    "pauseAria": "一時停止",
+    "audioVoice": "音声",
+    "audioChime": "切替音",
+    "audioSilent": "消音",
+    "genderMalePill": "男性向け",
+    "genderFemalePill": "女性向け",
+    "copiedBtn": "コピーしました ✓",
+    "copyBtn": "コードをコピー",
+    "offlineFoundTpl": "{n}件の地域が見つかりました（オフライン一覧）。より細かい地名は「世界を検索」を押してください。",
+    "offlineNotFound": "オフライン一覧に一致する地域がありません。「世界を検索」からオンライン検索できます。",
+    "searchMinChars": "検索するには2文字以上入力してください。",
+    "searchingOnline": "世界中の地域を検索しています...",
+    "onlineFoundTpl": "世界検索で{n}件見つかりました：",
+    "onlineNotFound": "オンライン検索の結果が見つかりませんでした。インターネット接続を確認してください。",
+    "searchError": "検索中にエラーが発生しました。",
+    "selectedLocTpl": "選択中の地域: {prov} / {dist}",
+    "selectedCustomLocTpl": "世界検索から選択: {prov} / {dist}",
+    "tzPillTpl": "タイムゾーン: {tz} · 計算基準: {method}",
+    "localTimeTpl": "現地時刻: {hm}",
+    "syncOfflineTpl": "オフラインモード：{n}件の記録が端末内に待機しています。接続復帰後に自動でクラウドへ同期されます。",
+    "syncPendingTpl": "クラウド同期待ち（{n}件）。インターネット接続時に自動で送信されます。",
+    "syncSuccess": "待機中のすべての記録をクラウドへ同期しました ✓",
+    "optLoggedTpl": "{base}（本日記録済み）",
+    "optActiveTpl": "{base}（現在の礼拝時間）",
+    "optQadaTpl": "{base}（カダー・前の礼拝）",
+    "optClosedTpl": "{base}（受付外）",
+    "errInvalidName": "有効なユーザー名を入力してください。",
+    "errBirthFormat": "生年月日は日（2桁）・月（2桁）・年（4桁）で入力してください。",
+    "errBridgeUnavailable": "アプリのデータ連携機能に接続できませんでした。",
+    "errInvalidBirth": "有効な生年月日を入力してください。",
+    "errProfileCreate": "プロフィールを作成できませんでした。入力内容を確認してください。",
+    "regOfflineHint": "オフラインで保存されました。インターネット接続時に自動でクラウドへ同期されます。",
+    "errRegisterGeneric": "登録中にエラーが発生しました。",
+    "errSelectCode": "メニューから10桁の個人番号を選択してください。",
+    "errSelectCodeFirst": "まずメニューから10桁の個人番号を選択してください。",
+    "errCloudUnavailable": "クラウドデータベースに接続できませんでした。インターネット接続を確認してください。",
+    "errCodeRecordsNotFound": "この10桁の番号に該当する記録は見つかりませんでした。",
+    "errDateTimeRequired": "日付と時刻を選択してください。",
+    "savingStatus": "保存中...",
+    "errCodeNotFound": "10桁の番号が見つかりません。下から新しい番号を作成できます。",
+    "errDuplicatePrayer": "この礼拝は本日すでに記録されています。同じ礼拝の重複登録はできません。",
+    "errPastDate": "昨日以前の礼拝は記録できません。",
+    "errFutureDate": "未来の日付には礼拝を記録できません。",
+    "errFutureTime": "未来の時刻には礼拝を記録できません。",
+    "errFuturePrayer": "まだ時間になっていない次の礼拝は記録できません。",
+    "errOldQada": "この礼拝の時間は過ぎています。現在のアクティブな礼拝時間のみ記録できます。",
+    "errBeforeStart": "選択した時刻はこの礼拝の開始時刻より前にできません。",
+    "errInvalidDateTime": "有効な日付と時刻を入力してください。",
+    "errCloudConnect": "クラウドデータベースに接続できませんでした。接続を確認して再試行してください。",
+    "errSaveGeneric": "礼拝を記録できませんでした。入力内容を確認してください。",
+    "savedCloudTpl": "{vakit}の礼拝を記録し、クラウドへ保存しました（{status}：+{score}点）。",
+    "savedLocalTpl": "{vakit}の礼拝を端末に保存しました（{status}：+{score}点）。接続時に自動でクラウドへ送信されます。",
+    "errSaveException": "保存中にエラーが発生しました。",
+    "errPickUserToDelete": "削除したいユーザーを「選択してください」メニューから先に選んでください。",
+    "errNoUsersToDelete": "削除できる登録済みユーザーがありません。",
+    "confirmDeleteUserTpl": "ユーザー「{label}」をこの端末のリストからのみ削除します（サーバー上の記録は保持されます）。よろしいですか？",
+    "deletingUserStatus": "端末リストからユーザーを削除しています...",
+    "errDeleteUserFailed": "ユーザーを削除できませんでした。",
+    "deletedUserDoneTpl": "ユーザー「{label}」を端末リストから削除しました。サーバー上のデータは保持されています。新規作成すると別の10桁番号が発行されます。",
+    "errDeleteUserException": "ユーザーの削除中にエラーが発生しました。",
+    "errPickRecordToDelete": "下の一覧から削除したい礼拝記録をタップして選んでください。",
+    "confirmDeleteRecordTpl": "{date} · {vakit} · {time}（{score}点）の記録を完全に削除しますか？",
+    "deletingRecordStatus": "記録を削除しています...",
+    "errCloudPermDenied": "クラウド削除の権限が拒否されました。Firestoreのルールを確認してください。",
+    "errDeleteRecordFailed": "記録を削除できませんでした。",
+    "deletedRecordCloudTpl": "{date} · {vakit}の記録を端末とクラウドから削除しました。",
+    "deletedRecordLocalTpl": "{date} · {vakit}の記録を端末から削除しました。接続時にクラウドからも削除されます。",
+    "errDeleteRecordException": "記録の削除中にエラーが発生しました。",
+    "profileMetaTpl": "生年月日: {birth} · コード: {code}",
+    "noRecordsYet": "礼拝記録はまだありません。",
+    "localPendingBadge": "⏳ 端末内",
+    "ptsShortTpl": "{score}点",
+    "pageAriaTpl": "ページ {n}",
+    "totalScoreLeftTpl": "合計スコア（{n}回）",
+    "totalScoreRightTpl": "{score}点",
+    "errEnterFullCode": "10桁の個人番号をすべて入力してください。",
+    "errUserNotFound": "この10桁の番号に該当するユーザーは見つかりませんでした。",
+    "errQueryException": "照会中にエラーが発生しました。",
+    "tabAllTpl": "すべて（{n}）",
+    "tabPageTpl": "タブ {n}",
+    "noRecordsInTab": "このタブに礼拝記録はありません。",
+    "tabScoreLeftTpl": "タブ：{tabScore}点 · 総合計",
+    "pdfNotReady": "PDF作成機能の準備ができていません。",
+    "pdfPreparing": "PDFを作成しています...",
+    "pdfCreated": "PDFレポートを作成しました。",
+    "errCloudUserNotFound": "この10桁の番号に該当するユーザーはクラウドに見つかりませんでした。",
+    "errPdfCreate": "PDFを作成できませんでした。",
+    "errPdfException": "PDFの作成中にエラーが発生しました。"
+  }
+};
+</script>
+<script src="../vendor/firebase/firebase-app-compat.js"></script>
+<script src="../vendor/firebase/firebase-auth-compat.js"></script>
+<script src="../vendor/firebase/firebase-firestore-compat.js"></script>
+<script src="../locations_data.js"></script>
+<script src="../namaz-web-bridge.js"></script>
+<script src="app-engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="sw" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ustadi wa Swala</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="app" id="appRoot">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="backBtn" class="icon-btn hidden" type="button" aria-label="Rudi nyuma">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+          </button>
+          <div class="topbar-title-group">
+            <span id="topbarEyebrow" class="topbar-eyebrow">Mwongozo wa hatua kwa hatua</span>
+            <h1 id="topbarTitle" class="topbar-title">Ustadi wa Swala</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button id="topVakitlerBtn" class="icon-btn" type="button" aria-label="Nyakati za Swala" title="Nyakati za Swala">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 15.5 14" />
+            </svg>
+          </button>
+          <button id="topEgitimciBtn" class="icon-btn" type="button" aria-label="Ukurasa wa Mwalimu na Mzazi" title="Ukurasa wa Mwalimu na Mzazi">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="12" rx="1.8" fill="#10b981" stroke="#065f46" stroke-width="1.6"/>
+              <path d="M7 10h6M7 13h4" stroke="#ecfdf5" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M8 16l-2 4M16 16l2 4M12 16v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button id="topSartlarBtn" class="icon-btn" type="button" aria-label="Masharti ya Udhu na Swala" title="Masharti ya Udhu na Swala">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7.5C4 6.7 4.7 6 5.5 6H12v9H5.5C4.7 15 4 14.3 4 13.5v-6z" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
+              <path d="M20 7.5C20 6.7 19.3 6 18.5 6H12v9h6.5c.8 0 1.5-.7 1.5-1.5v-6z" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>
+              <path d="M7 19l5-4 5 4" stroke="#78350f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button id="settingsBtn" class="icon-btn" type="button" aria-label="Mipangilio" title="Mipangilio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent">
+        <section id="homeView" class="view" aria-label="Uchaguzi wa wakati wa swala">
+          <div class="home-intro">
+            <div>
+              <h2 class="home-heading">Chagua Wakati wa Swala</h2>
+              <p class="home-lede">Ili kila mtu wa rika zote aweze kuswali kwa urahisi...</p>
+            </div>
+          </div>
+
+          <button id="resumeBanner" class="resume-banner hidden" type="button">
+            <div>
+              <span class="resume-label">Ulipoishia</span>
+              <span id="resumeTitle" class="resume-title"></span>
+            </div>
+            <span class="resume-cta">Endelea ›</span>
+          </button>
+
+          <div class="vakit-grid">
+            <button class="vakit-card" type="button" data-vakit="sabah">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gSabah" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#3b537d"/>
+                      <stop offset="50%" stop-color="#a291a8"/>
+                      <stop offset="82%" stop-color="#f2cba8"/>
+                      <stop offset="100%" stop-color="#fae4c4"/>
+                    </linearGradient>
+                    <radialGradient id="sSabah" cx="50%" cy="82%" r="36%">
+                      <stop offset="0%" stop-color="#fffef5"/>
+                      <stop offset="45%" stop-color="#fde39b" stop-opacity="0.85"/>
+                      <stop offset="100%" stop-color="#f5ba88" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gSabah)"/>
+                  <circle cx="60" cy="94" r="38" fill="url(#sSabah)"/>
+                  <circle cx="60" cy="96" r="14" fill="#fffdf0"/>
+                  <path d="M0 98 Q30 88 60 96 T120 94 L120 120 L0 120 Z" fill="#c7b8a8" opacity="0.55"/>
+                  <path d="M0 106 Q38 98 74 106 T120 104 L120 120 L0 120 Z" fill="#9d9087" opacity="0.65"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Alfajiri</div>
+                <div class="vakit-sub">Rakaa 2 za Fardhi</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="ogle">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gOgle" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#b8d9eb"/>
+                      <stop offset="60%" stop-color="#e5f0ea"/>
+                      <stop offset="100%" stop-color="#f9edd2"/>
+                    </linearGradient>
+                    <radialGradient id="sOgle" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#fff6b8"/>
+                      <stop offset="55%" stop-color="#f6cc52"/>
+                      <stop offset="100%" stop-color="#f6cc52" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gOgle)"/>
+                  <circle cx="74" cy="36" r="24" fill="url(#sOgle)"/>
+                  <circle cx="74" cy="36" r="10.5" fill="#ffd95a"/>
+                  <path d="M12 48 Q26 40 42 46 Q52 42 60 48 L12 48 Z" fill="#ffffff" opacity="0.72"/>
+                  <path d="M72 68 Q86 60 100 66 Q110 62 118 68 L72 68 Z" fill="#ffffff" opacity="0.65"/>
+                  <path d="M0 90 Q28 70 58 88 T120 82 L120 120 L0 120 Z" fill="#e6cf9f"/>
+                  <path d="M0 102 Q44 86 82 104 T120 98 L120 120 L0 120 Z" fill="#d3b479"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Adhuhuri</div>
+                <div class="vakit-sub">Rakaa 4 za Fardhi</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="ikindi">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gIkindi" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#879da8"/>
+                      <stop offset="45%" stop-color="#e9b26a"/>
+                      <stop offset="100%" stop-color="#f7c873"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gIkindi)"/>
+                  <polygon points="78,34 14,92 38,98" fill="#ffe6a3" opacity="0.28"/>
+                  <polygon points="78,34 46,98 72,102" fill="#ffe6a3" opacity="0.22"/>
+                  <circle cx="78" cy="34" r="11" fill="#fff1b0"/>
+                  <path d="M8 52 Q24 42 42 50 Q56 44 68 54 L8 54 Z" fill="#f9d89c" opacity="0.6"/>
+                  <path d="M0 88 Q32 72 62 88 T120 82 L120 120 L0 120 Z" fill="#d48446"/>
+                  <path d="M0 100 Q40 84 78 100 T120 96 L120 120 L0 120 Z" fill="#9c4e2b"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Alasiri</div>
+                <div class="vakit-sub">Rakaa 4 za Fardhi</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="aksam">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gAksam" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#6b5c82"/>
+                      <stop offset="45%" stop-color="#d26c68"/>
+                      <stop offset="85%" stop-color="#f59e56"/>
+                      <stop offset="100%" stop-color="#f7b963"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gAksam)"/>
+                  <circle cx="60" cy="72" r="18" fill="#ffd27d" opacity="0.45"/>
+                  <circle cx="60" cy="72" r="11.5" fill="#ffb84d"/>
+                  <path d="M0 80 Q28 68 58 80 T120 76 L120 120 L0 120 Z" fill="#a85354" opacity="0.72"/>
+                  <path d="M0 94 Q38 82 74 96 T120 92 L120 120 L0 120 Z" fill="#63324b" opacity="0.88"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Magharibi</div>
+                <div class="vakit-sub">Rakaa 3 za Fardhi</div>
+              </div>
+            </button>
+
+            <button class="vakit-card yatsi" type="button" data-vakit="yatsi">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gYatsi" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#111830"/>
+                      <stop offset="60%" stop-color="#1e294b"/>
+                      <stop offset="100%" stop-color="#2c3a63"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gYatsi)"/>
+                  <path d="M40 24 A13 13 0 1 0 54 44 A10.5 10.5 0 1 1 40 24 Z" fill="#fcd34d"/>
+                  <circle cx="76" cy="28" r="1.4" fill="#fde68a"/>
+                  <circle cx="90" cy="44" r="1.2" fill="#e2e8f0"/>
+                  <circle cx="66" cy="50" r="1.1" fill="#fde68a"/>
+                  <circle cx="28" cy="56" r="1.2" fill="#cbd5e1"/>
+                  <circle cx="96" cy="64" r="1.3" fill="#fde68a"/>
+                  <path d="M0 90 Q34 74 68 88 T120 84 L120 120 L0 120 Z" fill="#17223e"/>
+                  <path d="M0 102 Q42 88 82 102 T120 98 L120 120 L0 120 Z" fill="#0d1326"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Isha</div>
+                <div class="vakit-sub">Rakaa 4 za Fardhi</div>
+              </div>
+            </button>
+          </div>
+
+
+        </section>
+
+        <section id="prayerView" class="view hidden" aria-label="Mwongozo wa Swala">
+          <div class="prayer-top-strip">
+            <span id="prayerContextChip" class="prayer-context-chip">Alfajiri · Rakaa 2 za Fardhi</span>
+            <div class="prayer-quick-actions">
+              <button id="stepListToggleBtn" class="chip-action-btn" type="button" aria-expanded="false"><span class="step-check-dot" aria-hidden="true"></span><span>Hatua</span></button>
+              <span id="stepMeta" class="chip-action-btn" style="cursor:default;pointer-events:none;">Hatua 1 / 1</span>
+            </div>
+          </div>
+
+          <div class="progress-strip" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+
+          <div id="stepDrawer" class="step-drawer hidden" aria-label="Orodha ya hatua">
+            <div class="step-drawer-header">
+              <span class="step-drawer-title">Hatua za Swala</span>
+              <div class="step-drawer-actions">
+                <button id="jumpToScoreStepBtn" class="step-score-pill-btn" type="button"><span class="step-check-dot" aria-hidden="true"></span><span>Alama</span></button>
+                <button id="closeDrawerBtn" class="chip-action-btn" type="button">Funga</button>
+              </div>
+            </div>
+            <div id="stepDrawerList" style="display:flex;flex-direction:column;gap:var(--space-xs);"></div>
+          </div>
+
+          <div id="poseStage" class="pose-stage">
+            <div id="poseSvgWrap" class="pose-svg-wrap" aria-hidden="true"></div>
+            <div class="pose-info-col">
+              <span id="poseRekatTag" class="pose-rekat-tag">Mwanzo</span>
+              <div id="poseTitle" class="pose-title">Nia</div>
+              <div id="poseCue" class="pose-cue">Elekea Kibla na utie nia moyoni.</div>
+            </div>
+            <div class="step-timer-track">
+              <div id="stepTimerFill" class="step-timer-fill"></div>
+            </div>
+          </div>
+
+          <div id="stepBanner" class="step-banner">Kutia Nia</div>
+
+          <div class="reading-stage">
+            <div id="arabicLine" class="arabic-text"></div>
+            <div id="transLine" class="trans-text"></div>
+            <div id="meaningLine" class="meaning-text"></div>
+          </div>
+
+          <div id="completeCard" class="complete-card hidden">
+            <div class="complete-title">Sehemu hii imekamilika</div>
+            <p style="margin:0;font-size:var(--label-size);color:var(--on-surface-variant);">
+              Unaweza kuhifadhi swala uliyoswali kwenye programu kwa kutumia nambari yako binafsi ya tarakimu 10, kurudia kuanzia mwanzo, au kurudi kwenye skrini ya nyakati za swala.
+            </p>
+            <div style="display:flex;flex-direction:column;gap:var(--space-sm);align-items:center;width:100%;">
+              <button id="openNamazKayitBtn" class="btn-primary" type="button" style="width:100%;">
+                Hifadhi Swala Yangu
+              </button>
+              <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;justify-content:center;width:100%;">
+                <button id="restartPrayerBtn" class="btn-secondary" type="button" style="flex:1;">Rudia Mwanzo</button>
+                <button id="backToRekatBtn" class="btn-primary" type="button" style="flex:1;">Rudi kwenye Nyakati</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="sartlarView" class="view hidden" aria-label="Masharti ya Udhu na Swala">
+          <div class="sartlar-tab-container">
+            <div class="sartlar-sub-tab-bar">
+              <button id="sartlarMainTabBilgiler" class="sartlar-main-tab-btn" type="button">
+                <span>Taarifa Muhimu</span>
+              </button>
+            </div>
+            <div class="sartlar-main-tab-bar">
+              <button id="sartlarMainTabAbdest" class="sartlar-main-tab-btn active" type="button">
+                <span>Masharti ya Udhu</span>
+              </button>
+              <button id="sartlarMainTabSartlar" class="sartlar-main-tab-btn" type="button">
+                <span>Masharti ya Swala</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="sartlarAbdestContent">
+            <div id="abdestHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">MAANDALIZI KABLA YA SWALA</div>
+                <h2 class="abdest-header-title">Jinsi ya Kutawadha (Udhu)</h2>
+                <p class="abdest-header-desc">Kabla ya kuanza udhu, tia nia na sema “Bismillahir-Rahmanir-Rahim”. Viungo huoshwa kwa mpangilio kuanzia upande wa kulia, huku ukiepuka kufanya israfu ya maji.</p>
+              </div>
+            </div>
+            <div id="abdestStepsList" class="abdest-steps-list"></div>
+          </div>
+
+          <div id="sartlarNamazContent" class="hidden">
+            <div id="sartlarHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">NGUZO NA MASHARTI 12 YA MSINGI</div>
+                <h2 class="abdest-header-title">Masharti ya Swala</h2>
+                <p class="abdest-header-desc">Ili swala iwe sahihi, kuna masharti sita ya maandalizi (nje ya swala) yanayopaswa kutimizwa kabla ya kuanza, na nguzo sita za utekelezaji (ndani ya swala) wakati wa kuswali.</p>
+              </div>
+            </div>
+            <div id="sartlarList" class="abdest-steps-list"></div>
+          </div>
+
+          <div id="sartlarBilgilerContent" class="hidden">
+            <div id="bilgilerHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">MWONGOZO NA MAONYO</div>
+                <h2 class="abdest-header-title">Taarifa Muhimu</h2>
+                <p class="abdest-header-desc">Ukurasa huu una taarifa muhimu na mambo ya kuzingatia kuhusu udhu na swala. Baadhi yake ni haya yafuatayo:</p>
+              </div>
+            </div>
+
+            <div class="abdest-steps-list">
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">1</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Katika sujudu, sehemu ya chini ya vidole vya miguu inapaswa kugusa ardhi na kusimama wima kuelekea Kibla.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">2</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Katika sujudu, paji la uso liwe wazi na liguse moja kwa moja mahali pa kusujudia.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">3</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Wanawake wakiwa katika rukuu na sujudu, tofauti na wanaume, wasitanue viwiko vyao pembeni bali waviweke karibu na miili yao.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">4</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Katika rukuu, sujudu na vikao, tulia bila kutikisika angalau kwa muda wa kusema "SubhanAllah" mara moja.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">5</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Takbira ya kuanzia "Allahu Akbar" isemwe ukiwa umesimama wima kabisa, sio wakati wa kuinama kwenda rukuu.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">6</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Takbira, sura na dua zisisomwe moyoni tu bila kutamka; midomo icheze kiasi cha mswaliji kujisikia mwenyewe.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">7</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Wakati wote wa sujudu, hakikisha miguu yote miwili haipandi juu na kuacha kugusa ardhi kwa wakati mmoja.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">8</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Mahali pa kusujudia pasiwe juu kupita kiasi ukilinganisha na usawa wa miguu na magoti.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">9</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Epuka mijongeo isiyo ya lazima na inayofuatana mfululizo ndani ya swala.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">10</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Wakati wa kuswali, kifua na kiwiliwili visigeuke kutoka mwelekeo wa Kibla.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">11</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Kuzungumza, kucheka kwa sauti, na kula au kunywa ndani ya swala kunabatilisha swala.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">12</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Katika kikao cha mwisho, kaa angalau kwa muda wa kusoma "Attahiyyatu", kisha utoke kwenye swala kwa kutoa salamu.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-warning-box">
+              <div class="warning-title-row">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <span>Kumbusho Muhimu</span>
+              </div>
+              <p>Programu hii ya swala inaweza kutumika kwa madhumuni ya elimu na kujifunza. Iwapo umeshajua kuswali peke yako, haupaswi kutumia programu kama mwongozo wakati unaswali.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="egitimciView" class="view hidden" aria-label="Mwongozo wa Mwalimu na Mzazi">
+          <div class="abdest-header-card">
+            <div>
+              <div class="abdest-header-kicker">MFUMO WA UFUATILIAJI WA WALIMU NA WAZAZI</div>
+              <h2 class="abdest-header-title">Ukurasa wa Mwalimu na Mzazi</h2>
+              <p class="abdest-header-desc">Mfumo huu hauna nenosiri tofauti la ukurasa. Nambari binafsi ya tarakimu 10 anayopewa mtumiaji huwa nayo yeye pekee pamoja na mwalimu au mzazi aliyemshirikisha. Kwa kuingiza nambari hiyo hapa chini, unaweza kuona swala alizoswali mwanafunzi au mtoto wako, saa zake, alama zake na jumla ya alama, pamoja na kuunda ripoti ya PDF.</p>
+            </div>
+            <div class="egitimci-avatar-badge" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+          </div>
+
+          <div class="info-box attention-box">
+            <span class="setting-label" style="color:var(--primary);">Zingatia</span>
+            <p style="margin:0;">Hata wale wanaoswali bila kutumia programu wanaweza kukusanya alama kwa kwenda moja kwa moja kwenye hatua ya mwisho kupitia kichupo cha <strong>Hatua</strong> katika ukurasa wowote wa swala na kujaza fomu ya kuhifadhi. Kwa hiyo, kujazwa kwa fomu hakumaanishi kuwa swala iliswaliwa hatua kwa hatua kwa kufuata programu.</p>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Uchunguzi kwa Nambari ya Tarakimu 10</span>
+            <p>Weka nambari binafsi ya tarakimu 10 ya mtu unayetaka kumfuatilia.</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="eduCodeInput">Nambari Binafsi ya Tarakimu 10</label>
+                <div class="code-input-row">
+                  <input id="eduCodeInput" class="form-input" type="text" inputmode="numeric" maxlength="10" placeholder="Mfano: 4829103756">
+                  <button id="eduSearchBtn" class="btn-primary" type="button" style="flex-shrink:0;padding:0 18px;">Chunguza</button>
+                </div>
+              </div>
+            </div>
+            <div id="eduError" class="error-toast" aria-live="polite"></div>
+            <div id="eduBatchSection" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--outline-variant);display:flex;flex-direction:column;gap:8px;">
+              <span class="setting-label" style="margin-bottom:0;">Uchunguzi wa Pamoja kwa Walimu</span>
+              <p style="margin:0;font-size:var(--label-size);color:var(--on-surface-variant);line-height:1.45;">Andika nambari binafsi za tarakimu 10 ukitenganisha kwa mkato (,). Wanafunzi wote wataandaliwa katika faili moja la PDF, kila mmoja akianza kwenye ukurasa mpya.</p>
+              <textarea id="eduBatchCodesInput" class="form-input" rows="3" placeholder="Mfano: 4829103756, 1928374650, 7391048265" aria-label="Uchunguzi wa Pamoja kwa Walimu" style="width:100%;min-height:76px;padding:10px 12px;resize:vertical;font-family:inherit;line-height:1.45;box-sizing:border-box;"></textarea>
+              <button id="eduBatchSearchBtn" class="btn-primary" type="button" style="width:100%;">Chunguza kwa Pamoja</button>
+              <div id="eduBatchStatus" class="status-toast" style="margin-top:0;min-height:0;" aria-live="polite"></div>
+              <div id="eduBatchError" class="error-toast" style="margin-top:0;min-height:0;" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div id="eduReportCard" class="info-box hidden">
+            <div class="edu-report-header">
+              <div id="eduProfileSummary" style="min-width:0;display:flex;flex-direction:column;gap:2px;"></div>
+              <button id="eduPdfBtn" class="pdf-btn" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="12" y1="18" x2="12" y2="12"></line>
+                  <polyline points="9 15 12 18 15 15"></polyline>
+                </svg>
+                <span>Hamisha kwa PDF</span>
+              </button>
+            </div>
+            <div id="eduPdfStatus" class="status-toast" aria-live="polite"></div>
+            <div id="eduFilterTabs" class="edu-tabs-row" role="tablist" aria-label="Vichupo vya swala"></div>
+            <div id="eduPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="Vichupo vya kurasa"></div>
+            <div id="eduRecordsList" class="record-list"></div>
+            <div id="eduTotalScoreBar" class="total-score-bar"></div>
+          </div>
+        </section>
+
+        <section id="vakitlerView" class="view hidden" aria-label="Nyakati za Swala">
+          <div class="info-box">
+            <span class="setting-label">Uchaguzi wa Eneo (Nchi / Mkoa / Wilaya / Duniani Kote)</span>
+            <p>Unaweza kuchagua kutoka mikoa na wilaya zote pamoja na nchi na miji yote duniani kote, au utumie kisanduku cha utafutaji kupata eneo unalotaka papo hapo.</p>
+            <div class="vakit-search-wrap">
+              <label class="form-label" for="vakitSearchInput">Utafutaji wa Haraka wa Eneo Duniani (Mkoa / Wilaya / Mji)</label>
+              <div class="vakit-search-row">
+                <input id="vakitSearchInput" class="form-input" type="search" placeholder="Mfano: Nairobi, Mombasa, Dar es Salaam, Makka...">
+                <button id="vakitSearchOnlineBtn" class="btn-secondary" type="button" style="flex-shrink:0;padding:0 12px;">Tafuta Duniani</button>
+              </div>
+              <div id="vakitSearchStatus" class="vakit-search-status"></div>
+              <div id="vakitSearchResults" class="vakit-search-results hidden"></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="vakitCountrySelect">Nchi</label>
+                <select id="vakitCountrySelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitProvinceSelect">Mkoa / Jimbo</label>
+                <select id="vakitProvinceSelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitDistrictSelect">Wilaya / Mji</label>
+                <select id="vakitDistrictSelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitMethodSelect">Njia ya Kukokotoa Nyakati</label>
+                <select id="vakitMethodSelect" class="form-select"></select>
+              </div>
+            </div>
+            <div id="vakitTzPill" class="tz-meta-pill">Saa za Eneo: Africa/Nairobi</div>
+          </div>
+
+          <div class="info-box">
+            <div class="vakit-times-header">
+              <div>
+                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">Nyakati za Swala za Kila Siku</span>
+                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+              </div>
+            </div>
+            <div id="vakitTimesList" class="vakit-times-list"></div>
+          </div>
+        </section>
+
+        <section id="namazKayitView" class="view hidden" aria-label="Kuhifadhi Swala">
+          <div class="info-box">
+            <span class="setting-label">Skrini ya Kuhifadhi Swala (Kwa Nambari ya Tarakimu 10)</span>
+            <p>Chagua nambari yako binafsi ya tarakimu 10 kutoka kwenye orodha ili kusajili swala uliyoswali. Alama huhesabiwa kulingana na nyakati za swala za eneo ulilochagua.</p>
+            <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">Alama: Dakika 30 za kwanza alama 100, dakika 30 zinazofuata alama 80, baada ya saa 1 alama 50.</div>
+            <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="kayitCodeSelect">Nambari Binafsi ya Tarakimu 10 (Orodha)</label>
+                <div class="code-input-row">
+                  <select id="kayitCodeSelect" class="form-select" aria-label="Nambari Binafsi ya Tarakimu 10" style="flex:1;min-width:0;">
+                    <option value="">Chagua</option>
+                  </select>
+                  <button id="kayitUserDeleteBtn" class="btn-danger-outline" type="button" disabled aria-label="Futa mtumiaji aliyechaguliwa">Futa Mtumiaji</button>
+                </div>
+                <div id="kayitUserDeleteConfirmBox" class="delete-confirm-box hidden" role="alert">
+                  <div id="kayitUserDeleteConfirmText" style="font-size:var(--label-size);font-weight:600;color:var(--error);line-height:1.4;"></div>
+                  <div class="delete-confirm-actions">
+                    <button id="kayitUserDeleteCancelBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 12px;font-size:var(--label-size);">Ghairi</button>
+                    <button id="kayitUserDeleteConfirmBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 14px;font-size:var(--label-size);background:var(--error);color:#fff;border-color:var(--error);">Ndiyo, Futa</button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="kayitVakitSelect">Swala Iliyoswaliwa</label>
+                <select id="kayitVakitSelect" class="form-select">
+                  <option value="sabah">Alfajiri</option>
+                  <option value="ogle">Adhuhuri</option>
+                  <option value="ikindi">Alasiri</option>
+                  <option value="aksam">Magharibi</option>
+                  <option value="yatsi">Isha</option>
+                </select>
+              </div>
+              <div class="two-col-row">
+                <div class="form-field">
+                  <label class="form-label" for="kayitDateInput">Tarehe (Leo)</label>
+                  <input id="kayitDateInput" class="form-input kayit-locked-input" type="date" readonly disabled aria-readonly="true" tabindex="-1">
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="kayitTimeInput">Saa</label>
+                  <input id="kayitTimeInput" class="form-input kayit-locked-input" type="time" readonly disabled aria-readonly="true" tabindex="-1">
+                </div>
+              </div>
+              <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">Hifadhi Swala na Pata Alama</button>
+            </div>
+            <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
+            <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Huna Nambari ya Tarakimu 10? (Wasifu Mpya)</span>
+            <p>Weka Jina la Mtumiaji na Tarehe ya Kuzaliwa ili kupata nambari yako ya kipekee ya tarakimu 10 ya kuingiza na kuchunguza kumbukumbu.</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="regFullNameInput">Jina la Mtumiaji</label>
+                <input id="regFullNameInput" class="form-input" type="text" placeholder="Mfano: ahmad_hassan">
+              </div>
+              <div class="form-field">
+                <label class="form-label">Tarehe ya Kuzaliwa (Siku - Mwezi - Mwaka)</label>
+                <div class="birth-row">
+                  <select id="regBirthDay" class="form-select" aria-label="Siku ya kuzaliwa">
+                    <option value="">Siku</option>
+                    <option value="01">1</option>
+                    <option value="02">2</option>
+                    <option value="03">3</option>
+                    <option value="04">4</option>
+                    <option value="05">5</option>
+                    <option value="06">6</option>
+                    <option value="07">7</option>
+                    <option value="08">8</option>
+                    <option value="09">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                    <option value="21">21</option>
+                    <option value="22">22</option>
+                    <option value="23">23</option>
+                    <option value="24">24</option>
+                    <option value="25">25</option>
+                    <option value="26">26</option>
+                    <option value="27">27</option>
+                    <option value="28">28</option>
+                    <option value="29">29</option>
+                    <option value="30">30</option>
+                    <option value="31">31</option>
+                  </select>
+                  <select id="regBirthMonth" class="form-select" aria-label="Mwezi wa kuzaliwa">
+                    <option value="">Mwezi</option>
+                    <option value="01">Januari</option>
+                    <option value="02">Februari</option>
+                    <option value="03">Machi</option>
+                    <option value="04">Aprili</option>
+                    <option value="05">Mei</option>
+                    <option value="06">Juni</option>
+                    <option value="07">Julai</option>
+                    <option value="08">Agosti</option>
+                    <option value="09">Septemba</option>
+                    <option value="10">Oktoba</option>
+                    <option value="11">Novemba</option>
+                    <option value="12">Desemba</option>
+                  </select>
+                  <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="Mwaka" aria-label="Mwaka wa kuzaliwa">
+                </div>
+              </div>
+              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">Unda Nambari Binafsi ya Tarakimu 10</button>
+            </div>
+            <div id="regError" class="error-toast" aria-live="polite"></div>
+            <div id="regResultBox" class="generated-code-box hidden">
+              <div style="font-size:var(--label-size);font-weight:600;color:var(--positive);">Nambari Yako Binafsi ya Tarakimu 10 Imeundwa</div>
+              <div id="regGeneratedCode" class="generated-code-value"></div>
+              <div style="font-size:var(--label-size);color:var(--on-surface-variant);">Nambari hii ni nenosiri lako la kuingiza na kuchunguza kumbukumbu; mshirikishe mwalimu au mzazi wako pekee.</div>
+              <div id="regSyncHint" class="hidden" style="font-size:var(--label-size);color:#b45309;margin-top:4px;"></div>
+              <button id="regCopyCodeBtn" class="btn-secondary" type="button" style="margin-top:8px;min-height:36px;padding:4px 14px;font-size:var(--label-size);">Nakili Nambari</button>
+            </div>
+          </div>
+
+          <div id="kayitReportCard" class="info-box hidden">
+            <span class="setting-label">Kumbukumbu Binafsi za Swala</span>
+            <div id="kayitProfileSummary" class="profile-summary-bar"></div>
+            <div id="kayitRecordsActionBar" class="records-action-bar">
+              <div id="kayitSelectHint" style="font-size:0.74rem;color:var(--on-surface-variant);flex:1;">Gusa kumbukumbu unayotaka kufuta, kisha bonyeza kitufe cha "Futa".</div>
+              <button id="kayitDeleteBtn" class="btn-danger-outline" type="button" style="min-height:36px;padding:0 14px;">Futa</button>
+            </div>
+            <div id="kayitDeleteConfirmBox" class="delete-confirm-box hidden" role="alert" style="margin-top:0;margin-bottom:8px;">
+              <div id="kayitDeleteConfirmText" style="font-size:var(--label-size);font-weight:600;color:var(--error);line-height:1.4;"></div>
+              <div class="delete-confirm-actions">
+                <button id="kayitDeleteCancelBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 12px;font-size:var(--label-size);">Ghairi</button>
+                <button id="kayitDeleteConfirmBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 14px;font-size:var(--label-size);background:var(--error);color:#fff;border-color:var(--error);">Ndiyo, Futa</button>
+              </div>
+            </div>
+            <div id="kayitRecordStatus" class="status-toast" style="margin-top:0;margin-bottom:4px;" aria-live="polite"></div>
+            <div id="kayitRecordError" class="error-toast" style="margin-top:0;margin-bottom:4px;min-height:0;" aria-live="polite"></div>
+            <div id="kayitTotalScoreBar" class="total-score-bar" style="margin-top:0;margin-bottom:10px;"></div>
+            <div id="kayitRecordsList" class="record-list"></div>
+            <div id="kayitPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="Kurasa za kumbukumbu binafsi" style="margin-top:8px;margin-bottom:4px;flex-wrap:wrap;"></div>
+          </div>
+        </section>
+
+        <section id="settingsView" class="view hidden" aria-label="Mipangilio">
+          <div class="info-box">
+            <span class="setting-label">Lugha ya Programu / Language</span>
+            <p>Chagua lugha ya programu. Lugha inapobadilishwa, utaendelea kwenye ukurasa uliopo.</p>
+            <div class="pill-row" id="langRow"></div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">MANDHARI (MWONEKANO)</span>
+            <p>Chagua mwonekano wa mwanga au hali ya giza (usiku).</p>
+            <div class="pill-row" id="themeRow">
+              <button class="pill-btn active" type="button" data-theme="light">Hali ya Mwanga</button>
+              <button class="pill-btn" type="button" data-theme="dark">Hali ya Usiku</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">CHAGUA JINSIA</span>
+            <p>Picha za mienendo ya swala huonyeshwa kulingana na jinsia uliyochagua.</p>
+            <div class="pill-row" id="genderRow">
+              <button class="pill-btn active" type="button" data-gender="e">Mwanaume</button>
+              <button class="pill-btn" type="button" data-gender="k">Mwanamke</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Ukubwa wa Maandishi</span>
+            <p>Rekebisha ukubwa wa mistari ya matamshi na maana kwa Kiswahili.</p>
+            <div class="pill-row" id="fontScaleRow">
+              <button class="pill-btn" type="button" data-scale="0.9">Ndogo</button>
+              <button class="pill-btn active" type="button" data-scale="1">Kawaida</button>
+              <button class="pill-btn" type="button" data-scale="1.2">Kubwa</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Mwongozo wa Sauti</span>
+            <p>Chagua usomaji wa sauti au mlio laini wa tahadhari unapohama kutoka hatua moja kwenda nyingine.</p>
+            <div class="pill-row" id="audioModeRow">
+              <button class="pill-btn active" type="button" data-audio="voice">Usomaji wa Sauti</button>
+              <button class="pill-btn" type="button" data-audio="chime">Mlio wa Mpito</button>
+              <button class="pill-btn" type="button" data-audio="silent">Kimya</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Kasi ya Mtiririko wa Kiotomatiki</span>
+            <p>Weka kasi ya kuhamia hatua inayofuata kitufe cha Cheza (▶) kikiwa kimewashwa.</p>
+            <div class="pill-row" id="speedSettingRow">
+              <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
+              <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
+              <button class="pill-btn" type="button" data-speed="1.25">1.25x</button>
+              <button class="pill-btn" type="button" data-speed="1.5">1.5x</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Tabaka za Mwonekano</span>
+            <p>Chagua maandishi yatakayoonyeshwa kwenye skrini ya hatua za swala.</p>
+            <div class="toggle-list">
+              <div class="toggle-row">
+                <span class="toggle-text">Maandishi ya Kiarabu</span>
+                <button id="toggleArabicBtn" class="switch-btn" type="button" role="switch" aria-checked="false" aria-label="Onyesha maandishi ya Kiarabu"><span class="switch-thumb"></span></button>
+              </div>
+              <div class="toggle-row">
+                <span class="toggle-text">Matamshi ya Kiswahili</span>
+                <button id="toggleTransBtn" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="Onyesha matamshi ya Kiswahili"><span class="switch-thumb"></span></button>
+              </div>
+              <div class="toggle-row">
+                <span class="toggle-text">Maana kwa Kiswahili</span>
+                <button id="toggleMeaningBtn" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="Onyesha maana kwa Kiswahili"><span class="switch-thumb"></span></button>
+              </div>
+            </div>
+          </div>
+
+          <div id="mezhepInfoBox" class="info-box mezhep-info-box">
+            <span class="setting-label">Taarifa kuhusu Madhehebu</span>
+            <p class="mezhep-info-text">Mwongozo wa kuswali katika programu yetu umeandaliwa hasa kwa ajili ya ndugu zetu wanaoanza kujifunza swala. Kwa sababu hiyo, badala ya kufuata madhehebu moja pekee, tumezingatia utekelezaji wa pamoja wa madhehebu yote. Mfumo wa alama na ufuatiliaji ni kwa ajili ya kila mtu, mkubwa kwa mdogo; unamsaidia mtu kuona utaratibu wake wa ibada na kujijengea mazoea ya kuswali kwa wakati.</p>
+          </div>
+
+          <div class="info-box feedback-box">
+            <button id="feedbackToggleBtn" class="feedback-toggle-btn" type="button" aria-expanded="false" aria-controls="feedbackBody">
+              <span class="feedback-toggle-main">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span>Maoni na Mapendekezo</span>
+              </span>
+              <svg class="feedback-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="feedbackBody" class="feedback-collapse" aria-hidden="true">
+              <div class="feedback-collapse-inner">
+                <textarea id="feedbackInput" class="form-input feedback-textarea" rows="4" maxlength="2000" aria-label="Maoni na Mapendekezo" placeholder="Unaweza kuandika maoni, mapendekezo, au tatizo lolote ulilokutana nalo hapa..."></textarea>
+                <button id="feedbackSendBtn" class="btn-primary feedback-send-btn" type="button">Tuma</button>
+                <div id="feedbackError" class="error-toast" aria-live="polite"></div>
+              </div>
+            </div>
+            <div id="feedbackStatus" class="status-toast" aria-live="polite"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="playerBar" class="player-bar hidden">
+        <button id="speedBtn" class="player-mini-btn" type="button" aria-label="Kasi ya uchezaji">1.0x</button>
+        <button id="prevStepBtn" class="player-mini-btn" type="button" aria-label="Hatua iliyotangulia">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+        </button>
+        <button id="playToggleBtn" class="play-circle" type="button" aria-label="Cheza au Sitisha">
+          <svg id="playIconSvg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        </button>
+        <button id="nextStepBtn" class="player-mini-btn" type="button" aria-label="Hatua inayofuata">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+        </button>
+        <button id="fontCycleBtn" class="player-mini-btn" type="button" aria-label="Badilisha ukubwa wa maandishi">Aa</button>
+      </footer>
+    </div>
+  </div>
+<script>
+window.NAMAZ_I18N = {
+  "lang": "sw",
+  "locale": "sw-KE",
+  "speechLang": "sw-KE",
+  "isRootPage": false,
+  "assetBase": "../",
+  "langSelectAria": "Lugha ya Programu / Language",
+  "choosePlaceholder": "Chagua",
+  "topbar": {
+    "homeEyebrow": "Mwongozo wa hatua kwa hatua",
+    "homeTitle": "Ustadi wa Swala",
+    "rekatEyebrowTpl": "Wakati wa {sub}",
+    "rekatTitleTpl": "Swala ya {name}",
+    "prayerEyebrowTpl": "Swala ya {name}",
+    "sartlarEyebrow": "Masharti ya Msingi na Udhu",
+    "sartlarTitle": "Masharti ya Udhu na Swala",
+    "egitimciEyebrow": "Uelekezaji na Ufuatiliaji",
+    "egitimciTitle": "Ukurasa wa Mwalimu na Mzazi",
+    "vakitlerEyebrow": "Eneo na Saa za Eneo",
+    "vakitlerTitle": "Nyakati za Swala",
+    "kayitEyebrow": "Ufuatiliaji wa Alama",
+    "kayitTitle": "Skrini ya Kuhifadhi Swala",
+    "settingsEyebrow": "Mapendeleo",
+    "settingsTitle": "Mipangilio ya Mwonekano na Sauti"
+  },
+  "texts": {
+    "tekbir": {
+      "trans": "Allahu Akbar",
+      "meaning": "Mwenyezi Mungu ni Mkubwa kuliko kila kitu."
+    },
+    "subhanekeParts": [
+      {
+        "trans": "Subhanakallahumma wa bihamdik",
+        "meaning": "Ee Mwenyezi Mungu! Umetakasika na kila upungufu, na ninakusifu kwa sifa Zako njema."
+      },
+      {
+        "trans": "Wa tabarakasmuk",
+        "meaning": "Na jina Lako limetukuka na lina baraka."
+      },
+      {
+        "trans": "Wa ta'ala jadduk",
+        "meaning": "Na utukufu Wako uko juu sana."
+      },
+      {
+        "trans": "Wa la ilaha ghayruk",
+        "meaning": "Na hapana Mola apasaye kuabudiwa kwa haki isipokuwa Wewe."
+      }
+    ],
+    "euzu": {
+      "trans": "A'udhu billahi minash-shaytanir-rajim",
+      "meaning": "Najikinga kwa Mwenyezi Mungu kutokana na shetani aliyefukuzwa."
+    },
+    "besmele": {
+      "trans": "Bismillahir-Rahmanir-Rahim",
+      "meaning": "Kwa jina la Mwenyezi Mungu, Mwingi wa Rehema, Mwenye Kurehemu."
+    },
+    "fatihaParts": [
+      {
+        "trans": "Alhamdu lillahi Rabbil-alamin",
+        "meaning": "Sifa njema zote ni za Mwenyezi Mungu, Mola Mlezi wa walimwengu wote."
+      },
+      {
+        "trans": "Ar-Rahmanir-Rahim",
+        "meaning": "Mwingi wa Rehema, Mwenye Kurehemu."
+      },
+      {
+        "trans": "Maliki yawmid-din",
+        "meaning": "Mfalme wa Siku ya Malipo."
+      },
+      {
+        "trans": "Iyyaka na'budu wa iyyaka nasta'in",
+        "meaning": "Wewe tu tunakuabudu, na Wewe tu tunakuomba msaada."
+      },
+      {
+        "trans": "Ihdinas-siratal-mustaqim",
+        "meaning": "Tuongoze katika njia iliyonyooka;"
+      },
+      {
+        "trans": "Siratalladhina an'amta alayhim",
+        "meaning": "Njia ya wale uliowaneemesha;"
+      },
+      {
+        "trans": "Ghayril-maghdhubi alayhim wa lad-dallin",
+        "meaning": "Sio ya wale waliokasirikiwa wala ya wale waliopotea."
+      },
+      {
+        "trans": "Amin",
+        "meaning": "Ee Mola wetu, pokea dua yetu."
+      }
+    ],
+    "kevserParts": [
+      {
+        "trans": "Inna a'taynakal-kawthar",
+        "meaning": "Hakika Sisi tumekupa kheri nyingi (Al-Kawthar)."
+      },
+      {
+        "trans": "Fasalli lirabbika wanhar",
+        "meaning": "Basi swali kwa ajili ya Mola wako na uchinje (kwa ajili Yake)."
+      },
+      {
+        "trans": "Inna shani'aka huwal-abtar",
+        "meaning": "Hakika mwenye kukuchukia ndiye aliyekatika (na kila kheri)."
+      }
+    ],
+    "ihlasParts": [
+      {
+        "trans": "Qul huwallahu Ahad",
+        "meaning": "Sema: Yeye ni Mwenyezi Mungu Mmoja pekee."
+      },
+      {
+        "trans": "Allahus-Samad",
+        "meaning": "Mwenyezi Mungu ndiye Mkusudiwa (kila kitu kinamtegemea Yeye)."
+      },
+      {
+        "trans": "Lam yalid wa lam yulad",
+        "meaning": "Hakuzaa wala hakuzaliwa."
+      },
+      {
+        "trans": "Wa lam yakun lahu kufuwan ahad",
+        "meaning": "Wala hana anayefanana Naye hata mmoja."
+      }
+    ],
+    "ruku": {
+      "trans": "Subhana Rabbiyal-Adhim",
+      "meaning": "Ametakasika Mola wangu Aliye Mkuu na kila upungufu."
+    },
+    "kavme": {
+      "trans": "Sami'Allahu liman hamidah. Rabbana lakal-hamd.",
+      "meaning": "Mwenyezi Mungu humsikia anayemuhimidi. Ee Mola wetu, sifa njema zote ni Zako."
+    },
+    "secde": {
+      "trans": "Subhana Rabbiyal-A'la",
+      "meaning": "Ametakasika Mola wangu Aliye Juu kabisa na kila upungufu."
+    },
+    "celse": {
+      "trans": "Allahu Akbar (Kukaa kwa muda mfupi kati ya sujudu mbili)",
+      "meaning": "Inuka kutoka sujudu na ukae kwa muda wa tasbihi moja, kisha uende kwenye sujudu ya pili."
+    },
+    "tahiyyatParts": [
+      {
+        "trans": "Attahiyyatu lillahi was-salawatu wat-tayyibat",
+        "meaning": "Maamkizi yote ya utukufu, swala zote na ibada zote njema ni za Mwenyezi Mungu."
+      },
+      {
+        "trans": "Assalamu alayka ayyuhan-nabiyyu wa rahmatullahi wa barakatuh",
+        "meaning": "Amani iwe juu yako ee Nabii, na rehema za Mwenyezi Mungu na baraka Zake."
+      },
+      {
+        "trans": "Assalamu alayna wa ala ibadillahis-salihin",
+        "meaning": "Amani iwe juu yetu na juu ya waja wema wa Mwenyezi Mungu."
+      },
+      {
+        "trans": "Ash-hadu an la ilaha illallah",
+        "meaning": "Nashuhudia kuwa hapana Mola apasaye kuabudiwa kwa haki isipokuwa Mwenyezi Mungu."
+      },
+      {
+        "trans": "Wa ash-hadu anna Muhammadan abduhu wa rasuluh",
+        "meaning": "Na nashuhudia kuwa Muhammad ni mja Wake na Mtume Wake."
+      }
+    ],
+    "salliParts": [
+      {
+        "trans": "Allahumma salli ala Muhammadin wa ala ali Muhammad",
+        "meaning": "Ee Mwenyezi Mungu! Mrehemu Muhammad na jamaa wa Muhammad."
+      },
+      {
+        "trans": "Kama sallayta ala Ibrahima wa ala ali Ibrahim",
+        "meaning": "Kama ulivyomrehemu Ibrahim na jamaa wa Ibrahim."
+      },
+      {
+        "trans": "Innaka hamidun majid",
+        "meaning": "Hakika Wewe ni Mwenye kuhimidiwa, Mwenye utukufu."
+      }
+    ],
+    "barikParts": [
+      {
+        "trans": "Allahumma barik ala Muhammadin wa ala ali Muhammad",
+        "meaning": "Ee Mwenyezi Mungu! Mbariki Muhammad na jamaa wa Muhammad."
+      },
+      {
+        "trans": "Kama barakta ala Ibrahima wa ala ali Ibrahim",
+        "meaning": "Kama ulivyombariki Ibrahim na jamaa wa Ibrahim."
+      },
+      {
+        "trans": "Innaka hamidun majid",
+        "meaning": "Hakika Wewe ni Mwenye kuhimidiwa, Mwenye utukufu."
+      }
+    ],
+    "selamSag": {
+      "trans": "Assalamu alaykum wa rahmatullah (Kulia)",
+      "meaning": "Geuza kichwa kuelekea bega la kulia ukitoa salamu: Amani na rehema za Mwenyezi Mungu ziwe juu yenu."
+    },
+    "selamSol": {
+      "trans": "Assalamu alaykum wa rahmatullah (Kushoto)",
+      "meaning": "Geuza kichwa kuelekea bega la kushoto ukitoa salamu: Amani na rehema za Mwenyezi Mungu ziwe juu yenu."
+    }
+  },
+  "vakitler": {
+    "sabah": {
+      "name": "Alfajiri",
+      "sub": "Swala ya Alfajiri",
+      "summary": "Swala ya fardhi ya rakaa 2.",
+      "rekatLabel": "Rakaa 2 za Fardhi",
+      "niyet": "Nanuia kuswali fardhi ya swala ya Alfajiri ya leo kwa ajili ya Mwenyezi Mungu."
+    },
+    "ogle": {
+      "name": "Adhuhuri",
+      "sub": "Swala ya Adhuhuri",
+      "summary": "Swala ya fardhi ya rakaa 4.",
+      "rekatLabel": "Rakaa 4 za Fardhi",
+      "niyet": "Nanuia kuswali fardhi ya swala ya Adhuhuri ya leo kwa ajili ya Mwenyezi Mungu."
+    },
+    "ikindi": {
+      "name": "Alasiri",
+      "sub": "Swala ya Alasiri",
+      "summary": "Swala ya fardhi ya rakaa 4.",
+      "rekatLabel": "Rakaa 4 za Fardhi",
+      "niyet": "Nanuia kuswali fardhi ya swala ya Alasiri ya leo kwa ajili ya Mwenyezi Mungu."
+    },
+    "aksam": {
+      "name": "Magharibi",
+      "sub": "Swala ya Magharibi",
+      "summary": "Swala ya fardhi ya rakaa 3.",
+      "rekatLabel": "Rakaa 3 za Fardhi",
+      "niyet": "Nanuia kuswali fardhi ya swala ya Magharibi ya leo kwa ajili ya Mwenyezi Mungu."
+    },
+    "yatsi": {
+      "name": "Isha",
+      "sub": "Swala ya Isha",
+      "summary": "Swala ya fardhi ya rakaa 4.",
+      "rekatLabel": "Rakaa 4 za Fardhi",
+      "niyet": "Nanuia kuswali fardhi ya swala ya Isha ya leo kwa ajili ya Mwenyezi Mungu."
+    }
+  },
+  "abdestSteps": [
+    {
+      "title": "Nia na Basmala",
+      "farz": false,
+      "badge": "Sunna",
+      "desc": "Tia nia moyoni: “Nanuia kutawadha kwa ajili ya Mwenyezi Mungu” na useme “Bismillahir-Rahmanir-Rahim”."
+    },
+    {
+      "title": "Kuosha Mikono Hadi Vifundoni",
+      "farz": false,
+      "badge": "Sunna",
+      "desc": "Osha mikono yote miwili hadi vifundoni mara tatu huku ukisugua baina ya vidole."
+    },
+    {
+      "title": "Kusukutua Mdomo (Madhmadha)",
+      "farz": false,
+      "badge": "Sunna",
+      "desc": "Chukua maji kwa kiganja cha kulia na usukutue mdomo mara tatu."
+    },
+    {
+      "title": "Kupandisha Maji Puani (Istinshaq)",
+      "farz": false,
+      "badge": "Sunna",
+      "desc": "Vuta maji puani kwa kiganja cha kulia mara tatu na usafishe kwa mkono wa kushoto."
+    },
+    {
+      "title": "Kuosha Uso",
+      "farz": true,
+      "badge": "Fardhi",
+      "desc": "Osha uso mara tatu kuanzia juu ya paji la uso hadi chini ya kidevu, na kutoka sikio moja hadi jingine. (Kwa mujibu wa madhehebu ya Shafi'i, nia ya udhu pia huletwa wakati wa kuosha uso.)"
+    },
+    {
+      "title": "Kuosha Mikono Hadi Viwikoni",
+      "farz": true,
+      "badge": "Fardhi",
+      "desc": "Osha mkono wa kulia kwanza kisha wa kushoto pamoja na viwiko mara tatu bila kuacha sehemu kavu."
+    },
+    {
+      "title": "Kupaka Maji Kichwa (Mas-hi)",
+      "farz": true,
+      "badge": "Fardhi",
+      "desc": "Paka maji angalau robo ya kichwa kwa mikono yenye unyevunyevu."
+    },
+    {
+      "title": "Kupaka Maji Masikio na Shingo",
+      "farz": false,
+      "badge": "Sunna",
+      "desc": "Paka ndani ya masikio kwa vidole vidogo, nyuma ya masikio kwa vidole gumba, na shingo kwa migongo ya mikono."
+    },
+    {
+      "title": "Kuosha Miguu Hadi Vifundoni (Kongo za Miguu)",
+      "farz": true,
+      "badge": "Fardhi",
+      "desc": "Osha mguu wa kulia kwanza kisha wa kushoto mara tatu kuanzia katikati ya vidole hadi vifundoni vya miguu."
+    }
+  ],
+  "sartlar": {
+    "disTitle": "Masharti 6 ya Nje (Masharti ya Maandalizi)",
+    "icTitle": "Masharti 6 ya Ndani (Nguzo za Swala)",
+    "dis": [
+      {
+        "name": "Twahara ya Hadathi",
+        "desc": "Kujitwaharisha kutokana na hadathi ndogo au kubwa (kama kutokuwa na udhu au janaba) kwa kutawadha au kuoga josho la kisheria."
+      },
+      {
+        "name": "Twahara ya Najisi",
+        "desc": "Mahali pa kuswalia, mwili na nguo viwe safi kutokana na uchafu unaoonekana na najisi."
+      },
+      {
+        "name": "Kusitiri Uchi (Satr-ul-Awra)",
+        "desc": "Kufunika sehemu za mwili zinazowajibika kisheria kusitiriwa wakati wa swala."
+      },
+      {
+        "name": "Kuelekea Kibla",
+        "desc": "Kugeukia upande wa Al-Kaaba iliyoko Makka (Kibla) wakati wa kuswali."
+      },
+      {
+        "name": "Kuingia kwa Wakati",
+        "desc": "Kuswali kila swala baada ya wakati wake uliowekwa kuingia."
+      },
+      {
+        "name": "Nia",
+        "desc": "Kujua moyoni ni swala ipi unayoiswali na kuelekea kwa ajili ya radhi za Mwenyezi Mungu."
+      }
+    ],
+    "ic": [
+      {
+        "name": "Takbira ya Kufungia Swala",
+        "desc": "Kuingia katika swala kwa kusema “Allahu Akbar” kama takbira ya mwanzo."
+      },
+      {
+        "name": "Kisimamo (Qiyam)",
+        "desc": "Kusimama wima katika swala kwa yule mwenye uwezo."
+      },
+      {
+        "name": "Kisomo (Qiraa)",
+        "desc": "Kusoma Suratul-Fatiha na sura ya ziada kutoka katika Qur'ani Tukufu ukiwa umesimama."
+      },
+      {
+        "name": "Rukuu",
+        "desc": "Kuinama kutoka kiunoni huku mikono ikishika magoti na kutulia kwa muda mfupi."
+      },
+      {
+        "name": "Sujudu",
+        "desc": "Kuinama kwa unyenyekevu kamili ukiweka paji la uso, pua, viganja vya mikono, magoti na ncha za vidole vya miguu ardhini."
+      },
+      {
+        "name": "Kikao cha Mwisho (Qa'da ya Mwisho)",
+        "desc": "Kukaa mwishoni mwa swala angalau kwa kiasi cha kusoma Attahiyyatu."
+      }
+    ]
+  },
+  "poseMeta": {
+    "niyet": {
+      "title": "Nia",
+      "cue": "Elekea Kibla na utie nia moyoni."
+    },
+    "tekbir": {
+      "title": "Takbira ya Kufungia",
+      "cue": "Inua mikono na utamke takbira."
+    },
+    "kiyam": {
+      "title": "Kisimamo (Qiyam)",
+      "cue": "Simama wima ukifunga mikono na usome kisomo."
+    },
+    "ruku": {
+      "title": "Rukuu",
+      "cue": "Inama mgongo ukiwa sawa, weka mikono magotini."
+    },
+    "kavme": {
+      "title": "Kusimama (Itidal)",
+      "cue": "Inuka wima kabisa kutoka rukuu."
+    },
+    "secde": {
+      "title": "Sujudu",
+      "cue": "Weka paji la uso, pua, mikono, magoti na miguu ardhini."
+    },
+    "celse": {
+      "title": "Jalsa (Kati ya Sujudu)",
+      "cue": "Kaa kwa muda mfupi kati ya sujudu mbili."
+    },
+    "oturus": {
+      "title": "Kikao (Tahiyatu)",
+      "cue": "Kaa juu ya miguu na weka mikono mapajani."
+    },
+    "selam_sag": {
+      "title": "Salamu ya Kulia",
+      "cue": "Geuza kichwa kuelekea bega la kulia ukitoa salamu."
+    },
+    "selam_sol": {
+      "title": "Salamu ya Kushoto",
+      "cue": "Geuza kichwa kuelekea bega la kushoto ukitoa salamu."
+    }
+  },
+  "steps": {
+    "prepLabel": "Maandalizi",
+    "niyetBanner": "Kutia Nia",
+    "niyetMeaning": "Elekea Kibla na utie nia moyoni ya swala unayotaka kuswali.",
+    "startLabel": "Mwanzo",
+    "iftitahBanner": "Takbira ya Kufungia Swala",
+    "rekatLabelTpl": "Rakaa ya {r}",
+    "subhaneke": "Dua ya Subhanaka",
+    "euzu": "Audhu (Istiadha)",
+    "besmele": "Basmala",
+    "fatiha": "Suratul-Fatiha",
+    "kevser": "Suratul-Kawthar",
+    "ihlas": "Suratul-Ikhlas",
+    "rukuTekbir": "Takbira ya Rukuu",
+    "rukuTekbirMeaning": "Inama kwenda rukuu ukisema Allahu Akbar (Mwenyezi Mungu ni Mkubwa).",
+    "ruku": "Rukuu",
+    "kavme": "Kusimama kutoka Rukuu (Itidal)",
+    "secde1Tekbir": "Takbira ya Sujudu",
+    "secde1TekbirMeaning": "Shuka kwenda sujudu ukisema Allahu Akbar (Mwenyezi Mungu ni Mkubwa).",
+    "secde1": "Sujudu ya 1",
+    "celseTekbir": "Takbira ya Kikao kati ya Sujudu",
+    "celseTekbirMeaning": "Inuka kutoka sujudu ukisema Allahu Akbar (Mwenyezi Mungu ni Mkubwa) na ukae kwa muda mfupi kati ya sujudu mbili.",
+    "secde2Tekbir": "Takbira ya Sujudu",
+    "secde2TekbirMeaning": "Shuka kwenda sujudu ya pili ukisema Allahu Akbar (Mwenyezi Mungu ni Mkubwa).",
+    "secde2": "Sujudu ya 2",
+    "rekat2End": "Mwisho wa Rakaa ya 2",
+    "firstSitTekbir": "Takbira ya Kikao cha Kwanza",
+    "sitTekbirMeaning": "Unapokaa chini, sema “Allahu Akbar” (Mwenyezi Mungu ni Mkubwa).",
+    "firstSitTahiyyat": "Kikao cha Kwanza · Attahiyyatu",
+    "lastSitLabel": "Kikao cha Mwisho",
+    "lastSitTekbir": "Takbira ya Kikao cha Mwisho",
+    "lastSitTahiyyat": "Kikao cha Mwisho · Attahiyyatu",
+    "salli": "Allahumma Salli",
+    "barik": "Allahumma Barik",
+    "finishLabel": "Kukamilisha",
+    "selamSag": "Salamu ya Kulia",
+    "selamSol": "Salamu ya Kushoto",
+    "standNextLabelTpl": "Kusimama kwa Rakaa ya {r}",
+    "standNextTekbirTpl": "Takbira ya Rakaa ya {r}",
+    "standNextMeaningTpl": "Inuka kutoka sujudu ukisema “Allahu Akbar” (Mwenyezi Mungu ni Mkubwa) kwa ajili ya rakaa ya {r}.",
+    "stand3Label": "Kusimama kwa Rakaa ya 3",
+    "stand3Tekbir": "Takbira ya Rakaa ya 3",
+    "stand3Meaning": "Inuka kutoka kikao cha kwanza ukisema “Allahu Akbar” (Mwenyezi Mungu ni Mkubwa) kwa ajili ya rakaa ya 3."
+  },
+  "methodShort": {
+    "DIYANET": "Diyanet",
+    "MWL": "MWL",
+    "ISNA": "ISNA",
+    "UMM_AL_QURA": "Umm al-Qura",
+    "EGYPTIAN": "Misri",
+    "KARACHI": "Karachi",
+    "SINGAPORE": "Singapuri",
+    "DUBAI": "Dubai",
+    "KUWAIT": "Kuwait",
+    "QATAR": "Qatar",
+    "TEHRAN": "Tehran"
+  },
+  "methodFull": {
+    "AUTO": "Kiotomatiki (Kwa Eneo)",
+    "DIYANET": "Diyanet (Uturuki)",
+    "MWL": "Jumuiya ya Ulimwengu wa Kiislamu (MWL)",
+    "ISNA": "ISNA (Amerika Kaskazini)",
+    "UMM_AL_QURA": "Umm al-Qura (Makka)",
+    "EGYPTIAN": "Mamlaka Kuu ya Misri",
+    "KARACHI": "Chuo cha Sayansi ya Kiislamu Karachi",
+    "SINGAPORE": "Singapuri / Malaysia (MUIS)",
+    "DUBAI": "Dubai / Falme za Kiarabu",
+    "KUWAIT": "Kuwait",
+    "QATAR": "Qatar",
+    "TEHRAN": "Tehran"
+  },
+  "timeRows": {
+    "imsak": "Imsaki",
+    "gunes": "Mawio ya Jua",
+    "ogle": "Adhuhuri",
+    "ikindi": "Alasiri",
+    "aksam": "Magharibi",
+    "yatsi": "Isha",
+    "nextBadge": "Inayofuata"
+  },
+  "vakitLabels": {
+    "sabah": "Alfajiri",
+    "ogle": "Adhuhuri",
+    "ikindi": "Alasiri",
+    "aksam": "Magharibi",
+    "yatsi": "Isha"
+  },
+  "statusLabels": {
+    "on_time_30": "Dakika 30 za kwanza",
+    "in_time": "Dakika 31-60",
+    "qada": "Dakika 60+"
+  },
+  "ui": {
+    "progressPillTpl": "{done} / {total} fardhi",
+    "stepMetaTpl": "Hatua {idx} / {total}",
+    "playAria": "Cheza",
+    "pauseAria": "Sitisha",
+    "audioVoice": "Sauti",
+    "audioChime": "Mlio",
+    "audioSilent": "Kimya",
+    "genderMalePill": "Kwa Wanaume",
+    "genderFemalePill": "Kwa Wanawake",
+    "copiedBtn": "Imenakiliwa ✓",
+    "copyBtn": "Nakili Nambari",
+    "offlineFoundTpl": "Maeneo {n} yamepatikana (orodha ya nje ya mtandao). Kwa maeneo madogo zaidi, bonyeza \"Tafuta Duniani\".",
+    "offlineNotFound": "Hakuna matokeo kwenye orodha iliyohifadhiwa. Unaweza kutafuta mtandaoni kwa \"Tafuta Duniani\".",
+    "searchMinChars": "Andika angalau herufi 2 ili kutafuta.",
+    "searchingOnline": "Inatafuta duniani kote...",
+    "onlineFoundTpl": "Matokeo {n} yamepatikana duniani kote:",
+    "onlineNotFound": "Hakuna matokeo ya mtandaoni yaliyopatikana. Tafadhali angalia muunganisho wako wa intaneti.",
+    "searchError": "Hitilafu imetokea wakati wa kutafuta.",
+    "selectedLocTpl": "Eneo lililochaguliwa: {prov} / {dist}",
+    "selectedCustomLocTpl": "Imechaguliwa kutoka maeneo ya dunia: {prov} / {dist}",
+    "tzPillTpl": "Saa za Eneo: {tz} · Njia: {method}",
+    "localTimeTpl": "Saa za Eneo: {hm}",
+    "syncOfflineTpl": "Hali ya nje ya mtandao: kumbukumbu {n} zinasubiri kwenye kifaa. Zitasawazishwa wingu kiotomatiki intaneti ikirejea.",
+    "syncPendingTpl": "Inasubiri kusawazishwa wingu (kumbukumbu {n}). Zitatumwa kiotomatiki intaneti ikiunganishwa.",
+    "syncSuccess": "Kumbukumbu zote za kifaa zimesawazishwa wingu kwa mafanikio ✓",
+    "optLoggedTpl": "{base} (Imehifadhiwa leo)",
+    "optActiveTpl": "{base} (Wakati unaoendelea)",
+    "optQadaTpl": "{base} (Kadhaa · Wakati uliopita)",
+    "optClosedTpl": "{base} (Imefungwa)",
+    "errInvalidName": "Tafadhali weka Jina sahihi la Mtumiaji.",
+    "errBirthFormat": "Weka tarehe ya kuzaliwa kama tarakimu: Siku (2), Mwezi (2) na Mwaka (4).",
+    "errBridgeUnavailable": "Haikuwezekana kuunganisha na kiungo cha data cha programu.",
+    "errInvalidBirth": "Tafadhali weka tarehe sahihi ya kuzaliwa.",
+    "errProfileCreate": "Haikuwezekana kuunda wasifu. Tafadhali hakiki taarifa zako.",
+    "regOfflineHint": "Imehifadhiwa nje ya mtandao; itasawazishwa wingu kiotomatiki intaneti ikirejea.",
+    "errRegisterGeneric": "Hitilafu imetokea wakati wa usajili.",
+    "errSelectCode": "Tafadhali chagua nambari yako binafsi ya tarakimu 10 kutoka kwenye orodha.",
+    "errSelectCodeFirst": "Tafadhali chagua kwanza nambari yako binafsi ya tarakimu 10 kutoka kwenye orodha.",
+    "errCloudUnavailable": "Haikuwezekana kufikia hifadhidata ya wingu. Angalia muunganisho wako wa intaneti.",
+    "errCodeRecordsNotFound": "Hakuna kumbukumbu zilizopatikana kwa nambari hii ya tarakimu 10.",
+    "errDateTimeRequired": "Tafadhali chagua taarifa za tarehe na saa.",
+    "savingStatus": "Inahifadhi...",
+    "errCodeNotFound": "Nambari ya tarakimu 10 haikupatikana. Unaweza kuunda nambari mpya hapa chini kwanza.",
+    "errDuplicatePrayer": "Swala ya wakati huu tayari imehifadhiwa leo; haiwezekani kusajili mara mbili kwa wakati mmoja.",
+    "errPastDate": "Swala za jana na siku zilizopita hazikubaliwi.",
+    "errFutureDate": "Haiwezekani kuhifadhi swala kwa tarehe ya baadaye.",
+    "errFutureTime": "Haiwezekani kuhifadhi swala kwa saa ijayo.",
+    "errFuturePrayer": "Swala ambazo wakati wake haujaingia haziwezi kuhifadhiwa.",
+    "errOldQada": "Wakati wa swala hii umeshapita; ni wakati unaoendelea sasa pekee unaoweza kuhifadhiwa.",
+    "errBeforeStart": "Saa iliyochaguliwa haiwezi kuwa kabla ya muda wa kuanza kwa swala hii.",
+    "errInvalidDateTime": "Tafadhali weka tarehe na saa sahihi.",
+    "errCloudConnect": "Haikuwezekana kuunganisha na hifadhidata ya wingu. Angalia intaneti yako na ujaribu tena.",
+    "errSaveGeneric": "Haikuwezekana kuhifadhi swala. Hakiki taarifa zako.",
+    "savedCloudTpl": "Swala ya {vakit} imehifadhiwa na kupakiwa wingu ({status}: alama +{score}).",
+    "savedLocalTpl": "Swala ya {vakit} imehifadhiwa kwenye kifaa ({status}: alama +{score}). Itatumwa wingu kiotomatiki intaneti ikirejea.",
+    "errSaveException": "Hitilafu imetokea wakati wa kuhifadhi.",
+    "errPickUserToDelete": "Tafadhali chagua kwanza mtumiaji unayetaka kumwondoa kutoka kwenye orodha ya \"Chagua\".",
+    "errNoUsersToDelete": "Hakuna mtumiaji aliyesajiliwa wa kufuta katika mfumo.",
+    "confirmDeleteUserTpl": "Unakaribia kumwondoa mtumiaji {label} kutoka kwenye orodha ya kifaa hiki pekee (kumbukumbu za seva zitabaki salama). Una uhakika?",
+    "deletingUserStatus": "Inamwondoa mtumiaji kutoka orodha ya kifaa...",
+    "errDeleteUserFailed": "Haikuwezekana kufuta mtumiaji.",
+    "deletedUserDoneTpl": "Mtumiaji {label} ameondolewa kutoka orodha ya kifaa. Data iliyo kwenye seva imehifadhiwa; ukiunda mtumiaji mpya utapewa nambari mpya ya tarakimu 10.",
+    "errDeleteUserException": "Hitilafu imetokea wakati wa kufuta mtumiaji.",
+    "errPickRecordToDelete": "Tafadhali gusa kumbukumbu ya swala hapa chini unayotaka kufuta ili kuichagua.",
+    "confirmDeleteRecordTpl": "Je, unataka kufuta kabisa kumbukumbu ya {date} · {vakit} · {time} (alama {score})?",
+    "deletingRecordStatus": "Inafuta kumbukumbu...",
+    "errCloudPermDenied": "Ruhusa ya kufuta wingu imekataliwa. Hakiki kanuni za Firestore.",
+    "errDeleteRecordFailed": "Haikuwezekana kufuta kumbukumbu.",
+    "deletedRecordCloudTpl": "Kumbukumbu ya {date} · {vakit} imefutwa kwenye kifaa na kwenye wingu.",
+    "deletedRecordLocalTpl": "Kumbukumbu ya {date} · {vakit} imefutwa kwenye kifaa. Itafutwa wingu pia intaneti ikirejea.",
+    "errDeleteRecordException": "Hitilafu imetokea wakati wa kufuta kumbukumbu.",
+    "profileMetaTpl": "Tarehe ya Kuzaliwa: {birth} · Nambari: {code}",
+    "noRecordsYet": "Bado hakuna kumbukumbu za swala.",
+    "localPendingBadge": "⏳ Kifaa",
+    "ptsShortTpl": "alama {score}",
+    "pageAriaTpl": "Ukurasa {n}",
+    "totalScoreLeftTpl": "Jumla ya Alama (Swala {n})",
+    "totalScoreRightTpl": "Alama {score}",
+    "errEnterFullCode": "Tafadhali weka nambari binafsi ya tarakimu 10 kwa ukamilifu.",
+    "errUserNotFound": "Hakuna mtumiaji aliyepatikana kwa nambari hii ya tarakimu 10.",
+    "errQueryException": "Hitilafu imetokea wakati wa uchunguzi.",
+    "tabAllTpl": "Zote ({n})",
+    "tabPageTpl": "Kichupo {n}",
+    "noRecordsInTab": "Hakuna kumbukumbu za swala katika kichupo hiki.",
+    "tabScoreLeftTpl": "Kichupo: Alama {tabScore} · Jumla Kuu",
+    "pdfNotReady": "Kitengenezaji cha PDF hakiko tayari.",
+    "pdfPreparing": "Inaandaa PDF...",
+    "pdfCreated": "Ripoti ya PDF imeundwa.",
+    "errCloudUserNotFound": "Mtumiaji mwenye nambari hii ya tarakimu 10 hakupatikana kwenye wingu.",
+    "errPdfCreate": "Haikuwezekana kuunda PDF.",
+    "errPdfException": "Hitilafu imetokea wakati wa kuunda PDF."
+  }
+};
+</script>
+<script src="../vendor/firebase/firebase-app-compat.js"></script>
+<script src="../vendor/firebase/firebase-auth-compat.js"></script>
+<script src="../vendor/firebase/firebase-firestore-compat.js"></script>
+<script src="../locations_data.js"></script>
+<script src="../namaz-web-bridge.js"></script>
+<script src="app-engine.js"></script>
+</body>
+</html>

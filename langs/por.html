@@ -61,7 +61,6 @@
               <h2 class="home-heading">Escolha a Oração</h2>
               <p class="home-lede">Para que pessoas de todas as idades possam orar com facilidade...</p>
             </div>
-            <span id="homeProgressPill" class="progress-pill">0 / 5 fard</span>
           </div>
 
           <button id="resumeBanner" class="resume-banner hidden" type="button">
@@ -745,11 +744,9 @@
             </div>
           </div>
 
-          <div class="info-box">
-            <span class="setting-label">Progresso Salvo</span>
-            <p>Para cada oração diária realizada, uma borda verde aparece ao redor da imagem na tela inicial. Essas bordas verdes mostram o número de orações realizadas naquele dia. Aqui você pode redefinir seus registros de orações concluídas e seu progresso.</p>
-            <button id="resetProgressBtn" class="danger-btn" type="button">Redefinir Progresso</button>
-            <div id="resetStatus" class="status-toast" aria-live="polite"></div>
+          <div id="mezhepInfoBox" class="info-box mezhep-info-box">
+            <span class="setting-label">Informação sobre a Escola Jurídica (Madhhab)</span>
+            <p class="mezhep-info-text">O guia de oração do nosso aplicativo foi preparado especialmente para nossos irmãos e irmãs que estão conhecendo a oração agora. Por isso, em vez de seguir uma única escola jurídica, baseia-se nas práticas comuns de todas as escolas. Já o sistema de pontuação e acompanhamento é para todos, jovens e adultos; ele ajuda cada pessoa a acompanhar sua própria rotina de adoração e a criar o hábito de realizar a oração no horário.</p>
           </div>
         </section>
       </main>
@@ -836,7 +833,7 @@ window.NAMAZ_I18N = {
       { trans: "Wa lam yakun lahu kufuwan ahad", meaning: "E não há nada nem ninguém comparável a Ele." }
     ],
     ruku: {
-      trans: "Subhana Rabbiyal-'Azim (3 vezes)",
+      trans: "Subhana Rabbiyal-'Azim",
       meaning: "Glorificado seja meu Senhor, o Grandioso, livre de toda imperfeição."
     },
     kavme: {
@@ -844,7 +841,7 @@ window.NAMAZ_I18N = {
       meaning: "Allah ouve quem O louva. Ó nosso Senhor, a Ti pertence todo o louvor."
     },
     secde: {
-      trans: "Subhana Rabbiyal-A'la (3 vezes)",
+      trans: "Subhana Rabbiyal-A'la",
       meaning: "Glorificado seja meu Senhor, o Altíssimo, livre de toda imperfeição."
     },
     celse: {
@@ -945,16 +942,16 @@ window.NAMAZ_I18N = {
     fatiha: "Surata Al-Fatiha",
     kevser: "Surata Al-Kawthar",
     ihlas: "Surata Al-Ikhlas",
-    rukuTekbir: "Takbir ao Inclinar-se para o Ruku",
+    rukuTekbir: "Takbir do Ruku",
     rukuTekbirMeaning: "Inclina-se para o Ruku dizendo “Allahu Akbar” (Allah é o Maior).",
     ruku: "Ruku (Inclinação)",
-    kavme: "Erguer-se do Ruku (Qawmah)",
-    secde1Tekbir: "Takbir para a 1ª Prostração (Sujud)",
+    kavme: "Erguer-se do Ruku (I'tidal)",
+    secde1Tekbir: "Takbir da Prostração",
     secde1TekbirMeaning: "Desce-se para a prostração dizendo “Allahu Akbar” (Allah é o Maior).",
     secde1: "1ª Prostração (Sujud)",
-    celseTekbir: "Takbir ao Sentar-se entre as Prostrações (Jalsah)",
+    celseTekbir: "Takbir de Sentar-se entre as Prostrações",
     celseTekbirMeaning: "Ergue-se da prostração dizendo “Allahu Akbar” (Allah é o Maior) e senta-se brevemente entre as duas prostrações.",
-    secde2Tekbir: "Takbir para a 2ª Prostração (Sujud)",
+    secde2Tekbir: "Takbir da Prostração",
     secde2TekbirMeaning: "Desce-se para a segunda prostração dizendo “Allahu Akbar” (Allah é o Maior).",
     secde2: "2ª Prostração (Sujud)",
     rekat2End: "Final do 2º Rakaat",
@@ -970,10 +967,10 @@ window.NAMAZ_I18N = {
     selamSag: "Salam à Direita",
     selamSol: "Salam à Esquerda",
     standNextLabelTpl: "Levantar para o {r}º Rakaat",
-    standNextTekbirTpl: "Takbir ao Levantar para o {r}º Rakaat",
+    standNextTekbirTpl: "Takbir do {r}º Rakaat",
     standNextMeaningTpl: "Levanta-se da prostração dizendo “Allahu Akbar” (Allah é o Maior) para iniciar o {r}º rakaat.",
     stand3Label: "Levantar para o 3º Rakaat",
-    stand3Tekbir: "Takbir ao Levantar para o 3º Rakaat",
+    stand3Tekbir: "Takbir do 3º Rakaat",
     stand3Meaning: "Levanta-se do primeiro assento dizendo “Allahu Akbar” (Allah é o Maior) para iniciar o 3º rakaat."
   },
 
@@ -1007,7 +1004,7 @@ window.NAMAZ_I18N = {
   },
 
   timeRows: {
-    imsak: "Alvorada (Fajr / Imsak)",
+    imsak: "Alvorada",
     gunes: "Nascer do Sol",
     ogle: "Meio-dia (Dhuhr)",
     ikindi: "Tarde (Asr)",
@@ -1042,9 +1039,6 @@ window.NAMAZ_I18N = {
     genderFemalePill: "Para Mulheres",
     copiedBtn: "Copiado ✓",
     copyBtn: "Copiar Código",
-    resetConfirmBtn: "Toque novamente para confirmar",
-    resetBtn: "Redefinir Progresso",
-    resetDone: "Todo o progresso salvo foi redefinido.",
     offlineFoundTpl: "{n} localizações encontradas (catálogo offline). Para localidades menores, toque em \"Buscar no Mundo\".",
     offlineNotFound: "Nenhuma correspondência encontrada no catálogo salvo. Você pode pesquisar online em \"Buscar no Mundo\".",
     searchMinChars: "Digite pelo menos 2 caracteres para pesquisar.",

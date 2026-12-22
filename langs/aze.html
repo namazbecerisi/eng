@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="az" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Namaz Bacarığı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="app" id="appRoot">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="backBtn" class="icon-btn hidden" type="button" aria-label="Geri qayıt">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+          </button>
+          <div class="topbar-title-group">
+            <span id="topbarEyebrow" class="topbar-eyebrow">Addım-addım bələdçi</span>
+            <h1 id="topbarTitle" class="topbar-title">Namaz Bacarığı</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button id="topVakitlerBtn" class="icon-btn" type="button" aria-label="Namaz Vaxtları" title="Namaz Vaxtları">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 15.5 14" />
+            </svg>
+          </button>
+          <button id="topEgitimciBtn" class="icon-btn" type="button" aria-label="Müəllim Səhifəsi" title="Müəllim Səhifəsi">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="12" rx="1.8" fill="#10b981" stroke="#065f46" stroke-width="1.6"/>
+              <path d="M7 10h6M7 13h4" stroke="#ecfdf5" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M8 16l-2 4M16 16l2 4M12 16v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button id="topSartlarBtn" class="icon-btn" type="button" aria-label="Dəstəmaz və Namazın Şərtləri" title="Dəstəmaz və Namazın Şərtləri">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7.5C4 6.7 4.7 6 5.5 6H12v9H5.5C4.7 15 4 14.3 4 13.5v-6z" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
+              <path d="M20 7.5C20 6.7 19.3 6 18.5 6H12v9h6.5c.8 0 1.5-.7 1.5-1.5v-6z" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>
+              <path d="M7 19l5-4 5 4" stroke="#78350f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button id="settingsBtn" class="icon-btn" type="button" aria-label="Ayarlar" title="Ayarlar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent">
+        <section id="homeView" class="view" aria-label="Vaxt seçimi">
+          <div class="home-intro">
+            <div>
+              <h2 class="home-heading">Vaxt Seçin</h2>
+              <p class="home-lede">Hər yaşdan hər kəs namazı asanlıqla qılsın deyə...</p>
+            </div>
+          </div>
+
+          <button id="resumeBanner" class="resume-banner hidden" type="button">
+            <div>
+              <span class="resume-label">Qaldığınız yer</span>
+              <span id="resumeTitle" class="resume-title"></span>
+            </div>
+            <span class="resume-cta">Davam et ›</span>
+          </button>
+
+          <div class="vakit-grid">
+            <button class="vakit-card" type="button" data-vakit="sabah">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gSabah" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#3b537d"/>
+                      <stop offset="50%" stop-color="#a291a8"/>
+                      <stop offset="82%" stop-color="#f2cba8"/>
+                      <stop offset="100%" stop-color="#fae4c4"/>
+                    </linearGradient>
+                    <radialGradient id="sSabah" cx="50%" cy="82%" r="36%">
+                      <stop offset="0%" stop-color="#fffef5"/>
+                      <stop offset="45%" stop-color="#fde39b" stop-opacity="0.85"/>
+                      <stop offset="100%" stop-color="#f5ba88" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gSabah)"/>
+                  <circle cx="60" cy="94" r="38" fill="url(#sSabah)"/>
+                  <circle cx="60" cy="96" r="14" fill="#fffdf0"/>
+                  <path d="M0 98 Q30 88 60 96 T120 94 L120 120 L0 120 Z" fill="#c7b8a8" opacity="0.55"/>
+                  <path d="M0 106 Q38 98 74 106 T120 104 L120 120 L0 120 Z" fill="#9d9087" opacity="0.65"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Sübh</div>
+                <div class="vakit-sub">2 Rükət Fərz</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="ogle">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gOgle" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#b8d9eb"/>
+                      <stop offset="60%" stop-color="#e5f0ea"/>
+                      <stop offset="100%" stop-color="#f9edd2"/>
+                    </linearGradient>
+                    <radialGradient id="sOgle" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#fff6b8"/>
+                      <stop offset="55%" stop-color="#f6cc52"/>
+                      <stop offset="100%" stop-color="#f6cc52" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gOgle)"/>
+                  <circle cx="74" cy="36" r="24" fill="url(#sOgle)"/>
+                  <circle cx="74" cy="36" r="10.5" fill="#ffd95a"/>
+                  <path d="M12 48 Q26 40 42 46 Q52 42 60 48 L12 48 Z" fill="#ffffff" opacity="0.72"/>
+                  <path d="M72 68 Q86 60 100 66 Q110 62 118 68 L72 68 Z" fill="#ffffff" opacity="0.65"/>
+                  <path d="M0 90 Q28 70 58 88 T120 82 L120 120 L0 120 Z" fill="#e6cf9f"/>
+                  <path d="M0 102 Q44 86 82 104 T120 98 L120 120 L0 120 Z" fill="#d3b479"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Zöhr</div>
+                <div class="vakit-sub">4 Rükət Fərz</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="ikindi">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gIkindi" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#879da8"/>
+                      <stop offset="45%" stop-color="#e9b26a"/>
+                      <stop offset="100%" stop-color="#f7c873"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gIkindi)"/>
+                  <polygon points="78,34 14,92 38,98" fill="#ffe6a3" opacity="0.28"/>
+                  <polygon points="78,34 46,98 72,102" fill="#ffe6a3" opacity="0.22"/>
+                  <circle cx="78" cy="34" r="11" fill="#fff1b0"/>
+                  <path d="M8 52 Q24 42 42 50 Q56 44 68 54 L8 54 Z" fill="#f9d89c" opacity="0.6"/>
+                  <path d="M0 88 Q32 72 62 88 T120 82 L120 120 L0 120 Z" fill="#d48446"/>
+                  <path d="M0 100 Q40 84 78 100 T120 96 L120 120 L0 120 Z" fill="#9c4e2b"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Əsr</div>
+                <div class="vakit-sub">4 Rükət Fərz</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="aksam">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gAksam" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#6b5c82"/>
+                      <stop offset="45%" stop-color="#d26c68"/>
+                      <stop offset="85%" stop-color="#f59e56"/>
+                      <stop offset="100%" stop-color="#f7b963"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gAksam)"/>
+                  <circle cx="60" cy="72" r="18" fill="#ffd27d" opacity="0.45"/>
+                  <circle cx="60" cy="72" r="11.5" fill="#ffb84d"/>
+                  <path d="M0 80 Q28 68 58 80 T120 76 L120 120 L0 120 Z" fill="#a85354" opacity="0.72"/>
+                  <path d="M0 94 Q38 82 74 96 T120 92 L120 120 L0 120 Z" fill="#63324b" opacity="0.88"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Məğrib</div>
+                <div class="vakit-sub">3 Rükət Fərz</div>
+              </div>
+            </button>
+
+            <button class="vakit-card yatsi" type="button" data-vakit="yatsi">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gYatsi" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#111830"/>
+                      <stop offset="60%" stop-color="#1e294b"/>
+                      <stop offset="100%" stop-color="#2c3a63"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gYatsi)"/>
+                  <path d="M40 24 A13 13 0 1 0 54 44 A10.5 10.5 0 1 1 40 24 Z" fill="#fcd34d"/>
+                  <circle cx="76" cy="28" r="1.4" fill="#fde68a"/>
+                  <circle cx="90" cy="44" r="1.2" fill="#e2e8f0"/>
+                  <circle cx="66" cy="50" r="1.1" fill="#fde68a"/>
+                  <circle cx="28" cy="56" r="1.2" fill="#cbd5e1"/>
+                  <circle cx="96" cy="64" r="1.3" fill="#fde68a"/>
+                  <path d="M0 90 Q34 74 68 88 T120 84 L120 120 L0 120 Z" fill="#17223e"/>
+                  <path d="M0 102 Q42 88 82 102 T120 98 L120 120 L0 120 Z" fill="#0d1326"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">İşa</div>
+                <div class="vakit-sub">4 Rükət Fərz</div>
+              </div>
+            </button>
+          </div>
+
+
+        </section>
+
+        <section id="prayerView" class="view hidden" aria-label="Namaz bacarığı">
+          <div class="prayer-top-strip">
+            <span id="prayerContextChip" class="prayer-context-chip">Sübh · 2 Rükət Fərz</span>
+            <div class="prayer-quick-actions">
+              <button id="stepListToggleBtn" class="chip-action-btn" type="button" aria-expanded="false"><span class="step-check-dot" aria-hidden="true"></span><span>Addımlar</span></button>
+              <span id="stepMeta" class="chip-action-btn" style="cursor:default;pointer-events:none;">Addım 1 / 1</span>
+            </div>
+          </div>
+
+          <div class="progress-strip" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+
+          <div id="stepDrawer" class="step-drawer hidden" aria-label="Addım siyahısı">
+            <div class="step-drawer-header">
+              <span class="step-drawer-title">Namaz Addımları</span>
+              <div class="step-drawer-actions">
+                <button id="jumpToScoreStepBtn" class="step-score-pill-btn" type="button"><span class="step-check-dot" aria-hidden="true"></span><span>Xal</span></button>
+                <button id="closeDrawerBtn" class="chip-action-btn" type="button">Bağla</button>
+              </div>
+            </div>
+            <div id="stepDrawerList" style="display:flex;flex-direction:column;gap:var(--space-xs);"></div>
+          </div>
+
+          <div id="poseStage" class="pose-stage">
+            <div id="poseSvgWrap" class="pose-svg-wrap" aria-hidden="true"></div>
+            <div class="pose-info-col">
+              <span id="poseRekatTag" class="pose-rekat-tag">Başlanğıc</span>
+              <div id="poseTitle" class="pose-title">Niyyət</div>
+              <div id="poseCue" class="pose-cue">Qibləyə yönəlib qəlbən niyyət edilir.</div>
+            </div>
+            <div class="step-timer-track">
+              <div id="stepTimerFill" class="step-timer-fill"></div>
+            </div>
+          </div>
+
+          <div id="stepBanner" class="step-banner">Niyyət Deyilir</div>
+
+          <div class="reading-stage">
+            <div id="arabicLine" class="arabic-text"></div>
+            <div id="transLine" class="trans-text"></div>
+            <div id="meaningLine" class="meaning-text"></div>
+          </div>
+
+          <div id="completeCard" class="complete-card hidden">
+            <div class="complete-title">Bu bölmə tamamlandı</div>
+            <p style="margin:0;font-size:var(--label-size);color:var(--on-surface-variant);">
+              Qıldığınız namazı 10 rəqəmli şəxsi kodunuzla tətbiq daxilində qeyd edə, başdan təkrarlaya və ya vaxtlar ekranına qayıda bilərsiniz.
+            </p>
+            <div style="display:flex;flex-direction:column;gap:var(--space-sm);align-items:center;width:100%;">
+              <button id="openNamazKayitBtn" class="btn-primary" type="button" style="width:100%;">
+                Namazımı Qeyd Et
+              </button>
+              <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;justify-content:center;width:100%;">
+                <button id="restartPrayerBtn" class="btn-secondary" type="button" style="flex:1;">Başdan Təkrarla</button>
+                <button id="backToRekatBtn" class="btn-primary" type="button" style="flex:1;">Vaxtlara Qayıt</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="sartlarView" class="view hidden" aria-label="Dəstəmaz və Namazın Şərtləri">
+          <div class="sartlar-tab-container">
+            <div class="sartlar-sub-tab-bar">
+              <button id="sartlarMainTabBilgiler" class="sartlar-main-tab-btn" type="button">
+                <span>Vacib Məlumatlar</span>
+              </button>
+            </div>
+            <div class="sartlar-main-tab-bar">
+              <button id="sartlarMainTabAbdest" class="sartlar-main-tab-btn active" type="button">
+                <span>Dəstəmazın Şərtləri</span>
+              </button>
+              <button id="sartlarMainTabSartlar" class="sartlar-main-tab-btn" type="button">
+                <span>Namazın Şərtləri</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="sartlarAbdestContent">
+            <div id="abdestHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">NAMAZDAN ƏVVƏL HAZIRLIQ</div>
+                <h2 class="abdest-header-title">Dəstəmaz Necə Alınır?</h2>
+                <p class="abdest-header-desc">Dəstəmaza başlamazdan əvvəl niyyət edilir və “Bismillahir-Rəhmanir-Rəhim” deyilir. Əzalar sağdan başlanaraq ardıcıllıqla yuyulur; suyu israf etməməyə diqqət yetirilir.</p>
+              </div>
+            </div>
+            <div id="abdestStepsList" class="abdest-steps-list"></div>
+          </div>
+
+          <div id="sartlarNamazContent" class="hidden">
+            <div id="sartlarHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">12 ƏSAS RÜKN VƏ HAZIRLIQ</div>
+                <h2 class="abdest-header-title">Namazın Şərtləri</h2>
+                <p class="abdest-header-desc">Namazın səhih olması üçün başlamazdan əvvəl yerinə yetirilməli olan altı hazırlıq (xarici) və namaz əsnasında əməl edilməli olan altı tətbiq (daxili) şərti vardır.</p>
+              </div>
+            </div>
+            <div id="sartlarList" class="abdest-steps-list"></div>
+          </div>
+
+          <div id="sartlarBilgilerContent" class="hidden">
+            <div id="bilgilerHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">BƏLƏDÇİ VƏ XƏBƏRDARLIQLAR</div>
+                <h2 class="abdest-header-title">Vacib Məlumatlar</h2>
+                <p class="abdest-header-desc">Bu səhifədə dəstəmaz və namaz mövzularında vacib məlumatlar və diqqət edilməli olan bəzi məqamlar yer almışdır. Onlardan bəziləri bunlardır:</p>
+              </div>
+            </div>
+
+            <div class="abdest-steps-list">
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">1</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Səcdədə ayaq barmaqlarının altı yerə dəyməli və dik olmalıdır.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">2</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Səcdədə alın hissəsi açıq olmalı və birbaşa səcdə yerinə dəyməlidir.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">3</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Qadınlar rükuda və səcdədə ikən kişilərdən fərqli olaraq dirsəklərini yana açmamalı, bədənlərinə yaxın saxlamalıdırlar.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">4</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Rükuda, səcdədə və oturuşlarda ən azı bir dəfə "Subhanəllah" deyəcək qədər hərəkətsiz dayanılmalıdır.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">5</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Başlanğıc təkbiri "Allahu Əkbər" tam ayaq üstə ikən alınmalı, rükuya əyilərkən deyilməməlidir.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">6</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Təkbir, surə və dualar ürəkdən deyil; dodaqlar tərpədilərək insanın özü eşidəcəyi qədər oxunmalıdır.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">7</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Səcdə boyunca hər iki ayağın birdən yerdən üzülməməsinə diqqət edilməlidir.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">8</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Səcdə edilən yer ayaq və diz səviyyəsindən həddindən artıq hündür olmamalıdır.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">9</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Namazda lazımsız və ardıcıl hərəkətlərdən çəkinilməlidir.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">10</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Namaz əsnasında sinə və bədən qiblə istiqamətindən çevrilməməlidir.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">11</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Namazda danışmaq, ucadan gülmək və bir şey yeyib-içmək namazı pozur.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">12</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Son oturuşda ən azı "Əttəhiyyatu" oxunacaq qədər oturulmalı və salam verilərək namazdan çıxılmalıdır.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-warning-box">
+              <div class="warning-title-row">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <span>Vacib Qeyd</span>
+              </div>
+              <p>Bu namaz tətbiqi tədris və öyrənmə məqsədilə istifadə edilə bilər. Əgər təkbaşına namaz qılmağı öyrənmisinizsə, namaz qılarkən bələdçi kimi tətbiqdən istifadə etməməlisiniz.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="egitimciView" class="view hidden" aria-label="Müəllim və Valideyn Bələdçisi">
+          <div class="abdest-header-card">
+            <div>
+              <div class="abdest-header-kicker">MÜƏLLİM VƏ VALİDEYN İZLƏMƏ SİSTEMİ</div>
+              <h2 class="abdest-header-title">Müəllim və Valideyn Səhifəsi</h2>
+              <p class="abdest-header-desc">Bu sistemdə ayrıca səhifə şifrəsi yoxdur. İstifadəçiyə verilən 10 rəqəmli şəxsi nömrə yalnız istifadəçidə və onun paylaşdığı müəllim və ya valideyndə olur. Aşağıya 10 rəqəmli nömrəni daxil edərək şagirdinizin/övladınızın qıldığı namazları, saatlarını, xallarını və ümumi xalını görə, PDF hesabatı yarada bilərsiniz.</p>
+            </div>
+            <div class="egitimci-avatar-badge" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+          </div>
+
+          <div class="info-box attention-box">
+            <span class="setting-label" style="color:var(--primary);">Diqqət</span>
+            <p style="margin:0;">Tətbiqdən istifadə etmədən namaz qılanlar da xal toplamaq üçün istənilən namaz səhifəsindəki <strong>Addımlar</strong> bölməsindən birbaşa son addıma keçərək qeydiyyat formasını doldura bilərlər. Buna görə formanın doldurulması namazın tətbiq vasitəsilə addım-addım qılındığı anlamına gəlmir.</p>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">10 Rəqəmli Nömrə ilə Sorğulama</span>
+            <p>İzləmək istədiyiniz şəxsin 10 rəqəmli şəxsi nömrəsini daxil edin.</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="eduCodeInput">10 Rəqəmli Şəxsi Nömrə</label>
+                <div class="code-input-row">
+                  <input id="eduCodeInput" class="form-input" type="text" inputmode="numeric" maxlength="10" placeholder="Məs: 4829103756">
+                  <button id="eduSearchBtn" class="btn-primary" type="button" style="flex-shrink:0;padding:0 18px;">Sorğula</button>
+                </div>
+              </div>
+            </div>
+            <div id="eduError" class="error-toast" aria-live="polite"></div>
+            <div id="eduBatchSection" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--outline-variant);display:flex;flex-direction:column;gap:8px;">
+              <span class="setting-label" style="margin-bottom:0;">Müəllimlər üçün Toplu Sorğulama</span>
+              <p style="margin:0;font-size:var(--label-size);color:var(--on-surface-variant);line-height:1.45;">10 rəqəmli şəxsi nömrələri aralarına vergül (,) qoyaraq yazın. Bütün şagirdlər tək PDF faylında, hər biri yeni səhifədən başlayacaq şəkildə hazırlanır.</p>
+              <textarea id="eduBatchCodesInput" class="form-input" rows="3" placeholder="Məs: 4829103756, 1928374650, 7391048265" aria-label="Müəllimlər üçün Toplu Sorğulama" style="width:100%;min-height:76px;padding:10px 12px;resize:vertical;font-family:inherit;line-height:1.45;box-sizing:border-box;"></textarea>
+              <button id="eduBatchSearchBtn" class="btn-primary" type="button" style="width:100%;">Toplu Sorğula</button>
+              <div id="eduBatchStatus" class="status-toast" style="margin-top:0;min-height:0;" aria-live="polite"></div>
+              <div id="eduBatchError" class="error-toast" style="margin-top:0;min-height:0;" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div id="eduReportCard" class="info-box hidden">
+            <div class="edu-report-header">
+              <div id="eduProfileSummary" style="min-width:0;display:flex;flex-direction:column;gap:2px;"></div>
+              <button id="eduPdfBtn" class="pdf-btn" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="12" y1="18" x2="12" y2="12"></line>
+                  <polyline points="9 15 12 18 15 15"></polyline>
+                </svg>
+                <span>PDF-ə Çevir</span>
+              </button>
+            </div>
+            <div id="eduPdfStatus" class="status-toast" aria-live="polite"></div>
+            <div id="eduFilterTabs" class="edu-tabs-row" role="tablist" aria-label="Namaz vərəqləri"></div>
+            <div id="eduPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="Səhifə vərəqləri"></div>
+            <div id="eduRecordsList" class="record-list"></div>
+            <div id="eduTotalScoreBar" class="total-score-bar"></div>
+          </div>
+        </section>
+
+        <section id="vakitlerView" class="view hidden" aria-label="Namaz Vaxtları">
+          <div class="info-box">
+            <span class="setting-label">Məkan Seçimi (Ölkə / Bölgə / Şəhər / Dünya Üzrə)</span>
+            <p>Dünya üzrə bütün ölkə və şəhərlərdən seçim edə, yaxud axtarış xanası ilə istədiyiniz yaşayış məntəqəsini anında tapa bilərsiniz.</p>
+            <div class="vakit-search-wrap">
+              <label class="form-label" for="vakitSearchInput">Dünya Üzrə Sürətli Məkan Axtarışı (Bölgə / Rayon / Şəhər)</label>
+              <div class="vakit-search-row">
+                <input id="vakitSearchInput" class="form-input" type="search" placeholder="Məs: Bakı, Gəncə, Məkkə, Berlin...">
+                <button id="vakitSearchOnlineBtn" class="btn-secondary" type="button" style="flex-shrink:0;padding:0 12px;">Dünyada Axtar</button>
+              </div>
+              <div id="vakitSearchStatus" class="vakit-search-status"></div>
+              <div id="vakitSearchResults" class="vakit-search-results hidden"></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="vakitCountrySelect">Ölkə</label>
+                <select id="vakitCountrySelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitProvinceSelect">Bölgə / Vilayət</label>
+                <select id="vakitProvinceSelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitDistrictSelect">Şəhər / Rayon</label>
+                <select id="vakitDistrictSelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitMethodSelect">Vaxt Hesablama Standartı</label>
+                <select id="vakitMethodSelect" class="form-select"></select>
+              </div>
+            </div>
+            <div id="vakitTzPill" class="tz-meta-pill">Saat Qurşağı: Asia/Baku</div>
+          </div>
+
+          <div class="info-box">
+            <div class="vakit-times-header">
+              <div>
+                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">Gündəlik Namaz Vaxtları</span>
+                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+              </div>
+            </div>
+            <div id="vakitTimesList" class="vakit-times-list"></div>
+          </div>
+        </section>
+
+        <section id="namazKayitView" class="view hidden" aria-label="Namaz Sonu Qeydiyyat">
+          <div class="info-box">
+            <span class="setting-label">Namaz Qeydiyyat Ekranı (10 Rəqəmli Kod ilə)</span>
+            <p>Açılan menyudan 10 rəqəmli şəxsi nömrənizi seçərək qıldığınız namazı qeyd edin. Xallandırma seçilmiş məkanınızın namaz vaxtlarına əsasən hesablanır.</p>
+            <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">Xallandırma: İlk 30 dəqiqədə 100 xal, sonrakı 30 dəqiqədə 80 xal, 1 saatdan sonra 50 xal.</div>
+            <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="kayitCodeSelect">10 Rəqəmli Şəxsi Nömrə (Açılan Menyu)</label>
+                <div class="code-input-row">
+                  <select id="kayitCodeSelect" class="form-select" aria-label="10 Rəqəmli Şəxsi Nömrə" style="flex:1;min-width:0;">
+                    <option value="">Seçin</option>
+                  </select>
+                  <button id="kayitUserDeleteBtn" class="btn-danger-outline" type="button" disabled aria-label="Seçilmiş istifadəçini sil">İstifadəçini Sil</button>
+                </div>
+                <div id="kayitUserDeleteConfirmBox" class="delete-confirm-box hidden" role="alert">
+                  <div id="kayitUserDeleteConfirmText" style="font-size:var(--label-size);font-weight:600;color:var(--error);line-height:1.4;"></div>
+                  <div class="delete-confirm-actions">
+                    <button id="kayitUserDeleteCancelBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 12px;font-size:var(--label-size);">Ləğv et</button>
+                    <button id="kayitUserDeleteConfirmBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 14px;font-size:var(--label-size);background:var(--error);color:#fff;border-color:var(--error);">Bəli, Sil</button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="kayitVakitSelect">Qılınan Namaz</label>
+                <select id="kayitVakitSelect" class="form-select">
+                  <option value="sabah">Sübh</option>
+                  <option value="ogle">Zöhr</option>
+                  <option value="ikindi">Əsr</option>
+                  <option value="aksam">Məğrib</option>
+                  <option value="yatsi">İşa</option>
+                </select>
+              </div>
+              <div class="two-col-row">
+                <div class="form-field">
+                  <label class="form-label" for="kayitDateInput">Tarix (Bu gün)</label>
+                  <input id="kayitDateInput" class="form-input kayit-locked-input" type="date" readonly disabled aria-readonly="true" tabindex="-1">
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="kayitTimeInput">Saat</label>
+                  <input id="kayitTimeInput" class="form-input kayit-locked-input" type="time" readonly disabled aria-readonly="true" tabindex="-1">
+                </div>
+              </div>
+              <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">Namazı Qeyd Et və Xalla</button>
+            </div>
+            <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
+            <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">10 Rəqəmli Nömrəniz Yoxdur? (Yeni Profil)</span>
+            <p>İstifadəçi Adı və Doğum Tarixi daxil edərək sizə məxsus, unikal 10 rəqəmli məlumat daxiletmə/sorğulama nömrəsi əldə edə bilərsiniz.</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="regFullNameInput">İstifadəçi Adı</label>
+                <input id="regFullNameInput" class="form-input" type="text" placeholder="Məs: elvin_aliyev">
+              </div>
+              <div class="form-field">
+                <label class="form-label">Doğum Tarixi (Gün - Ay - İl)</label>
+                <div class="birth-row">
+                  <select id="regBirthDay" class="form-select" aria-label="Doğum günü">
+                    <option value="">Gün</option>
+                    <option value="01">1</option>
+                    <option value="02">2</option>
+                    <option value="03">3</option>
+                    <option value="04">4</option>
+                    <option value="05">5</option>
+                    <option value="06">6</option>
+                    <option value="07">7</option>
+                    <option value="08">8</option>
+                    <option value="09">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                    <option value="21">21</option>
+                    <option value="22">22</option>
+                    <option value="23">23</option>
+                    <option value="24">24</option>
+                    <option value="25">25</option>
+                    <option value="26">26</option>
+                    <option value="27">27</option>
+                    <option value="28">28</option>
+                    <option value="29">29</option>
+                    <option value="30">30</option>
+                    <option value="31">31</option>
+                  </select>
+                  <select id="regBirthMonth" class="form-select" aria-label="Doğum ayı">
+                    <option value="">Ay</option>
+                    <option value="01">Yanvar</option>
+                    <option value="02">Fevral</option>
+                    <option value="03">Mart</option>
+                    <option value="04">Aprel</option>
+                    <option value="05">May</option>
+                    <option value="06">İyun</option>
+                    <option value="07">İyul</option>
+                    <option value="08">Avqust</option>
+                    <option value="09">Sentyabr</option>
+                    <option value="10">Oktyabr</option>
+                    <option value="11">Noyabr</option>
+                    <option value="12">Dekabr</option>
+                  </select>
+                  <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="İl" aria-label="Doğum ili">
+                </div>
+              </div>
+              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">10 Rəqəmli Şəxsi Nömrə Yarat</button>
+            </div>
+            <div id="regError" class="error-toast" aria-live="polite"></div>
+            <div id="regResultBox" class="generated-code-box hidden">
+              <div style="font-size:var(--label-size);font-weight:600;color:var(--positive);">10 Rəqəmli Şəxsi Nömrəniz Yaradıldı</div>
+              <div id="regGeneratedCode" class="generated-code-value"></div>
+              <div style="font-size:var(--label-size);color:var(--on-surface-variant);">Bu nömrə məlumat daxiletmə və sorğulama şifrənizdir; yalnız müəlliminiz və ya valideyninizlə paylaşın.</div>
+              <div id="regSyncHint" class="hidden" style="font-size:var(--label-size);color:#b45309;margin-top:4px;"></div>
+              <button id="regCopyCodeBtn" class="btn-secondary" type="button" style="margin-top:8px;min-height:36px;padding:4px 14px;font-size:var(--label-size);">Kodu Kopyala</button>
+            </div>
+          </div>
+
+          <div id="kayitReportCard" class="info-box hidden">
+            <span class="setting-label">Şəxsi Namaz Qeydləri</span>
+            <div id="kayitProfileSummary" class="profile-summary-bar"></div>
+            <div id="kayitRecordsActionBar" class="records-action-bar">
+              <div id="kayitSelectHint" style="font-size:0.74rem;color:var(--on-surface-variant);flex:1;">Silmək istədiyiniz qeydin üzərinə toxunun, sonra "Sil" düyməsinə basın.</div>
+              <button id="kayitDeleteBtn" class="btn-danger-outline" type="button" style="min-height:36px;padding:0 14px;">Sil</button>
+            </div>
+            <div id="kayitDeleteConfirmBox" class="delete-confirm-box hidden" role="alert" style="margin-top:0;margin-bottom:8px;">
+              <div id="kayitDeleteConfirmText" style="font-size:var(--label-size);font-weight:600;color:var(--error);line-height:1.4;"></div>
+              <div class="delete-confirm-actions">
+                <button id="kayitDeleteCancelBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 12px;font-size:var(--label-size);">Ləğv et</button>
+                <button id="kayitDeleteConfirmBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 14px;font-size:var(--label-size);background:var(--error);color:#fff;border-color:var(--error);">Bəli, Sil</button>
+              </div>
+            </div>
+            <div id="kayitRecordStatus" class="status-toast" style="margin-top:0;margin-bottom:4px;" aria-live="polite"></div>
+            <div id="kayitRecordError" class="error-toast" style="margin-top:0;margin-bottom:4px;min-height:0;" aria-live="polite"></div>
+            <div id="kayitTotalScoreBar" class="total-score-bar" style="margin-top:0;margin-bottom:10px;"></div>
+            <div id="kayitRecordsList" class="record-list"></div>
+            <div id="kayitPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="Şəxsi qeyd səhifələri" style="margin-top:8px;margin-bottom:4px;flex-wrap:wrap;"></div>
+          </div>
+        </section>
+
+        <section id="settingsView" class="view hidden" aria-label="Ayarlar">
+          <div class="info-box">
+            <span class="setting-label">Tətbiq Dili / Language</span>
+            <p>Tətbiq dilini seçin. Dil dəyişdikdə olduğunuz səhifədə davam edirsiniz.</p>
+            <div class="pill-row" id="langRow"></div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">MÖVZU (GÖRÜNÜŞ)</span>
+            <p>Açıq mövzu və ya qaranlıq (gecə) rejim seçimini edin.</p>
+            <div class="pill-row" id="themeRow">
+              <button class="pill-btn active" type="button" data-theme="light">Açıq Rejim</button>
+              <button class="pill-btn" type="button" data-theme="dark">Gecə Rejimi</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">CİNS SEÇİN</span>
+            <p>Namaz vəziyyəti təsvirləri seçdiyiniz cinsə uyğun göstərilir.</p>
+            <div class="pill-row" id="genderRow">
+              <button class="pill-btn active" type="button" data-gender="e">Kişi</button>
+              <button class="pill-btn" type="button" data-gender="k">Qadın</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Yazı Ölçüsü</span>
+            <p>Oxunuş və Azərbaycan dilində məna sətirlərinin ölçüsünü tənzimləyin.</p>
+            <div class="pill-row" id="fontScaleRow">
+              <button class="pill-btn" type="button" data-scale="0.9">Kiçik</button>
+              <button class="pill-btn active" type="button" data-scale="1">Normal</button>
+              <button class="pill-btn" type="button" data-scale="1.2">Böyük</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Səsli Bələdçi</span>
+            <p>Addım keçidlərində səsli oxunuş və ya yumşaq xəbərdarlıq səsi seçimini edin.</p>
+            <div class="pill-row" id="audioModeRow">
+              <button class="pill-btn active" type="button" data-audio="voice">Səsli Oxunuş</button>
+              <button class="pill-btn" type="button" data-audio="chime">Keçid Səsi</button>
+              <button class="pill-btn" type="button" data-audio="silent">Səssiz</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Avtomatik Axın Sürəti</span>
+            <p>Oynat (▶) düyməsi aktiv ikən növbəti addıma keçid sürətini müəyyənləşdirin.</p>
+            <div class="pill-row" id="speedSettingRow">
+              <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
+              <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
+              <button class="pill-btn" type="button" data-speed="1.25">1.25x</button>
+              <button class="pill-btn" type="button" data-speed="1.5">1.5x</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Görünüş Qatları</span>
+            <p>Namaz addımı ekranında hansı mətnlərin göstəriləcəyini seçin.</p>
+            <div class="toggle-list">
+              <div class="toggle-row">
+                <span class="toggle-text">Ərəbcə Oxunuş</span>
+                <button id="toggleArabicBtn" class="switch-btn" type="button" role="switch" aria-checked="false" aria-label="Ərəbcə oxunuşu göstər"><span class="switch-thumb"></span></button>
+              </div>
+              <div class="toggle-row">
+                <span class="toggle-text">Azərbaycan Dilində Oxunuş</span>
+                <button id="toggleTransBtn" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="Azərbaycan dilində oxunuşu göstər"><span class="switch-thumb"></span></button>
+              </div>
+              <div class="toggle-row">
+                <span class="toggle-text">Azərbaycan Dilində Mənası (Məal)</span>
+                <button id="toggleMeaningBtn" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="Azərbaycan dilində mənasını göstər"><span class="switch-thumb"></span></button>
+              </div>
+            </div>
+          </div>
+
+          <div id="mezhepInfoBox" class="info-box mezhep-info-box">
+            <span class="setting-label">Məzhəb Məlumatı</span>
+            <p class="mezhep-info-text">Tətbiqimizin namaz qılma bələdçisi xüsusilə namazla yeni tanış olan qardaş və bacılarımız üçün hazırlanmışdır. Buna görə də tək bir məzhəb əvəzinə bütün məzhəblərin ortaq tətbiqləri əsas götürülmüşdür. Xallandırma və izləmə sistemi isə böyük-kiçik hər kəs üçündür; insanın öz ibadət nizamını görməsinə və namazı vaxtında qılma vərdişi qazanmasına kömək edir.</p>
+          </div>
+
+          <div class="info-box feedback-box">
+            <button id="feedbackToggleBtn" class="feedback-toggle-btn" type="button" aria-expanded="false" aria-controls="feedbackBody">
+              <span class="feedback-toggle-main">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span>Rəy və Təklif</span>
+              </span>
+              <svg class="feedback-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="feedbackBody" class="feedback-collapse" aria-hidden="true">
+              <div class="feedback-collapse-inner">
+                <textarea id="feedbackInput" class="form-input feedback-textarea" rows="4" maxlength="2000" aria-label="Rəy və Təklif" placeholder="Rəy, təklif və ya qarşılaşdığınız bir vəziyyəti buraya yaza bilərsiniz..."></textarea>
+                <button id="feedbackSendBtn" class="btn-primary feedback-send-btn" type="button">Göndər</button>
+                <div id="feedbackError" class="error-toast" aria-live="polite"></div>
+              </div>
+            </div>
+            <div id="feedbackStatus" class="status-toast" aria-live="polite"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="playerBar" class="player-bar hidden">
+        <button id="speedBtn" class="player-mini-btn" type="button" aria-label="Oynatma sürəti">1.0x</button>
+        <button id="prevStepBtn" class="player-mini-btn" type="button" aria-label="Əvvəlki addım">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+        </button>
+        <button id="playToggleBtn" class="play-circle" type="button" aria-label="Oynat və ya Dayandır">
+          <svg id="playIconSvg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        </button>
+        <button id="nextStepBtn" class="player-mini-btn" type="button" aria-label="Növbəti addım">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+        </button>
+        <button id="fontCycleBtn" class="player-mini-btn" type="button" aria-label="Yazı ölçüsünü dəyişdir">Aa</button>
+      </footer>
+    </div>
+  </div>
+<script>
+window.NAMAZ_I18N = {
+  "lang": "az",
+  "locale": "az-AZ",
+  "speechLang": "az-AZ",
+  "isRootPage": false,
+  "assetBase": "../",
+  "langSelectAria": "Tətbiq Dili / Language",
+  "choosePlaceholder": "Seçin",
+  "topbar": {
+    "homeEyebrow": "Addım-addım bələdçi",
+    "homeTitle": "Namaz Bacarığı",
+    "rekatEyebrowTpl": "{sub} vaxtı",
+    "rekatTitleTpl": "{name} Namazı",
+    "prayerEyebrowTpl": "{name} namazı",
+    "sartlarEyebrow": "Əsas Şərtlər və Dəstəmaz",
+    "sartlarTitle": "Dəstəmaz və Namazın Şərtləri",
+    "egitimciEyebrow": "Rəhbərlik və İzləmə",
+    "egitimciTitle": "Müəllim Səhifəsi",
+    "vakitlerEyebrow": "Məkan və Saat Qurşağı",
+    "vakitlerTitle": "Namaz Vaxtları",
+    "kayitEyebrow": "Xallı İzləmə",
+    "kayitTitle": "Namaz Qeydiyyat Ekranı",
+    "settingsEyebrow": "Seçimlər",
+    "settingsTitle": "Görünüş və Səs Ayarları"
+  },
+  "texts": {
+    "tekbir": {
+      "trans": "Allahu Əkbər",
+      "meaning": "Allah ən böyükdür."
+    },
+    "subhanekeParts": [
+      {
+        "trans": "Subhanəkəllahummə və bihəmdik",
+        "meaning": "Allahım! Sən bütün nöqsan sifətlərdən uzaqsan, Səni həmdinlə təsbih edirəm."
+      },
+      {
+        "trans": "Və təbarəkəsmuk",
+        "meaning": "Sənin adın mübarəkdir."
+      },
+      {
+        "trans": "Və təala cədduk",
+        "meaning": "Sənin əzəmətin ucadır."
+      },
+      {
+        "trans": "Və la ilahə ğəyruk",
+        "meaning": "Səndən başqa ilah yoxdur."
+      }
+    ],
+    "euzu": {
+      "trans": "Əuzu billahi minəş-şeytanir-rəcim",
+      "meaning": "Qovulmuş şeytandan Allaha sığınıram."
+    },
+    "besmele": {
+      "trans": "Bismillahir-Rəhmanir-Rəhim",
+      "meaning": "Mərhəmətli və Rəhmli Allahın adı ilə."
+    },
+    "fatihaParts": [
+      {
+        "trans": "Əlhəmdu lillahi Rəbbil-aləmin",
+        "meaning": "Həmd aləmlərin Rəbbi Allaha məxsusdur."
+      },
+      {
+        "trans": "Ər-Rəhmanir-Rəhim",
+        "meaning": "O, Mərhəmətli və Rəhmlidir."
+      },
+      {
+        "trans": "Maliki yəvmid-din",
+        "meaning": "Haqq-hesab gününün sahibidir."
+      },
+      {
+        "trans": "İyyakə nə'budu və iyyakə nəstəin",
+        "meaning": "Biz yalnız Sənə ibadət edirik və yalnız Səndən kömək diləyirik."
+      },
+      {
+        "trans": "İhdinəs-siratəl-mustəqim",
+        "meaning": "Bizi doğru yola yönəlt;"
+      },
+      {
+        "trans": "Siratəlləzinə ən'əmtə ələyhim",
+        "meaning": "Nemət bəxş etdiyin kəslərin yoluna;"
+      },
+      {
+        "trans": "Ğəyril-məğdubi ələyhim və ləd-dallin",
+        "meaning": "Qəzəbə düçar olanların və azanların yoluna deyil."
+      },
+      {
+        "trans": "Amin",
+        "meaning": "Rəbbimiz, duamızı qəbul et."
+      }
+    ],
+    "kevserParts": [
+      {
+        "trans": "İnna ə'təynakəl-kövsər",
+        "meaning": "Həqiqətən, Biz sənə Kövsəri bəxş etdik."
+      },
+      {
+        "trans": "Fəsəlli li-Rəbbikə vənhər",
+        "meaning": "Elə isə Rəbbin üçün namaz qıl və qurban kəs."
+      },
+      {
+        "trans": "İnnə şaniəkə huvəl-əbtər",
+        "meaning": "Həqiqətən, sənə kin bəsləyənin özü sonsuz və bərəkətsizdir."
+      }
+    ],
+    "ihlasParts": [
+      {
+        "trans": "Qul huvəllahu əhəd",
+        "meaning": "De: O, Allah təkdir."
+      },
+      {
+        "trans": "Allahus-səməd",
+        "meaning": "Allah Səməddir (hər şey Ona möhtacdır)."
+      },
+      {
+        "trans": "Ləm yəlid və ləm yuləd",
+        "meaning": "O, nə doğmuş, nə də doğulmuşdur."
+      },
+      {
+        "trans": "Və ləm yəkun ləhu kufuvən əhəd",
+        "meaning": "Onun heç bir tayı-bərabəri yoxdur."
+      }
+    ],
+    "ruku": {
+      "trans": "Subhanə Rəbbiyəl-Əzim",
+      "meaning": "Əzəmətli Rəbbim hər cür nöqsandan uzaqdır."
+    },
+    "kavme": {
+      "trans": "Səmiallahu limən həmidəh. Rəbbəna ləkəl-həmd.",
+      "meaning": "Allah Özünə həmd edəni eşidir. Rəbbimiz, həmd Sənə məxsusdur."
+    },
+    "secde": {
+      "trans": "Subhanə Rəbbiyəl-Ə'la",
+      "meaning": "Ən uca olan Rəbbim hər cür nöqsandan uzaqdır."
+    },
+    "celse": {
+      "trans": "Allahu Əkbər (İki səcdə arası qısa oturuş)",
+      "meaning": "Səcdədən qalxıb bir təsbih müddəti oturulur, sonra ikinci səcdəyə gedilir."
+    },
+    "tahiyyatParts": [
+      {
+        "trans": "Əttəhiyyatu lillahi vəs-sələvatu vət-təyyibat",
+        "meaning": "Bütün sözlü, bədəni və mali ibadətlər Allaha məxsusdur."
+      },
+      {
+        "trans": "Əssəlamu ələykə əyyuhən-nəbiyyu və rəhmətullahi və bərəkatuh",
+        "meaning": "Ey Peyğəmbər, Allahın salamı, rəhməti və bərəkəti sənin üzərinə olsun."
+      },
+      {
+        "trans": "Əssəlamu ələyna və əla ibadillahis-salihin",
+        "meaning": "Salam bizim və Allahın əməlisaleh qullarının üzərinə olsun."
+      },
+      {
+        "trans": "Əşhədu ən la ilahə illəllah",
+        "meaning": "Şəhadət edirəm ki, Allahdan başqa ilah yoxdur."
+      },
+      {
+        "trans": "Və əşhədu ənnə Muhəmmədən əbduhu və rəsuluh",
+        "meaning": "Və yenə şəhadət edirəm ki, Məhəmməd Onun qulu və elçisidir."
+      }
+    ],
+    "salliParts": [
+      {
+        "trans": "Allahummə salli əla Muhəmmədin və əla ali Muhəmməd",
+        "meaning": "Allahım! Məhəmmədə və Məhəmmədin ailəsinə rəhmət eylə."
+      },
+      {
+        "trans": "Kəma səlləytə əla İbrahimə və əla ali İbrahim",
+        "meaning": "İbrahimə və İbrahimin ailəsinə rəhmət etdiyin kimi."
+      },
+      {
+        "trans": "İnnəkə həmidun məcid",
+        "meaning": "Şübhəsiz ki, Sən tərifə layiq və əzəmətlisən."
+      }
+    ],
+    "barikParts": [
+      {
+        "trans": "Allahummə barik əla Muhəmmədin və əla ali Muhəmməd",
+        "meaning": "Allahım! Məhəmmədə və Məhəmmədin ailəsinə bərəkət bəxş et."
+      },
+      {
+        "trans": "Kəma barəktə əla İbrahimə və əla ali İbrahim",
+        "meaning": "İbrahimə və İbrahimin ailəsinə bərəkət bəxş etdiyin kimi."
+      },
+      {
+        "trans": "İnnəkə həmidun məcid",
+        "meaning": "Şübhəsiz ki, Sən tərifə layiq və əzəmətlisən."
+      }
+    ],
+    "selamSag": {
+      "trans": "Əssəlamu ələykum və rəhmətullah (Sağa)",
+      "meaning": "Baş sağ çiyinə çevrilərək salam verilir: Allahın salamı və rəhməti üzərinizə olsun."
+    },
+    "selamSol": {
+      "trans": "Əssəlamu ələykum və rəhmətullah (Sola)",
+      "meaning": "Baş sol çiyinə çevrilərək salam verilir: Allahın salamı və rəhməti üzərinizə olsun."
+    }
+  },
+  "vakitler": {
+    "sabah": {
+      "name": "Sübh",
+      "sub": "Sübh Namazı",
+      "summary": "2 rükət fərz namazı.",
+      "rekatLabel": "2 Rükət Fərz",
+      "niyet": "Niyyət etdim Allah rizası üçün bugünkü sübh namazının fərzini qılmağa."
+    },
+    "ogle": {
+      "name": "Zöhr",
+      "sub": "Zöhr Namazı",
+      "summary": "4 rükət fərz namazı.",
+      "rekatLabel": "4 Rükət Fərz",
+      "niyet": "Niyyət etdim Allah rizası üçün bugünkü zöhr namazının fərzini qılmağa."
+    },
+    "ikindi": {
+      "name": "Əsr",
+      "sub": "Əsr Namazı",
+      "summary": "4 rükət fərz namazı.",
+      "rekatLabel": "4 Rükət Fərz",
+      "niyet": "Niyyət etdim Allah rizası üçün bugünkü əsr namazının fərzini qılmağa."
+    },
+    "aksam": {
+      "name": "Məğrib",
+      "sub": "Məğrib Namazı",
+      "summary": "3 rükət fərz namazı.",
+      "rekatLabel": "3 Rükət Fərz",
+      "niyet": "Niyyət etdim Allah rizası üçün bugünkü məğrib namazının fərzini qılmağa."
+    },
+    "yatsi": {
+      "name": "İşa",
+      "sub": "İşa Namazı",
+      "summary": "4 rükət fərz namazı.",
+      "rekatLabel": "4 Rükət Fərz",
+      "niyet": "Niyyət etdim Allah rizası üçün bugünkü işa namazının fərzini qılmağa."
+    }
+  },
+  "abdestSteps": [
+    {
+      "title": "Niyyət və Bəsmələ",
+      "farz": false,
+      "badge": "Sünnə",
+      "desc": "“Niyyət etdim Allah rizası üçün dəstəmaz almağa” deyə niyyət edilir və “Bismillahir-Rəhmanir-Rəhim” deyilir."
+    },
+    {
+      "title": "Əlləri Biləklərə Qədər Yumaq",
+      "farz": false,
+      "badge": "Sünnə",
+      "desc": "Barmaq araları ovularaq hər iki əl biləklərə qədər üç dəfə yuyulur."
+    },
+    {
+      "title": "Ağıza Su Almaq (Məzməzə)",
+      "farz": false,
+      "badge": "Sünnə",
+      "desc": "Sağ ovuc ilə ağıza üç dəfə su alınıb yaxalanır."
+    },
+    {
+      "title": "Buruna Su Çəkmək (İstinşaq)",
+      "farz": false,
+      "badge": "Sünnə",
+      "desc": "Sağ ovuc ilə buruna üç dəfə su çəkilib sol əllə təmizlənir."
+    },
+    {
+      "title": "Üzü Yumaq",
+      "farz": true,
+      "badge": "Fərz",
+      "desc": "Alnın üstündən çənə altına, bir qulaq məməciyindən digərinə qədər üz üç dəfə yuyulur. (Şafii məzhəbinə görə üzü yuyarkən də dəstəmaz niyyəti edilməlidir.)"
+    },
+    {
+      "title": "Qolları Dirsəklərlə Birlikdə Yumaq",
+      "farz": true,
+      "badge": "Fərz",
+      "desc": "Əvvəlcə sağ, sonra sol qol dirsəklərlə birlikdə quru yer qalmayacaq şəkildə üç dəfə yuyulur."
+    },
+    {
+      "title": "Başı Məsh Etmək",
+      "farz": true,
+      "badge": "Fərz",
+      "desc": "Yaş əllərlə başın ən azı dörddə biri məsh edilir."
+    },
+    {
+      "title": "Qulaqları və Boynu Məsh Etmək",
+      "farz": false,
+      "badge": "Sünnə",
+      "desc": "Kiçik barmaqlarla qulaq içi, baş barmaqlarla qulaq arxası və əlin üstü ilə boyun məsh edilir."
+    },
+    {
+      "title": "Ayaqları Topuqlarla Birlikdə Yumaq",
+      "farz": true,
+      "badge": "Fərz",
+      "desc": "Əvvəlcə sağ, sonra sol ayaq barmaq aralarından başlanaraq topuqlarla birlikdə üç dəfə yuyulur."
+    }
+  ],
+  "sartlar": {
+    "disTitle": "Xarici 6 Şərt (Hazırlıq Şərtləri)",
+    "icTitle": "Daxili 6 Şərt (Namazın Rüknləri)",
+    "dis": [
+      {
+        "name": "Hədəsdən Təharət",
+        "desc": "Dəstəmazsızlıq və ya cünubluq kimi hökmi natəmizlikdən dəstəmaz və ya qüsl ilə təmizlənməkdir."
+      },
+      {
+        "name": "Nəcasətdən Təharət",
+        "desc": "Namaz qılınacaq yerin, bədənin və paltarın görünən kir və nəcasətdən təmiz olmasıdır."
+      },
+      {
+        "name": "Sətri-Övrət",
+        "desc": "Namazda örtülməsi dinən vacib olan bədən hissələrinin örtülməsidir."
+      },
+      {
+        "name": "İstiqbali-Qiblə",
+        "desc": "Namaz qılarkən Məkkədəki Kəbə istiqamətinə (Qibləyə) yönəlməkdir."
+      },
+      {
+        "name": "Vaxt",
+        "desc": "Hər namazı öz müəyyən edilmiş vaxtı daxil olduqdan sonra qılmaqdır."
+      },
+      {
+        "name": "Niyyət",
+        "desc": "Hansı namazın qılınacağını qəlbən bilmək və Allah rizası üçün yönəlməkdir."
+      }
+    ],
+    "ic": [
+      {
+        "name": "İftitah Təkbiri",
+        "desc": "Namaza “Allahu Əkbər” deyərək başlanğıc təkbiri ilə daxil olmaqdır."
+      },
+      {
+        "name": "Qiyam",
+        "desc": "Gücü çatan şəxsin namazda ayaq üstə dayanmasıdır."
+      },
+      {
+        "name": "Qiraət",
+        "desc": "Qiyamda ikən Qurani-Kərimdən Fatihə və zəmmi-surə oxumaqdır."
+      },
+      {
+        "name": "Rüku",
+        "desc": "Əllər dizlərə çatacaq şəkildə beldən əyilib qısa müddət dayanmaqdır."
+      },
+      {
+        "name": "Səcdə",
+        "desc": "Alın, burun, əllər, dizlər və ayaq uclarını yerə qoyaraq tam təslimiyyətlə əyilməkdir."
+      },
+      {
+        "name": "Qədeyi-Axirə",
+        "desc": "Namazın sonunda Əttəhiyyatu oxuyacaq qədər son oturuşda oturmaqdır."
+      }
+    ]
+  },
+  "poseMeta": {
+    "niyet": {
+      "title": "Niyyət",
+      "cue": "Qibləyə yönəlib qəlbən niyyət edilir."
+    },
+    "tekbir": {
+      "title": "İftitah Təkbiri",
+      "cue": "Əllər qaldırılaraq təkbir gətirilir."
+    },
+    "kiyam": {
+      "title": "Qiyam",
+      "cue": "Ayaq üstə əllər bağlanaraq qiraət oxunur."
+    },
+    "ruku": {
+      "title": "Rüku",
+      "cue": "Bel düz olacaq şəkildə əyilinir, əllər dizlərə qoyulur."
+    },
+    "kavme": {
+      "title": "Qövmə",
+      "cue": "Rükudan tam dik vəziyyətə qalxılır."
+    },
+    "secde": {
+      "title": "Səcdə",
+      "cue": "Alın, burun, əllər, dizlər və ayaqlar yerə qoyulur."
+    },
+    "celse": {
+      "title": "Cəlsə (Səcdə Arası)",
+      "cue": "İki səcdə arasında qısa müddət oturulur."
+    },
+    "oturus": {
+      "title": "Oturuş (Qədə)",
+      "cue": "Dizlər üzərində oturulur, əllər dizlərə qoyulur."
+    },
+    "selam_sag": {
+      "title": "Sağa Salam",
+      "cue": "Baş sağ çiyinə çevrilərək salam verilir."
+    },
+    "selam_sol": {
+      "title": "Sola Salam",
+      "cue": "Baş sol çiyinə çevrilərək salam verilir."
+    }
+  },
+  "steps": {
+    "prepLabel": "Hazırlıq",
+    "niyetBanner": "Niyyət Deyilir",
+    "niyetMeaning": "Qibləyə dönülür və qılınacaq namaza qəlbən niyyət edilir.",
+    "startLabel": "Başlanğıc",
+    "iftitahBanner": "İftitah Təkbiri",
+    "rekatLabelTpl": "{r}. Rükət",
+    "subhaneke": "Sübhanəkə Duası",
+    "euzu": "Əuzu",
+    "besmele": "Bəsmələ",
+    "fatiha": "Fatihə Surəsi",
+    "kevser": "Kövsər Surəsi",
+    "ihlas": "İxlas Surəsi",
+    "rukuTekbir": "Rüku Təkbiri",
+    "rukuTekbirMeaning": "Allahu Əkbər (Allah ən böyükdür) deyərək rükuya əyilinir.",
+    "ruku": "Rüku",
+    "kavme": "Rükudan Qalxma (Etidal)",
+    "secde1Tekbir": "Səcdə Təkbiri",
+    "secde1TekbirMeaning": "Allahu Əkbər (Allah ən böyükdür) deyərək səcdəyə gedilir.",
+    "secde1": "1. Səcdə",
+    "celseTekbir": "Səcdə Arası Oturuş Təkbiri",
+    "celseTekbirMeaning": "Allahu Əkbər (Allah ən böyükdür) deyərək səcdədən qalxıb iki səcdə arasında qısa müddət oturulur.",
+    "secde2Tekbir": "Səcdə Təkbiri",
+    "secde2TekbirMeaning": "Allahu Əkbər (Allah ən böyükdür) deyərək ikinci səcdəyə gedilir.",
+    "secde2": "2. Səcdə",
+    "rekat2End": "2. Rükətin Sonu",
+    "firstSitTekbir": "İlk Oturuş Təkbiri",
+    "sitTekbirMeaning": "Oturuş vəziyyətinə keçərkən “Allahu Əkbər” (Allah ən böyükdür) deyilir.",
+    "firstSitTahiyyat": "İlk Oturuş · Əttəhiyyatu",
+    "lastSitLabel": "Son Oturuş",
+    "lastSitTekbir": "Son Oturuş Təkbiri",
+    "lastSitTahiyyat": "Son Oturuş · Əttəhiyyatu",
+    "salli": "Allahummə Salli",
+    "barik": "Allahummə Barik",
+    "finishLabel": "Tamamlanma",
+    "selamSag": "Sağa Salam",
+    "selamSol": "Sola Salam",
+    "standNextLabelTpl": "{r}. Rükətə Qalxış",
+    "standNextTekbirTpl": "{r}. Rükət Təkbiri",
+    "standNextMeaningTpl": "Səcdədən “Allahu Əkbər” (Allah ən böyükdür) deyərək {r}. rükət üçün ayağa qalxılır.",
+    "stand3Label": "3. Rükətə Qalxış",
+    "stand3Tekbir": "3. Rükət Təkbiri",
+    "stand3Meaning": "İlk oturuşdan “Allahu Əkbər” (Allah ən böyükdür) deyərək 3. rükət üçün ayağa qalxılır."
+  },
+  "methodShort": {
+    "DIYANET": "Diyanət",
+    "MWL": "MWL",
+    "ISNA": "ISNA",
+    "UMM_AL_QURA": "Ümmül-Qura",
+    "EGYPTIAN": "Misir",
+    "KARACHI": "Kəraçi",
+    "SINGAPORE": "Sinqapur",
+    "DUBAI": "Dubay",
+    "KUWAIT": "Küveyt",
+    "QATAR": "Qətər",
+    "TEHRAN": "Tehran"
+  },
+  "methodFull": {
+    "AUTO": "Avtomatik (Bölgəyə Görə)",
+    "DIYANET": "Diyanət İşləri Başqanlığı",
+    "MWL": "Dünya İslam Birliyi (MWL)",
+    "ISNA": "ISNA (Şimali Amerika)",
+    "UMM_AL_QURA": "Ümmül-Qura (Məkkə)",
+    "EGYPTIAN": "Misir Baş İdarəsi",
+    "KARACHI": "Kəraçi İslam Elmləri",
+    "SINGAPORE": "Sinqapur / Malayziya (MUIS)",
+    "DUBAI": "Dubay / BƏƏ",
+    "KUWAIT": "Küveyt",
+    "QATAR": "Qətər",
+    "TEHRAN": "Tehran"
+  },
+  "timeRows": {
+    "imsak": "İmsak",
+    "gunes": "Günəş",
+    "ogle": "Zöhr",
+    "ikindi": "Əsr",
+    "aksam": "Məğrib",
+    "yatsi": "İşa",
+    "nextBadge": "Növbəti"
+  },
+  "vakitLabels": {
+    "sabah": "Sübh",
+    "ogle": "Zöhr",
+    "ikindi": "Əsr",
+    "aksam": "Məğrib",
+    "yatsi": "İşa"
+  },
+  "statusLabels": {
+    "on_time_30": "İlk 30 dəq",
+    "in_time": "31-60 dəq",
+    "qada": "60 dəq+"
+  },
+  "ui": {
+    "progressPillTpl": "{done} / {total} fərz",
+    "stepMetaTpl": "Addım {idx} / {total}",
+    "playAria": "Oynat",
+    "pauseAria": "Dayandır",
+    "audioVoice": "Səsli",
+    "audioChime": "Xəbərdarlıq",
+    "audioSilent": "Səssiz",
+    "genderMalePill": "Kişilər Üçün",
+    "genderFemalePill": "Qadınlar Üçün",
+    "copiedBtn": "Kopyalandı ✓",
+    "copyBtn": "Kodu Kopyala",
+    "offlineFoundTpl": "{n} məkan tapıldı (oflayn kataloq). Daha kiçik yaşayış məntəqələri üçün \"Dünyada Axtar\" düyməsinə basın.",
+    "offlineNotFound": "Yerli kataloqda uyğunluq tapılmadı. \"Dünyada Axtar\" ilə onlayn axtara bilərsiniz.",
+    "searchMinChars": "Axtarmaq üçün ən azı 2 simvol yazın.",
+    "searchingOnline": "Dünya üzrə axtarılır...",
+    "onlineFoundTpl": "Dünya üzrə {n} nəticə tapıldı:",
+    "onlineNotFound": "Onlayn nəticə alınmadı və ya uyğunluq tapılmadı. İnternet bağlantınızı yoxlayın.",
+    "searchError": "Axtarış zamanı xəta baş verdi.",
+    "selectedLocTpl": "Seçilən məkan: {prov} / {dist}",
+    "selectedCustomLocTpl": "Dünya məkanından seçildi: {prov} / {dist}",
+    "tzPillTpl": "Saat Qurşağı: {tz} · Standart: {method}",
+    "localTimeTpl": "Yerli Saat: {hm}",
+    "syncOfflineTpl": "Oflayn rejim: {n} qeyd yerli yaddaşda gözləyir. İnternet bərpa olunduqda avtomatik olaraq buluda ötürüləcək.",
+    "syncPendingTpl": "Bulud sinxronizasiyası gözləyir ({n} qeyd). İnternet bağlantısı qurulduqda avtomatik ötürülür.",
+    "syncSuccess": "Gözləyən bütün yerli qeydlər buluda uğurla sinxronizasiya edildi ✓",
+    "optLoggedTpl": "{base} (Bu gün qeyd edildi)",
+    "optActiveTpl": "{base} (Aktiv vaxt)",
+    "optQadaTpl": "{base} (Qəza · Əvvəlki vaxt)",
+    "optClosedTpl": "{base} (Bağlı)",
+    "errInvalidName": "Zəhmət olmasa etibarlı İstifadəçi Adı daxil edin.",
+    "errBirthFormat": "Doğum tarixini Gün (2), Ay (2) və İl (4) rəqəm olaraq daxil edin.",
+    "errBridgeUnavailable": "Tətbiq məlumat körpüsünə qoşulmaq mümkün olmadı.",
+    "errInvalidBirth": "Zəhmət olmasa etibarlı doğum tarixi daxil edin.",
+    "errProfileCreate": "Profil yaradıla bilmədi. Məlumatları yoxlayın.",
+    "regOfflineHint": "Oflayn yadda saxlanıldı; internet bağlantısı bərpa olunduqda avtomatik olaraq buluda ötürüləcək.",
+    "errRegisterGeneric": "Qeydiyyat zamanı xəta baş verdi.",
+    "errSelectCode": "Zəhmət olmasa açılan menyudan 10 rəqəmli şəxsi nömrənizi seçin.",
+    "errSelectCodeFirst": "Zəhmət olmasa əvvəlcə açılan menyudan 10 rəqəmli şəxsi nömrənizi seçin.",
+    "errCloudUnavailable": "Bulud verilənlər bazasına qoşulmaq mümkün olmadı. İnternet bağlantınızı yoxlayın.",
+    "errCodeRecordsNotFound": "Bu 10 rəqəmli nömrəyə aid qeyd tapılmadı.",
+    "errDateTimeRequired": "Zəhmət olmasa tarix və saat məlumatlarını seçin.",
+    "savingStatus": "Yadda saxlanılır...",
+    "errCodeNotFound": "10 rəqəmli nömrə tapılmadı. Əvvəlcə aşağıdan yeni nömrə yarada bilərsiniz.",
+    "errDuplicatePrayer": "Bu vaxt üçün bu gün artıq qeyd edilib; eyni vaxt üçün ikinci giriş qəbul edilmir.",
+    "errPastDate": "Dünənki və keçmiş günlərə aid namazlar qəbul edilmir.",
+    "errFutureDate": "Gələcək tarixə namaz qeydi edilə bilməz.",
+    "errFutureTime": "İrəli saat üçün namaz qeydi edilə bilməz.",
+    "errFuturePrayer": "Vaxtı hələ daxil olmamış sonrakı namazlar qeyd edilə bilməz.",
+    "errOldQada": "Bu namazın vaxtı keçmişdir; yalnız hal-hazırda davam edən aktiv vaxt qeyd edilə bilər.",
+    "errBeforeStart": "Seçilmiş saat bu namazın başlanğıc vaxtından əvvəl ola bilməz.",
+    "errInvalidDateTime": "Zəhmət olmasa etibarlı tarix və saat daxil edin.",
+    "errCloudConnect": "Bulud verilənlər bazasına qoşulmaq mümkün olmadı. İnternet bağlantınızı yoxlayıb yenidən cəhd edin.",
+    "errSaveGeneric": "Namaz qeyd edilə bilmədi. Məlumatları yoxlayın.",
+    "savedCloudTpl": "{vakit} namazı qeyd edildi və buluda ötürüldü ({status}: +{score} xal).",
+    "savedLocalTpl": "{vakit} namazı yerli yaddaşa qeyd edildi ({status}: +{score} xal). İnternet bərpa olunduqda avtomatik olaraq buluda göndəriləcək.",
+    "errSaveException": "Qeyd zamanı xəta baş verdi.",
+    "errPickUserToDelete": "Zəhmət olmasa əvvəlcə \"Seçin\" siyahısından silmək istədiyiniz istifadəçini seçin.",
+    "errNoUsersToDelete": "Sistemdə silinəcək qeydiyyatlı istifadəçi yoxdur.",
+    "confirmDeleteUserTpl": "{label} istifadəçisini yalnız bu cihazdakı yerli siyahıdan silmək üzrəsiniz (server qeydləri qorunur). Əminsinizmi?",
+    "deletingUserStatus": "İstifadəçi yerli siyahıdan silinir...",
+    "errDeleteUserFailed": "İstifadəçi silinə bilmədi.",
+    "deletedUserDoneTpl": "{label} istifadəçisi yerli siyahıdan silindi. Serverdəki məlumatlar qorunmuşdur; yeni istifadəçi yaratsanız yeni 10 rəqəmli nömrə veriləcək.",
+    "errDeleteUserException": "İstifadəçi silinərkən xəta baş verdi.",
+    "errPickRecordToDelete": "Zəhmət olmasa aşağıdan silmək istədiyiniz namaz qeydinə toxunaraq seçin.",
+    "confirmDeleteRecordTpl": "{date} · {vakit} · {time} ({score} xal) qeydini həmişəlik silmək istəyirsinizmi?",
+    "deletingRecordStatus": "Qeyd silinir...",
+    "errCloudPermDenied": "Bulud silmə icazəsi rədd edildi. Firestore qaydalarını yoxlayın.",
+    "errDeleteRecordFailed": "Qeyd silinə bilmədi.",
+    "deletedRecordCloudTpl": "{date} · {vakit} qeydi yerli yaddaşdan və buluddan silindi.",
+    "deletedRecordLocalTpl": "{date} · {vakit} qeydi yerli yaddaşdan silindi. İnternet bərpa olunduqda buluddan da silinəcək.",
+    "errDeleteRecordException": "Qeyd silinərkən xəta baş verdi.",
+    "profileMetaTpl": "Doğum Tarixi: {birth} · Kod: {code}",
+    "noRecordsYet": "Hələlik namaz qeydi yoxdur.",
+    "localPendingBadge": "⏳ Yerli",
+    "ptsShortTpl": "{score} x",
+    "pageAriaTpl": "Səhifə {n}",
+    "totalScoreLeftTpl": "Ümumi Xal ({n} Namaz)",
+    "totalScoreRightTpl": "{score} Xal",
+    "errEnterFullCode": "Zəhmət olmasa 10 rəqəmli şəxsi nömrəni tam daxil edin.",
+    "errUserNotFound": "Bu 10 rəqəmli nömrəyə aid istifadəçi tapılmadı.",
+    "errQueryException": "Sorğulama zamanı xəta baş verdi.",
+    "tabAllTpl": "Hamısı ({n})",
+    "tabPageTpl": "Vərəq {n}",
+    "noRecordsInTab": "Bu vərəqdə namaz qeydi yoxdur.",
+    "tabScoreLeftTpl": "Vərəq: {tabScore} Xal · Ümumi Cəm",
+    "pdfNotReady": "PDF yaradıcı hazır deyil.",
+    "pdfPreparing": "PDF hazırlanır...",
+    "pdfCreated": "PDF hesabatı yaradıldı.",
+    "errCloudUserNotFound": "Bu 10 rəqəmli nömrəyə aid istifadəçi buludda tapılmadı.",
+    "errPdfCreate": "PDF yaradıla bilmədi.",
+    "errPdfException": "PDF yaradılarkən xəta baş verdi."
+  }
+};
+</script>
+<script src="../vendor/firebase/firebase-app-compat.js"></script>
+<script src="../vendor/firebase/firebase-auth-compat.js"></script>
+<script src="../vendor/firebase/firebase-firestore-compat.js"></script>
+<script src="../locations_data.js"></script>
+<script src="../namaz-web-bridge.js"></script>
+<script src="app-engine.js"></script>
+</body>
+</html>

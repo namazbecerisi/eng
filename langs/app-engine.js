@@ -23,25 +23,55 @@
     { code: 'ur', label: 'Urduca', rootFile: 'langs/urd.html', subFile: 'urd.html' },
     { code: 'bn', label: 'Bengalce', rootFile: 'langs/ben.html', subFile: 'ben.html' },
     { code: 'id', label: 'Endonezce', rootFile: 'langs/ind.html', subFile: 'ind.html' },
-    { code: 'ko', label: 'Korece', rootFile: 'langs/kor.html', subFile: 'kor.html' }
+    { code: 'ko', label: 'Korece', rootFile: 'langs/kor.html', subFile: 'kor.html' },
+    { code: 'sq', label: "Arnavutça", rootFile: 'langs/sqi.html', subFile: 'sqi.html' },
+    { code: 'az', label: "Azerbaycan dili", rootFile: 'langs/aze.html', subFile: 'aze.html' },
+    { code: 'bg', label: "Bulgarca", rootFile: 'langs/bul.html', subFile: 'bul.html' },
+    { code: 'fa', label: "Farsça", rootFile: 'langs/fas.html', subFile: 'fas.html' },
+    { code: 'fil', label: "Filipince (Tagalog)", rootFile: 'langs/fil.html', subFile: 'fil.html' },
+    { code: 'hr', label: "Hırvatça", rootFile: 'langs/hrv.html', subFile: 'hrv.html' },
+    { code: 'he', label: "İbranice", rootFile: 'langs/heb.html', subFile: 'heb.html' },
+    { code: 'it', label: "İtalyanca", rootFile: 'langs/ita.html', subFile: 'ita.html' },
+    { code: 'ja', label: "Japonca", rootFile: 'langs/jpn.html', subFile: 'jpn.html' },
+    { code: 'ky', label: "Kırgızca", rootFile: 'langs/kir.html', subFile: 'kir.html' },
+    { code: 'ms', label: "Malayca", rootFile: 'langs/msa.html', subFile: 'msa.html' },
+    { code: 'uz', label: "Özbekçe", rootFile: 'langs/uzb.html', subFile: 'uzb.html' },
+    { code: 'ps', label: "Peştuca", rootFile: 'langs/pus.html', subFile: 'pus.html' },
+    { code: 'sw', label: "Swahili dili", rootFile: 'langs/swa.html', subFile: 'swa.html' },
+    { code: 'el', label: "Yunanca", rootFile: 'langs/ell.html', subFile: 'ell.html' }
   ];
 
   const LOCALIZED_LANG_LABELS = {
-    tr: { tr: 'Türkçe', en: 'İngilizce', ru: 'Rusça', ar: 'Arapça', de: 'Almanca', fr: 'Fransızca', es: 'İspanyolca', pt: 'Portekizce', zh: 'Çince', ku: 'Kürtçe (Kurmancî)', hi: 'Hintçe', ur: 'Urduca', bn: 'Bengalce', id: 'Endonezce', ko: 'Korece' },
-    en: { tr: 'Turkish', en: 'English', ru: 'Russian', ar: 'Arabic', de: 'German', fr: 'French', es: 'Spanish', pt: 'Portuguese', zh: 'Chinese', ku: 'Kurdish (Kurmanji)', hi: 'Hindi', ur: 'Urdu', bn: 'Bengali', id: 'Indonesian', ko: 'Korean' },
-    ru: { tr: 'Турецкий', en: 'Английский', ru: 'Русский', ar: 'Арабский', de: 'Немецкий', fr: 'Французский', es: 'Испанский', pt: 'Португальский', zh: 'Китайский', ku: 'Курдский (курманджи)', hi: 'Хинди', ur: 'Урду', bn: 'Бенгальский', id: 'Индонезийский', ko: 'Корейский' },
-    ar: { tr: 'التركية', en: 'الإنجليزية', ru: 'الروسية', ar: 'العربية', de: 'الألمانية', fr: 'الفرنسية', es: 'الإسبانية', pt: 'البرتغالية', zh: 'الصينية', ku: 'الكردية (الكرمانجية)', hi: 'الهندية', ur: 'الأردية', bn: 'البنغالية', id: 'الإندونيسية', ko: 'الكورية' },
-    de: { tr: 'Türkisch', en: 'Englisch', ru: 'Russisch', ar: 'Arabisch', de: 'Deutsch', fr: 'Französisch', es: 'Spanisch', pt: 'Portugiesisch', zh: 'Chinesisch', ku: 'Kurdisch (Kurmandschi)', hi: 'Hindi', ur: 'Urdu', bn: 'Bengalisch', id: 'Indonesisch', ko: 'Koreanisch' },
-    fr: { tr: 'Turc', en: 'Anglais', ru: 'Russe', ar: 'Arabe', de: 'Allemand', fr: 'Français', es: 'Espagnol', pt: 'Portugais', zh: 'Chinois', ku: 'Kurde (Kurmandji)', hi: 'Hindi', ur: 'Ourdou', bn: 'Bengali', id: 'Indonésien', ko: 'Coréen' },
-    es: { tr: 'Turco', en: 'Inglés', ru: 'Ruso', ar: 'Árabe', de: 'Alemán', fr: 'Francés', es: 'Español', pt: 'Portugués', zh: 'Chino', ku: 'Kurdo (Kurmanji)', hi: 'Hindi', ur: 'Urdu', bn: 'Bengalí', id: 'Indonesio', ko: 'Coreano' },
-    pt: { tr: 'Turco', en: 'Inglês', ru: 'Russo', ar: 'Árabe', de: 'Alemão', fr: 'Francês', es: 'Espanhol', pt: 'Português', zh: 'Chinês', ku: 'Curdo (Kurmanji)', hi: 'Hindi', ur: 'Urdu', bn: 'Bengali', id: 'Indonésio', ko: 'Coreano' },
-    zh: { tr: '土耳其语', en: '英语', ru: '俄语', ar: '阿拉伯语', de: '德语', fr: '法语', es: '西班牙语', pt: '葡萄牙语', zh: '中文', ku: '库尔德语（库尔曼吉语）', hi: '印地语', ur: '乌尔都语', bn: '孟加拉语', id: '印度尼西亚语', ko: '韩语' },
-    ku: { tr: 'Tirkî', en: 'Îngilîzî', ru: 'Rûsî', ar: 'Erebî', de: 'Almanî', fr: 'Fransî', es: 'Spanî', pt: 'Portekîzî', zh: 'Çînî', ku: 'Kurdî (Kurmancî)', hi: 'Hindî', ur: 'Urdûyî', bn: 'Bengalî', id: 'Îndonezî', ko: 'Koreyî' },
-    hi: { tr: 'तुर्की', en: 'अंग्रेज़ी', ru: 'रूसी', ar: 'अरबी', de: 'जर्मन', fr: 'फ़्रेंच', es: 'स्पेनिश', pt: 'पुर्तगाली', zh: 'चीनी', ku: 'कुर्द (कुर्मंजी)', hi: 'हिन्दी', ur: 'उर्दू', bn: 'बंगाली', id: 'इंडोनेशियाई', ko: 'कोरियाई' },
-    ur: { tr: 'ترکی', en: 'انگریزی', ru: 'روسی', ar: 'عربی', de: 'جرمن', fr: 'فرانسیسی', es: 'ہسپانوی', pt: 'پرتگالی', zh: 'چینی', ku: 'کردی (کرمانجی)', hi: 'ہندی', ur: 'اردو', bn: 'بنگالی', id: 'انڈونیشیائی', ko: 'کوریائی' },
-    bn: { tr: 'তুর্কি', en: 'ইংরেজি', ru: 'রুশ', ar: 'আরবি', de: 'জার্মান', fr: 'ফরাসি', es: 'স্প্যানিশ', pt: 'পর্তুগিজ', zh: 'চীনা', ku: 'কুর্দি (কুরমানজি)', hi: 'হিন্দি', ur: 'উর্দু', bn: 'বাংলা', id: 'ইন্দোনেশীয়', ko: 'কোরীয়' },
-    id: { tr: 'Bahasa Turki', en: 'Bahasa Inggris', ru: 'Bahasa Rusia', ar: 'Bahasa Arab', de: 'Bahasa Jerman', fr: 'Bahasa Prancis', es: 'Bahasa Spanyol', pt: 'Bahasa Portugis', zh: 'Bahasa Mandarin', ku: 'Bahasa Kurdi (Kurmanji)', hi: 'Bahasa Hindi', ur: 'Bahasa Urdu', bn: 'Bahasa Bengali', id: 'Bahasa Indonesia', ko: 'Bahasa Korea' },
-    ko: { tr: '튀르키예어', en: '영어', ru: '러시아어', ar: '아랍어', de: '독일어', fr: '프랑스어', es: '스페인어', pt: '포르투갈어', zh: '중국어', ku: '쿠르드어 (쿠르만지어)', hi: '힌디어', ur: '우르두어', bn: '벵골어', id: '인도네시아어', ko: '한국어' }
+    tr: { tr: "Türkçe", en: "İngilizce", ru: "Rusça", ar: "Arapça", de: "Almanca", fr: "Fransızca", es: "İspanyolca", pt: "Portekizce", zh: "Çince", ku: "Kürtçe (Kurmancî)", hi: "Hintçe", ur: "Urduca", bn: "Bengalce", id: "Endonezce", ko: "Korece", sq: "Arnavutça", az: "Azerbaycan dili", bg: "Bulgarca", fa: "Farsça", fil: "Filipince (Tagalog)", hr: "Hırvatça", he: "İbranice", it: "İtalyanca", ja: "Japonca", ky: "Kırgızca", ms: "Malayca", uz: "Özbekçe", ps: "Peştuca", sw: "Swahili dili", el: "Yunanca" },
+    en: { tr: "Turkish", en: "English", ru: "Russian", ar: "Arabic", de: "German", fr: "French", es: "Spanish", pt: "Portuguese", zh: "Chinese", ku: "Kurdish (Kurmanji)", hi: "Hindi", ur: "Urdu", bn: "Bengali", id: "Indonesian", ko: "Korean", sq: "Albanian", az: "Azerbaijani", bg: "Bulgarian", fa: "Persian", fil: "Filipino (Tagalog)", hr: "Croatian", he: "Hebrew", it: "Italian", ja: "Japanese", ky: "Kyrgyz", ms: "Malay", uz: "Uzbek", ps: "Pashto", sw: "Swahili", el: "Greek" },
+    ru: { tr: "Турецкий", en: "Английский", ru: "Русский", ar: "Арабский", de: "Немецкий", fr: "Французский", es: "Испанский", pt: "Португальский", zh: "Китайский", ku: "Курдский (курманджи)", hi: "Хинди", ur: "Урду", bn: "Бенгальский", id: "Индонезийский", ko: "Корейский", sq: "Албанский", az: "Азербайджанский", bg: "Болгарский", fa: "Персидский", fil: "Филиппинский (тагальский)", hr: "Хорватский", he: "Иврит", it: "Итальянский", ja: "Японский", ky: "Киргизский", ms: "Малайский", uz: "Узбекский", ps: "Пушту", sw: "Суахили", el: "Греческий" },
+    ar: { tr: "التركية", en: "الإنجليزية", ru: "الروسية", ar: "العربية", de: "الألمانية", fr: "الفرنسية", es: "الإسبانية", pt: "البرتغالية", zh: "الصينية", ku: "الكردية (الكرمانجية)", hi: "الهندية", ur: "الأردية", bn: "البنغالية", id: "الإندونيسية", ko: "الكورية", sq: "الألبانية", az: "الأذربيجانية", bg: "البلغارية", fa: "الفارسية", fil: "الفلبينية (التاغالوغ)", hr: "الكرواتية", he: "العبرية", it: "الإيطالية", ja: "اليابانية", ky: "القيرغيزية", ms: "الملايوية", uz: "الأوزبكية", ps: "البشتوية", sw: "السواحيلية", el: "اليونانية" },
+    de: { tr: "Türkisch", en: "Englisch", ru: "Russisch", ar: "Arabisch", de: "Deutsch", fr: "Französisch", es: "Spanisch", pt: "Portugiesisch", zh: "Chinesisch", ku: "Kurdisch (Kurmandschi)", hi: "Hindi", ur: "Urdu", bn: "Bengalisch", id: "Indonesisch", ko: "Koreanisch", sq: "Albanisch", az: "Aserbaidschanisch", bg: "Bulgarisch", fa: "Persisch", fil: "Filipino (Tagalog)", hr: "Kroatisch", he: "Hebräisch", it: "Italienisch", ja: "Japanisch", ky: "Kirgisisch", ms: "Malaiisch", uz: "Usbekisch", ps: "Paschtu", sw: "Swahili", el: "Griechisch" },
+    fr: { tr: "Turc", en: "Anglais", ru: "Russe", ar: "Arabe", de: "Allemand", fr: "Français", es: "Espagnol", pt: "Portugais", zh: "Chinois", ku: "Kurde (Kurmandji)", hi: "Hindi", ur: "Ourdou", bn: "Bengali", id: "Indonésien", ko: "Coréen", sq: "Albanais", az: "Azéri", bg: "Bulgare", fa: "Persan", fil: "Filipino (Tagalog)", hr: "Croate", he: "Hébreu", it: "Italien", ja: "Japonais", ky: "Kirghize", ms: "Malais", uz: "Ouzbek", ps: "Pachto", sw: "Swahili", el: "Grec" },
+    es: { tr: "Turco", en: "Inglés", ru: "Ruso", ar: "Árabe", de: "Alemán", fr: "Francés", es: "Español", pt: "Portugués", zh: "Chino", ku: "Kurdo (Kurmanji)", hi: "Hindi", ur: "Urdu", bn: "Bengalí", id: "Indonesio", ko: "Coreano", sq: "Albanés", az: "Azerbaiyano", bg: "Búlgaro", fa: "Persa", fil: "Filipino (Tagalo)", hr: "Croata", he: "Hebreo", it: "Italiano", ja: "Japonés", ky: "Kirguís", ms: "Malayo", uz: "Uzbeko", ps: "Pastún", sw: "Suajili", el: "Griego" },
+    pt: { tr: "Turco", en: "Inglês", ru: "Russo", ar: "Árabe", de: "Alemão", fr: "Francês", es: "Espanhol", pt: "Português", zh: "Chinês", ku: "Curdo (Kurmanji)", hi: "Hindi", ur: "Urdu", bn: "Bengali", id: "Indonésio", ko: "Coreano", sq: "Albanês", az: "Azerbaijano", bg: "Búlgaro", fa: "Persa", fil: "Filipino (Tagalo)", hr: "Croata", he: "Hebraico", it: "Italiano", ja: "Japonês", ky: "Quirguiz", ms: "Malaio", uz: "Uzbeque", ps: "Pachto", sw: "Suaíli", el: "Grego" },
+    zh: { tr: "土耳其语", en: "英语", ru: "俄语", ar: "阿拉伯语", de: "德语", fr: "法语", es: "西班牙语", pt: "葡萄牙语", zh: "中文", ku: "库尔德语（库尔曼吉语）", hi: "印地语", ur: "乌尔都语", bn: "孟加拉语", id: "印度尼西亚语", ko: "韩语", sq: "阿尔巴尼亚语", az: "阿塞拜疆语", bg: "保加利亚语", fa: "波斯语", fil: "菲律宾语（他加禄语）", hr: "克罗地亚语", he: "希伯来语", it: "意大利语", ja: "日语", ky: "吉尔吉斯语", ms: "马来语", uz: "乌兹别克语", ps: "普什图语", sw: "斯瓦希里语", el: "希腊语" },
+    ku: { tr: "Tirkî", en: "Îngilîzî", ru: "Rûsî", ar: "Erebî", de: "Almanî", fr: "Fransî", es: "Spanî", pt: "Portekîzî", zh: "Çînî", ku: "Kurdî (Kurmancî)", hi: "Hindî", ur: "Urdûyî", bn: "Bengalî", id: "Îndonezî", ko: "Koreyî", sq: "Albanî", az: "Azerbaycanî", bg: "Bulgarî", fa: "Farisî", fil: "Fîlîpînî (Tagalog)", hr: "Xirwatî", he: "Îbranî", it: "Îtalî", ja: "Japonî", ky: "Qirxizî", ms: "Malayî", uz: "Ozbekî", ps: "Peştûyî", sw: "Swahîlî", el: "Yewnanî" },
+    hi: { tr: "तुर्की", en: "अंग्रेज़ी", ru: "रूसी", ar: "अरबी", de: "जर्मन", fr: "फ़्रेंच", es: "स्पेनिश", pt: "पुर्तगाली", zh: "चीनी", ku: "कुर्द (कुर्मंजी)", hi: "हिन्दी", ur: "उर्दू", bn: "बंगाली", id: "इंडोनेशियाई", ko: "कोरियाई", sq: "अल्बानियाई", az: "अज़रबैजानी", bg: "बल्गेरियाई", fa: "फ़ारसी", fil: "फ़िलिपीनो (तागालोग)", hr: "क्रोएशियाई", he: "हिब्रू", it: "इतालवी", ja: "जापानी", ky: "किरगिज़", ms: "मलय", uz: "उज़्बेक", ps: "पश्तो", sw: "स्वाहिली", el: "यूनानी" },
+    ur: { tr: "ترکی", en: "انگریزی", ru: "روسی", ar: "عربی", de: "جرمن", fr: "فرانسیسی", es: "ہسپانوی", pt: "پرتگالی", zh: "چینی", ku: "کردی (کرمانجی)", hi: "ہندی", ur: "اردو", bn: "بنگالی", id: "انڈونیشیائی", ko: "کوریائی", sq: "البانوی", az: "آذربائیجانی", bg: "بلغاری", fa: "فارسی", fil: "فلپائنی (ٹیگالوگ)", hr: "کروشین", he: "عبرانی", it: "اطالوی", ja: "جاپانی", ky: "کرغیز", ms: "مالے", uz: "ازبک", ps: "پشتو", sw: "سواحلی", el: "یونانی" },
+    bn: { tr: "তুর্কি", en: "ইংরেজি", ru: "রুশ", ar: "আরবি", de: "জার্মান", fr: "ফরাসি", es: "স্প্যানিশ", pt: "পর্তুগিজ", zh: "চীনা", ku: "কুর্দি (কুরমানজি)", hi: "হিন্দি", ur: "উর্দু", bn: "বাংলা", id: "ইন্দোনেশীয়", ko: "কোরীয়", sq: "আলবেনীয়", az: "আজারবাইজানি", bg: "বুলগেরীয়", fa: "ফার্সি", fil: "ফিলিপিনো (তাগালগ)", hr: "ক্রোয়েশীয়", he: "হিব্রু", it: "ইতালীয়", ja: "জাপানি", ky: "কিরগিজ", ms: "মালয়", uz: "উজবেক", ps: "পশতু", sw: "সোয়াহিলি", el: "গ্রিক" },
+    id: { tr: "Bahasa Turki", en: "Bahasa Inggris", ru: "Bahasa Rusia", ar: "Bahasa Arab", de: "Bahasa Jerman", fr: "Bahasa Prancis", es: "Bahasa Spanyol", pt: "Bahasa Portugis", zh: "Bahasa Mandarin", ku: "Bahasa Kurdi (Kurmanji)", hi: "Bahasa Hindi", ur: "Bahasa Urdu", bn: "Bahasa Bengali", id: "Bahasa Indonesia", ko: "Bahasa Korea", sq: "Bahasa Albania", az: "Bahasa Azerbaijan", bg: "Bahasa Bulgaria", fa: "Bahasa Persia", fil: "Bahasa Filipina (Tagalog)", hr: "Bahasa Kroasia", he: "Bahasa Ibrani", it: "Bahasa Italia", ja: "Bahasa Jepang", ky: "Bahasa Kirgiz", ms: "Bahasa Melayu", uz: "Bahasa Uzbek", ps: "Bahasa Pashto", sw: "Bahasa Swahili", el: "Bahasa Yunani" },
+    ko: { tr: "튀르키예어", en: "영어", ru: "러시아어", ar: "아랍어", de: "독일어", fr: "프랑스어", es: "스페인어", pt: "포르투갈어", zh: "중국어", ku: "쿠르드어 (쿠르만지어)", hi: "힌디어", ur: "우르두어", bn: "벵골어", id: "인도네시아어", ko: "한국어", sq: "알바니아어", az: "아제르바이잔어", bg: "불가리아어", fa: "페르시아어", fil: "필리핀어 (타갈로그어)", hr: "크로아티아어", he: "히브리어", it: "이탈리아어", ja: "일본어", ky: "키르기스어", ms: "말레이어", uz: "우즈베크어", ps: "파슈토어", sw: "스와힐리어", el: "그리스어" },
+    sq: { tr: "Turqisht", en: "Anglisht", ru: "Rusisht", ar: "Arabisht", de: "Gjermanisht", fr: "Frëngjisht", es: "Spanjisht", pt: "Portugalisht", zh: "Kinezisht", ku: "Kurdisht (Kurmancî)", hi: "Hindisht", ur: "Urduisht", bn: "Bengalisht", id: "Indonezisht", ko: "Koreanisht", sq: "Shqip", az: "Azerbajxhanisht", bg: "Bullgarisht", fa: "Persisht", fil: "Filipinisht (Tagalog)", hr: "Kroatisht", he: "Hebraisht", it: "Italisht", ja: "Japonisht", ky: "Kirgizisht", ms: "Malajisht", uz: "Uzbekisht", ps: "Pashtoisht", sw: "Suahilisht", el: "Greqisht" },
+    az: { tr: "Türk dili", en: "İngilis dili", ru: "Rus dili", ar: "Ərəb dili", de: "Alman dili", fr: "Fransız dili", es: "İspan dili", pt: "Portuqal dili", zh: "Çin dili", ku: "Kürd dili (Kurmanci)", hi: "Hind dili", ur: "Urdu dili", bn: "Benqal dili", id: "İndoneziya dili", ko: "Koreya dili", sq: "Alban dili", az: "Azərbaycan dili", bg: "Bolqar dili", fa: "Fars dili", fil: "Filippin dili (Taqaloq)", hr: "Xorvat dili", he: "İvrit dili", it: "İtalyan dili", ja: "Yapon dili", ky: "Qırğız dili", ms: "Malay dili", uz: "Özbək dili", ps: "Puştu dili", sw: "Suahili dili", el: "Yunan dili" },
+    bg: { tr: "Турски", en: "Английски", ru: "Руски", ar: "Арабски", de: "Немски", fr: "Френски", es: "Испански", pt: "Португалски", zh: "Китайски", ku: "Кюрдски (Курманджи)", hi: "Хинди", ur: "Урду", bn: "Бенгалски", id: "Индонезийски", ko: "Корейски", sq: "Албански", az: "Азербайджански", bg: "Български", fa: "Персийски", fil: "Филипински (Тагалог)", hr: "Хърватски", he: "Иврит", it: "Италиански", ja: "Японски", ky: "Киргизки", ms: "Малайски", uz: "Узбекски", ps: "Пущу", sw: "Суахили", el: "Гръцки" },
+    fa: { tr: "ترکی", en: "انگلیسی", ru: "روسی", ar: "عربی", de: "آلمانی", fr: "فرانسوی", es: "اسپانیایی", pt: "پرتغالی", zh: "چینی", ku: "کردی (کرمانجی)", hi: "هندی", ur: "اردو", bn: "بنگالی", id: "اندونزیایی", ko: "کره‌ای", sq: "آلبانیایی", az: "آذربایجانی", bg: "بلغاری", fa: "فارسی", fil: "فیلیپینی (تاگالوگ)", hr: "کرواتی", he: "عبری", it: "ایتالیایی", ja: "ژاپنی", ky: "قرقیزی", ms: "مالایی", uz: "ازبکی", ps: "پشتو", sw: "سواحلی", el: "یونانی" },
+    fil: { tr: "Turko", en: "Ingles", ru: "Ruso", ar: "Arabe", de: "Aleman", fr: "Pranses", es: "Espanyol", pt: "Portuges", zh: "Tsino", ku: "Kurdish (Kurmanji)", hi: "Hindi", ur: "Urdu", bn: "Bengali", id: "Indones", ko: "Koreano", sq: "Albanes", az: "Azerbaijani", bg: "Bulgaro", fa: "Persyano", fil: "Filipino (Tagalog)", hr: "Kroato", he: "Hebreo", it: "Italyano", ja: "Hapones", ky: "Kyrgyz", ms: "Malay", uz: "Uzbek", ps: "Pashto", sw: "Swahili", el: "Griyego" },
+    hr: { tr: "Turski", en: "Engleski", ru: "Ruski", ar: "Arapski", de: "Njemački", fr: "Francuski", es: "Španjolski", pt: "Portugalski", zh: "Kineski", ku: "Kurdski (Kurmanji)", hi: "Hindski", ur: "Urdski", bn: "Bengalski", id: "Indonezijski", ko: "Korejski", sq: "Albanski", az: "Azerbajdžanski", bg: "Bugarski", fa: "Perzijski", fil: "Filipinski (Tagalog)", hr: "Hrvatski", he: "Hebrejski", it: "Talijanski", ja: "Japanski", ky: "Kirgiski", ms: "Malajski", uz: "Uzbečki", ps: "Paštunski", sw: "Svahili", el: "Grčki" },
+    he: { tr: "טורקית", en: "אנגלית", ru: "רוסית", ar: "ערבית", de: "גרמנית", fr: "צרפתית", es: "ספרדית", pt: "פורטוגזית", zh: "סינית", ku: "כורדית (כורמאנג׳י)", hi: "הינדית", ur: "אורדו", bn: "בנגלית", id: "אינדונזית", ko: "קוריאנית", sq: "אלבנית", az: "אזרית", bg: "בולגרית", fa: "פרסית", fil: "פיליפינית (טגאלוג)", hr: "קרואטית", he: "עברית", it: "איטלקית", ja: "יפנית", ky: "קירגיזית", ms: "מלאית", uz: "אוזבקית", ps: "פשטו", sw: "סווהילית", el: "יוונית" },
+    it: { tr: "Turco", en: "Inglese", ru: "Russo", ar: "Arabo", de: "Tedesco", fr: "Francese", es: "Spagnolo", pt: "Portoghese", zh: "Cinese", ku: "Curdo (Kurmanji)", hi: "Hindi", ur: "Urdu", bn: "Bengalese", id: "Indonesiano", ko: "Coreano", sq: "Albanese", az: "Azero", bg: "Bulgaro", fa: "Persiano", fil: "Filippino (Tagalog)", hr: "Croato", he: "Ebraico", it: "Italiano", ja: "Giapponese", ky: "Kirghiso", ms: "Malese", uz: "Uzbeco", ps: "Pashtu", sw: "Swahili", el: "Greco" },
+    ja: { tr: "トルコ語", en: "英語", ru: "ロシア語", ar: "アラビア語", de: "ドイツ語", fr: "フランス語", es: "スペイン語", pt: "ポルトガル語", zh: "中国語", ku: "クルド語（クルマンジー）", hi: "ヒンディー語", ur: "ウルドゥー語", bn: "ベンガル語", id: "インドネシア語", ko: "韓国語", sq: "アルバニア語", az: "アゼルバイジャン語", bg: "ブルガリア語", fa: "ペルシア語", fil: "フィリピン語（タガログ語）", hr: "クロアチア語", he: "ヘブライ語", it: "イタリア語", ja: "日本語", ky: "キルギス語", ms: "マレー語", uz: "ウズベク語", ps: "パシュトー語", sw: "スワヒリ語", el: "ギリシャ語" },
+    ky: { tr: "Түркчө", en: "Англисче", ru: "Орусча", ar: "Арабча", de: "Немисче", fr: "Французча", es: "Испанча", pt: "Португалча", zh: "Кытайча", ku: "Күртчө (Курманжи)", hi: "Хиндиче", ur: "Урдуча", bn: "Бенгалча", id: "Индонезияча", ko: "Корейче", sq: "Албанча", az: "Азербайжанча", bg: "Болгарча", fa: "Фарсча", fil: "Филиппинче (Тагалог)", hr: "Хорватча", he: "Ивритче", it: "Италиянча", ja: "Жапончо", ky: "Кыргызча", ms: "Малайча", uz: "Өзбекче", ps: "Пуштуча", sw: "Суахили тили", el: "Грекче" },
+    ms: { tr: "Bahasa Turki", en: "Bahasa Inggeris", ru: "Bahasa Rusia", ar: "Bahasa Arab", de: "Bahasa Jerman", fr: "Bahasa Perancis", es: "Bahasa Sepanyol", pt: "Bahasa Portugis", zh: "Bahasa Cina", ku: "Bahasa Kurdi (Kurmanji)", hi: "Bahasa Hindi", ur: "Bahasa Urdu", bn: "Bahasa Benggali", id: "Bahasa Indonesia", ko: "Bahasa Korea", sq: "Bahasa Albania", az: "Bahasa Azerbaijan", bg: "Bahasa Bulgaria", fa: "Bahasa Parsi", fil: "Bahasa Filipina (Tagalog)", hr: "Bahasa Croatia", he: "Bahasa Ibrani", it: "Bahasa Itali", ja: "Bahasa Jepun", ky: "Bahasa Kyrgyz", ms: "Bahasa Melayu", uz: "Bahasa Uzbek", ps: "Bahasa Pashto", sw: "Bahasa Swahili", el: "Bahasa Yunani" },
+    uz: { tr: "Turkcha", en: "Inglizcha", ru: "Ruscha", ar: "Arabcha", de: "Nemischa", fr: "Fransuzcha", es: "Ispancha", pt: "Portugalcha", zh: "Xitoycha", ku: "Kurdcha (Kurmanji)", hi: "Hindcha", ur: "Urducha", bn: "Bengalcha", id: "Indonezcha", ko: "Koreyscha", sq: "Albancha", az: "Ozarbayjoncha", bg: "Bolgarcha", fa: "Forscha", fil: "Filippincha (Tagalog)", hr: "Xorvatcha", he: "Ivritcha", it: "Italyancha", ja: "Yaponcha", ky: "Qirgʻizcha", ms: "Malaycha", uz: "Oʻzbekcha", ps: "Pushtucha", sw: "Suaxili tili", el: "Grekcha" },
+    ps: { tr: "ترکي", en: "انګلیسي", ru: "روسي", ar: "عربي", de: "الماني", fr: "فرانسوي", es: "هسپانوي", pt: "پرتګالي", zh: "چینایي", ku: "کردي (کرمانجي)", hi: "هندي", ur: "اردو", bn: "بنګالي", id: "اندونیزیايي", ko: "کوریایي", sq: "البانیايي", az: "اذربایجاني", bg: "بلغاریايي", fa: "فارسي", fil: "فلیپیني (تاګالوګ)", hr: "کرواسي", he: "عبري", it: "ایټالوي", ja: "جاپاني", ky: "قرغیزي", ms: "ملایايي", uz: "ازبکي", ps: "پښتو", sw: "سواحلي", el: "یوناني" },
+    sw: { tr: "Kituruki", en: "Kiingereza", ru: "Kirusi", ar: "Kiarabu", de: "Kijerumani", fr: "Kifaransa", es: "Kihispania", pt: "Kireno", zh: "Kichina", ku: "Kikurdi (Kurmanji)", hi: "Kihindi", ur: "Kiurdu", bn: "Kibengali", id: "Kiindonesia", ko: "Kikorea", sq: "Kialbania", az: "Kiazerbaijani", bg: "Kibulgaria", fa: "Kiajemi", fil: "Kifilipino (Tagalog)", hr: "Kikroeshia", he: "Kiebrania", it: "Kiitaliano", ja: "Kijapani", ky: "Kikirgizi", ms: "Kimalei", uz: "Kiuzbeki", ps: "Kipashto", sw: "Kiswahili", el: "Kigiriki" },
+    el: { tr: "Τουρκικά", en: "Αγγλικά", ru: "Ρωσικά", ar: "Αραβικά", de: "Γερμανικά", fr: "Γαλλικά", es: "Ισπανικά", pt: "Πορτογαλικά", zh: "Κινεζικά", ku: "Κουρδικά (Κουρμαντζί)", hi: "Χίντι", ur: "Ούρντου", bn: "Βεγγαλικά", id: "Ινδονησιακά", ko: "Κορεατικά", sq: "Αλβανικά", az: "Αζερικά", bg: "Βουλγαρικά", fa: "Περσικά", fil: "Φιλιππινέζικα (Ταγκαλόγκ)", hr: "Κροατικά", he: "Εβραϊκά", it: "Ιταλικά", ja: "Ιαπωνικά", ky: "Κιργιζικά", ms: "Μαλαισιακά", uz: "Ουζμπεκικά", ps: "Πάστο", sw: "Σουαχίλι", el: "Ελληνικά" }
   };
 
   const LOCATION_PROMPT_I18N = {
@@ -209,6 +239,171 @@
       confirm: '저장하고 계속하기',
       cancel: '취소',
       errIncomplete: '국가, 주/지역, 시/군/구 및 예배 시간 계산 기준을 모두 선택해 주세요.'
+    },
+    sq: {
+      title: "Zgjedhja e Vendndodhjes dhe Zonës Kohore",
+      desc: "Për kohë të sakta të namazit dhe pikëzim të drejtë, ju lutemi zgjidhni fillimisht vendndodhjen tuaj dhe standardin e llogaritjes. Zgjedhja juaj do të ruhet përgjithmonë dhe më pas do të vazhdojë regjistrimi i namazit.",
+      country: "Shteti",
+      province: "Qarku / Rajoni",
+      district: "Rrethi / Qyteti",
+      method: "Standardi i Llogaritjes së Kohëve",
+      confirm: "Ruaj dhe Vazhdo",
+      cancel: "Anulo",
+      errIncomplete: "Ju lutemi zgjidhni shtetin, qarkun/rajonin, rrethin/qytetin dhe standardin e llogaritjes së kohëve."
+    },
+    az: {
+      title: "Məkan və Saat Qurşağı Seçimi",
+      desc: "Dəqiq namaz vaxtları və xallandırma üçün zəhmət olmasa əvvəlcə məkanınızı və vaxt hesablama standartınızı seçin. Seçiminiz daimi olaraq yadda saxlanılacaq və bundan sonra Namazımı Qeyd Et əməliyyatına davam ediləcək.",
+      country: "Ölkə",
+      province: "Bölgə / Vilayət",
+      district: "Şəhər / Rayon",
+      method: "Vaxt Hesablama Standartı",
+      confirm: "Yadda Saxla və Davam Et",
+      cancel: "Ləğv et",
+      errIncomplete: "Zəhmət olmasa ölkə, bölgə/vilayət, şəhər/rayon və vaxt hesablama standartını seçin."
+    },
+    bg: {
+      title: "Избор на местоположение и часова зона",
+      desc: "За точни времена за намаз и коректно точкуване, моля първо изберете местоположението си и метода за изчисление. Изборът ви ще бъде запазен за постоянно, след което ще продължите към „Запиши моя намаз“.",
+      country: "Държава",
+      province: "Област / Регион",
+      district: "Община / Град",
+      method: "Метод на изчисление",
+      confirm: "Запази и продължи",
+      cancel: "Отказ",
+      errIncomplete: "Моля, изберете държава, област/регион, община/град и метод на изчисление."
+    },
+    fa: {
+      title: "انتخاب موقعیت مکانی و منطقه زمانی",
+      desc: "برای محاسبه دقیق اوقات نماز و امتیازدهی، لطفاً ابتدا موقعیت مکانی و روش محاسبه اوقات را انتخاب کنید. انتخاب شما به‌صورت دائمی ذخیره شده و سپس فرآیند «ثبت نماز من» ادامه خواهد یافت.",
+      country: "کشور",
+      province: "استان / منطقه",
+      district: "شهرستان / شهر",
+      method: "روش محاسبه اوقات",
+      confirm: "ذخیره و ادامه",
+      cancel: "انصراف",
+      errIncomplete: "لطفاً کشور، استان/منطقه، شهرستان/شهر و روش محاسبه اوقات را انتخاب کنید."
+    },
+    fil: {
+      title: "Pagpili ng Lokasyon at Time Zone",
+      desc: "Para sa tumpak na mga oras ng salah at pagpupuntos, mangyaring piliin muna ang iyong lokasyon at pamantayan sa pagkalkula ng oras. Permanenteng ise-save ang iyong napili bago magpatuloy sa I-save ang Aking Salah.",
+      country: "Bansa",
+      province: "Lalawigan / Rehiyon",
+      district: "Distrito / Lungsod",
+      method: "Pamantayan sa Pagkalkula ng Oras",
+      confirm: "I-save at Magpatuloy",
+      cancel: "Kanselahin",
+      errIncomplete: "Mangyaring piliin ang bansa, lalawigan/rehiyon, distrito/lungsod, at pamantayan sa pagkalkula ng oras."
+    },
+    hr: {
+      title: "Odabir lokacije i vremenske zone",
+      desc: "Za točna namaska vremena i bodovanje najprije odaberite svoju lokaciju i metodu izračuna. Vaš će odabir biti trajno spremljen, a zatim će se nastaviti spremanje namaza.",
+      country: "Država",
+      province: "Županija / Regija",
+      district: "Grad / Općina",
+      method: "Metoda izračuna namaskih vremena",
+      confirm: "Spremi i nastavi",
+      cancel: "Odustani",
+      errIncomplete: "Odaberite državu, županiju/regiju, grad/općinu i metodu izračuna namaskih vremena."
+    },
+    he: {
+      title: "בחירת מיקום ואזור זמן",
+      desc: "לקבלת זמני תפילה וניקוד מדויקים, אנא בחרו תחילה את המיקום ואת שיטת חישוב זמני התפילה שלכם. הבחירה תישמר לצמיתות ולאחר מכן תוכלו להמשיך בתיעוד התפילה.",
+      country: "מדינה",
+      province: "מחוז / אזור",
+      district: "נפה / עיר",
+      method: "שיטת חישוב זמני תפילה",
+      confirm: "שמור והמשך",
+      cancel: "ביטול",
+      errIncomplete: "אנא בחרו מדינה, מחוז/אזור, נפה/עיר ושיטת חישוב זמני תפילה."
+    },
+    it: {
+      title: "Scelta di Posizione e Fuso Orario",
+      desc: "Per orari di preghiera e punteggi accurati, seleziona prima la tua posizione e il metodo di calcolo degli orari. La scelta verrà salvata in modo permanente, dopodiché potrai continuare con Registra la mia Preghiera.",
+      country: "Paese",
+      province: "Regione / Provincia",
+      district: "Città / Comune",
+      method: "Metodo di Calcolo degli Orari",
+      confirm: "Salva e Continua",
+      cancel: "Annulla",
+      errIncomplete: "Seleziona paese, regione/provincia, città/comune e metodo di calcolo degli orari."
+    },
+    ja: {
+      title: "地域とタイムゾーンの選択",
+      desc: "正確な礼拝時間とスコア計算のため、まずお住まいの地域と計算基準を選択してください。選択内容は保存され、そのまま「礼拝を記録する」に進みます。",
+      country: "国",
+      province: "都道府県 / 州・地域",
+      district: "市区町村 / 都市",
+      method: "計算基準",
+      confirm: "保存して続ける",
+      cancel: "キャンセル",
+      errIncomplete: "国、都道府県/地域、市区町村/都市、および計算基準をすべて選択してください。"
+    },
+    ky: {
+      title: "Жайгашкан жерди жана убакыт алкагын тандоо",
+      desc: "Так намаз убакыттары жана упайлоо үчүн алгач жайгашкан жериңизди жана убакыт эсептөө стандартын тандаңыз. Тандооңуз туруктуу сакталып, андан соң «Намазымды сактоо» аракети улантылат.",
+      country: "Өлкө",
+      province: "Облус / Аймак",
+      district: "Район / Шаар",
+      method: "Убакыт эсептөө стандарты",
+      confirm: "Сактоо жана улантуу",
+      cancel: "Жокко чыгаруу",
+      errIncomplete: "Өлкөнү, облусту/аймакты, районду/шаарды жана убакыт эсептөө стандартын тандаңыз."
+    },
+    ms: {
+      title: "Pilihan Lokasi dan Zon Masa",
+      desc: "Untuk waktu solat dan pemarkahan yang tepat, sila pilih lokasi serta kaedah kiraan waktu solat anda terlebih dahulu. Pilihan anda akan disimpan secara kekal sebelum meneruskan proses Rekodkan Solat Saya.",
+      country: "Negara",
+      province: "Negeri / Wilayah",
+      district: "Daerah / Bandar",
+      method: "Kaedah Kiraan Waktu Solat",
+      confirm: "Simpan dan Teruskan",
+      cancel: "Batal",
+      errIncomplete: "Sila pilih negara, negeri/wilayah, daerah/bandar dan kaedah kiraan waktu solat."
+    },
+    uz: {
+      title: "Joylashuv va vaqt mintaqasini tanlash",
+      desc: "Toʻgʻri namoz vaqtlari va baholash uchun iltimos, avval joylashuvingiz hamda vaqtni hisoblash standartini tanlang. Tanlovingiz doimiy saqlanadi va shundan soʻng Namozimni qayd etish jarayoni davom etadi.",
+      country: "Davlat",
+      province: "Viloyat / Hudud",
+      district: "Tuman / Shahar",
+      method: "Vaqtni hisoblash standarti",
+      confirm: "Saqlash va davom etish",
+      cancel: "Bekor qilish",
+      errIncomplete: "Iltimos, davlat, viloyat/hudud, tuman/shahar va vaqtni hisoblash standartini tanlang."
+    },
+    ps: {
+      title: "د موقعیت او وخت سیمې ټاکل",
+      desc: "د لمانځه د دقیقو وختونو او نمرو محاسبې لپاره، مهرباني وکړئ لومړی خپل موقعیت او د وخت د محاسبې معیار وټاکئ. ستاسو انتخاب به په دایمي ډول خوندي شي او بیا به د «خپل لمونځ ثبت کړئ» پروسې ته دوام ورکړل شي.",
+      country: "هېواد",
+      province: "ولایت / سیمه",
+      district: "ولسوالي / ښار",
+      method: "د وخت د محاسبې معیار",
+      confirm: "خوندي کړئ او دوام ورکړئ",
+      cancel: "لغوه کول",
+      errIncomplete: "مهرباني وکړئ هېواد، ولایت/سیمه، ولسوالي/ښار او د وخت د محاسبې معیار وټاکئ."
+    },
+    sw: {
+      title: "Uchaguzi wa Eneo na Saa za Eneo",
+      desc: "Kwa nyakati sahihi za swala na alama, tafadhali chagua kwanza eneo lako na njia ya kukokotoa nyakati. Chaguo lako litahifadhiwa moja kwa moja kisha utaendelea na hatua ya Hifadhi Swala Yangu.",
+      country: "Nchi",
+      province: "Mkoa / Jimbo",
+      district: "Wilaya / Mji",
+      method: "Njia ya Kukokotoa Nyakati",
+      confirm: "Hifadhi na Endelea",
+      cancel: "Ghairi",
+      errIncomplete: "Tafadhali chagua nchi, mkoa/jimbo, wilaya/mji na njia ya kukokotoa nyakati."
+    },
+    el: {
+      title: "Επιλογή Τοποθεσίας & Ζώνης Ώρας",
+      desc: "Για ακριβείς ώρες προσευχής και βαθμολόγηση, επιλέξτε πρώτα την τοποθεσία σας και τη μέθοδο υπολογισμού. Η επιλογή σας θα αποθηκευτεί μόνιμα και έπειτα θα συνεχίσετε στην Καταγραφή Προσευχής.",
+      country: "Χώρα",
+      province: "Περιφέρεια / Νομός",
+      district: "Πόλη / Δήμος",
+      method: "Μέθοδος Υπολογισμού",
+      confirm: "Αποθήκευση & Συνέχεια",
+      cancel: "Ακύρωση",
+      errIncomplete: "Παρακαλούμε επιλέξτε χώρα, περιφέρεια/νομό, πόλη/δήμο και μέθοδο υπολογισμού."
     }
   };
 
@@ -227,7 +422,22 @@
     ur: { badge: 'وقت ہو گیا', pending: 'نماز کا انتظار' },
     bn: { badge: 'ওয়াক্ত হয়েছে', pending: 'নামাজের অপেক্ষায়' },
     id: { badge: 'WAKTU TIBA', pending: 'Menunggu Shalat' },
-    ko: { badge: '예배 시간', pending: '예배 대기 중' }
+    ko: { badge: '예배 시간', pending: '예배 대기 중' },
+    sq: { badge: "KOHA HYRI", pending: "Në pritje të faljes" },
+    az: { badge: "VAXT DAXİL OLDU", pending: "Qılınmağı Gözləyir" },
+    bg: { badge: "ВРЕМЕТО НАСТЪПИ", pending: "Очаква отслужване" },
+    fa: { badge: "وقت داخل شد", pending: "در انتظار اقامه" },
+    fil: { badge: "ORAS NA NG SALAH", pending: "Naghihintay na Isagawa" },
+    hr: { badge: "VRIJEME NASTUPILO", pending: "Čeka klanjanje" },
+    he: { badge: "הזמן נכנס", pending: "ממתינה לתפילה" },
+    it: { badge: "ORARIO ATTIVO", pending: "In attesa di preghiera" },
+    ja: { badge: "時間内", pending: "未記録" },
+    ky: { badge: "УБАКЫТ КИРДИ", pending: "Окулууну күтүүдө" },
+    ms: { badge: "MASUK WAKTU", pending: "Menunggu Ditunaikan" },
+    uz: { badge: "VAQT KIRDI", pending: "Oʻqilishini kutmoqda" },
+    ps: { badge: "وخت داخل شو", pending: "ادا کېدو ته منتظر" },
+    sw: { badge: "WAKATI UMEINGIA", pending: "Inasubiri Kuswaliwa" },
+    el: { badge: "ΕΝΕΡΓΗ ΩΡΑ", pending: "Αναμένει Προσευχή" }
   };
 
   function fmt(tpl, vars) {
@@ -471,7 +681,21 @@
         steps.push({ pose: 'kiyam', rekatLabel: rLabel, banner: ST.besmele, arabic: TEXTS.besmele.arabic, trans: TEXTS.besmele.trans, meaning: TEXTS.besmele.meaning, audio: TEXTS.besmele.audio, duration: TEXTS.besmele.duration });
       }
 
-      pushSentenceSteps(steps, 'kiyam', rLabel, ST.fatiha, TEXTS.fatihaParts);
+      const fatihaVerses = TEXTS.fatihaParts.slice(0, 7);
+      pushSentenceSteps(steps, 'kiyam', rLabel, ST.fatiha, fatihaVerses);
+      if (TEXTS.fatihaParts.length > 7) {
+        const aminPart = TEXTS.fatihaParts[7];
+        steps.push({
+          pose: 'kiyam',
+          rekatLabel: rLabel,
+          banner: ST.amin || (aminPart && aminPart.trans) || 'Âmîn',
+          arabic: aminPart.arabic,
+          trans: aminPart.trans,
+          meaning: aminPart.meaning,
+          audio: aminPart.audio,
+          duration: aminPart.duration || 1800
+        });
+      }
 
       if (r === 1) {
         pushSentenceSteps(steps, 'kiyam', rLabel, ST.kevser, TEXTS.kevserParts);
@@ -907,6 +1131,7 @@
   }
 
   function updateTopbar(eyebrow, title, showBack) {
+    const topbarEl = document.querySelector('.topbar');
     const eb = el('topbarEyebrow');
     const tt = el('topbarTitle');
     const bb = el('backBtn');
@@ -914,6 +1139,7 @@
     const te = el('topEgitimciBtn');
     const ts = el('topSartlarBtn');
     const sb = el('settingsBtn');
+    if (topbarEl) topbarEl.classList.toggle('is-home-topbar', !showBack);
     if (eb) eb.textContent = eyebrow;
     if (tt) tt.textContent = title;
     if (bb) bb.classList.toggle('hidden', !showBack);
@@ -932,6 +1158,10 @@
       pausePlayback();
       __lastAutoScrolledSolaSelamKey = '';
       cancelSolaSelamAutoScroll();
+    }
+    if (appState.currentView === 'vakitlerView' && viewId !== 'vakitlerView') {
+      stopVakitCalendarTimer();
+      stopQiblaCompass();
     }
     appState.currentView = viewId;
 
@@ -1117,7 +1347,22 @@
     ur: { title: 'روزانہ اوقاتِ نماز', closeBtn: 'بند کریں', stripAria: 'آج کے اوقاتِ نماز دیکھیں', notifToggle: 'اوقات اطلاع' },
     bn: { title: 'দৈনিক নামাজের সময়সূচি', closeBtn: 'বন্ধ করুন', stripAria: 'আজকের নামাজের সময় দেখুন', notifToggle: 'নামাজ বিজ্ঞপ্তি' },
     id: { title: 'Jadwal Waktu Salat Harian', closeBtn: 'Tutup', stripAria: 'Tampilkan jadwal salat hari ini', notifToggle: 'Notifikasi Waktu' },
-    ko: { title: '일일 예배 시간', closeBtn: '닫기', stripAria: '오늘의 예배 시간 보기', notifToggle: '예배 알림' }
+    ko: { title: '일일 예배 시간', closeBtn: '닫기', stripAria: '오늘의 예배 시간 보기', notifToggle: '예배 알림' },
+    sq: { title: "Kohët Ditore të Namazit", closeBtn: "Mbyll", stripAria: "Shfaq kohët ditore të namazit", notifToggle: "Njoftimi i Kohëve" },
+    az: { title: "Gündəlik Namaz Vaxtları", closeBtn: "Bağla", stripAria: "Gündəlik namaz vaxtlarını göstər", notifToggle: "Vaxt Bildirişi" },
+    bg: { title: "Дневни времена за намаз", closeBtn: "Затвори", stripAria: "Покажи дневните времена за намаз", notifToggle: "Известие за време" },
+    fa: { title: "اوقات نماز روزانه", closeBtn: "بستن", stripAria: "نمایش اوقات نماز روزانه", notifToggle: "اعلان اوقات نماز" },
+    fil: { title: "Araw-araw na Oras ng Salah", closeBtn: "Isara", stripAria: "Ipakita ang araw-araw na oras ng salah", notifToggle: "Abiso ng Oras ng Salah" },
+    hr: { title: "Dnevna namaska vremena", closeBtn: "Zatvori", stripAria: "Prikaži dnevna namaska vremena", notifToggle: "Obavijest za namaze" },
+    he: { title: "זמני תפילה יומיים", closeBtn: "סגור", stripAria: "הצג זמני תפילה יומיים", notifToggle: "התראת זמני תפילה" },
+    it: { title: "Orari di Preghiera Giornalieri", closeBtn: "Chiudi", stripAria: "Mostra gli orari di preghiera giornalieri", notifToggle: "Notifica Orari" },
+    ja: { title: "本日の礼拝時間", closeBtn: "閉じる", stripAria: "本日の礼拝時間を表示", notifToggle: "礼拝時間の通知" },
+    ky: { title: "Күнүмдүк намаз убакыттары", closeBtn: "Жабуу", stripAria: "Күнүмдүк намаз убакыттарын көрсөтүү", notifToggle: "Убакыт билдирүүсү" },
+    ms: { title: "Waktu Solat Harian", closeBtn: "Tutup", stripAria: "Papar waktu solat harian", notifToggle: "Pemberitahuan Waktu Solat" },
+    uz: { title: "Kunlik namoz vaqtlari", closeBtn: "Yopish", stripAria: "Kunlik namoz vaqtlarini koʻrsatish", notifToggle: "Vaqt bildirishnomasi" },
+    ps: { title: "د ورځې د لمانځه وختونه", closeBtn: "تړل", stripAria: "د ورځې د لمانځه وختونه وښایاست", notifToggle: "د وخت خبرتیا" },
+    sw: { title: "Nyakati za Swala za Kila Siku", closeBtn: "Funga", stripAria: "Onyesha nyakati za swala za kila siku", notifToggle: "Arifa ya Wakati wa Swala" },
+    el: { title: "Ημερήσιες Ώρες Προσευχής", closeBtn: "Κλείσιμο", stripAria: "Εμφάνιση ημερήσιων ωρών προσευχής", notifToggle: "Ειδοποίηση Ωρών" }
   };
 
   let __homeCountdownTimer = null;
@@ -1247,6 +1492,10 @@
     }
   }
 
+  function stripParentheticalLabel(raw) {
+    return String(raw || '').replace(/\s*(?:\([^)]*\)|（[^）]*）)/g, '').trim();
+  }
+
   function hasNativePersistentNotifSupport() {
     return Boolean(
       window.NamazAndroid &&
@@ -1274,17 +1523,47 @@
     applyPersistentNotifToggleUi(Boolean(enabled));
   };
 
+  function ensureHomeNotifToggleDom() {
+    if (!hasNativePersistentNotifSupport()) return;
+    const homeIntro = document.querySelector('#homeView .home-intro');
+    if (!homeIntro) return;
+    let toggleWrap = el('nvNotifToggleWrap');
+    if (!toggleWrap) {
+      const M = HOME_VAKIT_MODAL_I18N[CURRENT_LANG] || HOME_VAKIT_MODAL_I18N.tr;
+      toggleWrap = document.createElement('button');
+      toggleWrap.id = 'nvNotifToggleWrap';
+      toggleWrap.type = 'button';
+      toggleWrap.className = 'nv-notif-toggle';
+      toggleWrap.setAttribute('role', 'switch');
+      toggleWrap.setAttribute('aria-checked', 'false');
+      toggleWrap.setAttribute('aria-label', M.notifToggle || 'Vakit Bildirimi');
+      toggleWrap.setAttribute('title', M.notifToggle || 'Vakit Bildirimi');
+      toggleWrap.innerHTML =
+        '<svg class="nv-notif-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>' +
+          '<path d="M13.73 21a2 2 0 0 1-3.46 0"/>' +
+        '</svg>' +
+        '<span class="nv-notif-track" aria-hidden="true"><span class="nv-notif-thumb"></span></span>';
+      toggleWrap.addEventListener('click', function (ev) {
+        if (ev) {
+          ev.stopPropagation();
+          ev.preventDefault();
+        }
+        const nextEnabled = !toggleWrap.classList.contains('is-on');
+        applyPersistentNotifToggleUi(nextEnabled);
+        try {
+          window.NamazAndroid.setPersistentNotificationEnabled(nextEnabled);
+        } catch (e) {}
+      });
+      homeIntro.appendChild(toggleWrap);
+    }
+    refreshPersistentNotifToggleUi();
+  }
+
   function ensureNextVakitBannerStructure(bannerEl) {
     if (!bannerEl) return;
     if (bannerEl.dataset && bannerEl.dataset.nvReady === '1') return;
     const M = HOME_VAKIT_MODAL_I18N[CURRENT_LANG] || HOME_VAKIT_MODAL_I18N.tr;
-    const showNotifToggle = hasNativePersistentNotifSupport();
-    const toggleHtml = showNotifToggle
-      ? '<span id="nvNotifToggleWrap" class="nv-notif-toggle" role="switch" aria-checked="false" aria-label="' + escapeHtml(M.notifToggle) + '" tabindex="0">' +
-          '<span class="nv-notif-label">' + escapeHtml(M.notifToggle) + '</span>' +
-          '<span class="nv-notif-track" aria-hidden="true"><span class="nv-notif-thumb"></span></span>' +
-        '</span>'
-      : '';
     bannerEl.classList.add('next-vakit-banner');
     bannerEl.setAttribute('aria-label', M.stripAria);
     bannerEl.innerHTML =
@@ -1292,7 +1571,6 @@
         '<span id="nvPrayerName" class="nv-prayer-name"></span>' +
         '<span id="nvPrayerTime" class="nv-prayer-time"></span>' +
       '</div>' +
-      toggleHtml +
       '<div class="nv-right-group">' +
         '<div class="nv-right">' +
           '<span class="nv-loc-row">' +
@@ -1308,29 +1586,6 @@
         '</svg>' +
       '</div>';
 
-    if (showNotifToggle) {
-      const toggleWrap = el('nvNotifToggleWrap');
-      if (toggleWrap) {
-        const handleToggle = function (ev) {
-          if (ev) {
-            ev.stopPropagation();
-            ev.preventDefault();
-          }
-          const nextEnabled = !toggleWrap.classList.contains('is-on');
-          applyPersistentNotifToggleUi(nextEnabled);
-          try {
-            window.NamazAndroid.setPersistentNotificationEnabled(nextEnabled);
-          } catch (e) {}
-        };
-        toggleWrap.addEventListener('click', handleToggle);
-        toggleWrap.addEventListener('keydown', function (ev) {
-          if (ev && (ev.key === 'Enter' || ev.key === ' ')) {
-            handleToggle(ev);
-          }
-        });
-      }
-      refreshPersistentNotifToggleUi();
-    }
     if (bannerEl.dataset) bannerEl.dataset.nvReady = '1';
   }
 
@@ -1354,7 +1609,7 @@
     const locEl = el('nvLocationName');
     const cdEl = el('nvCountdown');
     const rawLoc = (snap.location && (snap.location.district || snap.location.province)) || '-';
-    if (nameEl) nameEl.textContent = snap.next.label || '';
+    if (nameEl) nameEl.textContent = stripParentheticalLabel(snap.next.label || '');
     if (timeEl) timeEl.textContent = snap.next.time || '';
     if (locEl) locEl.textContent = truncateLocationLabel(rawLoc, 12);
     if (cdEl) {
@@ -1509,16 +1764,8 @@
   }
 
   function renderHomeState() {
-    const UI = I18N.ui || {};
+    ensureHomeNotifToggleDom();
     const vakitKeys = Object.keys(VAKITLER);
-    const totalRekatSections = vakitKeys.length;
-    const doneCount = vakitKeys.filter(function (key) {
-      return VAKITLER[key].rekats.every(function (r) {
-        return appState.completedRekats.indexOf(key + ':' + r.id) !== -1;
-      });
-    }).length;
-    const pill = el('homeProgressPill');
-    if (pill) pill.textContent = fmt(UI.progressPillTpl, { done: doneCount, total: totalRekatSections });
 
     const snap = fetchNextVakitSnapshot(true);
     const nowMs = Date.now();
@@ -2616,24 +2863,6 @@
       });
     }
 
-    const resetProgressBtn = el('resetProgressBtn');
-    if (resetProgressBtn) {
-      resetProgressBtn.addEventListener('click', function () {
-        const statusEl = el('resetStatus');
-        if (resetProgressBtn.dataset.armed !== 'true') {
-          resetProgressBtn.dataset.armed = 'true';
-          resetProgressBtn.classList.add('is-armed');
-          resetProgressBtn.textContent = UI.resetConfirmBtn;
-          if (statusEl) statusEl.textContent = '';
-          return;
-        }
-        resetProgressBtn.dataset.armed = 'false';
-        resetProgressBtn.classList.remove('is-armed');
-        resetProgressBtn.textContent = UI.resetBtn;
-        resetDailyProgress(true);
-      });
-    }
-
     initFeedbackSection();
     initPrivacyAndAccountSection();
   }
@@ -2788,6 +3017,156 @@
       success: '의견 및 제안이 성공적으로 전송되었습니다. 감사합니다.',
       errOffline: '인터넷에 연결할 수 없습니다. 연결을 확인한 후 다시 시도해 주세요.',
       errGeneric: '메시지를 전송하지 못했습니다. 잠시 후 다시 시도해 주세요.'
+    },
+    sq: {
+      title: "Mendime dhe Sugjerime",
+      placeholder: "Këtu mund të shkruani mendimet, sugjerimet ose ndonjë situatë me të cilën jeni hasur...",
+      send: "Dërgo",
+      sending: "Duke dërguar...",
+      emptyErr: "Ju lutemi shkruani një mesazh para se ta dërgoni.",
+      success: "Mendimi dhe sugjerimi juaj u dërgua me sukses. Ju faleminderit.",
+      errOffline: "Nuk u vendos lidhja e internetit. Ju lutemi kontrolloni lidhjen dhe provoni përsëri.",
+      errGeneric: "Mesazhi nuk u dërgua dot. Ju lutemi provoni përsëri më vonë."
+    },
+    az: {
+      title: "Rəy və Təklif",
+      placeholder: "Rəy, təklif və ya qarşılaşdığınız bir vəziyyəti buraya yaza bilərsiniz...",
+      send: "Göndər",
+      sending: "Göndərilir...",
+      emptyErr: "Zəhmət olmasa göndərməzdən əvvəl bir mesaj yazın.",
+      success: "Rəy və təklifiniz uğurla göndərildi. Təşəkkür edirik.",
+      errOffline: "İnternet bağlantısı qurula bilmədi. Zəhmət olmasa bağlantınızı yoxlayıb yenidən cəhd edin.",
+      errGeneric: "Mesaj göndərilə bilmədi. Zəhmət olmasa daha sonra yenidən cəhd edin."
+    },
+    bg: {
+      title: "Мнения и предложения",
+      placeholder: "Тук можете да напишете своето мнение, предложение или проблем, който сте срещнали...",
+      send: "Изпрати",
+      sending: "Изпращане...",
+      emptyErr: "Моля, напишете съобщение преди изпращане.",
+      success: "Вашето мнение и предложение беше изпратено успешно. Благодарим ви!",
+      errOffline: "Няма интернет връзка. Проверете връзката си и опитайте отново.",
+      errGeneric: "Съобщението не можа да бъде изпратено. Моля, опитайте отново по-късно."
+    },
+    fa: {
+      title: "نظرات و پیشنهادها",
+      placeholder: "نظر، پیشنهاد یا مشکلی را که با آن روبه‌رو شده‌اید اینجا بنویسید...",
+      send: "ارسال",
+      sending: "در حال ارسال...",
+      emptyErr: "لطفاً پیش از ارسال پیامی بنویسید.",
+      success: "نظر و پیشنهاد شما با موفقیت ارسال شد. سپاسگزاریم.",
+      errOffline: "اتصال به اینترنت برقرار نشد. لطفاً اتصال خود را بررسی کرده و دوباره تلاش کنید.",
+      errGeneric: "ارسال پیام ناموفق بود. لطفاً بعداً دوباره تلاش کنید."
+    },
+    fil: {
+      title: "Komento at Mungkahi",
+      placeholder: "Maaari mong isulat dito ang iyong komento, mungkahi, o anumang problemang naranasan...",
+      send: "Ipadala",
+      sending: "Ipinapadala...",
+      emptyErr: "Mangyaring magsulat ng mensahe bago ipadala.",
+      success: "Matagumpay na naipadala ang iyong komento at mungkahi. Maraming salamat.",
+      errOffline: "Hindi makakonekta sa internet. Suriin ang iyong koneksyon at subukan muli.",
+      errGeneric: "Hindi naipadala ang mensahe. Pakisubukan muli sa ibang pagkakataon."
+    },
+    hr: {
+      title: "Mišljenja i prijedlozi",
+      placeholder: "Ovdje možete napisati svoje mišljenje, prijedlog ili poteškoću na koju ste naišli...",
+      send: "Pošalji",
+      sending: "Slanje...",
+      emptyErr: "Napišite poruku prije slanja.",
+      success: "Vaše mišljenje i prijedlog uspješno su poslani. Hvala vam.",
+      errOffline: "Nije moguće uspostaviti internetsku vezu. Provjerite vezu i pokušajte ponovno.",
+      errGeneric: "Slanje poruke nije uspjelo. Pokušajte ponovno kasnije."
+    },
+    he: {
+      title: "משוב והצעות",
+      placeholder: "כאן תוכלו לכתוב הערות, הצעות לשיפור או תקלה שנתקלתם בה...",
+      send: "שלח",
+      sending: "שולח...",
+      emptyErr: "אנא כתבו הודעה לפני השליחה.",
+      success: "המשוב וההצעה שלכם נשלחו בהצלחה. תודה רבה.",
+      errOffline: "לא ניתן להתחבר לאינטרנט. בדקו את החיבור ונסו שוב.",
+      errGeneric: "לא ניתן לשלוח את ההודעה. אנא נסו שוב מאוחר יותר."
+    },
+    it: {
+      title: "Commenti e Suggerimenti",
+      placeholder: "Scrivi qui i tuoi commenti, suggerimenti o eventuali segnalazioni...",
+      send: "Invia",
+      sending: "Invio in corso...",
+      emptyErr: "Scrivi un messaggio prima di inviare.",
+      success: "Il tuo messaggio è stato inviato con successo. Grazie!",
+      errOffline: "Connessione Internet assente. Controlla la connessione e riprova.",
+      errGeneric: "Impossibile inviare il messaggio. Riprova più tardi."
+    },
+    ja: {
+      title: "ご意見・ご要望",
+      placeholder: "ご意見・ご提案や不具合などがありましたらこちらにご記入ください...",
+      send: "送信",
+      sending: "送信中...",
+      emptyErr: "送信する前にメッセージを入力してください。",
+      success: "ご意見・ご要望を送信しました。ありがとうございます。",
+      errOffline: "インターネットに接続できませんでした。接続を確認して再試行してください。",
+      errGeneric: "メッセージを送信できませんでした。しばらくしてから再度お試しください。"
+    },
+    ky: {
+      title: "Пикир жана сунуш",
+      placeholder: "Пикириңизди, сунушуңузду же байкаган көйгөйдү бул жерге жазсаңыз болот...",
+      send: "Жөнөтүү",
+      sending: "Жөнөтүлүүдө...",
+      emptyErr: "Жөнөтөрдөн мурун билдирүү жазыңыз.",
+      success: "Пикириңиз жана сунушуңуз ийгиликтүү жөнөтүлдү. Ыраазычылык билдиребиз.",
+      errOffline: "Интернет байланышы орногон жок. Байланышыңызды текшерип кайра аракет кылыңыз.",
+      errGeneric: "Билдирүү жөнөтүлгөн жок. Кийинчерээк кайра аракет кылыңыз."
+    },
+    ms: {
+      title: "Maklum Balas & Cadangan",
+      placeholder: "Anda boleh menulis pendapat, cadangan atau sebarang isu yang ditemui di sini...",
+      send: "Hantar",
+      sending: "Sedang menghantar...",
+      emptyErr: "Sila tulis mesej terlebih dahulu sebelum menghantar.",
+      success: "Maklum balas dan cadangan anda telah berjaya dihantar. Terima kasih.",
+      errOffline: "Tiada sambungan internet. Sila semak sambungan anda dan cuba lagi.",
+      errGeneric: "Mesej gagal dihantar. Sila cuba lagi sebentar nanti."
+    },
+    uz: {
+      title: "Fikr va takliflar",
+      placeholder: "Fikr, taklif yoki duch kelgan biror holatni shu yerga yozishingiz mumkin...",
+      send: "Yuborish",
+      sending: "Yuborilmoqda...",
+      emptyErr: "Iltimos, yuborishdan oldin xabar yozing.",
+      success: "Fikr va taklifingiz muvaffaqiyatli yuborildi. Rahmat!",
+      errOffline: "Internet aloqasi oʻrnatilmadi. Iltimos, aloqangizni tekshirib qayta urinib koʻring.",
+      errGeneric: "Xabar yuborilmadi. Iltimos, keyinroq qayta urinib koʻring."
+    },
+    ps: {
+      title: "نظر او وړاندیز",
+      placeholder: "خپل نظر، وړاندیز یا کومه ستونزه چې ورسره مخ شوي یاست دلته ولیکئ...",
+      send: "لېږل",
+      sending: "لېږل کېږي...",
+      emptyErr: "مهرباني وکړئ له لېږلو مخکې یو پیغام ولیکئ.",
+      success: "ستاسو نظر او وړاندیز په بریالیتوب سره ولېږل شو. مننه.",
+      errOffline: "انټرنېټ اړیکه ونه نیول شوه. مهرباني وکړئ خپل انټرنېټ وګورئ او بیا هڅه وکړئ.",
+      errGeneric: "پیغام ونه لېږل شو. مهرباني وکړئ وروسته بیا هڅه وکړئ."
+    },
+    sw: {
+      title: "Maoni na Mapendekezo",
+      placeholder: "Unaweza kuandika maoni, mapendekezo, au tatizo lolote ulilokutana nalo hapa...",
+      send: "Tuma",
+      sending: "Inatuma...",
+      emptyErr: "Tafadhali andika ujumbe kabla ya kutuma.",
+      success: "Maoni na mapendekezo yako yametumwa kwa mafanikio. Asante.",
+      errOffline: "Haikuwezekana kuunganisha na intaneti. Tafadhali angalia muunganisho wako na ujaribu tena.",
+      errGeneric: "Ujumbe haukutumwa. Tafadhali jaribu tena baadaye."
+    },
+    el: {
+      title: "Σχόλια & Προτάσεις",
+      placeholder: "Μπορείτε να γράψετε εδώ τα σχόλια, τις προτάσεις σας ή κάποιο ζήτημα που συναντήσατε...",
+      send: "Αποστολή",
+      sending: "Αποστολή...",
+      emptyErr: "Παρακαλούμε γράψτε ένα μήνυμα πριν την αποστολή.",
+      success: "Το μήνυμά σας στάλθηκε επιτυχώς. Σας ευχαριστούμε.",
+      errOffline: "Δεν υπάρχει σύνδεση στο διαδίκτυο. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
+      errGeneric: "Δεν ήταν δυνατή η αποστολή του μηνύματος. Δοκιμάστε ξανά αργότερα."
     }
   };
 
@@ -2819,9 +3198,9 @@
           '</div>' +
         '</div>' +
         '<div id="feedbackStatus" class="status-toast" aria-live="polite"></div>';
-      const resetBox = el('resetProgressBtn') ? el('resetProgressBtn').closest('.info-box') : null;
-      if (resetBox && resetBox.parentNode) {
-        resetBox.parentNode.insertBefore(box, resetBox.nextSibling);
+      const anchorInfoBox = el('mezhepInfoBox');
+      if (anchorInfoBox && anchorInfoBox.parentNode) {
+        anchorInfoBox.parentNode.insertBefore(box, anchorInfoBox.nextSibling);
       } else {
         settingsView.appendChild(box);
       }
@@ -3205,6 +3584,306 @@
       delErrOffline: '클라우드 영구 삭제에는 인터넷 연결이 필요합니다.',
       delErrPerm: '클라우드 삭제 권한이 거부되었습니다. 다른 기기에 연결된 프로필일 수 있습니다. namazbecerisi@gmail.com으로 문의하세요.',
       delErrGeneric: '영구 삭제를 완료하지 못했습니다. 나중에 다시 시도해 주세요.'
+    },
+    sq: {
+      privacyTitle: "Politika e Privatësisë",
+      privacyDesc: "Shihni cilat të dhëna ruhen, si mbrohen dhe të drejtat tuaja për fshirje.",
+      privacyBtn: "Shiko Politikën e Privatësisë",
+      delTitle: "Fshi Përgjithmonë Profilin dhe Regjistrimet e Mia në Re",
+      delWarning: "Kujdes: Ky veprim nuk është thjesht heqje nga lista lokale. Profili i zgjedhur 10-shifror dhe TË GJITHA regjistrimet e namazeve në re të lidhura me të fshihen përgjithmonë dhe nuk mund të rikthehen.",
+      delSelectLabel: "Zgjidhni profilin e regjistruar",
+      delSelectPlaceholder: "Zgjidhni profilin…",
+      delStartBtn: "Fshi Përgjithmonë",
+      delConfirmTpl: "A jeni i sigurt që dëshironi të fshini përgjithmonë profilin \"{profile}\" dhe të gjitha regjistrimet në re të lidhura me të?",
+      delConfirmYes: "Po, Fshi Përgjithmonë",
+      delConfirmNo: "Hiq dorë",
+      delDeleting: "Duke u fshirë përgjithmonë nga reja dhe pajisja…",
+      delDoneCloudTpl: "Profili {code} dhe {n} regjistrimet në re u fshinë përgjithmonë.",
+      delDoneNotFoundTpl: "Profili {code} nuk u gjet në re; të dhënat lokale në këtë pajisje u pastruan.",
+      delErrCode: "Ju lutemi zgjidhni nga lista profilin që dëshironi të fshini.",
+      delErrOffline: "Për fshirjen e përhershme në re nevojitet lidhje interneti. Kontrolloni lidhjen dhe provoni përsëri.",
+      delErrPerm: "Leja për fshirjen në re u refuzua. Ky profil mund të jetë i lidhur me një pajisje ose sesion tjetër; mund të na shkruani në namazbecerisi@gmail.com.",
+      delErrGeneric: "Fshirja e përhershme nuk u përfundua dot. Ju lutemi provoni përsëri më vonë."
+    },
+    az: {
+      privacyTitle: "Məxfilik Siyasəti",
+      privacyDesc: "Hansı məlumatların saxlanıldığını, necə qorunduğunu və silmə hüquqlarınızı görüntüləyin.",
+      privacyBtn: "Məxfilik Siyasətinə Bax",
+      delTitle: "Bulud Profilimi və Qeydlərimi Həmişəlik Sil",
+      delWarning: "Diqqət: Bu əməliyyat yalnız yerli siyahıdan silmək deyil. Seçilmiş 10 rəqəmli profil və ona bağlı BÜTÜN bulud namaz qeydləri həmişəlik silinir və geri qaytarıla bilməz.",
+      delSelectLabel: "Qeydiyyatlı profil seçin",
+      delSelectPlaceholder: "Profil seçin…",
+      delStartBtn: "Həmişəlik Sil",
+      delConfirmTpl: "\"{profile}\" profilini və bu profilə bağlı bütün bulud qeydlərini həmişəlik silmək istədiyinizə əminsinizmi?",
+      delConfirmYes: "Bəli, Həmişəlik Sil",
+      delConfirmNo: "Vaz keç",
+      delDeleting: "Buluddan və cihazdan həmişəlik silinir…",
+      delDoneCloudTpl: "{code} profili və buluddakı {n} qeyd həmişəlik silindi.",
+      delDoneNotFoundTpl: "{code} profili buludda tapılmadı; bu cihazdakı yerli məlumatlar təmizləndi.",
+      delErrCode: "Zəhmət olmasa siyahıdan silmək istədiyiniz profili seçin.",
+      delErrOffline: "Həmişəlik bulud silməsi üçün internet bağlantısı tələb olunur. Bağlantınızı yoxlayıb yenidən cəhd edin.",
+      delErrPerm: "Bulud silmə icazəsi rədd edildi. Bu profil başqa bir cihaza və ya sessiyaya bağlı ola bilər; namazbecerisi@gmail.com ünvanına yaza bilərsiniz.",
+      delErrGeneric: "Həmişəlik silmə əməliyyatı tamamlana bilmədi. Zəhmət olmasa daha sonra yenidən cəhd edin."
+    },
+    bg: {
+      privacyTitle: "Политика за поверителност",
+      privacyDesc: "Вижте какви данни се съхраняват, как се защитават и какви са правата ви за изтриване.",
+      privacyBtn: "Преглед на политиката за поверителност",
+      delTitle: "Трайно изтриване на облачния ми профил и записи",
+      delWarning: "Внимание: Това действие не премахва профила само от локалния списък. Избраният 10-цифрен профил и ВСИЧКИ свързани с него облачни записи на намази ще бъдат изтрити трайно и необратимо.",
+      delSelectLabel: "Изберете запазен профил",
+      delSelectPlaceholder: "Изберете профил…",
+      delStartBtn: "Изтрий трайно",
+      delConfirmTpl: "Сигурни ли сте, че искате трайно да изтриете профила „{profile}“ и всички облачни записи, свързани с него?",
+      delConfirmYes: "Да, изтрий трайно",
+      delConfirmNo: "Отказ",
+      delDeleting: "Трайно изтриване от облака и устройството…",
+      delDoneCloudTpl: "Профилът {code} и {n} записа в облака бяха трайно изтрити.",
+      delDoneNotFoundTpl: "Профилът {code} не беше намерен в облака; локалните данни на това устройство бяха изчистени.",
+      delErrCode: "Моля, изберете от списъка профила, който искате да изтриете.",
+      delErrOffline: "За трайно изтриване от облака е необходима интернет връзка. Проверете връзката си и опитайте отново.",
+      delErrPerm: "Отказано разрешение за изтриване в облака. Този профил може да е свързан с друго устройство или сесия; можете да пишете на namazbecerisi@gmail.com.",
+      delErrGeneric: "Трайното изтриване не можа да бъде завършено. Моля, опитайте отново по-късно."
+    },
+    fa: {
+      privacyTitle: "سیاست حفظ حریم خصوصی",
+      privacyDesc: "مشاهده کنید چه داده‌هایی ذخیره می‌شوند، چگونه محافظت می‌شوند و حقوق حذف داده‌های شما چیست.",
+      privacyBtn: "مشاهده سیاست حفظ حریم خصوصی",
+      delTitle: "حذف دائمی پروفایل ابری و سوابق من",
+      delWarning: "هشدار: این عملیات تنها حذف از فهرست محلی دستگاه نیست. پروفایل 10 رقمی انتخاب‌شده و تمامی سوابق نماز ابری مرتبط با آن برای همیشه حذف می‌شوند و قابل بازگشت نیستند.",
+      delSelectLabel: "انتخاب پروفایل ثبت‌شده",
+      delSelectPlaceholder: "پروفایل را انتخاب کنید…",
+      delStartBtn: "حذف دائمی",
+      delConfirmTpl: "آیا مطمئن هستید که می‌خواهید پروفایل «{profile}» و تمامی سوابق ابری مرتبط با آن را برای همیشه حذف کنید؟",
+      delConfirmYes: "بله، حذف دائمی",
+      delConfirmNo: "انصراف",
+      delDeleting: "در حال حذف دائمی از فضای ابری و دستگاه…",
+      delDoneCloudTpl: "پروفایل {code} و {n} رکورد موجود در فضای ابری برای همیشه حذف شدند.",
+      delDoneNotFoundTpl: "پروفایل {code} در فضای ابری یافت نشد؛ داده‌های محلی این دستگاه پاک‌سازی شدند.",
+      delErrCode: "لطفاً پروفایلی را که می‌خواهید حذف کنید از فهرست انتخاب نمایید.",
+      delErrOffline: "برای حذف دائمی از فضای ابری به اتصال اینترنت نیاز است. اتصال خود را بررسی کرده و دوباره تلاش کنید.",
+      delErrPerm: "مجوز حذف ابری رد شد. ممکن است این پروفایل به دستگاه یا نشست دیگری متصل باشد؛ می‌توانید به نشانی namazbecerisi@gmail.com ایمیل بزنید.",
+      delErrGeneric: "عملیات حذف دائمی تکمیل نشد. لطفاً بعداً دوباره تلاش کنید."
+    },
+    fil: {
+      privacyTitle: "Patakaran sa Privacy",
+      privacyDesc: "Tingnan kung aling datos ang iniimbak, paano ito pinoprotektahan, at ang iyong mga karapatan sa pagbura.",
+      privacyBtn: "Tingnan ang Patakaran sa Privacy",
+      delTitle: "Permanenteng Burahin ang Aking Cloud Profile at Mga Tala",
+      delWarning: "Paalala: Hindi lamang ito pag-alis mula sa lokal na listahan. Ang napiling 10-digit na profile at LAHAT ng naka-link na tala ng salah sa cloud ay permanenteng mabubura at hindi na maibabalik.",
+      delSelectLabel: "Pumili ng naka-save na profile",
+      delSelectPlaceholder: "Pumili ng profile…",
+      delStartBtn: "Permanenteng Burahin",
+      delConfirmTpl: "Sigurado ka bang nais mong permanenteng burahin ang profile na \"{profile}\" at ang lahat ng tala nito sa cloud?",
+      delConfirmYes: "Oo, Permanenteng Burahin",
+      delConfirmNo: "Kanselahin",
+      delDeleting: "Permanenteng binubura mula sa cloud at device…",
+      delDoneCloudTpl: "Permanenteng nabura ang profile na {code} at ang {n} tala sa cloud.",
+      delDoneNotFoundTpl: "Hindi nahanap sa cloud ang profile na {code}; nilinis na ang lokal na datos sa device na ito.",
+      delErrCode: "Mangyaring pumili mula sa listahan ng profile na nais mong burahin.",
+      delErrOffline: "Kinakailangan ang koneksyon sa internet para sa permanenteng pagbura sa cloud. Suriin ang iyong koneksyon at subukan muli.",
+      delErrPerm: "Tinanggihan ang pahintulot na magbura sa cloud. Maaaring naka-link ang profile na ito sa ibang device o session; maaari kang mag-email sa namazbecerisi@gmail.com.",
+      delErrGeneric: "Hindi nakumpleto ang permanenteng pagbura. Pakisubukan muli sa ibang pagkakataon."
+    },
+    hr: {
+      privacyTitle: "Pravila privatnosti",
+      privacyDesc: "Pogledajte koji se podaci pohranjuju, kako su zaštićeni i koja su vaša prava na brisanje.",
+      privacyBtn: "Prikaži pravila privatnosti",
+      delTitle: "Trajno izbriši moj profil u oblaku i zapise",
+      delWarning: "Pozor: Ova radnja ne uklanja profil samo s lokalnog popisa. Odabrani 10-znamenkasti profil i SVI povezani zapisi namaza u oblaku bit će trajno izbrisani i ne mogu se vratiti.",
+      delSelectLabel: "Odaberite spremljeni profil",
+      delSelectPlaceholder: "Odaberite profil…",
+      delStartBtn: "Trajno izbriši",
+      delConfirmTpl: "Jeste li sigurni da želite trajno izbrisati profil \"{profile}\" i sve povezane zapise u oblaku?",
+      delConfirmYes: "Da, trajno izbriši",
+      delConfirmNo: "Odustani",
+      delDeleting: "Trajno brisanje iz oblaka i s uređaja…",
+      delDoneCloudTpl: "Profil {code} i {n} zapisa u oblaku trajno su izbrisani.",
+      delDoneNotFoundTpl: "Profil {code} nije pronađen u oblaku; lokalni podaci na ovom uređaju su očišćeni.",
+      delErrCode: "Odaberite profil s popisa koji želite izbrisati.",
+      delErrOffline: "Za trajno brisanje u oblaku potrebna je internetska veza. Provjerite vezu i pokušajte ponovno.",
+      delErrPerm: "Dopuštenje za brisanje u oblaku je odbijeno. Ovaj profil može biti povezan s drugim uređajem ili sesijom; možete pisati na namazbecerisi@gmail.com.",
+      delErrGeneric: "Trajno brisanje nije dovršeno. Pokušajte ponovno kasnije."
+    },
+    he: {
+      privacyTitle: "מדיניות פרטיות",
+      privacyDesc: "צפו במידע הנשמר, באופן ההגנה עליו ובזכויות המחיקה שלכם.",
+      privacyBtn: "צפה במדיניות הפרטיות",
+      delTitle: "מחיקה לצמיתות של פרופיל הענן והרישומים שלי",
+      delWarning: "אזהרה: פעולה זו אינה רק הסרה מהרשימה המקומית. הפרופיל בן 10 הספרות שנבחר וכל רישומי התפילה המשויכים אליו בענן יימחקו לצמיתות ללא אפשרות שחזור.",
+      delSelectLabel: "בחרו פרופיל שמור",
+      delSelectPlaceholder: "בחרו פרופיל…",
+      delStartBtn: "מחק לצמיתות",
+      delConfirmTpl: "האם אתם בטוחים שברצונכם למחוק לצמיתות את הפרופיל \"{profile}\" ואת כל רישומי הענן המשויכים אליו?",
+      delConfirmYes: "כן, מחק לצמיתות",
+      delConfirmNo: "ביטול",
+      delDeleting: "מוחק לצמיתות מהענן ומהמכשיר…",
+      delDoneCloudTpl: "הפרופיל {code} ו-{n} רישומים בענן נמחקו לצמיתות.",
+      delDoneNotFoundTpl: "הפרופיל {code} לא נמצא בענן; הנתונים המקומיים במכשיר זה נוקו.",
+      delErrCode: "אנא בחרו מהרשימה את הפרופיל שברצונכם למחוק.",
+      delErrOffline: "נדרש חיבור לאינטרנט לצורך מחיקה קבועה בענן. בדקו את החיבור ונסו שוב.",
+      delErrPerm: "הרשאת המחיקה בענן נדחתה. ייתכן שפרופיל זה משויך למכשיר או להפעלה אחרת; ניתן לפנות אל namazbecerisi@gmail.com.",
+      delErrGeneric: "לא ניתן להשלים את המחיקה לצמיתות. אנא נסו שוב מאוחר יותר."
+    },
+    it: {
+      privacyTitle: "Informativa sulla Privacy",
+      privacyDesc: "Scopri quali dati vengono salvati, come sono protetti e quali sono i tuoi diritti di eliminazione.",
+      privacyBtn: "Visualizza Informativa sulla Privacy",
+      delTitle: "Elimina definitivamente il mio profilo cloud e le registrazioni",
+      delWarning: "Attenzione: questa operazione non rimuove solo il profilo dall'elenco locale. Il profilo a 10 cifre selezionato e TUTTE le registrazioni di preghiera nel cloud ad esso collegate saranno eliminati in modo permanente e irreversibile.",
+      delSelectLabel: "Seleziona un profilo salvato",
+      delSelectPlaceholder: "Seleziona un profilo…",
+      delStartBtn: "Elimina Definitivamente",
+      delConfirmTpl: "Sei sicuro di voler eliminare definitivamente il profilo \"{profile}\" e tutte le registrazioni cloud collegate?",
+      delConfirmYes: "Sì, Elimina Definitivamente",
+      delConfirmNo: "Annulla",
+      delDeleting: "Eliminazione permanente dal cloud e dal dispositivo…",
+      delDoneCloudTpl: "Il profilo {code} e {n} registrazioni nel cloud sono stati eliminati definitivamente.",
+      delDoneNotFoundTpl: "Il profilo {code} non è stato trovato nel cloud; i dati locali su questo dispositivo sono stati rimossi.",
+      delErrCode: "Seleziona dall'elenco il profilo che desideri eliminare.",
+      delErrOffline: "Per l'eliminazione permanente dal cloud è necessaria una connessione Internet. Controlla la connessione e riprova.",
+      delErrPerm: "Autorizzazione di eliminazione cloud negata. Questo profilo potrebbe essere collegato a un altro dispositivo o sessione; puoi scrivere a namazbecerisi@gmail.com.",
+      delErrGeneric: "Impossibile completare l'eliminazione definitiva. Riprova più tardi."
+    },
+    ja: {
+      privacyTitle: "プライバシーポリシー",
+      privacyDesc: "保存されるデータの種類、保護方法、削除に関する権利をご確認いただけます。",
+      privacyBtn: "プライバシーポリシーを見る",
+      delTitle: "クラウドプロフィールと記録を完全削除",
+      delWarning: "注意：この操作は端末リストからの削除だけではありません。選択した10桁のプロフィールと、それに紐づくすべてのクラウド上の礼拝記録が完全に削除され、元に戻すことはできません。",
+      delSelectLabel: "登録済みプロフィールを選択",
+      delSelectPlaceholder: "プロフィールを選択…",
+      delStartBtn: "完全に削除する",
+      delConfirmTpl: "プロフィール「{profile}」と、これに紐づくすべてのクラウド記録を完全に削除してもよろしいですか？",
+      delConfirmYes: "はい、完全削除",
+      delConfirmNo: "やめる",
+      delDeleting: "クラウドと端末から完全に削除しています…",
+      delDoneCloudTpl: "プロフィール {code} とクラウド上の {n} 件の記録を完全に削除しました。",
+      delDoneNotFoundTpl: "プロフィール {code} はクラウドに見つかりませんでした。この端末のローカルデータを消去しました。",
+      delErrCode: "削除したいプロフィールをリストから選択してください。",
+      delErrOffline: "クラウドからの完全削除にはインターネット接続が必要です。接続を確認して再試行してください。",
+      delErrPerm: "クラウド削除の権限が拒否されました。このプロフィールは別の端末またはセッションに紐づいている可能性があります。namazbecerisi@gmail.com までご連絡ください。",
+      delErrGeneric: "完全削除を完了できませんでした。しばらくしてから再度お試しください。"
+    },
+    ky: {
+      privacyTitle: "Купуялуулук саясаты",
+      privacyDesc: "Кайсы маалыматтар сакталарын, кантип корголорун жана өчүрүү укуктарыңызды көрүңүз.",
+      privacyBtn: "Купуялуулук саясатын көрүү",
+      delTitle: "Булут профилимди жана жазууларымды биротоло өчүрүү",
+      delWarning: "Көңүл буруңуз: Бул аракет жергиликтүү тизмеден гана алып салуу эмес. Тандалган 10 орундуу профиль жана ага байланган БАРДЫК булут намаз жазуулары биротоло өчүрүлөт жана кайра калыбына келтирилбейт.",
+      delSelectLabel: "Катталган профилди тандаңыз",
+      delSelectPlaceholder: "Профиль тандаңыз…",
+      delStartBtn: "Биротоло өчүрүү",
+      delConfirmTpl: "«{profile}» профилин жана ага байланган бардык булут жазууларын биротоло өчүргүңүз келгенине ишенимдүүсүзбү?",
+      delConfirmYes: "Ооба, биротоло өчүрүү",
+      delConfirmNo: "Баш тартуу",
+      delDeleting: "Булуттан жана түзмөктөн биротоло өчүрүлүүдө…",
+      delDoneCloudTpl: "{code} профили жана булуттагы {n} жазуу биротоло өчүрүлдү.",
+      delDoneNotFoundTpl: "{code} профили булуттан табылган жок; бул түзмөктөгү жергиликтүү маалыматтар тазаланды.",
+      delErrCode: "Тизмеден өчүргүңүз келген профилди тандаңыз.",
+      delErrOffline: "Булуттан биротоло өчүрүү үчүн интернет байланышы талап кылынат. Байланышыңызды текшерип кайра аракет кылыңыз.",
+      delErrPerm: "Булуттан өчүрүү укугу четке кагылды. Бул профиль башка түзмөккө же сессияга байланган болушу мүмкүн; namazbecerisi@gmail.com дарегине жазсаңыз болот.",
+      delErrGeneric: "Биротоло өчүрүү аяктаган жок. Кийинчерээк кайра аракет кылыңыз."
+    },
+    ms: {
+      privacyTitle: "Dasar Privasi",
+      privacyDesc: "Lihat data yang disimpan, cara ia dilindungi dan hak anda untuk memadam data.",
+      privacyBtn: "Lihat Dasar Privasi",
+      delTitle: "Padam Kekal Profil Awan & Rekod Saya",
+      delWarning: "Perhatian: Tindakan ini bukan sekadar mengalih keluar daripada senarai tempatan. Profil 10 digit yang dipilih dan SEMUA rekod solat awan yang berkaitan akan dipadam secara kekal dan tidak boleh dikembalikan.",
+      delSelectLabel: "Pilih profil berdaftar",
+      delSelectPlaceholder: "Sila pilih profil…",
+      delStartBtn: "Padam Secara Kekal",
+      delConfirmTpl: "Adakah anda pasti mahu memadam profil \"{profile}\" serta semua rekod awan yang berkaitan secara kekal?",
+      delConfirmYes: "Ya, Padam Kekal",
+      delConfirmNo: "Batal",
+      delDeleting: "Sedang memadam secara kekal daripada awan dan peranti…",
+      delDoneCloudTpl: "Profil {code} dan {n} rekod di awan telah dipadam secara kekal.",
+      delDoneNotFoundTpl: "Profil {code} tidak ditemui di awan; data tempatan pada peranti ini telah dibersihkan.",
+      delErrCode: "Sila pilih profil yang ingin dipadam daripada senarai.",
+      delErrOffline: "Sambungan internet diperlukan untuk pemadaman kekal di awan. Sila semak sambungan anda dan cuba lagi.",
+      delErrPerm: "Kebenaran pemadaman awan ditolak. Profil ini mungkin terikat dengan peranti atau sesi lain; anda boleh menghubungi namazbecerisi@gmail.com.",
+      delErrGeneric: "Proses pemadaman kekal gagal diselesaikan. Sila cuba lagi sebentar nanti."
+    },
+    uz: {
+      privacyTitle: "Maxfiylik siyosati",
+      privacyDesc: "Qanday maʼlumotlar saqlanishi, qanday himoyalanishi va oʻchirish huquqlaringiz bilan tanishing.",
+      privacyBtn: "Maxfiylik siyosatini koʻrish",
+      delTitle: "Bulut profilim va qaydlarimni butunlay oʻchirish",
+      delWarning: "Diqqat: Bu amal faqat mahalliy roʻyxatdan olib tashlash emas. Tanlangan 10 xonali profil va unga bogʻliq BARCHA bulut namoz qaydlari butunlay oʻchiriladi va qayta tiklab boʻlmaydi.",
+      delSelectLabel: "Saqlangan profilni tanlang",
+      delSelectPlaceholder: "Profilni tanlang…",
+      delStartBtn: "Butunlay oʻchirish",
+      delConfirmTpl: "\"{profile}\" profilini va unga bogʻliq barcha bulut qaydlarini butunlay oʻchirishga ishonchingiz komilmi?",
+      delConfirmYes: "Ha, butunlay oʻchirish",
+      delConfirmNo: "Bekor qilish",
+      delDeleting: "Bulutdan va qurilmadan butunlay oʻchirilmoqda…",
+      delDoneCloudTpl: "{code} profili va bulutdagi {n} ta qayd butunlay oʻchirildi.",
+      delDoneNotFoundTpl: "{code} profili bulutda topilmadi; ushbu qurilmadagi mahalliy maʼlumotlar tozalandi.",
+      delErrCode: "Iltimos, roʻyxatdan oʻchirmoqchi boʻlgan profilni tanlang.",
+      delErrOffline: "Bulutdan butunlay oʻchirish uchun internet aloqasi kerak. Aloqangizni tekshirib qayta urinib koʻring.",
+      delErrPerm: "Bulutdan oʻchirish ruxsati rad etildi. Bu profil boshqa qurilma yoki seansga bogʻlangan boʻlishi mumkin; namazbecerisi@gmail.com manziliga yozishingiz mumkin.",
+      delErrGeneric: "Butunlay oʻchirish amalini yakunlab boʻlmadi. Iltimos, keyinroq qayta urinib koʻring."
+    },
+    ps: {
+      privacyTitle: "د محرمیت تګلاره",
+      privacyDesc: "وګورئ چې کوم معلومات ساتل کېږي، څنګه خوندي کېږي او د پاکولو حقونه مو څه دي.",
+      privacyBtn: "د محرمیت تګلاره وګورئ",
+      delTitle: "زما د کلاوډ پروفایل او ثبتونه د تل لپاره پاک کړئ",
+      delWarning: "پاملرنه: دا عمل یوازې له سیمه‌ییز لېست څخه لرې کول نه دي. ټاکل شوی 10 عددي پروفایل او ورپورې تړلي ټول د کلاوډ د لمانځه ثبتونه د تل لپاره پاکېږي او بېرته نه شي راګرځول کېدای.",
+      delSelectLabel: "ثبت شوی پروفایل وټاکئ",
+      delSelectPlaceholder: "پروفایل وټاکئ…",
+      delStartBtn: "د تل لپاره پاکول",
+      delConfirmTpl: "ایا ډاډه یاست چې د «{profile}» پروفایل او ورپورې تړلي ټول د کلاوډ ثبتونه د تل لپاره پاک کړئ؟",
+      delConfirmYes: "هو، د تل لپاره یې پاک کړه",
+      delConfirmNo: "شاته کېدل",
+      delDeleting: "له کلاوډ او آلې څخه د تل لپاره پاکېږي…",
+      delDoneCloudTpl: "د {code} پروفایل او په کلاوډ کې {n} ثبتونه د تل لپاره پاک شول.",
+      delDoneNotFoundTpl: "د {code} پروفایل په کلاوډ کې ونه موندل شو؛ په دې آله کې سیمه‌ییز معلومات پاک شول.",
+      delErrCode: "مهرباني وکړئ له لېست څخه هغه پروفایل وټاکئ چې پاکول یې غواړئ.",
+      delErrOffline: "له کلاوډ څخه د دایمي پاکولو لپاره انټرنېټ اړین دی. خپل انټرنېټ وګورئ او بیا هڅه وکړئ.",
+      delErrPerm: "د کلاوډ د پاکولو اجازه رد شوه. کېدای شي دا پروفایل بلې آلې یا ناستې پورې تړلی وي؛ تاسو کولی شئ namazbecerisi@gmail.com ته ولیکئ.",
+      delErrGeneric: "د دایمي پاکولو عمل بشپړ نه شو. مهرباني وکړئ وروسته بیا هڅه وکړئ."
+    },
+    sw: {
+      privacyTitle: "Sera ya Faragha",
+      privacyDesc: "Tazama data inayohifadhiwa, jinsi inavyolindwa, na haki zako za kufuta data.",
+      privacyBtn: "Tazama Sera ya Faragha",
+      delTitle: "Futa Kabisa Wasifu Wangu wa Wingu na Kumbukumbu",
+      delWarning: "Tahadhari: Hatua hii si kuondoa tu kwenye orodha ya kifaa. Wasifu wa tarakimu 10 uliochaguliwa na kumbukumbu ZOTE za swala zilizo kwenye wingu zitafutwa kabisa na haziwezi kurejeshwa.",
+      delSelectLabel: "Chagua wasifu uliosajiliwa",
+      delSelectPlaceholder: "Chagua wasifu…",
+      delStartBtn: "Futa Kabisa",
+      delConfirmTpl: "Una uhakika unataka kufuta kabisa wasifu wa \"{profile}\" pamoja na kumbukumbu zote za wingu zilizounganishwa nao?",
+      delConfirmYes: "Ndiyo, Futa Kabisa",
+      delConfirmNo: "Ghairi",
+      delDeleting: "Inafuta kabisa kutoka wingu na kifaa…",
+      delDoneCloudTpl: "Wasifu {code} na kumbukumbu {n} za wingu zimefutwa kabisa.",
+      delDoneNotFoundTpl: "Wasifu {code} haukupatikana wingu; data ya kifaa hiki imefutwa.",
+      delErrCode: "Tafadhali chagua wasifu unaotaka kufuta kutoka kwenye orodha.",
+      delErrOffline: "Muunganisho wa intaneti unahitajika ili kufuta kabisa wingu. Angalia muunganisho wako na ujaribu tena.",
+      delErrPerm: "Ruhusa ya kufuta wingu imekataliwa. Huenda wasifu huu umeunganishwa na kifaa au kikao kingine; unaweza kuandika kwa namazbecerisi@gmail.com.",
+      delErrGeneric: "Hatua ya kufuta kabisa haikukamilika. Tafadhali jaribu tena baadaye."
+    },
+    el: {
+      privacyTitle: "Πολιτική Απορρήτου",
+      privacyDesc: "Δείτε ποια δεδομένα αποθηκεύονται, πώς προστατεύονται και τα δικαιώματα διαγραφής σας.",
+      privacyBtn: "Προβολή Πολιτικής Απορρήτου",
+      delTitle: "Οριστική Διαγραφή Προφίλ & Καταγραφών Cloud",
+      delWarning: "Προσοχή: Αυτή η ενέργεια δεν αφαιρεί απλώς το προφίλ από την τοπική λίστα. Το επιλεγμένο 10ψήφιο προφίλ και ΟΛΕΣ οι συνδεδεμένες καταγραφές προσευχών στο cloud διαγράφονται οριστικά και δεν ανακτώνται.",
+      delSelectLabel: "Επιλέξτε αποθηκευμένο προφίλ",
+      delSelectPlaceholder: "Επιλέξτε προφίλ…",
+      delStartBtn: "Οριστική Διαγραφή",
+      delConfirmTpl: "Είστε σίγουροι ότι θέλετε να διαγράψετε οριστικά το προφίλ \"{profile}\" και όλες τις συνδεδεμένες καταγραφές του στο cloud;",
+      delConfirmYes: "Ναι, Οριστική Διαγραφή",
+      delConfirmNo: "Ακύρωση",
+      delDeleting: "Οριστική διαγραφή από το cloud και τη συσκευή…",
+      delDoneCloudTpl: "Το προφίλ {code} και {n} καταγραφές στο cloud διαγράφηκαν οριστικά.",
+      delDoneNotFoundTpl: "Το προφίλ {code} δεν βρέθηκε στο cloud· τα τοπικά δεδομένα σε αυτή τη συσκευή καθαρίστηκαν.",
+      delErrCode: "Παρακαλούμε επιλέξτε από τη λίστα το προφίλ που θέλετε να διαγράψετε.",
+      delErrOffline: "Απαιτείται σύνδεση στο διαδίκτυο για την οριστική διαγραφή στο cloud. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
+      delErrPerm: "Απορρίφθηκε η άδεια διαγραφής στο cloud. Αυτό το προφίλ ενδέχεται να ανήκει σε άλλη συσκευή ή συνεδρία· μπορείτε να επικοινωνήσετε στο namazbecerisi@gmail.com.",
+      delErrGeneric: "Δεν ήταν δυνατή η ολοκλήρωση της οριστικής διαγραφής. Δοκιμάστε ξανά αργότερα."
     }
   };
 
@@ -3258,7 +3937,7 @@
     const L = PRIVACY_DELETE_I18N[CURRENT_LANG] || PRIVACY_DELETE_I18N.tr;
     const anchorBox = el('feedbackToggleBtn')
       ? el('feedbackToggleBtn').closest('.info-box')
-      : (el('resetProgressBtn') ? el('resetProgressBtn').closest('.info-box') : null);
+      : el('mezhepInfoBox');
 
     if (!el('privacyPolicyBox')) {
       const pBox = document.createElement('div');
@@ -3960,6 +4639,126 @@
       denied: '위치 권한이 거부되었습니다. 도시를 수동으로 선택할 수 있습니다.',
       servicesOff: '위치 서비스(GPS)가 꺼져 있습니다. 켜거나 수동으로 선택해 주세요.',
       unavailable: '위치를 가져올 수 없습니다. 다시 시도하거나 수동으로 선택해 주세요.'
+    },
+    sq: {
+      btn: "Gjej Vendndodhjen Time",
+      searching: "Duke kërkuar vendndodhjen...",
+      foundTpl: "Vendndodhja u gjet: {prov} / {dist}",
+      denied: "Leja e vendndodhjes u refuzua. Qytetin dhe rrethin mund t'i zgjidhni manualisht.",
+      servicesOff: "Shërbimi i vendndodhjes (GPS) është i fikur. Mund ta ndizni ose të zgjidhni manualisht.",
+      unavailable: "Vendndodhja nuk u mor dot. Mund të provoni përsëri ose të zgjidhni manualisht."
+    },
+    az: {
+      btn: "Məkanımı Tap",
+      searching: "Məkan axtarılır...",
+      foundTpl: "Məkan tapıldı: {prov} / {dist}",
+      denied: "Məkan icazəsi rədd edildi. Şəhər və rayonu əllə seçə bilərsiniz.",
+      servicesOff: "Məkan xidməti (GPS) bağlıdır. Onu aça və ya əllə seçim edə bilərsiniz.",
+      unavailable: "Məkan əldə edilə bilmədi. Yenidən cəhd edə və ya əllə seçim edə bilərsiniz."
+    },
+    bg: {
+      btn: "Намери местоположението ми",
+      searching: "Търсене на местоположение...",
+      foundTpl: "Местоположението е намерено: {prov} / {dist}",
+      denied: "Разрешението за местоположение е отказано. Можете да изберете областта и града ръчно.",
+      servicesOff: "Услугата за местоположение (GPS) е изключена. Можете да я включите или да изберете ръчно.",
+      unavailable: "Местоположението не можа да бъде определено. Можете да опитате отново или да изберете ръчно."
+    },
+    fa: {
+      btn: "یافتن موقعیت من",
+      searching: "در حال یافتن موقعیت...",
+      foundTpl: "موقعیت یافت شد: {prov} / {dist}",
+      denied: "مجوز دسترسی به موقعیت مکانی رد شد. می‌توانید شهر را به‌صورت دستی انتخاب کنید.",
+      servicesOff: "سرویس موقعیت مکانی (GPS) خاموش است. می‌توانید آن را روشن کنید یا به‌صورت دستی انتخاب نمایید.",
+      unavailable: "دریافت موقعیت مکانی ممکن نشد. می‌توانید دوباره تلاش کنید یا به‌صورت دستی انتخاب نمایید."
+    },
+    fil: {
+      btn: "Hanapin ang Aking Lokasyon",
+      searching: "Hinahanap ang lokasyon...",
+      foundTpl: "Nahanap ang lokasyon: {prov} / {dist}",
+      denied: "Tinanggihan ang pahintulot sa lokasyon. Maaari mong piliin nang manu-mano ang lalawigan at lungsod.",
+      servicesOff: "Naka-off ang serbisyo ng lokasyon (GPS). Maaari mo itong i-on o pumili nang manu-mano.",
+      unavailable: "Hindi makuha ang lokasyon. Maaari kang sumubok muli o pumili nang manu-mano."
+    },
+    hr: {
+      btn: "Pronađi moju lokaciju",
+      searching: "Traženje lokacije...",
+      foundTpl: "Lokacija pronađena: {prov} / {dist}",
+      denied: "Dopuštenje za lokaciju je odbijeno. Grad i općinu možete odabrati ručno.",
+      servicesOff: "Usluga lokacije (GPS) je isključena. Možete je uključiti ili odabrati ručno.",
+      unavailable: "Nije moguće dohvatiti lokaciju. Možete pokušati ponovno ili odabrati ručno."
+    },
+    he: {
+      btn: "אתר את מיקומי",
+      searching: "מאתר מיקום...",
+      foundTpl: "המיקום נמצא: {prov} / {dist}",
+      denied: "הרשאת המיקום נדחתה. ניתן לבחור עיר ואזור באופן ידני.",
+      servicesOff: "שירותי המיקום (GPS) כבויים. ניתן להפעיל אותם או לבחור ידנית.",
+      unavailable: "לא ניתן לקבל את המיקום. ניתן לנסות שוב או לבחור ידנית."
+    },
+    it: {
+      btn: "Trova la mia Posizione",
+      searching: "Ricerca posizione...",
+      foundTpl: "Posizione trovata: {prov} / {dist}",
+      denied: "Autorizzazione alla posizione negata. Puoi scegliere manualmente città e comune.",
+      servicesOff: "Il servizio di localizzazione (GPS) è disattivato. Puoi attivarlo o selezionare la posizione manualmente.",
+      unavailable: "Impossibile ottenere la posizione. Puoi riprovare o selezionarla manualmente."
+    },
+    ja: {
+      btn: "現在地を取得",
+      searching: "現在地を検索しています...",
+      foundTpl: "現在地を取得しました: {prov} / {dist}",
+      denied: "位置情報の許可が拒否されました。地域を手動で選択できます。",
+      servicesOff: "位置情報サービス（GPS）がオフになっています。オンにするか、手動で選択してください。",
+      unavailable: "現在地を取得できませんでした。再試行するか、手動で選択してください。"
+    },
+    ky: {
+      btn: "Жайгашкан жеримди табуу",
+      searching: "Жайгашкан жер изделүүдө...",
+      foundTpl: "Жайгашкан жер табылды: {prov} / {dist}",
+      denied: "Жайгашкан жерге уруксат четке кагылды. Шаарды жана районду кол менен тандай аласыз.",
+      servicesOff: "Жайгашкан жер кызматы (GPS) өчүрүлгөн. Күйгүзсөңүз же кол менен тандасаңыз болот.",
+      unavailable: "Жайгашкан жер алынган жок. Кайра аракет кылып же кол менен тандай аласыз."
+    },
+    ms: {
+      btn: "Cari Lokasi Saya",
+      searching: "Sedang mencari lokasi...",
+      foundTpl: "Lokasi ditemui: {prov} / {dist}",
+      denied: "Kebenaran lokasi ditolak. Anda boleh memilih negeri dan bandar secara manual.",
+      servicesOff: "Perkhidmatan lokasi (GPS) dimatikan. Anda boleh mengaktifkannya atau memilih secara manual.",
+      unavailable: "Lokasi tidak dapat diperoleh. Anda boleh cuba lagi atau memilih secara manual."
+    },
+    uz: {
+      btn: "Joylashuvimni topish",
+      searching: "Joylashuv qidirilmoqda...",
+      foundTpl: "Joylashuv topildi: {prov} / {dist}",
+      denied: "Joylashuv ruxsati rad etildi. Shahar va tumanni qoʻlda tanlashingiz mumkin.",
+      servicesOff: "Joylashuv xizmati (GPS) oʻchiq. Uni yoqishingiz yoki qoʻlda tanlashingiz mumkin.",
+      unavailable: "Joylashuvni aniqlab boʻlmadi. Qayta urinib koʻrishingiz yoki qoʻlda tanlashingiz mumkin."
+    },
+    ps: {
+      btn: "زما موقعیت ومومئ",
+      searching: "موقعیت پلټل کېږي...",
+      foundTpl: "موقعیت وموندل شو: {prov} / {dist}",
+      denied: "د موقعیت اجازه رد شوه. تاسو کولی شئ ښار او ولسوالي په لاسي ډول وټاکئ.",
+      servicesOff: "د موقعیت خدمت (GPS) بند دی. تاسو کولی شئ فعال یې کړئ یا په لاسي ډول انتخاب وکړئ.",
+      unavailable: "موقعیت ترلاسه نه شو. تاسو کولی شئ بیا هڅه وکړئ یا په لاسي ډول انتخاب وکړئ."
+    },
+    sw: {
+      btn: "Tafuta Eneo Langu",
+      searching: "Inatafuta eneo...",
+      foundTpl: "Eneo limepatikana: {prov} / {dist}",
+      denied: "Ruhusa ya eneo imekataliwa. Unaweza kuchagua mkoa na wilaya mwenyewe.",
+      servicesOff: "Huduma ya eneo (GPS) imezimwa. Unaweza kuiwasha au kuchagua mwenyewe.",
+      unavailable: "Eneo halikupatikana. Unaweza kujaribu tena au kuchagua mwenyewe."
+    },
+    el: {
+      btn: "Εύρεση Τοποθεσίας",
+      searching: "Αναζήτηση τοποθεσίας...",
+      foundTpl: "Βρέθηκε τοποθεσία: {prov} / {dist}",
+      denied: "Απορρίφθηκε η άδεια τοποθεσίας. Μπορείτε να επιλέξετε πόλη και περιοχή χειροκίνητα.",
+      servicesOff: "Η υπηρεσία τοποθεσίας (GPS) είναι απενεργοποιημένη. Ενεργοποιήστε την ή επιλέξτε χειροκίνητα.",
+      unavailable: "Δεν ήταν δυνατή η λήψη τοποθεσίας. Δοκιμάστε ξανά ή επιλέξτε χειροκίνητα."
     }
   };
 
@@ -4069,7 +4868,1235 @@
     }
   }
 
+  const VAKIT_TABS_I18N = {
+    tr: {
+      tabLocation: 'Konum Seçimi',
+      tabCalendar: 'Takvim',
+      tabCompass: 'Pusula',
+      backToday: 'Bugüne Dön',
+      prevDay: 'Önceki gün',
+      nextDay: 'Sonraki gün',
+      qiblaAngle: 'Kıble Açısı',
+      aligned: 'Kıbleye hizalandı',
+      turnRightTpl: 'Sağa dönün · {deg}°',
+      turnLeftTpl: 'Sola dönün · {deg}°',
+      waitingSensor: 'Pusula sensörü bekleniyor...',
+      noSensorTpl: 'Pusula sensörü kullanılamıyor. Kıble açısı: {deg}°',
+      enableCompass: 'Pusulayı Etkinleştir',
+      holdFlat: 'En doğru sonuç için telefonu yere paralel (düz/yatay) tutun ve metal nesnelerden uzaklaştırın.',
+      tiltWarn: 'Lütfen telefonu yere paralel (yatay/düz) tutun.',
+      north: 'K', east: 'D', south: 'G', west: 'B'
+    },
+    en: {
+      tabLocation: 'Location',
+      tabCalendar: 'Calendar',
+      tabCompass: 'Compass',
+      backToday: 'Back to Today',
+      prevDay: 'Previous day',
+      nextDay: 'Next day',
+      qiblaAngle: 'Qibla Angle',
+      aligned: 'Aligned with Qibla',
+      turnRightTpl: 'Turn right · {deg}°',
+      turnLeftTpl: 'Turn left · {deg}°',
+      waitingSensor: 'Waiting for compass sensor...',
+      noSensorTpl: 'Compass sensor unavailable. Qibla angle: {deg}°',
+      enableCompass: 'Enable Compass',
+      holdFlat: 'For best accuracy, hold your phone flat (parallel to the ground) away from metal objects.',
+      tiltWarn: 'Please hold your phone flat and level.',
+      north: 'N', east: 'E', south: 'S', west: 'W'
+    },
+    ru: {
+      tabLocation: 'Локация',
+      tabCalendar: 'Календарь',
+      tabCompass: 'Компас',
+      backToday: 'К сегодняшнему дню',
+      prevDay: 'Предыдущий день',
+      nextDay: 'Следующий день',
+      qiblaAngle: 'Угол Киблы',
+      aligned: 'Направлено на Киблу',
+      turnRightTpl: 'Поверните вправо · {deg}°',
+      turnLeftTpl: 'Поверните влево · {deg}°',
+      waitingSensor: 'Ожидание датчика компаса...',
+      noSensorTpl: 'Датчик компаса недоступен. Угол Киблы: {deg}°',
+      enableCompass: 'Включить компас',
+      holdFlat: 'Для точного измерения держите телефон ровно (горизонтально) вдали от металла.',
+      tiltWarn: 'Держите телефон ровно в горизонтальном положении.',
+      north: 'С', east: 'В', south: 'Ю', west: 'З'
+    },
+    ar: {
+      tabLocation: 'اختيار الموقع',
+      tabCalendar: 'التقويم',
+      tabCompass: 'البوصلة',
+      backToday: 'العودة لليوم',
+      prevDay: 'اليوم السابق',
+      nextDay: 'اليوم التالي',
+      qiblaAngle: 'زاوية القبلة',
+      aligned: 'متجه نحو القبلة',
+      turnRightTpl: 'أدر لليمين · {deg}°',
+      turnLeftTpl: 'أدر لليسار · {deg}°',
+      waitingSensor: 'جارٍ انتظار مستشعر البوصلة...',
+      noSensorTpl: 'مستشعر البوصلة غير متوفر. زاوية القبلة: {deg}°',
+      enableCompass: 'تفعيل البوصلة',
+      holdFlat: 'لأفضل دقة، ضع الهاتف بشكل مسطح (موازٍ للأرض) وبعيداً عن المعادن.',
+      tiltWarn: 'يرجى إمساك الهاتف بشكل أفقي ومسطح.',
+      north: 'ش', east: 'ق', south: 'ج', west: 'غ'
+    },
+    de: {
+      tabLocation: 'Standort',
+      tabCalendar: 'Kalender',
+      tabCompass: 'Kompass',
+      backToday: 'Zurück zu heute',
+      prevDay: 'Vorheriger Tag',
+      nextDay: 'Nächster Tag',
+      qiblaAngle: 'Qibla-Winkel',
+      aligned: 'Auf die Qibla ausgerichtet',
+      turnRightTpl: 'Nach rechts drehen · {deg}°',
+      turnLeftTpl: 'Nach links drehen · {deg}°',
+      waitingSensor: 'Warte auf Kompasssensor...',
+      noSensorTpl: 'Kompasssensor nicht verfügbar. Qibla-Winkel: {deg}°',
+      enableCompass: 'Kompass aktivieren',
+      holdFlat: 'Für höchste Genauigkeit das Telefon flach (waagerecht) und fern von Metall halten.',
+      tiltWarn: 'Bitte halten Sie das Telefon flach und waagerecht.',
+      north: 'N', east: 'O', south: 'S', west: 'W'
+    },
+    fr: {
+      tabLocation: 'Position',
+      tabCalendar: 'Calendrier',
+      tabCompass: 'Boussole',
+      backToday: 'Revenir à aujourd\'hui',
+      prevDay: 'Jour précédent',
+      nextDay: 'Jour suivant',
+      qiblaAngle: 'Angle de la Qibla',
+      aligned: 'Aligné sur la Qibla',
+      turnRightTpl: 'Tournez à droite · {deg}°',
+      turnLeftTpl: 'Tournez à gauche · {deg}°',
+      waitingSensor: 'En attente du capteur de boussole...',
+      noSensorTpl: 'Capteur de boussole indisponible. Angle Qibla : {deg}°',
+      enableCompass: 'Activer la boussole',
+      holdFlat: 'Pour une précision optimale, tenez le téléphone à plat (parallèle au sol) loin du métal.',
+      tiltWarn: 'Veuillez tenir le téléphone bien à plat.',
+      north: 'N', east: 'E', south: 'S', west: 'O'
+    },
+    es: {
+      tabLocation: 'Ubicación',
+      tabCalendar: 'Calendario',
+      tabCompass: 'Brújula',
+      backToday: 'Volver a hoy',
+      prevDay: 'Día anterior',
+      nextDay: 'Día siguiente',
+      qiblaAngle: 'Ángulo de la Qibla',
+      aligned: 'Alineado con la Qibla',
+      turnRightTpl: 'Gire a la derecha · {deg}°',
+      turnLeftTpl: 'Gire a la izquierda · {deg}°',
+      waitingSensor: 'Esperando sensor de brújula...',
+      noSensorTpl: 'Sensor de brújula no disponible. Ángulo Qibla: {deg}°',
+      enableCompass: 'Activar brújula',
+      holdFlat: 'Para mayor precisión, mantenga el teléfono plano (paralelo al suelo) lejos de metales.',
+      tiltWarn: 'Por favor, mantenga el teléfono plano y horizontal.',
+      north: 'N', east: 'E', south: 'S', west: 'O'
+    },
+    pt: {
+      tabLocation: 'Localização',
+      tabCalendar: 'Calendário',
+      tabCompass: 'Bússola',
+      backToday: 'Voltar para hoje',
+      prevDay: 'Dia anterior',
+      nextDay: 'Próximo dia',
+      qiblaAngle: 'Ângulo da Qibla',
+      aligned: 'Alinhado com a Qibla',
+      turnRightTpl: 'Vire à direita · {deg}°',
+      turnLeftTpl: 'Vire à esquerda · {deg}°',
+      waitingSensor: 'Aguardando sensor da bússola...',
+      noSensorTpl: 'Sensor de bússola indisponível. Ângulo Qibla: {deg}°',
+      enableCompass: 'Ativar bússola',
+      holdFlat: 'Para maior precisão, segure o telefone na horizontal (paralelo ao chão) longe de metais.',
+      tiltWarn: 'Por favor, mantenha o telefone plano na horizontal.',
+      north: 'N', east: 'L', south: 'S', west: 'O'
+    },
+    zh: {
+      tabLocation: '位置选择',
+      tabCalendar: '日历',
+      tabCompass: '指南针',
+      backToday: '返回今天',
+      prevDay: '前一天',
+      nextDay: '后一天',
+      qiblaAngle: '朝向角度',
+      aligned: '已对准朝向',
+      turnRightTpl: '向右转 · {deg}°',
+      turnLeftTpl: '向左转 · {deg}°',
+      waitingSensor: '正在等待指南针传感器...',
+      noSensorTpl: '指南针传感器不可用。朝向角度：{deg}°',
+      enableCompass: '启用指南针',
+      holdFlat: '为获得最准确结果，请将手机水平放平并远离金属物品。',
+      tiltWarn: '请保持手机水平放平。',
+      north: '北', east: '东', south: '南', west: '西'
+    },
+    ku: {
+      tabLocation: 'Hilbijartina Cih',
+      tabCalendar: 'Salname',
+      tabCompass: 'Qiblename',
+      backToday: 'Vegere Îro',
+      prevDay: 'Roja berê',
+      nextDay: 'Roja din',
+      qiblaAngle: 'Goşeya Qibleyê',
+      aligned: 'Ber bi Qibleyê ye',
+      turnRightTpl: 'Bizivire rastê · {deg}°',
+      turnLeftTpl: 'Bizivire çepê · {deg}°',
+      waitingSensor: 'Li benda sensora qiblenameyê ye...',
+      noSensorTpl: 'Sensora qiblenameyê tune ye. Goşeya Qibleyê: {deg}°',
+      enableCompass: 'Qiblenameyê Çalak Bike',
+      holdFlat: 'Ji bo encama herî rast, telefonê bi awayekî rast û paralelî erdê bigirin.',
+      tiltWarn: 'Ji kerema xwe telefonê rast û paralelî erdê bigirin.',
+      north: 'B', east: 'R', south: 'Baş', west: 'Ro'
+    },
+    hi: {
+      tabLocation: 'स्थान चयन',
+      tabCalendar: 'कैलेंडर',
+      tabCompass: 'कंपास',
+      backToday: 'आज पर लौटें',
+      prevDay: 'पिछला दिन',
+      nextDay: 'अगला दिन',
+      qiblaAngle: 'क़िबला कोण',
+      aligned: 'क़िबला की दिशा में',
+      turnRightTpl: 'दाएँ मुड़ें · {deg}°',
+      turnLeftTpl: 'बाएँ मुड़ें · {deg}°',
+      waitingSensor: 'कंपास सेंसर की प्रतीक्षा है...',
+      noSensorTpl: 'कंपास सेंसर उपलब्ध नहीं है। क़िबला कोण: {deg}°',
+      enableCompass: 'कंपास चालू करें',
+      holdFlat: 'सटीक दिशा के लिए फोन को ज़मीन के समानांतर (समतल) रखें और धातु से दूर रखें।',
+      tiltWarn: 'कृपया फोन को समतल (क्षैतिज) रखें।',
+      north: 'उ', east: 'पू', south: 'द', west: 'प'
+    },
+    ur: {
+      tabLocation: 'مقام کا انتخاب',
+      tabCalendar: 'کیلنڈر',
+      tabCompass: 'قبلہ نما',
+      backToday: 'آج پر واپس جائیں',
+      prevDay: 'پچھلا دن',
+      nextDay: 'اگلا دن',
+      qiblaAngle: 'زاویہ قبلہ',
+      aligned: 'قبلہ کی سمت درست ہے',
+      turnRightTpl: 'دائیں مڑیں · {deg}°',
+      turnLeftTpl: 'بائیں مڑیں · {deg}°',
+      waitingSensor: 'کمپاس سینسر کا انتظار ہے...',
+      noSensorTpl: 'کمپاس سینسر دستیاب نہیں ہے۔ زاویہ قبلہ: {deg}°',
+      enableCompass: 'قبلہ نما فعال کریں',
+      holdFlat: 'درست سمت کے لیے فون کو زمین کے متوازی (سیدھا/ہموار) رکھیں اور دھات سے دور رکھیں۔',
+      tiltWarn: 'براہ کرم فون کو زمین کے متوازی سیدھا رکھیں۔',
+      north: 'ش', east: 'م', south: 'ج', west: 'غ'
+    },
+    bn: {
+      tabLocation: 'অবস্থান নির্বাচন',
+      tabCalendar: 'ক্যালেন্ডার',
+      tabCompass: 'কম্পাস',
+      backToday: 'আজে ফিরে যান',
+      prevDay: 'আগের দিন',
+      nextDay: 'পরের দিন',
+      qiblaAngle: 'কিবলা কোণ',
+      aligned: 'কিবলার দিকে সঠিক',
+      turnRightTpl: 'ডানে ঘুরুন · {deg}°',
+      turnLeftTpl: 'বামে ঘুরুন · {deg}°',
+      waitingSensor: 'কম্পাস সেন্সরের জন্য অপেক্ষা করা হচ্ছে...',
+      noSensorTpl: 'কম্পাস সেন্সর পাওয়া যায়নি। কিবলা কোণ: {deg}°',
+      enableCompass: 'কম্পাস চালু করুন',
+      holdFlat: 'সঠিক দিক পেতে ফোনটি মাটির সমান্তরালে সমতল রাখুন এবং ধাতু থেকে দূরে রাখুন।',
+      tiltWarn: 'অনুগ্রহ করে ফোনটি সমতল (অনুভূমিক) রাখুন।',
+      north: 'উ', east: 'পূ', south: 'দ', west: 'প'
+    },
+    id: {
+      tabLocation: 'Pilih Lokasi',
+      tabCalendar: 'Kalender',
+      tabCompass: 'Kompas',
+      backToday: 'Kembali ke Hari Ini',
+      prevDay: 'Hari sebelumnya',
+      nextDay: 'Hari berikutnya',
+      qiblaAngle: 'Arah Kiblat',
+      aligned: 'Menghadap Kiblat',
+      turnRightTpl: 'Putar ke kanan · {deg}°',
+      turnLeftTpl: 'Putar ke kiri · {deg}°',
+      waitingSensor: 'Menunggu sensor kompas...',
+      noSensorTpl: 'Sensor kompas tidak tersedia. Sudut Kiblat: {deg}°',
+      enableCompass: 'Aktifkan Kompas',
+      holdFlat: 'Untuk hasil akurat, pegang ponsel mendatar (sejajar tanah) jauh dari logam.',
+      tiltWarn: 'Harap pegang ponsel dalam posisi mendatar.',
+      north: 'U', east: 'T', south: 'S', west: 'B'
+    },
+    ko: {
+      tabLocation: '위치 선택',
+      tabCalendar: '달력',
+      tabCompass: '나침반',
+      backToday: '오늘로 돌아가기',
+      prevDay: '이전 날',
+      nextDay: '다음 날',
+      qiblaAngle: '키블라 각도',
+      aligned: '키블라 방향 일치',
+      turnRightTpl: '오른쪽으로 회전 · {deg}°',
+      turnLeftTpl: '왼쪽으로 회전 · {deg}°',
+      waitingSensor: '나침반 센서 대기 중...',
+      noSensorTpl: '나침반 센서를 사용할 수 없습니다. 키블라 각도: {deg}°',
+      enableCompass: '나침반 활성화',
+      holdFlat: '정확한 측정을 위해 휴대폰을 바닥과 평행(수평)하게 들고 금속에서 멀리하세요.',
+      tiltWarn: '휴대폰을 수평으로 평평하게 들어주세요.',
+      north: '북', east: '동', south: '남', west: '서'
+    },
+    sq: {
+      tabLocation: "Vendndodhja",
+      tabCalendar: "Kalendari",
+      tabCompass: "Busulla",
+      backToday: "Kthehu te Sot",
+      prevDay: "Dita e mëparshme",
+      nextDay: "Dita tjetër",
+      qiblaAngle: "Këndi i Kibles",
+      aligned: "Drejtuar kah Kibla",
+      turnRightTpl: "Kthehuni djathtas · {deg}°",
+      turnLeftTpl: "Kthehuni majtas · {deg}°",
+      waitingSensor: "Duke pritur sensorin e busullës...",
+      noSensorTpl: "Sensori i busullës nuk disponohet. Këndi i Kibles: {deg}°",
+      enableCompass: "Aktivizo Busullën",
+      holdFlat: "Për rezultatin më të saktë mbajeni telefonin paralel me tokën (shtrirë/horizontal) dhe larg objekteve metalike.",
+      tiltWarn: "Ju lutemi mbajeni telefonin paralel me tokën (horizontal/shtrirë).",
+      north: "V", east: "L", south: "J", west: "P"
+    },
+    az: {
+      tabLocation: "Məkan Seçimi",
+      tabCalendar: "Təqvim",
+      tabCompass: "Kompas",
+      backToday: "Bu Günə Qayıt",
+      prevDay: "Əvvəlki gün",
+      nextDay: "Növbəti gün",
+      qiblaAngle: "Qiblə Bucağı",
+      aligned: "Qibləyə yönəldi",
+      turnRightTpl: "Sağa dönün · {deg}°",
+      turnLeftTpl: "Sola dönün · {deg}°",
+      waitingSensor: "Kompas sensoru gözlənilir...",
+      noSensorTpl: "Kompas sensoru əlçatan deyil. Qiblə bucağı: {deg}°",
+      enableCompass: "Kompası Aktivləşdir",
+      holdFlat: "Ən dəqiq nəticə üçün telefonu yerə paralel (düz/üfüqi) tutun və metal əşyalardan uzaqlaşdırın.",
+      tiltWarn: "Zəhmət olmasa telefonu yerə paralel (üfüqi/düz) tutun.",
+      north: "Ş", east: "Şq", south: "C", west: "Q"
+    },
+    bg: {
+      tabLocation: "Местоположение",
+      tabCalendar: "Календар",
+      tabCompass: "Компас",
+      backToday: "Към днес",
+      prevDay: "Предишен ден",
+      nextDay: "Следващ ден",
+      qiblaAngle: "Ъгъл към Киблата",
+      aligned: "Подравнено към Киблата",
+      turnRightTpl: "Завъртете надясно · {deg}°",
+      turnLeftTpl: "Завъртете наляво · {deg}°",
+      waitingSensor: "Изчакване на сензора на компаса...",
+      noSensorTpl: "Сензорът на компаса не е наличен. Ъгъл към Киблата: {deg}°",
+      enableCompass: "Активирай компаса",
+      holdFlat: "За най-точен резултат дръжте телефона хоризонтално (успоредно на земята) и далеч от метални предмети.",
+      tiltWarn: "Моля, дръжте телефона хоризонтално (успоредно на земята).",
+      north: "С", east: "И", south: "Ю", west: "З"
+    },
+    fa: {
+      tabLocation: "انتخاب موقعیت",
+      tabCalendar: "تقویم",
+      tabCompass: "قبله‌نما",
+      backToday: "بازگشت به امروز",
+      prevDay: "روز قبل",
+      nextDay: "روز بعد",
+      qiblaAngle: "زاویه قبله",
+      aligned: "هم‌راستا با قبله",
+      turnRightTpl: "به راست بچرخید · {deg}°",
+      turnLeftTpl: "به چپ بچرخید · {deg}°",
+      waitingSensor: "در انتظار حسگر قطب‌نما...",
+      noSensorTpl: "حسگر قطب‌نما در دسترس نیست. زاویه قبله: {deg}°",
+      enableCompass: "فعال‌سازی قبله‌نما",
+      holdFlat: "برای دقیق‌ترین نتیجه، گوشی را به‌صورت افقی (موازی زمین) و دور از اجسام فلزی نگه دارید.",
+      tiltWarn: "لطفاً گوشی را به‌صورت افقی و هم‌تراز زمین نگه دارید.",
+      north: "ش", east: "خ", south: "ج", west: "غ"
+    },
+    fil: {
+      tabLocation: "Lokasyon",
+      tabCalendar: "Kalendaryo",
+      tabCompass: "Kumpas",
+      backToday: "Bumalik sa Ngayon",
+      prevDay: "Nakaraang araw",
+      nextDay: "Susunod na araw",
+      qiblaAngle: "Anggulo ng Qibla",
+      aligned: "Nakatutok na sa Qibla",
+      turnRightTpl: "Lumingon sa kanan · {deg}°",
+      turnLeftTpl: "Lumingon sa kaliwa · {deg}°",
+      waitingSensor: "Naghihintay ng sensor ng kumpas...",
+      noSensorTpl: "Hindi magagamit ang sensor ng kumpas. Anggulo ng Qibla: {deg}°",
+      enableCompass: "I-enable ang Kumpas",
+      holdFlat: "Para sa pinakatumpak na resulta, hawakan ang telepono nang patag (kapantay ng sahig) at ilayo sa mga metal na bagay.",
+      tiltWarn: "Mangyaring hawakan ang telepono nang patag (pahalang).",
+      north: "H", east: "S", south: "T", west: "K"
+    },
+    hr: {
+      tabLocation: "Lokacija",
+      tabCalendar: "Kalendar",
+      tabCompass: "Kompas",
+      backToday: "Natrag na danas",
+      prevDay: "Prethodni dan",
+      nextDay: "Sljedeći dan",
+      qiblaAngle: "Kut Kible",
+      aligned: "Poravnato s Kiblom",
+      turnRightTpl: "Okrenite se udesno · {deg}°",
+      turnLeftTpl: "Okrenite se ulijevo · {deg}°",
+      waitingSensor: "Čekanje senzora kompasa...",
+      noSensorTpl: "Senzor kompasa nije dostupan. Kut Kible: {deg}°",
+      enableCompass: "Omogući kompas",
+      holdFlat: "Za najtočniji rezultat držite telefon vodoravno (ravno) i podalje od metalnih predmeta.",
+      tiltWarn: "Držite telefon vodoravno (ravno paralelno s tlom).",
+      north: "S", east: "I", south: "J", west: "Z"
+    },
+    he: {
+      tabLocation: "בחירת מיקום",
+      tabCalendar: "לוח שנה",
+      tabCompass: "מצפן",
+      backToday: "חזרה להיום",
+      prevDay: "היום הקודם",
+      nextDay: "היום הבא",
+      qiblaAngle: "זווית הקיבלה",
+      aligned: "מיושר לכיוון הקיבלה",
+      turnRightTpl: "פנו ימינה · {deg}°",
+      turnLeftTpl: "פנו שמאלה · {deg}°",
+      waitingSensor: "ממתין לחיישן המצפן...",
+      noSensorTpl: "חיישן המצפן אינו זמין. זווית הקיבלה: {deg}°",
+      enableCompass: "הפעל מצפן",
+      holdFlat: "לקבלת תוצאה מדויקת ביותר, החזיקו את הטלפון מאוזן (במקביל לקרקע) והרחיקו אותו מחפצי מתכת.",
+      tiltWarn: "אנא החזיקו את הטלפון מאוזן (במקביל לקרקע).",
+      north: "צ", east: "מז", south: "ד", west: "מע"
+    },
+    it: {
+      tabLocation: "Posizione",
+      tabCalendar: "Calendario",
+      tabCompass: "Bussola",
+      backToday: "Torna a Oggi",
+      prevDay: "Giorno precedente",
+      nextDay: "Giorno successivo",
+      qiblaAngle: "Angolo della Qibla",
+      aligned: "Allineato alla Qibla",
+      turnRightTpl: "Gira a destra · {deg}°",
+      turnLeftTpl: "Gira a sinistra · {deg}°",
+      waitingSensor: "In attesa del sensore bussola...",
+      noSensorTpl: "Sensore bussola non disponibile. Angolo della Qibla: {deg}°",
+      enableCompass: "Attiva Bussola",
+      holdFlat: "Per la massima precisione tieni il telefono parallelo al suolo (in piano) e lontano da oggetti metallici.",
+      tiltWarn: "Tieni il telefono parallelo al suolo (in posizione piana).",
+      north: "N", east: "E", south: "S", west: "O"
+    },
+    ja: {
+      tabLocation: "地域選択",
+      tabCalendar: "カレンダー",
+      tabCompass: "コンパス",
+      backToday: "今日に戻る",
+      prevDay: "前日",
+      nextDay: "翌日",
+      qiblaAngle: "キブラの方角",
+      aligned: "キブラに向いています",
+      turnRightTpl: "右へ回してください · {deg}°",
+      turnLeftTpl: "左へ回してください · {deg}°",
+      waitingSensor: "コンパスセンサーを待機しています...",
+      noSensorTpl: "コンパスセンサーを使用できません。キブラの方角: {deg}°",
+      enableCompass: "コンパスを有効にする",
+      holdFlat: "正確な計測のため、スマートフォンを地面と水平（平ら）に持ち、金属から離してください。",
+      tiltWarn: "スマートフォンを水平（平ら）に保ってください。",
+      north: "北", east: "東", south: "南", west: "西"
+    },
+    ky: {
+      tabLocation: "Жайгашкан жер",
+      tabCalendar: "Календарь",
+      tabCompass: "Компас",
+      backToday: "Бүгүнгө кайтуу",
+      prevDay: "Мурунку күн",
+      nextDay: "Кийинки күн",
+      qiblaAngle: "Кыбыла бурчу",
+      aligned: "Кыбылага түздөлдү",
+      turnRightTpl: "Оңго бурулуңуз · {deg}°",
+      turnLeftTpl: "Солго бурулуңуз · {deg}°",
+      waitingSensor: "Компас сенсору күтүлүүдө...",
+      noSensorTpl: "Компас сенсору жеткиликтүү эмес. Кыбыла бурчу: {deg}°",
+      enableCompass: "Компасты иштетүү",
+      holdFlat: "Эң так натыйжа үчүн телефонду жерге параллель (түз/горизонталдуу) кармаңыз жана металл буюмдардан алыс болуңуз.",
+      tiltWarn: "Телефонду жерге параллель (түз/горизонталдуу) кармаңыз.",
+      north: "Тн", east: "Ч", south: "Тш", west: "Б"
+    },
+    ms: {
+      tabLocation: "Pilihan Lokasi",
+      tabCalendar: "Takwim",
+      tabCompass: "Kompas",
+      backToday: "Kembali ke Hari Ini",
+      prevDay: "Hari sebelumnya",
+      nextDay: "Hari berikutnya",
+      qiblaAngle: "Sudut Kiblat",
+      aligned: "Tepat ke arah Kiblat",
+      turnRightTpl: "Pusing ke kanan · {deg}°",
+      turnLeftTpl: "Pusing ke kiri · {deg}°",
+      waitingSensor: "Menunggu penderia kompas...",
+      noSensorTpl: "Penderia kompas tidak tersedia. Sudut Kiblat: {deg}°",
+      enableCompass: "Aktifkan Kompas",
+      holdFlat: "Untuk ketepatan terbaik, pegang telefon secara rata (selari dengan lantai) dan jauhkan daripada objek logam.",
+      tiltWarn: "Sila pegang telefon secara rata (mendatar/selari dengan lantai).",
+      north: "U", east: "T", south: "S", west: "B"
+    },
+    uz: {
+      tabLocation: "Joylashuv",
+      tabCalendar: "Taqvim",
+      tabCompass: "Kompas",
+      backToday: "Bugunga qaytish",
+      prevDay: "Oldingi kun",
+      nextDay: "Keyingi kun",
+      qiblaAngle: "Qibla burchagi",
+      aligned: "Qiblaga toʻgʻrilandi",
+      turnRightTpl: "Oʻngga buriling · {deg}°",
+      turnLeftTpl: "Chapga buriling · {deg}°",
+      waitingSensor: "Kompas datchigi kutilmoqda...",
+      noSensorTpl: "Kompas datchigidan foydalanib boʻlmaydi. Qibla burchagi: {deg}°",
+      enableCompass: "Kompasni yoqish",
+      holdFlat: "Eng aniq natija uchun telefonni yerga parallel (tekis/gorizontal) tuting va metall buyumlardan uzoqlashtiring.",
+      tiltWarn: "Iltimos, telefonni yerga parallel (gorizontal/tekis) tuting.",
+      north: "Shm", east: "Shq", south: "J", west: "Gʻ"
+    },
+    ps: {
+      tabLocation: "موقعیت ټاکل",
+      tabCalendar: "جنتري",
+      tabCompass: "قبله‌نما",
+      backToday: "نن ته ستنېدل",
+      prevDay: "تېره ورځ",
+      nextDay: "سبا ورځ",
+      qiblaAngle: "د قبلې زاویه",
+      aligned: "قبلې ته برابر شو",
+      turnRightTpl: "ښي لوري ته وګرځئ · {deg}°",
+      turnLeftTpl: "کیڼ لوري ته وګرځئ · {deg}°",
+      waitingSensor: "د قبله‌نما سنسور ته انتظار...",
+      noSensorTpl: "د قبله‌نما سنسور نشته. د قبلې زاویه: {deg}°",
+      enableCompass: "قبله‌نما فعاله کړئ",
+      holdFlat: "د دقیقې پایلې لپاره موبایل له ځمکې سره موازي (هوار) ونیسئ او له فلزي شیانو یې لرې وساتئ.",
+      tiltWarn: "مهرباني وکړئ موبایل له ځمکې سره موازي (هوار) ونیسئ.",
+      north: "ش", east: "خ", south: "س", west: "ل"
+    },
+    sw: {
+      tabLocation: "Chagua Eneo",
+      tabCalendar: "Kalenda",
+      tabCompass: "Dira",
+      backToday: "Rudi Leo",
+      prevDay: "Siku iliyotangulia",
+      nextDay: "Siku inayofuata",
+      qiblaAngle: "Pembe ya Kibla",
+      aligned: "Imelingana na Kibla",
+      turnRightTpl: "Geuka kulia · {deg}°",
+      turnLeftTpl: "Geuka kushoto · {deg}°",
+      waitingSensor: "Inasubiri kihisi cha dira...",
+      noSensorTpl: "Kihisi cha dira hakipatikani. Pembe ya Kibla: {deg}°",
+      enableCompass: "Washa Dira",
+      holdFlat: "Kwa matokeo sahihi zaidi, shika simu ikiwa tambarare (sawa na ardhi) na uiepushe na vitu vya chuma.",
+      tiltWarn: "Tafadhali shika simu ikiwa tambarare (mlalo/sawa na ardhi).",
+      north: "Ks", east: "Ms", south: "Ku", west: "Mg"
+    },
+    el: {
+      tabLocation: "Τοποθεσία",
+      tabCalendar: "Ημερολόγιο",
+      tabCompass: "Πυξίδα",
+      backToday: "Επιστροφή στο Σήμερα",
+      prevDay: "Προηγούμενη ημέρα",
+      nextDay: "Επόμενη ημέρα",
+      qiblaAngle: "Γωνία Κίμπλα",
+      aligned: "Ευθυγραμμίστηκε με την Κίμπλα",
+      turnRightTpl: "Στρίψτε δεξιά · {deg}°",
+      turnLeftTpl: "Στρίψτε αριστερά · {deg}°",
+      waitingSensor: "Αναμονή αισθητήρα πυξίδας...",
+      noSensorTpl: "Ο αισθητήρας πυξίδας δεν είναι διαθέσιμος. Γωνία Κίμπλα: {deg}°",
+      enableCompass: "Ενεργοποίηση Πυξίδας",
+      holdFlat: "Για μεγαλύτερη ακρίβεια κρατήστε το τηλέφωνο παράλληλα με το έδαφος (οριζόντια) και μακριά από μεταλλικά αντικείμενα.",
+      tiltWarn: "Παρακαλούμε κρατήστε το τηλέφωνο οριζόντια (παράλληλα με το έδαφος).",
+      north: "Β", east: "Α", south: "Ν", west: "Δ"
+    }
+  };
+
+  const HIJRI_MONTHS_15 = {
+    tr: ['Muharrem', 'Safer', 'Rebiülevvel', 'Rebiülahir', 'Cemaziyelevvel', 'Cemaziyelahir', 'Recep', 'Şaban', 'Ramazan', 'Şevval', 'Zilkade', 'Zilhicce'],
+    en: ['Muharram', 'Safar', "Rabi' al-Awwal", "Rabi' al-Thani", 'Jumada al-Ula', 'Jumada al-Akhirah', 'Rajab', "Sha'ban", 'Ramadan', 'Shawwal', "Dhu al-Qi'dah", 'Dhu al-Hijjah'],
+    ru: ['Мухаррам', 'Сафар', 'Раби аль-авваль', 'Раби ас-сани', 'Джумада аль-уля', 'Джумада ас-сани', 'Раджаб', 'Шаабан', 'Рамадан', 'Шавваль', 'Зуль-каада', 'Зуль-хиджа'],
+    ar: ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'],
+    de: ['Muharram', 'Safar', "Rabi' al-awwal", "Rabi' ath-thani", 'Dschumada l-ula', 'Dschumada th-thaniya', 'Radschab', "Scha'ban", 'Ramadan', 'Schawwal', "Dhu l-qa'da", 'Dhu l-hiddscha'],
+    fr: ['Mouharram', 'Safar', 'Rabia al-awal', 'Rabia ath-thani', 'Joumada al-oula', 'Joumada ath-thania', 'Rajab', 'Chaabane', 'Ramadan', 'Chawwal', "Dhou al-qi'da", 'Dhou al-hijja'],
+    es: ['Muharram', 'Safar', "Rabi' al-Awwal", "Rabi' al-Thani", 'Yumada al-Ula', 'Yumada al-Ajira', 'Rayab', "Sha'ban", 'Ramadán', 'Shawwal', "Dhu al-Qa'da", 'Dhu al-Hiyya'],
+    pt: ['Muharram', 'Safar', "Rabi' al-Awwal", "Rabi' al-Thani", 'Jumada al-Ula', 'Jumada al-Akhirah', 'Rajab', "Sha'ban", 'Ramadã', 'Shawwal', "Dhu al-Qi'dah", 'Dhu al-Hijjah'],
+    zh: ['穆哈兰姆月', '色法尔月', '赖比尔·敖外鲁月', '赖比尔·阿色尼月', '主马达·敖外鲁月', '主马达·阿色尼月', '莱哲卜月', '舍尔邦月', '莱麦丹月', '闪瓦鲁月', '都尔喀尔德月', '都尔黑哲月'],
+    ku: ['Muherem', 'Sefer', 'Rebîulewel', 'Rebîulaxir', 'Cemazîyelewel', 'Cemazîyelaxir', 'Receb', 'Şeban', 'Remezan', 'Şewal', 'Zîlqede', 'Zîlhice'],
+    hi: ['मुहर्रम', 'सफर', 'रबीउल अव्वल', 'रबीउल आखिर', 'जमादिउल अव्वल', 'जमादिउल आखिर', 'रजब', 'शाबान', 'रमज़ान', 'शव्वाल', 'ज़िलकादा', 'ज़िलहिज्जा'],
+    ur: ['محرم', 'صفر', 'ربیع الاول', 'ربیع الثانی', 'جمادی الاول', 'جمادی الثانی', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذوالقعدہ', 'ذوالحجہ'],
+    bn: ['মুহররম', 'সফর', 'রবিউল আউয়াল', 'রবিউস সানি', 'জমাদিউল আউয়াল', 'জমাদিউস সানি', 'রজব', 'শাবান', 'রমজান', 'শাওয়াল', 'জিলকদ', 'জিলহজ'],
+    id: ['Muharam', 'Safar', 'Rabiulawal', 'Rabiulakhir', 'Jumadilawal', 'Jumadilakhir', 'Rajab', 'Syakban', 'Ramadan', 'Syawal', 'Zulkaidah', 'Zulhijah'],
+    ko: ['무하람', '사파르', '라비 알아왈', '라비 알타니', '주마다 알울라', '주마다 알아키라', '라잡', '샤반', '라마단', '샤왈', '둘카다', '둘히자'],
+    sq: ["Muharrem", "Safer", "Rebiul-evvel", "Rebiul-ahir", "Xhemaziul-evvel", "Xhemaziul-ahir", "Rexhep", "Shaban", "Ramazan", "Sheval", "Dhul-kade", "Dhul-hixhe"],
+    az: ["Məhərrəm", "Səfər", "Rəbiüləvvəl", "Rəbiülaxır", "Cəmadiyələvvəl", "Cəmadiyəlaxır", "Rəcəb", "Şaban", "Ramazan", "Şəvval", "Zilqədə", "Zilhiccə"],
+    bg: ["Мухаррем", "Сафер", "Ребиул-еввел", "Ребиул-ахир", "Джемазиел-еввел", "Джемазиел-ахир", "Реджеб", "Шабан", "Рамазан", "Шеввал", "Зилкаде", "Зилхидже"],
+    fa: ["محرم", "صفر", "ربیع‌الاول", "ربیع‌الثانی", "جمادی‌الاول", "جمادی‌الثانی", "رجب", "شعبان", "رمضان", "شوال", "ذی‌القعده", "ذی‌الحجه"],
+    fil: ["Muharram", "Safar", "Rabi'ul-Awwal", "Rabi'ul-Akhir", "Jumadal-Ula", "Jumadal-Akhirah", "Rajab", "Sha'ban", "Ramadan", "Shawwal", "Dhul-Qa'dah", "Dhul-Hijjah"],
+    hr: ["Muharrem", "Safer", "Rebiul-evvel", "Rebiul-ahir", "Džumadel-ula", "Džumadel-uhra", "Redžeb", "Šaban", "Ramazan", "Ševval", "Zul-kade", "Zul-hidže"],
+    he: ["מוחרם", "צפר", "רביע אל-אוול", "רביע א-ת׳אני", "ג׳ומאדא אל-אולא", "ג׳ומאדא א-ת׳אניה", "רג׳ב", "שעבאן", "רמדאן", "שוואל", "ד׳ו אל-קעדה", "ד׳ו אל-חיג׳ה"],
+    it: ["Muharram", "Safar", "Rabi' al-Awwal", "Rabi' al-Thani", "Jumada al-Ula", "Jumada al-Akhira", "Rajab", "Sha'ban", "Ramadan", "Shawwal", "Dhu al-Qi'da", "Dhu al-Hijja"],
+    ja: ["ムハッラム", "サファル", "ラビー・アル＝アッワル", "ラビー・アッ＝サーニー", "ジュマーダー・アル＝ウーラー", "ジュマーダー・アル＝アーヒラ", "ラジャブ", "シャアバーン", "ラマダーン", "シャッワール", "ズー・アル＝カアダ", "ズー・アル＝ヒッジャ"],
+    ky: ["Мухаррам", "Сафар", "Рабиул-аввал", "Рабиул-ахир", "Жумадал-ула", "Жумадал-ахира", "Ражаб", "Шаабан", "Рамазан", "Шаввал", "Зулкаада", "Зулхижжа"],
+    ms: ["Muharam", "Safar", "Rabiulawal", "Rabiulakhir", "Jamadilawal", "Jamadilakhir", "Rejab", "Syaaban", "Ramadan", "Syawal", "Zulkaedah", "Zulhijah"],
+    uz: ["Muharram", "Safar", "Rabiul avval", "Rabiul oxir", "Jumodul avval", "Jumodul oxir", "Rajab", "Shaʼbon", "Ramazon", "Shavvol", "Zulqaʼda", "Zulhijja"],
+    ps: ["محرم", "صفر", "ربیع الاول", "ربیع الثاني", "جمادي الاول", "جمادي الثاني", "رجب", "شعبان", "رمضان", "شوال", "ذوالقعده", "ذوالحجه"],
+    sw: ["Muharram", "Safar", "Rabiul-Awwal", "Rabiul-Akhir", "Jumadal-Ula", "Jumadal-Akhira", "Rajab", "Shaaban", "Ramadhani", "Shawwal", "Dhul-Qaada", "Dhul-Hijja"],
+    el: ["Μουχαράμ", "Σαφάρ", "Ραμπί αλ-Αουάλ", "Ραμπί αλ-Θάνι", "Τζουμάντα αλ-Ούλα", "Τζουμάντα αλ-Θάνια", "Ρατζάμπ", "Σαμπάν", "Ραμαζάνι", "Σαουάλ", "Δουλ Κάαντα", "Δουλ Χίτζα"]
+  };
+
+  const VAKIT_CAL_MAX_OFFSET = 90;
+  let __vakitActiveTab = 'location';
+  let __vakitCalOffsetDays = 0;
+  let __vakitCalTimer = null;
+  let __vakitCalCurrentTimes = null;
+  let __vakitCalTodayIso = '';
+
+  let __qiblaCompassActive = false;
+  let __qiblaTargetDeg = 0;
+  let __qiblaSmoothedHeading = null;
+  let __qiblaHasReading = false;
+  let __qiblaNativeMode = false;
+  let __qiblaWebListener = null;
+  let __qiblaWebAbsListener = null;
+
+  function stopVakitCalendarTimer() {
+    if (__vakitCalTimer) {
+      clearInterval(__vakitCalTimer);
+      __vakitCalTimer = null;
+    }
+  }
+
+  function gregorianToHijriTabularJs(year, month, day) {
+    const a = Math.floor((14 - month) / 12);
+    const y = year + 4800 - a;
+    const m = month + 12 * a - 3;
+    const jd = day + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+    const l0 = jd - 1948439 + 10632;
+    const n = Math.floor((l0 - 1) / 10631);
+    const l1 = l0 - 10631 * n + 354;
+    const j = (Math.floor((10985 - l1) / 5316) * Math.floor((50 * l1) / 17719)) +
+      (Math.floor(l1 / 5670) * Math.floor((43 * l1) / 15238));
+    const l2 = l1 -
+      (Math.floor((30 - j) / 15) * Math.floor((17719 * j) / 50)) -
+      (Math.floor(j / 16) * Math.floor((15238 * j) / 43)) + 29;
+    const hMonth = Math.max(1, Math.min(12, Math.floor((24 * l2) / 709)));
+    const hDay = Math.max(1, Math.min(30, l2 - Math.floor((709 * hMonth) / 24)));
+    const hYear = 30 * n + j - 30;
+    return { day: hDay, month: hMonth, year: hYear };
+  }
+
+  function formatHijriDateForIso(dateIso, timeZoneId) {
+    const parts = String(dateIso || '').split('-').map(Number);
+    if (parts.length !== 3 || parts.some(isNaN)) return '';
+    const months = HIJRI_MONTHS_15[CURRENT_LANG] || HIJRI_MONTHS_15.tr;
+    let hijri = null;
+    try {
+      const noonUtc = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2], 12, 0, 0));
+      const fmtParts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
+        day: 'numeric',
+        month: 'numeric',
+        year: 'numeric',
+        timeZone: timeZoneId || 'UTC'
+      }).formatToParts(noonUtc);
+      let d = 0, m = 0, y = 0;
+      fmtParts.forEach(function (p) {
+        if (p.type === 'day') d = parseInt(p.value, 10) || 0;
+        else if (p.type === 'month') m = parseInt(p.value, 10) || 0;
+        else if (p.type === 'year') y = parseInt(p.value, 10) || 0;
+      });
+      if (y > 1300 && m >= 1 && m <= 12 && d >= 1 && d <= 30) {
+        hijri = { day: d, month: m, year: y };
+      }
+    } catch (e) {}
+    if (!hijri) {
+      hijri = gregorianToHijriTabularJs(parts[0], parts[1], parts[2]);
+    }
+    const monthName = months[hijri.month - 1] || months[0];
+    return hijri.day + ' ' + monthName + ' ' + hijri.year;
+  }
+
+  function computeQiblaBearing(latDeg, lngDeg) {
+    const toRad = Math.PI / 180;
+    const phi1 = Number(latDeg) * toRad;
+    const phi2 = 21.4225 * toRad;
+    const dLambda = (39.8262 - Number(lngDeg)) * toRad;
+    const y = Math.sin(dLambda);
+    const x = Math.cos(phi1) * Math.tan(phi2) - Math.sin(phi1) * Math.cos(dLambda);
+    const brng = Math.atan2(y, x) * (180 / Math.PI);
+    return ((brng % 360) + 360) % 360;
+  }
+
+  function ensureVakitTabsDom() {
+    const view = el('vakitlerView');
+    if (!view || el('vakitTabsBar')) return;
+    const TABS = VAKIT_TABS_I18N[CURRENT_LANG] || VAKIT_TABS_I18N.tr;
+
+    const existingChildren = Array.from(view.children);
+    const locPanel = document.createElement('div');
+    locPanel.id = 'vakitTabPanelLocation';
+    locPanel.className = 'vakit-tab-panel';
+    existingChildren.forEach(function (child) {
+      locPanel.appendChild(child);
+    });
+
+    const tabBar = document.createElement('div');
+    tabBar.id = 'vakitTabsBar';
+    tabBar.className = 'vakit-tabs-bar';
+    tabBar.setAttribute('role', 'tablist');
+    tabBar.innerHTML =
+      '<button id="vakitTabBtnLocation" class="vakit-tab-btn active" type="button" role="tab" aria-selected="true" data-vakit-tab="location">' +
+        '<span>' + escapeHtml(TABS.tabLocation) + '</span>' +
+      '</button>' +
+      '<button id="vakitTabBtnCalendar" class="vakit-tab-btn" type="button" role="tab" aria-selected="false" data-vakit-tab="calendar">' +
+        '<span>' + escapeHtml(TABS.tabCalendar) + '</span>' +
+      '</button>' +
+      '<button id="vakitTabBtnCompass" class="vakit-tab-btn" type="button" role="tab" aria-selected="false" data-vakit-tab="compass">' +
+        '<span>' + escapeHtml(TABS.tabCompass) + '</span>' +
+      '</button>';
+
+    const calPanel = document.createElement('div');
+    calPanel.id = 'vakitTabPanelCalendar';
+    calPanel.className = 'vakit-tab-panel hidden';
+    calPanel.innerHTML =
+      '<div class="info-box vakit-cal-card">' +
+        '<div class="vakit-cal-loc-header">' +
+          '<svg class="vakit-cal-pin-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+            '<path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>' +
+          '</svg>' +
+          '<div class="vakit-cal-loc-texts">' +
+            '<div id="vakitCalLocName" class="vakit-cal-loc-name">-</div>' +
+            '<div id="vakitCalLocSub" class="vakit-cal-loc-sub"></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="vakit-cal-nav-row">' +
+          '<button id="vakitCalTodayBtn" class="vakit-cal-today-btn" type="button" aria-label="' + escapeHtml(TABS.backToday) + '" title="' + escapeHtml(TABS.backToday) + '">' +
+            '<span id="vakitCalLeftIconWrap"></span>' +
+          '</button>' +
+          '<div class="vakit-cal-date-stack">' +
+            '<div id="vakitCalWeekday" class="vakit-cal-weekday"></div>' +
+            '<div id="vakitCalHijri" class="vakit-cal-hijri"></div>' +
+            '<div id="vakitCalGregorian" class="vakit-cal-gregorian"></div>' +
+          '</div>' +
+          '<div class="vakit-cal-arrows">' +
+            '<button id="vakitCalPrevBtn" class="vakit-cal-arrow-btn" type="button" aria-label="' + escapeHtml(TABS.prevDay) + '">' +
+              '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>' +
+            '</button>' +
+            '<button id="vakitCalNextBtn" class="vakit-cal-arrow-btn" type="button" aria-label="' + escapeHtml(TABS.nextDay) + '">' +
+              '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="vakit-cal-divider"></div>' +
+        '<div id="vakitCalList" class="vakit-cal-list"></div>' +
+      '</div>';
+
+    const tickMarks = [];
+    for (let deg = 0; deg < 360; deg += 10) {
+      const isMajor = deg % 90 === 0;
+      const isMid = deg % 30 === 0 && !isMajor;
+      const r1 = isMajor ? 88 : (isMid ? 92 : 96);
+      const r2 = 104;
+      const rad = (deg - 90) * Math.PI / 180;
+      const x1 = (120 + r1 * Math.cos(rad)).toFixed(1);
+      const y1 = (120 + r1 * Math.sin(rad)).toFixed(1);
+      const x2 = (120 + r2 * Math.cos(rad)).toFixed(1);
+      const y2 = (120 + r2 * Math.sin(rad)).toFixed(1);
+      const cls = isMajor ? 'qibla-tick-major' : (isMid ? 'qibla-tick-mid' : 'qibla-tick-minor');
+      tickMarks.push('<line class="' + cls + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>');
+    }
+
+    const compassPanel = document.createElement('div');
+    compassPanel.id = 'vakitTabPanelCompass';
+    compassPanel.className = 'vakit-tab-panel hidden';
+    compassPanel.innerHTML =
+      '<div class="info-box qibla-card">' +
+        '<div class="qibla-header-row">' +
+          '<div class="qibla-loc-badge">' +
+            '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>' +
+            '<span id="qiblaLocLabel">-</span>' +
+          '</div>' +
+          '<div class="qibla-deg-pill">' +
+            '<span>' + escapeHtml(TABS.qiblaAngle) + ':</span> ' +
+            '<strong id="qiblaDegVal" dir="ltr">--°</strong>' +
+          '</div>' +
+        '</div>' +
+        '<div id="qiblaStage" class="qibla-stage">' +
+          '<div class="qibla-top-pointer" aria-hidden="true">' +
+            '<svg width="20" height="14" viewBox="0 0 20 14" fill="currentColor"><path d="M10 0L19 13H1L10 0Z"/></svg>' +
+          '</div>' +
+          '<svg id="qiblaCompassSvg" class="qibla-svg" viewBox="0 0 240 240" aria-hidden="true">' +
+            '<circle class="qibla-outer-ring" cx="120" cy="120" r="112"/>' +
+            '<g id="qiblaDialGroup">' +
+              '<circle class="qibla-inner-circle" cx="120" cy="120" r="106"/>' +
+              tickMarks.join('') +
+              '<text class="qibla-cardinal qibla-cardinal-n" x="120" y="34" text-anchor="middle">' + escapeHtml(TABS.north) + '</text>' +
+              '<text class="qibla-cardinal" x="208" y="125" text-anchor="middle">' + escapeHtml(TABS.east) + '</text>' +
+              '<text class="qibla-cardinal" x="120" y="216" text-anchor="middle">' + escapeHtml(TABS.south) + '</text>' +
+              '<text class="qibla-cardinal" x="32" y="125" text-anchor="middle">' + escapeHtml(TABS.west) + '</text>' +
+              '<g id="qiblaNeedleGroup">' +
+                '<line class="qibla-needle-shaft" x1="120" y1="120" x2="120" y2="44"/>' +
+                '<polygon class="qibla-needle-head" points="120,26 111,48 120,43 129,48"/>' +
+                '<g transform="translate(110, 50)">' +
+                  '<rect x="2" y="3" width="16" height="16" rx="2.5" fill="#18181b" stroke="#f59e0b" stroke-width="1.5"/>' +
+                  '<rect x="2.75" y="7" width="14.5" height="2.4" fill="#f59e0b"/>' +
+                  '<rect x="11.5" y="12.2" width="3.2" height="5.5" rx="0.6" fill="#fbbf24"/>' +
+                '</g>' +
+              '</g>' +
+            '</g>' +
+            '<circle class="qibla-center-hub" cx="120" cy="120" r="6"/>' +
+          '</svg>' +
+        '</div>' +
+        '<div id="qiblaStatusPill" class="qibla-status-pill" aria-live="polite">' + escapeHtml(TABS.waitingSensor) + '</div>' +
+        '<button id="qiblaEnableBtn" class="btn-primary qibla-enable-btn hidden" type="button">' + escapeHtml(TABS.enableCompass) + '</button>' +
+        '<p id="qiblaFlatHint" class="qibla-flat-hint">' + escapeHtml(TABS.holdFlat) + '</p>' +
+      '</div>';
+
+    view.appendChild(tabBar);
+    view.appendChild(locPanel);
+    view.appendChild(calPanel);
+    view.appendChild(compassPanel);
+
+    tabBar.querySelectorAll('.vakit-tab-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const target = btn.getAttribute('data-vakit-tab') || 'location';
+        switchVakitTab(target);
+      });
+    });
+
+    const prevBtn = el('vakitCalPrevBtn');
+    const nextBtn = el('vakitCalNextBtn');
+    const todayBtn = el('vakitCalTodayBtn');
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        if (__vakitCalOffsetDays > -VAKIT_CAL_MAX_OFFSET) {
+          __vakitCalOffsetDays -= 1;
+          renderVakitCalendar();
+        }
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        if (__vakitCalOffsetDays < VAKIT_CAL_MAX_OFFSET) {
+          __vakitCalOffsetDays += 1;
+          renderVakitCalendar();
+        }
+      });
+    }
+    if (todayBtn) {
+      todayBtn.addEventListener('click', function () {
+        if (__vakitCalOffsetDays !== 0) {
+          __vakitCalOffsetDays = 0;
+          renderVakitCalendar();
+        }
+      });
+    }
+
+    const enableBtn = el('qiblaEnableBtn');
+    if (enableBtn) {
+      enableBtn.addEventListener('click', requestWebCompassPermission);
+    }
+  }
+
+  function switchVakitTab(tabKey) {
+    ensureVakitTabsDom();
+    const valid = (tabKey === 'calendar' || tabKey === 'compass') ? tabKey : 'location';
+    __vakitActiveTab = valid;
+
+    const btnLoc = el('vakitTabBtnLocation');
+    const btnCal = el('vakitTabBtnCalendar');
+    const btnCmp = el('vakitTabBtnCompass');
+    const panLoc = el('vakitTabPanelLocation');
+    const panCal = el('vakitTabPanelCalendar');
+    const panCmp = el('vakitTabPanelCompass');
+
+    [
+      { btn: btnLoc, panel: panLoc, key: 'location' },
+      { btn: btnCal, panel: panCal, key: 'calendar' },
+      { btn: btnCmp, panel: panCmp, key: 'compass' }
+    ].forEach(function (item) {
+      const active = item.key === valid;
+      if (item.btn) {
+        item.btn.classList.toggle('active', active);
+        item.btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      }
+      if (item.panel) {
+        item.panel.classList.toggle('hidden', !active);
+      }
+    });
+
+    if (valid === 'calendar') {
+      stopQiblaCompass();
+      renderVakitCalendar();
+    } else if (valid === 'compass') {
+      stopVakitCalendarTimer();
+      renderQiblaLocationMeta();
+      startQiblaCompass();
+    } else {
+      stopVakitCalendarTimer();
+      stopQiblaCompass();
+    }
+  }
+
+  function openVakitTabFromExternal(tabKey) {
+    const valid = (tabKey === 'calendar' || tabKey === 'compass') ? tabKey : 'location';
+    if (valid === 'calendar') {
+      __vakitCalOffsetDays = 0;
+    }
+    __vakitActiveTab = valid;
+    closeLocationPromptModal();
+    closeHomeVakitTimesModal();
+    if (appState.currentView !== 'vakitlerView') {
+      showView('vakitlerView');
+    } else {
+      switchVakitTab(valid);
+    }
+    return true;
+  }
+  window.__namazOpenVakitTab = openVakitTabFromExternal;
+
+  function getSelectedLocationSafe() {
+    if (window.NamazAndroid && typeof window.NamazAndroid.getSelectedLocationJson === 'function') {
+      try {
+        return JSON.parse(window.NamazAndroid.getSelectedLocationJson());
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  function updateVakitCalendarCountdownTick() {
+    if (appState.currentView !== 'vakitlerView' || __vakitActiveTab !== 'calendar' || __vakitCalOffsetDays !== 0) {
+      stopVakitCalendarTimer();
+      return;
+    }
+    const cdEl = el('vakitCalActiveCountdown');
+    const times = __vakitCalCurrentTimes;
+    if (!times) return;
+    const nowMs = Date.now();
+    const entries = [
+      { key: 'imsak', millis: Number(times.imsakMillis) || 0 },
+      { key: 'gunes', millis: Number(times.gunesMillis) || 0 },
+      { key: 'ogle', millis: Number(times.ogleMillis) || 0 },
+      { key: 'ikindi', millis: Number(times.ikindiMillis) || 0 },
+      { key: 'aksam', millis: Number(times.aksamMillis) || 0 },
+      { key: 'yatsi', millis: Number(times.yatsiMillis) || 0 }
+    ];
+    let nextEntry = null;
+    for (let i = 0; i < entries.length; i += 1) {
+      if (entries[i].millis > nowMs) {
+        nextEntry = entries[i];
+        break;
+      }
+    }
+    if (!nextEntry) {
+      if (cdEl) cdEl.textContent = '';
+      stopVakitCalendarTimer();
+      return;
+    }
+    if (!cdEl || cdEl.dataset.vakitKey !== nextEntry.key) {
+      renderVakitCalendar();
+      return;
+    }
+    cdEl.textContent = formatCountdownDiff(nextEntry.millis - nowMs);
+  }
+
+  function renderVakitCalendar() {
+    ensureVakitTabsDom();
+    stopVakitCalendarTimer();
+    if (!window.NamazAndroid || typeof window.NamazAndroid.getPrayerTimesForDate !== 'function') return;
+
+    const TABS = VAKIT_TABS_I18N[CURRENT_LANG] || VAKIT_TABS_I18N.tr;
+    const TR = I18N.timeRows || {};
+    let todayRes = null;
+    try {
+      todayRes = JSON.parse(window.NamazAndroid.getPrayerTimesForDate(''));
+    } catch (e) {}
+    if (!todayRes || !todayRes.ok || !todayRes.times || !todayRes.location) return;
+
+    __vakitCalTodayIso = todayRes.times.dateIso;
+    const targetIso = __vakitCalOffsetDays === 0
+      ? __vakitCalTodayIso
+      : shiftIsoDateDays(__vakitCalTodayIso, __vakitCalOffsetDays);
+
+    let dayRes = todayRes;
+    if (targetIso && targetIso !== __vakitCalTodayIso) {
+      try {
+        const fetched = JSON.parse(window.NamazAndroid.getPrayerTimesForDate(targetIso));
+        if (fetched && fetched.ok && fetched.times) dayRes = fetched;
+      } catch (e) {}
+    }
+
+    const loc = dayRes.location || todayRes.location;
+    const times = dayRes.times;
+    __vakitCalCurrentTimes = times;
+
+    const locNameEl = el('vakitCalLocName');
+    const locSubEl = el('vakitCalLocSub');
+    const countryLabel = getCountryLabel(loc.countryCode, loc.countryNameEn, loc.countryNameTr);
+    if (locNameEl) locNameEl.textContent = loc.district || loc.province || '-';
+    if (locSubEl) {
+      const subParts = [];
+      if (loc.province && loc.province !== loc.district) subParts.push(loc.province);
+      if (countryLabel) subParts.push(countryLabel);
+      locSubEl.textContent = subParts.join(' · ');
+    }
+
+    const parts = String(times.dateIso || targetIso || '').split('-').map(Number);
+    let weekdayStr = '';
+    let gregStr = times.dateIso || '';
+    try {
+      if (parts.length === 3 && !parts.some(isNaN)) {
+        const noonUtc = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2], 12, 0, 0));
+        const rawWd = new Intl.DateTimeFormat(LOCALE, { weekday: 'long', timeZone: times.timeZoneId || 'UTC' }).format(noonUtc);
+        weekdayStr = rawWd ? (rawWd.charAt(0).toLocaleUpperCase(LOCALE) + rawWd.slice(1)) : '';
+        gregStr = new Intl.DateTimeFormat(LOCALE, {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+          timeZone: times.timeZoneId || 'UTC'
+        }).format(noonUtc);
+      }
+    } catch (e) {}
+
+    const weekdayEl = el('vakitCalWeekday');
+    const hijriEl = el('vakitCalHijri');
+    const gregEl = el('vakitCalGregorian');
+    if (weekdayEl) weekdayEl.textContent = weekdayStr;
+    if (hijriEl) hijriEl.textContent = formatHijriDateForIso(times.dateIso || targetIso, times.timeZoneId);
+    if (gregEl) gregEl.textContent = gregStr;
+
+    const todayBtn = el('vakitCalTodayBtn');
+    const leftIconWrap = el('vakitCalLeftIconWrap');
+    const isToday = __vakitCalOffsetDays === 0;
+    if (todayBtn) {
+      todayBtn.classList.toggle('is-back-today', !isToday);
+      todayBtn.disabled = isToday;
+      todayBtn.setAttribute('aria-label', isToday ? TABS.tabCalendar : TABS.backToday);
+    }
+    if (leftIconWrap) {
+      leftIconWrap.innerHTML = isToday
+        ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2.5"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>'
+        : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="5" x2="6" y2="19"></line><polyline points="18 6 11 12 18 18"></polyline></svg>';
+    }
+
+    const prevBtn = el('vakitCalPrevBtn');
+    const nextBtn = el('vakitCalNextBtn');
+    if (prevBtn) prevBtn.disabled = __vakitCalOffsetDays <= -VAKIT_CAL_MAX_OFFSET;
+    if (nextBtn) nextBtn.disabled = __vakitCalOffsetDays >= VAKIT_CAL_MAX_OFFSET;
+
+    const rows = [
+      { key: 'imsak', label: (VAKITLER.sabah && VAKITLER.sabah.name) || TR.imsak || 'Sabah', time: times.imsak, millis: Number(times.imsakMillis) || 0 },
+      { key: 'gunes', label: TR.gunes || 'Güneş', time: times.gunes, millis: Number(times.gunesMillis) || 0 },
+      { key: 'ogle', label: (VAKITLER.ogle && VAKITLER.ogle.name) || TR.ogle || 'Öğle', time: times.ogle, millis: Number(times.ogleMillis) || 0 },
+      { key: 'ikindi', label: (VAKITLER.ikindi && VAKITLER.ikindi.name) || TR.ikindi || 'İkindi', time: times.ikindi, millis: Number(times.ikindiMillis) || 0 },
+      { key: 'aksam', label: (VAKITLER.aksam && VAKITLER.aksam.name) || TR.aksam || 'Akşam', time: times.aksam, millis: Number(times.aksamMillis) || 0 },
+      { key: 'yatsi', label: (VAKITLER.yatsi && VAKITLER.yatsi.name) || TR.yatsi || 'Yatsı', time: times.yatsi, millis: Number(times.yatsiMillis) || 0 }
+    ];
+
+    const nowMs = Date.now();
+    let nextKey = '';
+    let nextMillis = 0;
+    if (isToday) {
+      for (let i = 0; i < rows.length; i += 1) {
+        if (rows[i].millis > nowMs) {
+          nextKey = rows[i].key;
+          nextMillis = rows[i].millis;
+          break;
+        }
+      }
+    }
+
+    const listEl = el('vakitCalList');
+    if (listEl) {
+      listEl.innerHTML = '';
+      rows.forEach(function (row) {
+        const isNext = isToday && row.key === nextKey;
+        const div = document.createElement('div');
+        div.className = isNext ? 'vakit-cal-row is-next-vakit' : 'vakit-cal-row';
+        const countdownHtml = isNext
+          ? '<span id="vakitCalActiveCountdown" class="vakit-cal-countdown" dir="ltr" data-vakit-key="' + escapeHtml(row.key) + '">' + escapeHtml(formatCountdownDiff(nextMillis - nowMs)) + '</span>'
+          : '';
+        div.innerHTML =
+          '<div class="vakit-cal-pair">' +
+            '<span class="vakit-cal-time" dir="ltr">' + escapeHtml(row.time) + '</span>' +
+            '<span class="vakit-cal-name">' + escapeHtml(row.label) + '</span>' +
+          '</div>' +
+          countdownHtml;
+        listEl.appendChild(div);
+      });
+    }
+
+    if (isToday && nextKey && appState.currentView === 'vakitlerView' && __vakitActiveTab === 'calendar') {
+      __vakitCalTimer = setInterval(updateVakitCalendarCountdownTick, 1000);
+    }
+  }
+
+  function renderQiblaLocationMeta() {
+    ensureVakitTabsDom();
+    const loc = getSelectedLocationSafe();
+    const lat = loc && typeof loc.lat === 'number' ? loc.lat : 41.0204;
+    const lng = loc && typeof loc.lng === 'number' ? loc.lng : 28.9491;
+    __qiblaTargetDeg = computeQiblaBearing(lat, lng);
+
+    const locEl = el('qiblaLocLabel');
+    const degEl = el('qiblaDegVal');
+    const needleGroup = el('qiblaNeedleGroup');
+    if (locEl) locEl.textContent = (loc && (loc.district || loc.province)) ? (loc.district || loc.province) : 'İstanbul';
+    if (degEl) degEl.textContent = Math.round(__qiblaTargetDeg) + '°';
+    if (needleGroup) {
+      needleGroup.setAttribute('transform', 'rotate(' + __qiblaTargetDeg.toFixed(1) + ' 120 120)');
+    }
+  }
+
+  function updateQiblaCompassVisual(rawHeadingDeg, tiltDeg) {
+    if (!__qiblaCompassActive) return;
+    if (typeof rawHeadingDeg !== 'number' || isNaN(rawHeadingDeg)) return;
+    const heading = ((rawHeadingDeg % 360) + 360) % 360;
+    if (__qiblaSmoothedHeading === null) {
+      __qiblaSmoothedHeading = heading;
+    } else {
+      const currentMod = ((__qiblaSmoothedHeading % 360) + 360) % 360;
+      const delta = ((heading - currentMod + 540) % 360) - 180;
+      __qiblaSmoothedHeading += delta * 0.18;
+    }
+    __qiblaHasReading = true;
+
+    const dial = el('qiblaDialGroup');
+    if (dial) {
+      dial.setAttribute('transform', 'rotate(' + (-__qiblaSmoothedHeading).toFixed(2) + ' 120 120)');
+    }
+
+    const displayHeading = ((__qiblaSmoothedHeading % 360) + 360) % 360;
+    const diff = ((__qiblaTargetDeg - displayHeading + 540) % 360) - 180;
+    const absDiff = Math.abs(diff);
+    const isAligned = absDiff <= 5;
+
+    const TABS = VAKIT_TABS_I18N[CURRENT_LANG] || VAKIT_TABS_I18N.tr;
+    const stageEl = el('qiblaStage');
+    const statusEl = el('qiblaStatusPill');
+    const hintEl = el('qiblaFlatHint');
+    const enableBtn = el('qiblaEnableBtn');
+    if (enableBtn) enableBtn.classList.add('hidden');
+    if (stageEl) stageEl.classList.toggle('is-aligned', isAligned);
+    if (statusEl) {
+      statusEl.classList.toggle('is-aligned', isAligned);
+      statusEl.classList.remove('is-error');
+      if (isAligned) {
+        statusEl.textContent = TABS.aligned + ' ✓';
+      } else if (diff > 0) {
+        statusEl.textContent = fmt(TABS.turnRightTpl, { deg: Math.round(absDiff) });
+      } else {
+        statusEl.textContent = fmt(TABS.turnLeftTpl, { deg: Math.round(absDiff) });
+      }
+    }
+    if (hintEl) {
+      const isTilted = typeof tiltDeg === 'number' && !isNaN(tiltDeg) && tiltDeg > 35;
+      hintEl.classList.toggle('is-tilt-warn', isTilted);
+      hintEl.textContent = isTilted ? TABS.tiltWarn : TABS.holdFlat;
+    }
+  }
+
+  window.__namazOnCompassHeading = function (headingDeg, accuracy, tiltDeg) {
+    updateQiblaCompassVisual(Number(headingDeg), Number(tiltDeg));
+  };
+
+  window.__namazOnCompassUnavailable = function () {
+    const TABS = VAKIT_TABS_I18N[CURRENT_LANG] || VAKIT_TABS_I18N.tr;
+    const statusEl = el('qiblaStatusPill');
+    if (statusEl) {
+      statusEl.classList.remove('is-aligned');
+      statusEl.classList.add('is-error');
+      statusEl.textContent = fmt(TABS.noSensorTpl, { deg: Math.round(__qiblaTargetDeg) });
+    }
+  };
+
+  function bindWebCompassListeners() {
+    if (__qiblaWebListener || __qiblaWebAbsListener) return;
+    const handleOrientation = function (ev) {
+      if (!__qiblaCompassActive || __qiblaNativeMode) return;
+      let heading = null;
+      if (typeof ev.webkitCompassHeading === 'number' && !isNaN(ev.webkitCompassHeading)) {
+        heading = ev.webkitCompassHeading;
+      } else if (typeof ev.alpha === 'number' && !isNaN(ev.alpha)) {
+        heading = (360 - ev.alpha) % 360;
+      }
+      if (heading === null) return;
+      const tilt = Math.max(Math.abs(Number(ev.beta) || 0), Math.abs(Number(ev.gamma) || 0));
+      updateQiblaCompassVisual(heading, tilt);
+    };
+    __qiblaWebAbsListener = handleOrientation;
+    __qiblaWebListener = handleOrientation;
+    window.addEventListener('deviceorientationabsolute', __qiblaWebAbsListener, true);
+    window.addEventListener('deviceorientation', __qiblaWebListener, true);
+  }
+
+  function requestWebCompassPermission() {
+    try {
+      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        DeviceOrientationEvent.requestPermission().then(function (state) {
+          if (state === 'granted') {
+            const enableBtn = el('qiblaEnableBtn');
+            if (enableBtn) enableBtn.classList.add('hidden');
+            bindWebCompassListeners();
+          }
+        }).catch(function () {});
+      } else {
+        bindWebCompassListeners();
+      }
+    } catch (e) {}
+  }
+
+  function startQiblaCompass() {
+    if (__qiblaCompassActive) return;
+    __qiblaCompassActive = true;
+    __qiblaHasReading = false;
+    __qiblaSmoothedHeading = null;
+    const TABS = VAKIT_TABS_I18N[CURRENT_LANG] || VAKIT_TABS_I18N.tr;
+    const statusEl = el('qiblaStatusPill');
+    const enableBtn = el('qiblaEnableBtn');
+    if (statusEl) {
+      statusEl.classList.remove('is-aligned', 'is-error');
+      statusEl.textContent = TABS.waitingSensor;
+    }
+
+    if (window.NamazAndroid && typeof window.NamazAndroid.setCompassActive === 'function') {
+      __qiblaNativeMode = true;
+      if (enableBtn) enableBtn.classList.add('hidden');
+      try {
+        window.NamazAndroid.setCompassActive(true);
+      } catch (e) {}
+      return;
+    }
+
+    __qiblaNativeMode = false;
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      if (enableBtn) enableBtn.classList.remove('hidden');
+    } else if (typeof window.DeviceOrientationEvent !== 'undefined') {
+      if (enableBtn) enableBtn.classList.add('hidden');
+      bindWebCompassListeners();
+    } else {
+      window.__namazOnCompassUnavailable();
+    }
+  }
+
+  function stopQiblaCompass() {
+    __qiblaCompassActive = false;
+    __qiblaHasReading = false;
+    if (__qiblaNativeMode && window.NamazAndroid && typeof window.NamazAndroid.setCompassActive === 'function') {
+      try { window.NamazAndroid.setCompassActive(false); } catch (e) {}
+    }
+    __qiblaNativeMode = false;
+    if (__qiblaWebAbsListener) {
+      window.removeEventListener('deviceorientationabsolute', __qiblaWebAbsListener, true);
+      __qiblaWebAbsListener = null;
+    }
+    if (__qiblaWebListener) {
+      window.removeEventListener('deviceorientation', __qiblaWebListener, true);
+      __qiblaWebListener = null;
+    }
+  }
+
   function initVakitlerView() {
+    ensureVakitTabsDom();
     ensureVakitGpsControlDom();
     const catalog = getLocationsCatalog();
     const rawCountries = catalog.countries || [];
@@ -4109,6 +6136,7 @@
 
     initMethodSelector();
     renderPrayerTimesForCurrentLocation();
+    switchVakitTab(__vakitActiveTab);
   }
 
   function onCountryChanged(countryCode) {
@@ -4351,6 +6379,12 @@
 
     const dateSub = el('vakitDateSub');
     if (dateSub) dateSub.textContent = displayDate + (nowHm ? (' · ' + fmt(UI.localTimeTpl, { hm: nowHm })) : '');
+    if (el('vakitTabPanelCalendar') && __vakitActiveTab === 'calendar') {
+      renderVakitCalendar();
+    }
+    if (el('vakitTabPanelCompass')) {
+      renderQiblaLocationMeta();
+    }
 
     const rows = [
       { key: 'imsak', label: TR.imsak, time: times.imsak },
@@ -4406,7 +6440,22 @@
     ur: { on_time_30: '0–30 منٹ', in_time: '31–60 منٹ', after_60: '60 منٹ+' },
     bn: { on_time_30: '০-৩০ মি.', in_time: '৩১-৬০ মি.', after_60: '৬০ মি.+' },
     id: { on_time_30: '0-30 mnt', in_time: '31-60 mnt', after_60: '60 mnt+' },
-    ko: { on_time_30: '0~30분', in_time: '31~60분', after_60: '60분+' }
+    ko: { on_time_30: '0~30분', in_time: '31~60분', after_60: '60분+' },
+    sq: { on_time_30: "30 min e parë", in_time: "31-60 min", after_60: "60 min+" },
+    az: { on_time_30: "İlk 30 dəq", in_time: "31-60 dəq", after_60: "60 dəq+" },
+    bg: { on_time_30: "Първите 30 мин", in_time: "31-60 мин", after_60: "Над 60 мин" },
+    fa: { on_time_30: "30 دقیقه اول", in_time: "31 تا 60 دقیقه", after_60: "پس از 60 دقیقه" },
+    fil: { on_time_30: "Unang 30 min", in_time: "31-60 min", after_60: "60 min+" },
+    hr: { on_time_30: "Prvih 30 min", in_time: "31–60 min", after_60: "60+ min" },
+    he: { on_time_30: "30 דק׳ ראשונות", in_time: "31-60 דק׳", after_60: "60 דק׳+" },
+    it: { on_time_30: "Primi 30 min", in_time: "31-60 min", after_60: "60 min+" },
+    ja: { on_time_30: "30分以内", in_time: "31〜60分", after_60: "60分以降" },
+    ky: { on_time_30: "Алгачкы 30 мүн", in_time: "31–60 мүн", after_60: "60 мүн+" },
+    ms: { on_time_30: "30 min pertama", in_time: "31-60 min", after_60: "60 min+" },
+    uz: { on_time_30: "Ilk 30 daq", in_time: "31-60 daq", after_60: "60 daq+" },
+    ps: { on_time_30: "لومړۍ 30 دق", in_time: "31-60 دق", after_60: "له 60 دق زیات" },
+    sw: { on_time_30: "Dakika 30 za kwanza", in_time: "Dakika 31-60", after_60: "Dakika 60+" },
+    el: { on_time_30: "Πρώτα 30 λ.", in_time: "31-60 λ.", after_60: "60 λ.+" }
   };
 
   const _curStatusMap = STATUS_LABELS_15[CURRENT_LANG] || STATUS_LABELS_15.tr;
@@ -4462,7 +6511,22 @@
     },
     ko: {
       errExpired: '이 예배의 시간이 지났습니다. 현재 활성화된 예배만 기록할 수 있습니다.'
-    }
+    },
+    sq: { errExpired: "Koha e këtij namazi ka kaluar; mund të regjistrohet vetëm namazi i kohës aktive aktuale." },
+    az: { errExpired: "Bu namazın vaxtı keçmişdir; yalnız hal-hazırda davam edən aktiv vaxt qeyd edilə bilər." },
+    bg: { errExpired: "Времето за този намаз е изтекло; може да се записва само текущото активно време." },
+    fa: { errExpired: "وقت این نماز گذشته است؛ تنها وقت فعال کنونی قابل ثبت است." },
+    fil: { errExpired: "Lumipas na ang oras ng salah na ito; tanging ang kasalukuyang aktibong oras lamang ang maaaring itala." },
+    hr: { errExpired: "Vrijeme ovog namaza je isteklo; može se spremiti samo trenutačno aktivno namasko vrijeme." },
+    he: { errExpired: "זמן תפילה זו כבר עבר; ניתן לתעד רק את זמן התפילה הפעיל כעת." },
+    it: { errExpired: "L'orario di questa preghiera è terminato; è possibile registrare solo l'orario attivo corrente." },
+    ja: { errExpired: "この礼拝の時間は過ぎています。現在のアクティブな礼拝時間のみ記録できます。" },
+    ky: { errExpired: "Бул намаздын убактысы өтүп кеткен; учурдагы активдүү убакыт гана катталат." },
+    ms: { errExpired: "Waktu solat ini telah tamat; hanya waktu solat semasa yang aktif boleh direkodkan." },
+    uz: { errExpired: "Bu namozning vaqti oʻtib ketgan; faqat hozirgi faol vaqtni qayd etish mumkin." },
+    ps: { errExpired: "د دې لمانځه وخت تېر شوی دی؛ یوازې روان فعال وخت ثبتېدای شي." },
+    sw: { errExpired: "Wakati wa swala hii umeshapita; ni wakati unaoendelea sasa pekee unaoweza kuhifadhiwa." },
+    el: { errExpired: "Η ώρα αυτής της προσευχής έχει παρέλθει· μπορεί να καταγραφεί μόνο η τρέχουσα ενεργή ώρα." }
   };
 
   const REG_REPEAT_WARN_I18N = {
@@ -4540,6 +6604,81 @@
       title: '안내',
       message: '위의 "선택하세요" 메뉴에 이미 등록된 사용자 이름이 있다면 새 번호를 만들지 말고 목록에서 선택해 주세요. 다른 사용자를 추가하려면 "생성" 버튼을 한 번 더 눌러 주세요.',
       okBtn: '확인'
+    },
+    sq: {
+      title: "Njoftim",
+      message: "Nëse emri juaj i përdoruesit gjendet tashmë në menynë \"Zgjidhni\" më lart, mos krijoni numër të ri; zgjidheni nga lista. Nëse do të shtoni një përdorues tjetër, shtypni përsëri butonin \"Krijo\".",
+      okBtn: "Në rregull"
+    },
+    az: {
+      title: "Məlumatlandırma",
+      message: "Yuxarıdakı \"Seçin\" menyusunda qeydiyyatlı istifadəçi adınız varsa yeni nömrə yaratmayın; siyahıdan seçin. Başqa bir istifadəçi əlavə edəcəksinizsə \"Yarat\" düyməsinə bir dəfə daha basın.",
+      okBtn: "Oldu"
+    },
+    bg: {
+      title: "Информация",
+      message: "Ако вашето потребителско име вече е записано в менюто „Изберете“ по-горе, не създавайте нов номер, а го изберете от списъка. Ако желаете да добавите друг потребител, натиснете бутона „Създай“ още веднъж.",
+      okBtn: "Добре"
+    },
+    fa: {
+      title: "اطلاع‌رسانی",
+      message: "اگر نام کاربری شما در فهرست «انتخاب کنید» بالا موجود است، کد جدید نسازید و آن را از فهرست انتخاب کنید. اگر قصد افزودن کاربر دیگری را دارید، یک بار دیگر دکمه «ایجاد» را بزنید.",
+      okBtn: "تأیید"
+    },
+    fil: {
+      title: "Impormasyon",
+      message: "Kung nakarehistro na ang iyong username sa menu na \"Pumili\" sa itaas, huwag nang gumawa ng bagong numero; piliin lamang ito sa listahan. Kung magdadagdag ka ng ibang user, pindutin muli ang button na \"Gumawa\".",
+      okBtn: "OK"
+    },
+    hr: {
+      title: "Obavijest",
+      message: "Ako je vaše korisničko ime već na gornjem padajućem izborniku „Odaberite”, nemojte izrađivati novi broj nego ga odaberite s popisa. Ako želite dodati drugog korisnika, pritisnite gumb „Izradi” još jednom.",
+      okBtn: "U redu"
+    },
+    he: {
+      title: "הודעה",
+      message: "אם שם המשתמש הרשום שלכם כבר מופיע בתפריט ״בחרו״ למעלה, אל תיצרו מספר חדש אלא בחרו אותו מהרשימה. אם ברצונכם להוסיף משתמש אחר, לחצו שוב על כפתור היצירה.",
+      okBtn: "אישור"
+    },
+    it: {
+      title: "Informazione",
+      message: "Se il tuo nome utente è già presente nel menu «Seleziona» qui sopra, non creare un nuovo codice ma selezionalo dall'elenco. Se desideri aggiungere un altro utente, premi di nuovo il pulsante «Crea».",
+      okBtn: "OK"
+    },
+    ja: {
+      title: "ご案内",
+      message: "上の「選択してください」メニューにすでに登録済みのユーザー名がある場合は、新しく作成せずリストから選択してください。別のユーザーを追加する場合は、もう一度「作成」ボタンを押してください。",
+      okBtn: "OK"
+    },
+    ky: {
+      title: "Маалымат",
+      message: "Жогорудагы «Тандаңыз» тизмесинде катталган колдонуучу атыңыз бар болсо, жаңы номер түзбөңүз; тизмеден тандаңыз. Башка колдонуучу кошкуңуз келсе, «Түзүү» баскычын дагы бир жолу басыңыз.",
+      okBtn: "Макул"
+    },
+    ms: {
+      title: "Makluman",
+      message: "Jika nama pengguna anda sudah tersenarai dalam menu \"Sila pilih\" di atas, jangan jana nombor baharu; pilih sahaja daripada senarai. Jika anda ingin menambah pengguna lain, tekan butang \"Jana\" sekali lagi.",
+      okBtn: "OK"
+    },
+    uz: {
+      title: "Maʼlumot",
+      message: "Yuqoridagi \"Tanlang\" roʻyxatida saqlangan foydalanuvchi nomingiz mavjud boʻlsa, yangi raqam yaratmang; roʻyxatdan tanlang. Boshqa foydalanuvchi qoʻshmoqchi boʻlsangiz, \"Yaratish\" tugmasini yana bir bor bosing.",
+      okBtn: "Tushunarli"
+    },
+    ps: {
+      title: "خبرتیا",
+      message: "که ستاسو ثبت شوی کارن نوم په پورتني «وټاکئ» لېست کې شته، نو نوې شمېره مه جوړوئ؛ له لېست څخه یې وټاکئ. که غواړئ بل کاروونکی ورزیات کړئ، د «جوړول» تڼۍ یو ځل بیا کېکاږئ.",
+      okBtn: "سمه ده"
+    },
+    sw: {
+      title: "Taarifa",
+      message: "Iwapo jina lako la mtumiaji tayari lipo kwenye orodha ya \"Chagua\" hapo juu, usiunde nambari mpya; lichague kutoka kwenye orodha. Kama unataka kuongeza mtumiaji mwingine, bonyeza kitufe cha \"Unda\" mara nyingine tena.",
+      okBtn: "Sawa"
+    },
+    el: {
+      title: "Ενημέρωση",
+      message: "Εάν το όνομα χρήστη σας υπάρχει ήδη στη λίστα «Επιλέξτε» παραπάνω, μην δημιουργήσετε νέο κωδικό· επιλέξτε το από τη λίστα. Εάν θέλετε να προσθέσετε άλλον χρήστη, πατήστε ξανά το κουμπί «Δημιουργία».",
+      okBtn: "Εντάξει"
     }
   };
 
@@ -4884,6 +7023,111 @@
       targetEmpty: '위에서 프로필을 선택하거나 아래에서 새 프로필을 만드세요.',
       savedToastCloudTpl: '+{score}점 저장됨 · {vakit}',
       savedToastLocalTpl: '+{score}점 로컬 저장됨 · {vakit}'
+    },
+    sq: {
+      autoClockNote: "Data dhe ora përcaktohen automatikisht sipas zonës kohore të vendndodhjes së zgjedhur.",
+      targetPrefix: "Profili për regjistrim:",
+      targetEmpty: "Zgjidhni një profil më lart ose krijoni një profil të ri më poshtë për regjistrim.",
+      savedToastCloudTpl: "U regjistruan +{score} pikë · {vakit}",
+      savedToastLocalTpl: "U regjistruan +{score} pikë lokalisht · {vakit}"
+    },
+    az: {
+      autoClockNote: "Tarix və saat seçilmiş məkanın saat qurşağına görə avtomatik müəyyən edilir.",
+      targetPrefix: "Qeyd ediləcək profil:",
+      targetEmpty: "Qeyd üçün yuxarıdan profil seçin və ya aşağıdan yeni profil yaradın.",
+      savedToastCloudTpl: "+{score} xal qeyd edildi · {vakit}",
+      savedToastLocalTpl: "+{score} xal yerli yaddaşda qeyd edildi · {vakit}"
+    },
+    bg: {
+      autoClockNote: "Датата и часът се определят автоматично според часовата зона на избраното местоположение.",
+      targetPrefix: "Профил за запис:",
+      targetEmpty: "Изберете профил отгоре или създайте нов профил отдолу, за да направите запис.",
+      savedToastCloudTpl: "+{score} т. записани · {vakit}",
+      savedToastLocalTpl: "+{score} т. записани локално · {vakit}"
+    },
+    fa: {
+      autoClockNote: "تاریخ و ساعت به‌طور خودکار بر اساس منطقه زمانی موقعیت انتخاب‌شده تنظیم می‌شوند.",
+      targetPrefix: "پروفایل انتخابی برای ثبت:",
+      targetEmpty: "برای ثبت نماز، از بالا یک پروفایل انتخاب کنید یا از پایین پروفایل جدید بسازید.",
+      savedToastCloudTpl: "+{score} امتیاز ثبت شد · {vakit}",
+      savedToastLocalTpl: "+{score} امتیاز به‌صورت محلی ذخیره شد · {vakit}"
+    },
+    fil: {
+      autoClockNote: "Awtomatikong itinatakda ang petsa at oras batay sa time zone ng napiling lokasyon.",
+      targetPrefix: "Profile na pagtatalaan:",
+      targetEmpty: "Pumili ng profile sa itaas o gumawa ng bagong profile sa ibaba upang magtala.",
+      savedToastCloudTpl: "+{score} puntos ang nai-save · {vakit}",
+      savedToastLocalTpl: "+{score} puntos ang nai-save sa device · {vakit}"
+    },
+    hr: {
+      autoClockNote: "Datum i vrijeme automatski se određuju prema vremenskoj zoni odabrane lokacije.",
+      targetPrefix: "Profil za spremanje:",
+      targetEmpty: "Za spremanje odaberite profil gore ili izradite novi profil dolje.",
+      savedToastCloudTpl: "+{score} bodova spremljeno · {vakit}",
+      savedToastLocalTpl: "+{score} bodova spremljeno lokalno · {vakit}"
+    },
+    he: {
+      autoClockNote: "התאריך והשעה נקבעים אוטומטית לפי אזור הזמן של המיקום הנבחר.",
+      targetPrefix: "פרופיל לתיעוד:",
+      targetEmpty: "בחרו פרופיל למעלה או צרו פרופיל חדש למטה כדי לתעד.",
+      savedToastCloudTpl: "נשמרו +{score} נק׳ · {vakit}",
+      savedToastLocalTpl: "נשמרו +{score} נק׳ מקומית · {vakit}"
+    },
+    it: {
+      autoClockNote: "Data e ora vengono impostate automaticamente in base al fuso orario della posizione selezionata.",
+      targetPrefix: "Profilo per la registrazione:",
+      targetEmpty: "Seleziona un profilo in alto per registrare oppure crea un nuovo profilo qui sotto.",
+      savedToastCloudTpl: "+{score} punti salvati · {vakit}",
+      savedToastLocalTpl: "+{score} punti salvati in locale · {vakit}"
+    },
+    ja: {
+      autoClockNote: "日付と時刻は選択中の地域のタイムゾーンに合わせて自動設定されます。",
+      targetPrefix: "記録先のプロフィール:",
+      targetEmpty: "記録するには上からプロフィールを選ぶか、下から新規作成してください。",
+      savedToastCloudTpl: "+{score}点を記録しました · {vakit}",
+      savedToastLocalTpl: "+{score}点を端末に保存しました · {vakit}"
+    },
+    ky: {
+      autoClockNote: "Күнү жана сааты тандалган жердин убакыт алкагына жараша автоматтык аныкталат.",
+      targetPrefix: "Жазуу киргизиле турган профиль:",
+      targetEmpty: "Каттоо үчүн жогорудан профиль тандаңыз же төмөндөн жаңы профиль түзүңүз.",
+      savedToastCloudTpl: "+{score} упай сакталды · {vakit}",
+      savedToastLocalTpl: "+{score} упай жергиликтүү сакталды · {vakit}"
+    },
+    ms: {
+      autoClockNote: "Tarikh dan masa ditetapkan secara automatik mengikut zon masa lokasi yang dipilih.",
+      targetPrefix: "Profil yang akan direkodkan:",
+      targetEmpty: "Pilih profil di atas atau cipta profil baharu di bawah untuk membuat rekod.",
+      savedToastCloudTpl: "+{score} markah direkodkan · {vakit}",
+      savedToastLocalTpl: "+{score} markah disimpan secara tempatan · {vakit}"
+    },
+    uz: {
+      autoClockNote: "Sana va vaqt tanlangan joylashuvning vaqt mintaqasiga koʻra avtomatik belgilanadi.",
+      targetPrefix: "Qayd kiritiladigan profil:",
+      targetEmpty: "Qayd etish uchun yuqoridan profil tanlang yoki quyidan yangi profil yarating.",
+      savedToastCloudTpl: "+{score} ball saqlandi · {vakit}",
+      savedToastLocalTpl: "+{score} ball qurilmada saqlandi · {vakit}"
+    },
+    ps: {
+      autoClockNote: "نېټه او وخت د ټاکل شوي موقعیت د وخت سیمې له مخې په اتومات ډول ټاکل کېږي.",
+      targetPrefix: "د ثبت لپاره پروفایل:",
+      targetEmpty: "د ثبت لپاره له پورته برخې پروفایل وټاکئ یا له لاندې برخې نوی پروفایل جوړ کړئ.",
+      savedToastCloudTpl: "+{score} نمرې ثبت شوې · {vakit}",
+      savedToastLocalTpl: "+{score} نمرې په سیمه‌ییزه حافظه کې ثبت شوې · {vakit}"
+    },
+    sw: {
+      autoClockNote: "Tarehe na saa huwekwa kiotomatiki kulingana na saa za eneo ulilochagua.",
+      targetPrefix: "Wasifu utakaohifadhiwa:",
+      targetEmpty: "Chagua wasifu hapo juu au unda wasifu mpya hapa chini ili kuhifadhi.",
+      savedToastCloudTpl: "Alama +{score} zimehifadhiwa · {vakit}",
+      savedToastLocalTpl: "Alama +{score} zimehifadhiwa kifaa · {vakit}"
+    },
+    el: {
+      autoClockNote: "Η ημερομηνία και η ώρα ορίζονται αυτόματα βάσει της ζώνης ώρας της επιλεγμένης τοποθεσίας.",
+      targetPrefix: "Προφίλ καταγραφής:",
+      targetEmpty: "Επιλέξτε προφίλ παραπάνω ή δημιουργήστε νέο προφίλ παρακάτω για καταγραφή.",
+      savedToastCloudTpl: "+{score} β. αποθηκεύτηκαν · {vakit}",
+      savedToastLocalTpl: "+{score} β. αποθηκεύτηκαν τοπικά · {vakit}"
     }
   };
 
@@ -6480,6 +8724,261 @@
       failedPrefix: '조회 실패: ',
       pdfNotReady: 'PDF 생성기가 준비되지 않았습니다.',
       errGeneric: '일괄 PDF를 생성하는 중 오류가 발생했습니다.'
+    },
+    sq: {
+      title: "Kërkim në Grup për Mësuesit",
+      desc: "Shkruani numrat personalë 10-shifrorë të ndarë me presje (,). Të gjithë nxënësit përgatiten në një skedar të vetëm PDF, ku secili fillon në faqe të re.",
+      placeholder: "P.sh.: 4829103756, 1928374650, 7391048265",
+      btn: "Kërko në Grup",
+      preparing: "Duke përgatitur PDF-në në grup ({n} numra)...",
+      noValid: "Ju lutemi shkruani të paktën një numër të vlefshëm 10-shifror.",
+      limitExceeded: "Njëherësh mund të kërkohen më së shumti {max} numra.",
+      noneFound: "Nuk u gjet asnjë nxënës i regjistruar për numrat e dhënë.",
+      cloudErr: "Nuk u arrit lidhja me bazën e të dhënave në re. Kontrolloni lidhjen e internetit.",
+      createdTpl: "PDF-ja në grup u krijua ({n} nxënës).",
+      invalidPrefix: "Kode të pavlefshme: ",
+      notFoundPrefix: "Kode që nuk u gjetën: ",
+      failedPrefix: "Kode që nuk u kërkuan dot: ",
+      pdfNotReady: "Krijuesi i PDF-së nuk është gati.",
+      errGeneric: "Ndodhi një gabim gjatë krijimit të PDF-së në grup."
+    },
+    az: {
+      title: "Müəllimlər üçün Toplu Sorğulama",
+      desc: "10 rəqəmli şəxsi nömrələri aralarına vergül (,) qoyaraq yazın. Bütün şagirdlər tək PDF faylında, hər biri yeni səhifədən başlayacaq şəkildə hazırlanır.",
+      placeholder: "Məs: 4829103756, 1928374650, 7391048265",
+      btn: "Toplu Sorğula",
+      preparing: "Toplu PDF hazırlanır ({n} nömrə)...",
+      noValid: "Zəhmət olmasa ən azı bir etibarlı 10 rəqəmli ədədi nömrə daxil edin.",
+      limitExceeded: "Bir dəfəyə ən çoxu {max} nömrə sorğulana bilər.",
+      noneFound: "Daxil edilmiş nömrələrə aid qeydiyyatlı şagird tapılmadı.",
+      cloudErr: "Bulud verilənlər bazasına qoşulmaq mümkün olmadı. İnternet bağlantınızı yoxlayın.",
+      createdTpl: "Toplu PDF yaradıldı ({n} şagird).",
+      invalidPrefix: "Etibarsız kodlar: ",
+      notFoundPrefix: "Tapılmayan kodlar: ",
+      failedPrefix: "Sorğulana bilməyən kodlar: ",
+      pdfNotReady: "PDF yaradıcı hazır deyil.",
+      errGeneric: "Toplu PDF yaradılarkən xəta baş verdi."
+    },
+    bg: {
+      title: "Групова справка за преподаватели",
+      desc: "Въведете 10-цифрените лични номера, разделени със запетая (,). Всички ученици се обединяват в един PDF файл, като всеки започва на нова страница.",
+      placeholder: "Напр.: 4829103756, 1928374650, 7391048265",
+      btn: "Групова проверка",
+      preparing: "Подготовка на групов PDF ({n} номера)...",
+      noValid: "Моля, въведете поне един валиден 10-цифрен цифров номер.",
+      limitExceeded: "Могат да се проверяват най-много {max} номера наведнъж.",
+      noneFound: "Няма намерени регистрирани ученици за въведените номера.",
+      cloudErr: "Няма връзка с облачната база данни. Проверете интернет връзката си.",
+      createdTpl: "Създаден е групов PDF ({n} ученици).",
+      invalidPrefix: "Невалидни кодове: ",
+      notFoundPrefix: "Ненамерени кодове: ",
+      failedPrefix: "Неуспешно проверени кодове: ",
+      pdfNotReady: "PDF генераторът не е готов.",
+      errGeneric: "Възникна грешка при създаването на груповия PDF."
+    },
+    fa: {
+      title: "استعلام گروهی برای مربیان",
+      desc: "کدهای شخصی 10 رقمی را با ویرگول انگلیسی (,) از هم جدا کرده و وارد نمایید. گزارش تمام دانش‌آموزان در یک فایل PDF و هر نفر از صفحه جدید آماده می‌شود.",
+      placeholder: "مثال: 4829103756, 1928374650, 7391048265",
+      btn: "استعلام گروهی",
+      preparing: "در حال آماده‌سازی PDF گروهی ({n} کد)...",
+      noValid: "لطفاً دست‌کم یک کد عددی معتبر 10 رقمی وارد کنید.",
+      limitExceeded: "در هر نوبت حداکثر {max} کد قابل استعلام است.",
+      noneFound: "هیچ دانش‌آموز ثبت‌شده‌ای برای کدهای واردشده یافت نشد.",
+      cloudErr: "اتصال به پایگاه داده ابری برقرار نشد. اینترنت خود را بررسی کنید.",
+      createdTpl: "فایل PDF گروهی ایجاد شد ({n} دانش‌آموز).",
+      invalidPrefix: "کدهای نامعتبر: ",
+      notFoundPrefix: "کدهای یافت‌نشده: ",
+      failedPrefix: "کدهای استعلام‌نشده: ",
+      pdfNotReady: "ساختار تولید PDF آماده نیست.",
+      errGeneric: "هنگام ایجاد PDF گروهی خطایی رخ داد."
+    },
+    fil: {
+      title: "Maramihang Pagsusuri para sa mga Guro",
+      desc: "Isulat ang mga 10-digit na personal na numero na pinaghihiwalay ng kuwit (,). Ihahanda ang lahat ng mag-aaral sa iisang PDF file, kung saan ang bawat isa ay magsisimula sa bagong pahina.",
+      placeholder: "Hal.: 4829103756, 1928374650, 7391048265",
+      btn: "Maramihang Suriin",
+      preparing: "Inihahanda ang maramihang PDF ({n} numero)...",
+      noValid: "Mangyaring maglagay ng kahit isang wastong 10-digit na numero.",
+      limitExceeded: "Hanggang {max} numero lamang ang maaaring suriin nang sabay-sabay.",
+      noneFound: "Walang nahanap na nakarehistrong mag-aaral para sa mga inilagay na numero.",
+      cloudErr: "Hindi makakonekta sa cloud database. Suriin ang iyong koneksyon sa internet.",
+      createdTpl: "Nagawa na ang maramihang PDF ({n} mag-aaral).",
+      invalidPrefix: "Mga hindi wastong code: ",
+      notFoundPrefix: "Mga hindi nahanap na code: ",
+      failedPrefix: "Mga hindi nasuring code: ",
+      pdfNotReady: "Hindi pa handa ang tagagawa ng PDF.",
+      errGeneric: "Nagkaroon ng error habang ginagawa ang maramihang PDF."
+    },
+    hr: {
+      title: "Skupno pretraživanje za odgajatelje",
+      desc: "Unesite 10-znamenkaste osobne brojeve odvojene zarezom (,). Svi učenici bit će pripremljeni u jednoj PDF datoteci, pri čemu svaki započinje na novoj stranici.",
+      placeholder: "Npr.: 4829103756, 1928374650, 7391048265",
+      btn: "Skupno pretraži",
+      preparing: "Priprema skupnog PDF-a ({n} brojeva)...",
+      noValid: "Unesite barem jedan valjan 10-znamenkasti broj.",
+      limitExceeded: "Odjednom se može pretražiti najviše {max} brojeva.",
+      noneFound: "Nije pronađen nijedan registrirani učenik za unesene brojeve.",
+      cloudErr: "Baza podataka u oblaku nije dostupna. Provjerite internetsku vezu.",
+      createdTpl: "Skupni PDF je izrađen ({n} učenika).",
+      invalidPrefix: "Nevaljani kodovi: ",
+      notFoundPrefix: "Nepronađeni kodovi: ",
+      failedPrefix: "Kodovi koje nije bilo moguće dohvatiti: ",
+      pdfNotReady: "Alat za izradu PDF-a nije spreman.",
+      errGeneric: "Došlo je do pogreške prilikom izrade skupnog PDF-a."
+    },
+    he: {
+      title: "בירור קבוצתי למורים",
+      desc: "הקלידו מספרים אישיים בני 10 ספרות מופרדים בפסיק (,). כל התלמידים יופקו בקובץ PDF אחד, כאשר כל תלמיד מתחיל בעמוד חדש.",
+      placeholder: "לדוגמה: 4829103756, 1928374650, 7391048265",
+      btn: "בירור קבוצתי",
+      preparing: "מכין PDF קבוצתי ({n} מספרים)...",
+      noValid: "אנא הזינו לפחות מספר אחד תקין בן 10 ספרות.",
+      limitExceeded: "ניתן לברר עד {max} מספרים בבת אחת.",
+      noneFound: "לא נמצאו תלמידים רשומים עבור המספרים שהוזנו.",
+      cloudErr: "לא ניתן להתחבר למסד הנתונים בענן. בדקו את חיבור האינטרנט.",
+      createdTpl: "דוח PDF קבוצתי נוצר ({n} תלמידים).",
+      invalidPrefix: "קודים לא תקינים: ",
+      notFoundPrefix: "קודים שלא נמצאו: ",
+      failedPrefix: "קודים שהבירור שלהם נכשל: ",
+      pdfNotReady: "מחולל ה-PDF אינו מוכן.",
+      errGeneric: "אירעה שגיאה בעת יצירת ה-PDF הקבוצתי."
+    },
+    it: {
+      title: "Consultazione Multipla per Educatori",
+      desc: "Inserisci i codici personali a 10 cifre separati da una virgola (,). Tutti gli studenti saranno riuniti in un unico file PDF, ciascuno a partire da una nuova pagina.",
+      placeholder: "Es: 4829103756, 1928374650, 7391048265",
+      btn: "Consultazione Multipla",
+      preparing: "Preparazione PDF cumulativo ({n} codici)...",
+      noValid: "Inserisci almeno un codice numerico valido a 10 cifre.",
+      limitExceeded: "È possibile consultare al massimo {max} codici alla volta.",
+      noneFound: "Nessuno studente registrato trovato per i codici inseriti.",
+      cloudErr: "Impossibile raggiungere il database cloud. Controlla la connessione Internet.",
+      createdTpl: "PDF cumulativo creato ({n} studenti).",
+      invalidPrefix: "Codici non validi: ",
+      notFoundPrefix: "Codici non trovati: ",
+      failedPrefix: "Codici non consultabili: ",
+      pdfNotReady: "Il generatore PDF non è pronto.",
+      errGeneric: "Si è verificato un errore durante la creazione del PDF cumulativo."
+    },
+    ja: {
+      title: "指導者向け一括照会",
+      desc: "10桁の個人番号をカンマ（,）区切りで入力してください。すべての受講者が1つのPDFファイルに、1名ずつ新しいページから作成されます。",
+      placeholder: "例：4829103756, 1928374650, 7391048265",
+      btn: "一括照会",
+      preparing: "一括PDFを作成しています（{n}件）...",
+      noValid: "有効な10桁の数字を少なくとも1件入力してください。",
+      limitExceeded: "一度に照会できるのは最大{max}件までです。",
+      noneFound: "入力された番号に一致する受講者が見つかりませんでした。",
+      cloudErr: "クラウドデータベースに接続できませんでした。インターネット接続を確認してください。",
+      createdTpl: "一括PDFを作成しました（{n}名）。",
+      invalidPrefix: "無効なコード: ",
+      notFoundPrefix: "見つからないコード: ",
+      failedPrefix: "照会に失敗したコード: ",
+      pdfNotReady: "PDF作成機能の準備ができていません。",
+      errGeneric: "一括PDFの作成中にエラーが発生しました。"
+    },
+    ky: {
+      title: "Мугалимдер үчүн топтук издөө",
+      desc: "10 орундуу жеке номерлерди арасына үтүр (,) коюп жазыңыз. Бардык окуучулар бир PDF файлында, ар бири жаңы барактан баштала тургандай даярдалат.",
+      placeholder: "Мисалы: 4829103756, 1928374650, 7391048265",
+      btn: "Топтук издөө",
+      preparing: "Топтук PDF даярдалууда ({n} номер)...",
+      noValid: "Жок дегенде бир жарактуу 10 орундуу сандык номер киргизиңиз.",
+      limitExceeded: "Бир жолкусунда эң көп дегенде {max} номер изделүүсү мүмкүн.",
+      noneFound: "Киргизилген номерлер боюнча катталган окуучу табылган жок.",
+      cloudErr: "Булут маалымат базасына жетүү мүмкүн болбоду. Интернет байланышыңызды текшериңиз.",
+      createdTpl: "Топтук PDF түзүлдү ({n} окуучу).",
+      invalidPrefix: "Жараксыз коддор: ",
+      notFoundPrefix: "Табылбаган коддор: ",
+      failedPrefix: "Текшерилбеген коддор: ",
+      pdfNotReady: "PDF түзгүч даяр эмес.",
+      errGeneric: "Топтук PDF түзүүдө ката кетти."
+    },
+    ms: {
+      title: "Semakan Pukal untuk Pendidik",
+      desc: "Masukkan nombor peribadi 10 digit dipisahkan dengan koma (,). Semua murid akan dijana dalam satu fail PDF dengan setiap murid bermula pada halaman baharu.",
+      placeholder: "Cth: 4829103756, 1928374650, 7391048265",
+      btn: "Semak Secara Pukal",
+      preparing: "Menyediakan PDF pukal ({n} nombor)...",
+      noValid: "Sila masukkan sekurang-kurangnya satu nombor 10 digit yang sah.",
+      limitExceeded: "Maksimum {max} nombor boleh disemak dalam satu masa.",
+      noneFound: "Tiada murid berdaftar ditemui bagi nombor yang dimasukkan.",
+      cloudErr: "Pangkalan data awan tidak dapat dicapai. Sila semak sambungan internet anda.",
+      createdTpl: "PDF pukal telah dijana ({n} murid).",
+      invalidPrefix: "Kod tidak sah: ",
+      notFoundPrefix: "Kod tidak ditemui: ",
+      failedPrefix: "Kod gagal disemak: ",
+      pdfNotReady: "Penjana PDF belum bersedia.",
+      errGeneric: "Ralat berlaku semasa menjana PDF pukal."
+    },
+    uz: {
+      title: "Ustozlar uchun ommaviy tekshirish",
+      desc: "10 xonali shaxsiy raqamlarni vergul (,) bilan ajratib yozing. Barcha oʻquvchilar bitta PDF faylda, har biri yangi sahifadan boshlanadigan qilib tayyorlanadi.",
+      placeholder: "Masalan: 4829103756, 1928374650, 7391048265",
+      btn: "Ommaviy tekshirish",
+      preparing: "Ommaviy PDF tayyorlanmoqda ({n} ta raqam)...",
+      noValid: "Iltimos, kamida bitta toʻgʻri 10 xonali raqam kiriting.",
+      limitExceeded: "Bir martada koʻpi bilan {max} ta raqam tekshirilishi mumkin.",
+      noneFound: "Kiritilgan raqamlarga tegishli roʻyxatdan oʻtgan oʻquvchi topilmadi.",
+      cloudErr: "Bulut maʼlumotlar bazasiga ulanib boʻlmadi. Internet aloqangizni tekshiring.",
+      createdTpl: "Ommaviy PDF yaratildi ({n} ta oʻquvchi).",
+      invalidPrefix: "Notoʻgʻri kodlar: ",
+      notFoundPrefix: "Topilmagan kodlar: ",
+      failedPrefix: "Tekshirib boʻlmagan kodlar: ",
+      pdfNotReady: "PDF yaratuvchi tayyor emas.",
+      errGeneric: "Ommaviy PDF yaratishda xatolik yuz berdi."
+    },
+    ps: {
+      title: "د ښوونکو لپاره ډله‌ییزه پلټنه",
+      desc: "10 عددي شخصي شمېرې د کامې (,) په واسطه جلا کړئ او ولیکئ. ټول زده‌کوونکي په یوه PDF فایل کې چمتو کېږي او هر یو له نوې پاڼې پیلېږي.",
+      placeholder: "لکه: 4829103756, 1928374650, 7391048265",
+      btn: "ډله‌ییزه پلټنه",
+      preparing: "ډله‌ییز PDF چمتو کېږي ({n} شمېرې)...",
+      noValid: "مهرباني وکړئ لږ تر لږه یوه سمه 10 عددي شمېره ولیکئ.",
+      limitExceeded: "په یو ځل تر ټولو زیاتې {max} شمېرې پلټل کېدای شي.",
+      noneFound: "د لیکل شویو شمېرو اړوند هېڅ ثبت شوی زده‌کوونکی ونه موندل شو.",
+      cloudErr: "کلاوډ ډېټابېس ته لاسرسی ونه شو. خپل انټرنېټ وګورئ.",
+      createdTpl: "ډله‌ییز PDF جوړ شو ({n} زده‌کوونکي).",
+      invalidPrefix: "ناسم کوډونه: ",
+      notFoundPrefix: "نه موندل شوي کوډونه: ",
+      failedPrefix: "نه پلټل شوي کوډونه: ",
+      pdfNotReady: "د PDF جوړوونکی چمتو نه دی.",
+      errGeneric: "د ډله‌ییز PDF جوړولو پر مهال تېروتنه رامنځته شوه."
+    },
+    sw: {
+      title: "Uchunguzi wa Pamoja kwa Walimu",
+      desc: "Andika nambari binafsi za tarakimu 10 ukitenganisha kwa mkato (,). Wanafunzi wote wataandaliwa katika faili moja la PDF, kila mmoja akianza kwenye ukurasa mpya.",
+      placeholder: "Mfano: 4829103756, 1928374650, 7391048265",
+      btn: "Chunguza kwa Pamoja",
+      preparing: "Inaandaa PDF ya pamoja (nambari {n})...",
+      noValid: "Tafadhali weka angalau nambari moja sahihi yenye tarakimu 10.",
+      limitExceeded: "Unaweza kuchunguza hadi nambari {max} kwa wakati mmoja.",
+      noneFound: "Hakuna mwanafunzi aliyesajiliwa aliyepatikana kwa nambari zilizowekwa.",
+      cloudErr: "Haikuwezekana kufikia hifadhidata ya wingu. Angalia muunganisho wako wa intaneti.",
+      createdTpl: "PDF ya pamoja imeundwa (wanafunzi {n}).",
+      invalidPrefix: "Nambari zisizo sahihi: ",
+      notFoundPrefix: "Nambari zisizopatikana: ",
+      failedPrefix: "Nambari zilizoshindwa kuchunguzwa: ",
+      pdfNotReady: "Kitengenezaji cha PDF hakiko tayari.",
+      errGeneric: "Hitilafu imetokea wakati wa kuunda PDF ya pamoja."
+    },
+    el: {
+      title: "Μαζική Αναζήτηση για Εκπαιδευτικούς",
+      desc: "Εισαγάγετε τους 10ψήφιους προσωπικούς κωδικούς διαχωρισμένους με κόμμα (,). Όλοι οι μαθητές θα περιληφθούν σε ένα ενιαίο αρχείο PDF, ο καθένας από νέα σελίδα.",
+      placeholder: "Π.χ.: 4829103756, 1928374650, 7391048265",
+      btn: "Μαζική Αναζήτηση",
+      preparing: "Προετοιμασία μαζικού PDF ({n} κωδικοί)...",
+      noValid: "Παρακαλούμε εισαγάγετε τουλάχιστον έναν έγκυρο 10ψήφιο αριθμητικό κωδικό.",
+      limitExceeded: "Μπορούν να αναζητηθούν έως {max} κωδικοί κάθε φορά.",
+      noneFound: "Δεν βρέθηκαν εγγεγραμμένοι μαθητές για τους κωδικούς που εισαγάγατε.",
+      cloudErr: "Δεν ήταν δυνατή η πρόσβαση στη βάση cloud. Ελέγξτε τη σύνδεσή σας στο διαδίκτυο.",
+      createdTpl: "Το μαζικό PDF δημιουργήθηκε ({n} μαθητές).",
+      invalidPrefix: "Μη έγκυροι κωδικοί: ",
+      notFoundPrefix: "Κωδικοί που δεν βρέθηκαν: ",
+      failedPrefix: "Κωδικοί με αποτυχία αναζήτησης: ",
+      pdfNotReady: "Η δημιουργία PDF δεν είναι έτοιμη.",
+      errGeneric: "Παρουσιάστηκε σφάλμα κατά τη δημιουργία του μαζικού PDF."
     }
   };
 
@@ -6646,7 +9145,6 @@
   let __locPromptOnConfirm = null;
 
   function resetDailyProgress(showManualStatus) {
-    const UI = I18N.ui || {};
     appState.completedRekats = [];
     appState.abdestChecked = [];
     appState.lastPrayer = null;
@@ -6656,8 +9154,6 @@
       try { renderAbdest(); } catch (e) {}
     }
     if (showManualStatus) {
-      const statusEl = el('resetStatus');
-      if (statusEl) statusEl.textContent = UI.resetDone || '';
       const info = getTodayFajrInfo();
       if (info && info.cycleDateIso) {
         try { localStorage.setItem(FAJR_RESET_KEY, info.cycleDateIso); } catch (e) {}
@@ -6963,7 +9459,22 @@
     ur: { title: 'اپ ڈیٹ دستیاب ہے', message: 'نئی خصوصیات اور بہتریوں کے لیے براہِ کرم ایپ اپ ڈیٹ کریں۔', updateBtn: 'اپ ڈیٹ کریں', laterBtn: 'بعد میں' },
     bn: { title: 'আপডেট উপলব্ধ', message: 'নতুন সুবিধা এবং উন্নতির জন্য অনুগ্রহ করে অ্যাপটি আপডেট করুন।', updateBtn: 'আপডেট করুন', laterBtn: 'পরে' },
     id: { title: 'Pembaruan Tersedia', message: 'Silakan perbarui aplikasi untuk fitur baru dan peningkatan.', updateBtn: 'Perbarui', laterBtn: 'Nanti' },
-    ko: { title: '업데이트 가능', message: '새로운 기능과 개선 사항을 위해 앱을 업데이트해 주세요.', updateBtn: '업데이트', laterBtn: '나중에' }
+    ko: { title: '업데이트 가능', message: '새로운 기능과 개선 사항을 위해 앱을 업데이트해 주세요.', updateBtn: '업데이트', laterBtn: '나중에' },
+    sq: { title: "Përditësim i Disponueshëm", message: "Ju lutemi përditësoni aplikacionin për veçori të reja dhe përmirësime.", updateBtn: "Përditëso", laterBtn: "Më vonë" },
+    az: { title: "Yeniləmə Mövcuddur", message: "Yeni xüsusiyyətlər və təkmilləşdirmələr üçün zəhmət olmasa tətbiqi yeniləyin.", updateBtn: "Yenilə", laterBtn: "Daha Sonra" },
+    bg: { title: "Налична е актуализация", message: "Моля, актуализирайте приложението за нови функции и подобрения.", updateBtn: "Актуализирай", laterBtn: "По-късно" },
+    fa: { title: "به‌روزرسانی جدید در دسترس است", message: "برای بهره‌مندی از ویژگی‌های جدید و بهبود عملکرد، لطفاً برنامه را به‌روزرسانی کنید.", updateBtn: "به‌روزرسانی", laterBtn: "بعداً" },
+    fil: { title: "May Bagong Update", message: "Mangyaring i-update ang app para sa mga bagong tampok at pagpapahusay.", updateBtn: "I-update", laterBtn: "Mamaya Na" },
+    hr: { title: "Dostupno je ažuriranje", message: "Ažurirajte aplikaciju za nove značajke i poboljšanja.", updateBtn: "Ažuriraj", laterBtn: "Kasnije" },
+    he: { title: "עדכון זמין", message: "אנא עדכנו את האפליקציה כדי ליהנות מתכונות חדשות ומשיפורים.", updateBtn: "עדכן", laterBtn: "מאוחר יותר" },
+    it: { title: "Aggiornamento Disponibile", message: "Aggiorna l'applicazione per usufruire delle nuove funzionalità e dei miglioramenti.", updateBtn: "Aggiorna", laterBtn: "Più Tardi" },
+    ja: { title: "アップデートがあります", message: "新機能と改善をご利用いただくため、アプリを最新版に更新してください。", updateBtn: "更新する", laterBtn: "あとで" },
+    ky: { title: "Жаңыртуу бар", message: "Жаңы мүмкүнчүлүктөр жана жакшыртуулар үчүн колдонмону жаңыртыңыз.", updateBtn: "Жаңыртуу", laterBtn: "Кийинчерээк" },
+    ms: { title: "Kemas Kini Tersedia", message: "Sila kemas kini aplikasi untuk menikmati ciri baharu dan penambahbaikan.", updateBtn: "Kemas Kini", laterBtn: "Nanti" },
+    uz: { title: "Yangilanish mavjud", message: "Yangi imkoniyatlar va yaxshilanishlar uchun ilovani yangilang.", updateBtn: "Yangilash", laterBtn: "Keyinroq" },
+    ps: { title: "نوی اوسمهال شته", message: "د نویو ځانګړتیاوو او ښه‌والي لپاره مهرباني وکړئ اپلیکیشن اوسمهال کړئ.", updateBtn: "اوسمهالول", laterBtn: "وروسته" },
+    sw: { title: "Sasisho Linapatikana", message: "Tafadhali sasisha programu ili kupata vipengele vipya na maboresho.", updateBtn: "Sasisha", laterBtn: "Baadaye" },
+    el: { title: "Διαθέσιμη Ενημέρωση", message: "Ενημερώστε την εφαρμογή για νέες λειτουργίες και βελτιώσεις.", updateBtn: "Ενημέρωση", laterBtn: "Αργότερα" }
   };
 
   let __appUpdateTimer = null;
@@ -7199,6 +9710,8 @@
       closeLocationPromptModal();
       closeHomeVakitTimesModal();
       stopHomeCountdownTimer();
+      stopVakitCalendarTimer();
+      stopQiblaCompass();
       if (__appUpdateTimer) {
         clearTimeout(__appUpdateTimer);
         __appUpdateTimer = null;
@@ -7233,7 +9746,20 @@
         checkForAppUpdate();
       }, 450);
     }
-    if (!restoreNavState()) {
+    let externalOpenTab = '';
+    try {
+      const qp = new URLSearchParams(window.location.search).get('open_tab');
+      if (qp) externalOpenTab = String(qp).trim().toLowerCase();
+    } catch (e) {}
+    if (window.NamazAndroid && typeof window.NamazAndroid.consumePendingOpenTab === 'function') {
+      try {
+        const nativeTab = String(window.NamazAndroid.consumePendingOpenTab() || '').trim().toLowerCase();
+        if (!externalOpenTab && nativeTab) externalOpenTab = nativeTab;
+      } catch (e) {}
+    }
+    if (externalOpenTab === 'calendar' || externalOpenTab === 'compass' || externalOpenTab === 'location') {
+      openVakitTabFromExternal(externalOpenTab);
+    } else if (!restoreNavState()) {
       showView('homeView');
     }
     navStateReady = true;

@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="ms" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kemahiran Solat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="app" id="appRoot">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="backBtn" class="icon-btn hidden" type="button" aria-label="Kembali">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+          </button>
+          <div class="topbar-title-group">
+            <span id="topbarEyebrow" class="topbar-eyebrow">Panduan langkah demi langkah</span>
+            <h1 id="topbarTitle" class="topbar-title">Kemahiran Solat</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button id="topVakitlerBtn" class="icon-btn" type="button" aria-label="Waktu Solat" title="Waktu Solat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 15.5 14" />
+            </svg>
+          </button>
+          <button id="topEgitimciBtn" class="icon-btn" type="button" aria-label="Halaman Pendidik" title="Halaman Pendidik">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="12" rx="1.8" fill="#10b981" stroke="#065f46" stroke-width="1.6"/>
+              <path d="M7 10h6M7 13h4" stroke="#ecfdf5" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M8 16l-2 4M16 16l2 4M12 16v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button id="topSartlarBtn" class="icon-btn" type="button" aria-label="Wuduk dan Syarat Solat" title="Wuduk dan Syarat Solat">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7.5C4 6.7 4.7 6 5.5 6H12v9H5.5C4.7 15 4 14.3 4 13.5v-6z" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
+              <path d="M20 7.5C20 6.7 19.3 6 18.5 6H12v9h6.5c.8 0 1.5-.7 1.5-1.5v-6z" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>
+              <path d="M7 19l5-4 5 4" stroke="#78350f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button id="settingsBtn" class="icon-btn" type="button" aria-label="Tetapan" title="Tetapan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent">
+        <section id="homeView" class="view" aria-label="Pilihan waktu solat">
+          <div class="home-intro">
+            <div>
+              <h2 class="home-heading">Pilih Waktu Solat</h2>
+              <p class="home-lede">Agar setiap lapisan umur dapat menunaikan solat dengan mudah...</p>
+            </div>
+          </div>
+
+          <button id="resumeBanner" class="resume-banner hidden" type="button">
+            <div>
+              <span class="resume-label">Tempat terakhir anda</span>
+              <span id="resumeTitle" class="resume-title"></span>
+            </div>
+            <span class="resume-cta">Teruskan ›</span>
+          </button>
+
+          <div class="vakit-grid">
+            <button class="vakit-card" type="button" data-vakit="sabah">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gSabah" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#3b537d"/>
+                      <stop offset="50%" stop-color="#a291a8"/>
+                      <stop offset="82%" stop-color="#f2cba8"/>
+                      <stop offset="100%" stop-color="#fae4c4"/>
+                    </linearGradient>
+                    <radialGradient id="sSabah" cx="50%" cy="82%" r="36%">
+                      <stop offset="0%" stop-color="#fffef5"/>
+                      <stop offset="45%" stop-color="#fde39b" stop-opacity="0.85"/>
+                      <stop offset="100%" stop-color="#f5ba88" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gSabah)"/>
+                  <circle cx="60" cy="94" r="38" fill="url(#sSabah)"/>
+                  <circle cx="60" cy="96" r="14" fill="#fffdf0"/>
+                  <path d="M0 98 Q30 88 60 96 T120 94 L120 120 L0 120 Z" fill="#c7b8a8" opacity="0.55"/>
+                  <path d="M0 106 Q38 98 74 106 T120 104 L120 120 L0 120 Z" fill="#9d9087" opacity="0.65"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Subuh</div>
+                <div class="vakit-sub">2 Rakaat Fardu</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="ogle">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gOgle" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#b8d9eb"/>
+                      <stop offset="60%" stop-color="#e5f0ea"/>
+                      <stop offset="100%" stop-color="#f9edd2"/>
+                    </linearGradient>
+                    <radialGradient id="sOgle" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#fff6b8"/>
+                      <stop offset="55%" stop-color="#f6cc52"/>
+                      <stop offset="100%" stop-color="#f6cc52" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gOgle)"/>
+                  <circle cx="74" cy="36" r="24" fill="url(#sOgle)"/>
+                  <circle cx="74" cy="36" r="10.5" fill="#ffd95a"/>
+                  <path d="M12 48 Q26 40 42 46 Q52 42 60 48 L12 48 Z" fill="#ffffff" opacity="0.72"/>
+                  <path d="M72 68 Q86 60 100 66 Q110 62 118 68 L72 68 Z" fill="#ffffff" opacity="0.65"/>
+                  <path d="M0 90 Q28 70 58 88 T120 82 L120 120 L0 120 Z" fill="#e6cf9f"/>
+                  <path d="M0 102 Q44 86 82 104 T120 98 L120 120 L0 120 Z" fill="#d3b479"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Zohor</div>
+                <div class="vakit-sub">4 Rakaat Fardu</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="ikindi">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gIkindi" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#879da8"/>
+                      <stop offset="45%" stop-color="#e9b26a"/>
+                      <stop offset="100%" stop-color="#f7c873"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gIkindi)"/>
+                  <polygon points="78,34 14,92 38,98" fill="#ffe6a3" opacity="0.28"/>
+                  <polygon points="78,34 46,98 72,102" fill="#ffe6a3" opacity="0.22"/>
+                  <circle cx="78" cy="34" r="11" fill="#fff1b0"/>
+                  <path d="M8 52 Q24 42 42 50 Q56 44 68 54 L8 54 Z" fill="#f9d89c" opacity="0.6"/>
+                  <path d="M0 88 Q32 72 62 88 T120 82 L120 120 L0 120 Z" fill="#d48446"/>
+                  <path d="M0 100 Q40 84 78 100 T120 96 L120 120 L0 120 Z" fill="#9c4e2b"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Asar</div>
+                <div class="vakit-sub">4 Rakaat Fardu</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="aksam">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gAksam" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#6b5c82"/>
+                      <stop offset="45%" stop-color="#d26c68"/>
+                      <stop offset="85%" stop-color="#f59e56"/>
+                      <stop offset="100%" stop-color="#f7b963"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gAksam)"/>
+                  <circle cx="60" cy="72" r="18" fill="#ffd27d" opacity="0.45"/>
+                  <circle cx="60" cy="72" r="11.5" fill="#ffb84d"/>
+                  <path d="M0 80 Q28 68 58 80 T120 76 L120 120 L0 120 Z" fill="#a85354" opacity="0.72"/>
+                  <path d="M0 94 Q38 82 74 96 T120 92 L120 120 L0 120 Z" fill="#63324b" opacity="0.88"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Maghrib</div>
+                <div class="vakit-sub">3 Rakaat Fardu</div>
+              </div>
+            </button>
+
+            <button class="vakit-card yatsi" type="button" data-vakit="yatsi">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gYatsi" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#111830"/>
+                      <stop offset="60%" stop-color="#1e294b"/>
+                      <stop offset="100%" stop-color="#2c3a63"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gYatsi)"/>
+                  <path d="M40 24 A13 13 0 1 0 54 44 A10.5 10.5 0 1 1 40 24 Z" fill="#fcd34d"/>
+                  <circle cx="76" cy="28" r="1.4" fill="#fde68a"/>
+                  <circle cx="90" cy="44" r="1.2" fill="#e2e8f0"/>
+                  <circle cx="66" cy="50" r="1.1" fill="#fde68a"/>
+                  <circle cx="28" cy="56" r="1.2" fill="#cbd5e1"/>
+                  <circle cx="96" cy="64" r="1.3" fill="#fde68a"/>
+                  <path d="M0 90 Q34 74 68 88 T120 84 L120 120 L0 120 Z" fill="#17223e"/>
+                  <path d="M0 102 Q42 88 82 102 T120 98 L120 120 L0 120 Z" fill="#0d1326"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Isyak</div>
+                <div class="vakit-sub">4 Rakaat Fardu</div>
+              </div>
+            </button>
+          </div>
+
+
+        </section>
+
+        <section id="prayerView" class="view hidden" aria-label="Kemahiran solat">
+          <div class="prayer-top-strip">
+            <span id="prayerContextChip" class="prayer-context-chip">Subuh · 2 Rakaat Fardu</span>
+            <div class="prayer-quick-actions">
+              <button id="stepListToggleBtn" class="chip-action-btn" type="button" aria-expanded="false"><span class="step-check-dot" aria-hidden="true"></span><span>Langkah</span></button>
+              <span id="stepMeta" class="chip-action-btn" style="cursor:default;pointer-events:none;">Langkah 1 / 1</span>
+            </div>
+          </div>
+
+          <div class="progress-strip" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+
+          <div id="stepDrawer" class="step-drawer hidden" aria-label="Senarai langkah">
+            <div class="step-drawer-header">
+              <span class="step-drawer-title">Langkah Solat</span>
+              <div class="step-drawer-actions">
+                <button id="jumpToScoreStepBtn" class="step-score-pill-btn" type="button"><span class="step-check-dot" aria-hidden="true"></span><span>Markah</span></button>
+                <button id="closeDrawerBtn" class="chip-action-btn" type="button">Tutup</button>
+              </div>
+            </div>
+            <div id="stepDrawerList" style="display:flex;flex-direction:column;gap:var(--space-xs);"></div>
+          </div>
+
+          <div id="poseStage" class="pose-stage">
+            <div id="poseSvgWrap" class="pose-svg-wrap" aria-hidden="true"></div>
+            <div class="pose-info-col">
+              <span id="poseRekatTag" class="pose-rekat-tag">Permulaan</span>
+              <div id="poseTitle" class="pose-title">Niat</div>
+              <div id="poseCue" class="pose-cue">Menghadap kiblat dan berniat dalam hati.</div>
+            </div>
+            <div class="step-timer-track">
+              <div id="stepTimerFill" class="step-timer-fill"></div>
+            </div>
+          </div>
+
+          <div id="stepBanner" class="step-banner">Niat Dilafazkan</div>
+
+          <div class="reading-stage">
+            <div id="arabicLine" class="arabic-text"></div>
+            <div id="transLine" class="trans-text"></div>
+            <div id="meaningLine" class="meaning-text"></div>
+          </div>
+
+          <div id="completeCard" class="complete-card hidden">
+            <div class="complete-title">Bahagian ini telah selesai</div>
+            <p style="margin:0;font-size:var(--label-size);color:var(--on-surface-variant);">
+              Anda boleh merekodkan solat yang telah ditunaikan menggunakan kod peribadi 10 digit dalam aplikasi, mengulangi dari awal, atau kembali ke halaman waktu solat.
+            </p>
+            <div style="display:flex;flex-direction:column;gap:var(--space-sm);align-items:center;width:100%;">
+              <button id="openNamazKayitBtn" class="btn-primary" type="button" style="width:100%;">
+                Rekodkan Solat Saya
+              </button>
+              <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;justify-content:center;width:100%;">
+                <button id="restartPrayerBtn" class="btn-secondary" type="button" style="flex:1;">Ulang Semula</button>
+                <button id="backToRekatBtn" class="btn-primary" type="button" style="flex:1;">Kembali ke Waktu</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="sartlarView" class="view hidden" aria-label="Wuduk dan Syarat Solat">
+          <div class="sartlar-tab-container">
+            <div class="sartlar-sub-tab-bar">
+              <button id="sartlarMainTabBilgiler" class="sartlar-main-tab-btn" type="button">
+                <span>Maklumat Penting</span>
+              </button>
+            </div>
+            <div class="sartlar-main-tab-bar">
+              <button id="sartlarMainTabAbdest" class="sartlar-main-tab-btn active" type="button">
+                <span>Cara Berwuduk</span>
+              </button>
+              <button id="sartlarMainTabSartlar" class="sartlar-main-tab-btn" type="button">
+                <span>Syarat &amp; Rukun Solat</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="sartlarAbdestContent">
+            <div id="abdestHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">PERSEDIAAN SEBELUM SOLAT</div>
+                <h2 class="abdest-header-title">Bagaimanakah Cara Berwuduk?</h2>
+                <p class="abdest-header-desc">Sebelum memulakan wuduk, berniat dan bacalah “Bismillahir-rahmanir-rahim”. Anggota wuduk dibasuh secara tertib bermula dari sebelah kanan; elakkan pembaziran air.</p>
+              </div>
+            </div>
+            <div id="abdestStepsList" class="abdest-steps-list"></div>
+          </div>
+
+          <div id="sartlarNamazContent" class="hidden">
+            <div id="sartlarHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">12 SYARAT DAN RUKUN ASAS</div>
+                <h2 class="abdest-header-title">Syarat dan Rukun Solat</h2>
+                <p class="abdest-header-desc">Agar solat sah, terdapat enam syarat persediaan yang wajib dipenuhi sebelum memulakan solat (syarat sah) dan enam rukun asas yang wajib dilaksanakan semasa solat.</p>
+              </div>
+            </div>
+            <div id="sartlarList" class="abdest-steps-list"></div>
+          </div>
+
+          <div id="sartlarBilgilerContent" class="hidden">
+            <div id="bilgilerHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">PANDUAN DAN PERINGATAN</div>
+                <h2 class="abdest-header-title">Maklumat Penting</h2>
+                <p class="abdest-header-desc">Halaman ini mengandungi maklumat penting serta beberapa perkara yang perlu diberi perhatian berkaitan wuduk dan solat. Antaranya adalah seperti berikut:</p>
+              </div>
+            </div>
+
+            <div class="abdest-steps-list">
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">1</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Ketika sujud, perut jari kaki hendaklah menyentuh lantai dan ditegakkan menghala ke kiblat.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">2</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Ketika sujud, dahi hendaklah terbuka dan menyentuh tempat sujud secara langsung.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">3</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Ketika rukuk dan sujud, wanita hendaklah merapatkan siku ke sisi badan dan tidak merenggangkannya seperti lelaki.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">4</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Ketika rukuk, sujud dan duduk, hendaklah berhenti seketika dengan tenang (tamakninah) sekurang-kurangnya kadar sekali bacaan “Subhanallah”.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">5</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Takbiratul ihram “Allahu Akbar” hendaklah dilafazkan semasa berdiri tegak sepenuhnya, bukan ketika sedang membongkok untuk rukuk.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">6</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Takbir, surah dan doa tidak dibaca dalam hati semata-mata, sebaliknya hendaklah dilafazkan dengan menggerakkan bibir sekadar didengari oleh telinga sendiri.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">7</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Pastikan kedua-dua belah kaki tidak terangkat serentak dari lantai sepanjang tempoh sujud.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">8</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Tempat sujud tidak seharusnya terlalu tinggi berbanding paras lutut dan kaki.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">9</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Elakkan pergerakan yang tidak perlu dan berturut-turut di dalam solat.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">10</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Dada dan badan tidak boleh dipalingkan daripada arah kiblat semasa menunaikan solat.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">11</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Bercakap, ketawa dengan bersuara serta makan atau minum di dalam solat membatalkan solat.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">12</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Pada duduk tahiyat akhir, hendaklah duduk sekurang-kurangnya kadar membaca bacaan tahiyat lalu mengakhiri solat dengan memberi salam.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-warning-box">
+              <div class="warning-title-row">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <span>Nota Penting</span>
+              </div>
+              <p>Aplikasi solat ini digunakan untuk tujuan pendidikan dan pembelajaran. Sekiranya anda sudah mampu menunaikan solat secara bersendirian, anda tidak perlu menggunakan aplikasi ini sebagai panduan ketika sedang bersolat.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="egitimciView" class="view hidden" aria-label="Panduan Pendidik dan Ibu Bapa">
+          <div class="abdest-header-card">
+            <div>
+              <div class="abdest-header-kicker">SISTEM PEMANTAUAN PENDIDIK DAN IBU BAPA</div>
+              <h2 class="abdest-header-title">Halaman Pendidik &amp; Ibu Bapa</h2>
+              <p class="abdest-header-desc">Sistem ini tidak memerlukan kata laluan halaman yang berasingan. Nombor peribadi 10 digit yang diberikan kepada pengguna hanya dimiliki oleh pengguna serta guru atau ibu bapa yang dikongsikan dengannya. Masukkan nombor 10 digit di bawah untuk melihat rekod solat, masa, markah, jumlah markah murid/anak anda serta menjana laporan PDF.</p>
+            </div>
+            <div class="egitimci-avatar-badge" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+          </div>
+
+          <div class="info-box attention-box">
+            <span class="setting-label" style="color:var(--primary);">Perhatian</span>
+            <p style="margin:0;">Mereka yang menunaikan solat tanpa menggunakan panduan aplikasi juga boleh mengumpul markah dengan melompat terus ke langkah terakhir melalui tab <strong>Langkah</strong> pada mana-mana halaman solat dan mengisi borang rekod. Oleh itu, pengisian borang tidak semestinya bermaksud solat ditunaikan langkah demi langkah bersama aplikasi.</p>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Semakan Menggunakan Nombor 10 Digit</span>
+            <p>Masukkan nombor peribadi 10 digit bagi individu yang ingin anda pantau.</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="eduCodeInput">Nombor Peribadi 10 Digit</label>
+                <div class="code-input-row">
+                  <input id="eduCodeInput" class="form-input" type="text" inputmode="numeric" maxlength="10" placeholder="Cth: 4829103756">
+                  <button id="eduSearchBtn" class="btn-primary" type="button" style="flex-shrink:0;padding:0 18px;">Semak</button>
+                </div>
+              </div>
+            </div>
+            <div id="eduError" class="error-toast" aria-live="polite"></div>
+            <div id="eduBatchSection" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--outline-variant);display:flex;flex-direction:column;gap:8px;">
+              <span class="setting-label" style="margin-bottom:0;">Semakan Pukal untuk Pendidik</span>
+              <p style="margin:0;font-size:var(--label-size);color:var(--on-surface-variant);line-height:1.45;">Masukkan nombor peribadi 10 digit dipisahkan dengan koma (,). Semua murid akan dijana dalam satu fail PDF dengan setiap murid bermula pada halaman baharu.</p>
+              <textarea id="eduBatchCodesInput" class="form-input" rows="3" placeholder="Cth: 4829103756, 1928374650, 7391048265" aria-label="Semakan Pukal untuk Pendidik" style="width:100%;min-height:76px;padding:10px 12px;resize:vertical;font-family:inherit;line-height:1.45;box-sizing:border-box;"></textarea>
+              <button id="eduBatchSearchBtn" class="btn-primary" type="button" style="width:100%;">Semak Secara Pukal</button>
+              <div id="eduBatchStatus" class="status-toast" style="margin-top:0;min-height:0;" aria-live="polite"></div>
+              <div id="eduBatchError" class="error-toast" style="margin-top:0;min-height:0;" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div id="eduReportCard" class="info-box hidden">
+            <div class="edu-report-header">
+              <div id="eduProfileSummary" style="min-width:0;display:flex;flex-direction:column;gap:2px;"></div>
+              <button id="eduPdfBtn" class="pdf-btn" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="12" y1="18" x2="12" y2="12"></line>
+                  <polyline points="9 15 12 18 15 15"></polyline>
+                </svg>
+                <span>Eksport ke PDF</span>
+              </button>
+            </div>
+            <div id="eduPdfStatus" class="status-toast" aria-live="polite"></div>
+            <div id="eduFilterTabs" class="edu-tabs-row" role="tablist" aria-label="Tab solat"></div>
+            <div id="eduPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="Tab halaman"></div>
+            <div id="eduRecordsList" class="record-list"></div>
+            <div id="eduTotalScoreBar" class="total-score-bar"></div>
+          </div>
+        </section>
+
+        <section id="vakitlerView" class="view hidden" aria-label="Waktu Solat">
+          <div class="info-box">
+            <span class="setting-label">Pilihan Lokasi (Negara / Negeri / Daerah / Seluruh Dunia)</span>
+            <p>Anda boleh memilih daripada semua negara, negeri dan bandar di seluruh dunia, atau mencari mana-mana lokasi serta-merta menggunakan kotak carian.</p>
+            <div class="vakit-search-wrap">
+              <label class="form-label" for="vakitSearchInput">Carian Lokasi Pantas Seluruh Dunia (Negeri / Daerah / Bandar)</label>
+              <div class="vakit-search-row">
+                <input id="vakitSearchInput" class="form-input" type="search" placeholder="Cth: Kuala Lumpur, Makkah, Jakarta, Tokyo...">
+                <button id="vakitSearchOnlineBtn" class="btn-secondary" type="button" style="flex-shrink:0;padding:0 12px;">Cari Global</button>
+              </div>
+              <div id="vakitSearchStatus" class="vakit-search-status"></div>
+              <div id="vakitSearchResults" class="vakit-search-results hidden"></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="vakitCountrySelect">Negara</label>
+                <select id="vakitCountrySelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitProvinceSelect">Negeri / Wilayah</label>
+                <select id="vakitProvinceSelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitDistrictSelect">Daerah / Bandar</label>
+                <select id="vakitDistrictSelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitMethodSelect">Kaedah Kiraan Waktu Solat</label>
+                <select id="vakitMethodSelect" class="form-select"></select>
+              </div>
+            </div>
+            <div id="vakitTzPill" class="tz-meta-pill">Zon Masa: Asia/Kuala_Lumpur</div>
+          </div>
+
+          <div class="info-box">
+            <div class="vakit-times-header">
+              <div>
+                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">Waktu Solat Harian</span>
+                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+              </div>
+            </div>
+            <div id="vakitTimesList" class="vakit-times-list"></div>
+          </div>
+        </section>
+
+        <section id="namazKayitView" class="view hidden" aria-label="Rekod Solat">
+          <div class="info-box">
+            <span class="setting-label">Skrin Rekod Solat (Dengan Kod 10 Digit)</span>
+            <p>Pilih nombor peribadi 10 digit anda daripada menu lungsur untuk merekodkan solat yang ditunaikan. Pemarkahan dikira berdasarkan waktu solat lokasi pilihan anda.</p>
+            <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">Pemarkahan: 100 markah dalam 30 minit pertama, 80 markah dalam 30 minit berikutnya, 50 markah selepas 1 jam.</div>
+            <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="kayitCodeSelect">Nombor Peribadi 10 Digit (Menu Lungsur)</label>
+                <div class="code-input-row">
+                  <select id="kayitCodeSelect" class="form-select" aria-label="Nombor Peribadi 10 Digit" style="flex:1;min-width:0;">
+                    <option value="">Sila pilih</option>
+                  </select>
+                  <button id="kayitUserDeleteBtn" class="btn-danger-outline" type="button" disabled aria-label="Padam pengguna terpilih">Padam Pengguna</button>
+                </div>
+                <div id="kayitUserDeleteConfirmBox" class="delete-confirm-box hidden" role="alert">
+                  <div id="kayitUserDeleteConfirmText" style="font-size:var(--label-size);font-weight:600;color:var(--error);line-height:1.4;"></div>
+                  <div class="delete-confirm-actions">
+                    <button id="kayitUserDeleteCancelBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 12px;font-size:var(--label-size);">Batal</button>
+                    <button id="kayitUserDeleteConfirmBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 14px;font-size:var(--label-size);background:var(--error);color:#fff;border-color:var(--error);">Ya, Padam</button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="kayitVakitSelect">Solat yang Ditunaikan</label>
+                <select id="kayitVakitSelect" class="form-select">
+                  <option value="sabah">Subuh</option>
+                  <option value="ogle">Zohor</option>
+                  <option value="ikindi">Asar</option>
+                  <option value="aksam">Maghrib</option>
+                  <option value="yatsi">Isyak</option>
+                </select>
+              </div>
+              <div class="two-col-row">
+                <div class="form-field">
+                  <label class="form-label" for="kayitDateInput">Tarikh (Hari Ini)</label>
+                  <input id="kayitDateInput" class="form-input kayit-locked-input" type="date" readonly disabled aria-readonly="true" tabindex="-1">
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="kayitTimeInput">Masa</label>
+                  <input id="kayitTimeInput" class="form-input kayit-locked-input" type="time" readonly disabled aria-readonly="true" tabindex="-1">
+                </div>
+              </div>
+              <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">Simpan &amp; Kira Markah Solat</button>
+            </div>
+            <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
+            <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Belum Ada Nombor 10 Digit? (Profil Baharu)</span>
+            <p>Masukkan Nama Pengguna dan Tarikh Lahir untuk mendapatkan nombor peribadi 10 digit unik bagi merekod dan menyemak solat anda.</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="regFullNameInput">Nama Pengguna</label>
+                <input id="regFullNameInput" class="form-input" type="text" placeholder="Cth: ahmad_faiz">
+              </div>
+              <div class="form-field">
+                <label class="form-label">Tarikh Lahir (Hari - Bulan - Tahun)</label>
+                <div class="birth-row">
+                  <select id="regBirthDay" class="form-select" aria-label="Hari lahir">
+                    <option value="">Hari</option>
+                    <option value="01">1</option>
+                    <option value="02">2</option>
+                    <option value="03">3</option>
+                    <option value="04">4</option>
+                    <option value="05">5</option>
+                    <option value="06">6</option>
+                    <option value="07">7</option>
+                    <option value="08">8</option>
+                    <option value="09">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                    <option value="21">21</option>
+                    <option value="22">22</option>
+                    <option value="23">23</option>
+                    <option value="24">24</option>
+                    <option value="25">25</option>
+                    <option value="26">26</option>
+                    <option value="27">27</option>
+                    <option value="28">28</option>
+                    <option value="29">29</option>
+                    <option value="30">30</option>
+                    <option value="31">31</option>
+                  </select>
+                  <select id="regBirthMonth" class="form-select" aria-label="Bulan lahir">
+                    <option value="">Bulan</option>
+                    <option value="01">Januari</option>
+                    <option value="02">Februari</option>
+                    <option value="03">Mac</option>
+                    <option value="04">April</option>
+                    <option value="05">Mei</option>
+                    <option value="06">Jun</option>
+                    <option value="07">Julai</option>
+                    <option value="08">Ogos</option>
+                    <option value="09">September</option>
+                    <option value="10">Oktober</option>
+                    <option value="11">November</option>
+                    <option value="12">Disember</option>
+                  </select>
+                  <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="Tahun" aria-label="Tahun lahir">
+                </div>
+              </div>
+              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">Jana Nombor Peribadi 10 Digit</button>
+            </div>
+            <div id="regError" class="error-toast" aria-live="polite"></div>
+            <div id="regResultBox" class="generated-code-box hidden">
+              <div style="font-size:var(--label-size);font-weight:600;color:var(--positive);">Nombor Peribadi 10 Digit Anda Telah Dijana</div>
+              <div id="regGeneratedCode" class="generated-code-value"></div>
+              <div style="font-size:var(--label-size);color:var(--on-surface-variant);">Nombor ini ialah kunci untuk merekod dan menyemak data anda; kongsikan hanya dengan guru atau ibu bapa anda.</div>
+              <div id="regSyncHint" class="hidden" style="font-size:var(--label-size);color:#b45309;margin-top:4px;"></div>
+              <button id="regCopyCodeBtn" class="btn-secondary" type="button" style="margin-top:8px;min-height:36px;padding:4px 14px;font-size:var(--label-size);">Salin Kod</button>
+            </div>
+          </div>
+
+          <div id="kayitReportCard" class="info-box hidden">
+            <span class="setting-label">Rekod Solat Peribadi</span>
+            <div id="kayitProfileSummary" class="profile-summary-bar"></div>
+            <div id="kayitRecordsActionBar" class="records-action-bar">
+              <div id="kayitSelectHint" style="font-size:0.74rem;color:var(--on-surface-variant);flex:1;">Ketik pada rekod yang ingin dipadam, kemudian tekan butang "Padam".</div>
+              <button id="kayitDeleteBtn" class="btn-danger-outline" type="button" style="min-height:36px;padding:0 14px;">Padam</button>
+            </div>
+            <div id="kayitDeleteConfirmBox" class="delete-confirm-box hidden" role="alert" style="margin-top:0;margin-bottom:8px;">
+              <div id="kayitDeleteConfirmText" style="font-size:var(--label-size);font-weight:600;color:var(--error);line-height:1.4;"></div>
+              <div class="delete-confirm-actions">
+                <button id="kayitDeleteCancelBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 12px;font-size:var(--label-size);">Batal</button>
+                <button id="kayitDeleteConfirmBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 14px;font-size:var(--label-size);background:var(--error);color:#fff;border-color:var(--error);">Ya, Padam</button>
+              </div>
+            </div>
+            <div id="kayitRecordStatus" class="status-toast" style="margin-top:0;margin-bottom:4px;" aria-live="polite"></div>
+            <div id="kayitRecordError" class="error-toast" style="margin-top:0;margin-bottom:4px;min-height:0;" aria-live="polite"></div>
+            <div id="kayitTotalScoreBar" class="total-score-bar" style="margin-top:0;margin-bottom:10px;"></div>
+            <div id="kayitRecordsList" class="record-list"></div>
+            <div id="kayitPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="Halaman rekod peribadi" style="margin-top:8px;margin-bottom:4px;flex-wrap:wrap;"></div>
+          </div>
+        </section>
+
+        <section id="settingsView" class="view hidden" aria-label="Tetapan">
+          <div class="info-box">
+            <span class="setting-label">Bahasa Aplikasi / Language</span>
+            <p>Pilih bahasa aplikasi. Apabila bahasa ditukar, anda akan kekal pada halaman semasa.</p>
+            <div class="pill-row" id="langRow"></div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">TEMA (PAPARAN)</span>
+            <p>Pilih antara mod cerah atau mod gelap (malam).</p>
+            <div class="pill-row" id="themeRow">
+              <button class="pill-btn active" type="button" data-theme="light">Mod Cerah</button>
+              <button class="pill-btn" type="button" data-theme="dark">Mod Gelap</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">PILIH JANTINA</span>
+            <p>Ilustrasi pergerakan solat akan dipaparkan mengikut jantina pilihan anda.</p>
+            <div class="pill-row" id="genderRow">
+              <button class="pill-btn active" type="button" data-gender="e">Lelaki</button>
+              <button class="pill-btn" type="button" data-gender="k">Perempuan</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Saiz Tulisan</span>
+            <p>Laraskan saiz teks bacaan dan terjemahan Bahasa Melayu.</p>
+            <div class="pill-row" id="fontScaleRow">
+              <button class="pill-btn" type="button" data-scale="0.9">Kecil</button>
+              <button class="pill-btn active" type="button" data-scale="1">Biasa</button>
+              <button class="pill-btn" type="button" data-scale="1.2">Besar</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Panduan Audio</span>
+            <p>Pilih antara bacaan suara, bunyi lembut peralihan langkah, atau senyap.</p>
+            <div class="pill-row" id="audioModeRow">
+              <button class="pill-btn active" type="button" data-audio="voice">Bacaan Suara</button>
+              <button class="pill-btn" type="button" data-audio="chime">Bunyi Peralihan</button>
+              <button class="pill-btn" type="button" data-audio="silent">Senyap</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Kelajuan Aliran Automatik</span>
+            <p>Tetapkan kelajuan peralihan ke langkah seterusnya apabila butang main (▶) aktif.</p>
+            <div class="pill-row" id="speedSettingRow">
+              <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
+              <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
+              <button class="pill-btn" type="button" data-speed="1.25">1.25x</button>
+              <button class="pill-btn" type="button" data-speed="1.5">1.5x</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Lapisan Paparan</span>
+            <p>Pilih jenis teks yang ingin dipaparkan pada skrin langkah solat.</p>
+            <div class="toggle-list">
+              <div class="toggle-row">
+                <span class="toggle-text">Teks Arab</span>
+                <button id="toggleArabicBtn" class="switch-btn" type="button" role="switch" aria-checked="false" aria-label="Papar teks Arab"><span class="switch-thumb"></span></button>
+              </div>
+              <div class="toggle-row">
+                <span class="toggle-text">Bacaan Rumi (Bahasa Melayu)</span>
+                <button id="toggleTransBtn" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="Papar bacaan Rumi"><span class="switch-thumb"></span></button>
+              </div>
+              <div class="toggle-row">
+                <span class="toggle-text">Maksud Bahasa Melayu</span>
+                <button id="toggleMeaningBtn" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="Papar maksud Bahasa Melayu"><span class="switch-thumb"></span></button>
+              </div>
+            </div>
+          </div>
+
+          <div id="mezhepInfoBox" class="info-box mezhep-info-box">
+            <span class="setting-label">Maklumat Mazhab</span>
+            <p class="mezhep-info-text">Panduan solat dalam aplikasi kami disediakan khusus untuk saudara-saudari yang baru mengenali dan mempelajari solat. Oleh itu, amalan bersama merentasi semua mazhab dijadikan asas dan bukannya terikat kepada satu mazhab sahaja. Sistem pemarkahan dan pemantauan pula sesuai untuk semua peringkat umur; ia membantu seseorang melihat disiplin ibadah sendiri serta memupuk kebiasaan menunaikan solat tepat pada waktunya.</p>
+          </div>
+
+          <div class="info-box feedback-box">
+            <button id="feedbackToggleBtn" class="feedback-toggle-btn" type="button" aria-expanded="false" aria-controls="feedbackBody">
+              <span class="feedback-toggle-main">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span>Maklum Balas &amp; Cadangan</span>
+              </span>
+              <svg class="feedback-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="feedbackBody" class="feedback-collapse" aria-hidden="true">
+              <div class="feedback-collapse-inner">
+                <textarea id="feedbackInput" class="form-input feedback-textarea" rows="4" maxlength="2000" aria-label="Maklum Balas &amp; Cadangan" placeholder="Anda boleh menulis pendapat, cadangan atau sebarang isu yang ditemui di sini..."></textarea>
+                <button id="feedbackSendBtn" class="btn-primary feedback-send-btn" type="button">Hantar</button>
+                <div id="feedbackError" class="error-toast" aria-live="polite"></div>
+              </div>
+            </div>
+            <div id="feedbackStatus" class="status-toast" aria-live="polite"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="playerBar" class="player-bar hidden">
+        <button id="speedBtn" class="player-mini-btn" type="button" aria-label="Kelajuan main">1.0x</button>
+        <button id="prevStepBtn" class="player-mini-btn" type="button" aria-label="Langkah sebelumnya">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+        </button>
+        <button id="playToggleBtn" class="play-circle" type="button" aria-label="Main atau Jeda">
+          <svg id="playIconSvg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        </button>
+        <button id="nextStepBtn" class="player-mini-btn" type="button" aria-label="Langkah seterusnya">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+        </button>
+        <button id="fontCycleBtn" class="player-mini-btn" type="button" aria-label="Tukar saiz tulisan">Aa</button>
+      </footer>
+    </div>
+  </div>
+<script>
+window.NAMAZ_I18N = {
+  "lang": "ms",
+  "locale": "ms-MY",
+  "speechLang": "ms-MY",
+  "isRootPage": false,
+  "assetBase": "../",
+  "langSelectAria": "Bahasa Aplikasi / Language",
+  "choosePlaceholder": "Sila pilih",
+  "topbar": {
+    "homeEyebrow": "Panduan langkah demi langkah",
+    "homeTitle": "Kemahiran Solat",
+    "rekatEyebrowTpl": "Waktu {sub}",
+    "rekatTitleTpl": "Solat {name}",
+    "prayerEyebrowTpl": "Solat {name}",
+    "sartlarEyebrow": "Syarat Asas dan Wuduk",
+    "sartlarTitle": "Wuduk dan Syarat Solat",
+    "egitimciEyebrow": "Bimbingan dan Pemantauan",
+    "egitimciTitle": "Halaman Pendidik",
+    "vakitlerEyebrow": "Lokasi dan Zon Masa",
+    "vakitlerTitle": "Waktu Solat",
+    "kayitEyebrow": "Pemantauan Bermarkah",
+    "kayitTitle": "Skrin Rekod Solat",
+    "settingsEyebrow": "Keutamaan",
+    "settingsTitle": "Tetapan Paparan & Audio"
+  },
+  "texts": {
+    "tekbir": {
+      "trans": "Allahu Akbar",
+      "meaning": "Allah Maha Besar."
+    },
+    "subhanekeParts": [
+      {
+        "trans": "Subhanakallahumma wa bihamdik",
+        "meaning": "Maha Suci Engkau ya Allah, dan segala puji bagi-Mu."
+      },
+      {
+        "trans": "Wa tabarakasmuk",
+        "meaning": "Maha Berkat nama-Mu."
+      },
+      {
+        "trans": "Wa ta'ala jadduk",
+        "meaning": "Maha Tinggi kemuliaan-Mu."
+      },
+      {
+        "trans": "Wa la ilaha ghairuk",
+        "meaning": "Dan tiada Tuhan yang berhak disembah melainkan Engkau."
+      }
+    ],
+    "euzu": {
+      "trans": "A'uzu billahi minasy-syaitanir-rajim",
+      "meaning": "Aku berlindung dengan Allah daripada syaitan yang direjam."
+    },
+    "besmele": {
+      "trans": "Bismillahir-rahmanir-rahim",
+      "meaning": "Dengan nama Allah Yang Maha Pemurah lagi Maha Penyayang."
+    },
+    "fatihaParts": [
+      {
+        "trans": "Alhamdulillahi rabbil 'alamin",
+        "meaning": "Segala puji tertentu bagi Allah, Tuhan yang memelihara dan mentadbir sekalian alam."
+      },
+      {
+        "trans": "Ar-Rahmanir-Rahim",
+        "meaning": "Yang Maha Pemurah, lagi Maha Penyayang."
+      },
+      {
+        "trans": "Maliki yaumid-din",
+        "meaning": "Yang menguasai pemerintahan hari Pembalasan (hari akhirat)."
+      },
+      {
+        "trans": "Iyyaka na'budu wa iyyaka nasta'in",
+        "meaning": "Engkaulah sahaja (Ya Allah) yang kami sembah, dan kepada Engkaulah sahaja kami memohon pertolongan."
+      },
+      {
+        "trans": "Ihdinas-siratal-mustaqim",
+        "meaning": "Tunjukilah kami jalan yang lurus."
+      },
+      {
+        "trans": "Siratal-lazina an'amta 'alaihim",
+        "meaning": "Iaitu jalan orang-orang yang Engkau telah kurniakan nikmat kepada mereka,"
+      },
+      {
+        "trans": "Ghairil-maghdubi 'alaihim walad-dallin",
+        "meaning": "Bukan (jalan) orang-orang yang Engkau telah murkai, dan bukan pula (jalan) orang-orang yang sesat."
+      },
+      {
+        "trans": "Amin",
+        "meaning": "Ya Tuhan kami, perkenankanlah doa kami."
+      }
+    ],
+    "kevserParts": [
+      {
+        "trans": "Inna a'tainakal-kauthar",
+        "meaning": "Sesungguhnya Kami telah mengurniakan kepadamu (wahai Muhammad) kebaikan yang banyak (Al-Kauthar)."
+      },
+      {
+        "trans": "Fasalli lirabbika wanhar",
+        "meaning": "Oleh itu, kerjakanlah solat kerana Tuhanmu semata-mata, dan sembelihlah korban."
+      },
+      {
+        "trans": "Inna syani'aka huwal-abtar",
+        "meaning": "Sesungguhnya orang yang membencimu, dialah yang terputus (daripada rahmat dan kebaikan)."
+      }
+    ],
+    "ihlasParts": [
+      {
+        "trans": "Qul huwallahu ahad",
+        "meaning": "Katakanlah (wahai Muhammad): Tuhanku ialah Allah Yang Maha Esa."
+      },
+      {
+        "trans": "Allahus-samad",
+        "meaning": "Allah yang menjadi tumpuan sekalian makhluk untuk memohon sebarang hajat."
+      },
+      {
+        "trans": "Lam yalid wa lam yulad",
+        "meaning": "Dia tiada beranak, dan Dia pula tidak diperanakkan."
+      },
+      {
+        "trans": "Wa lam yakul-lahu kufuwan ahad",
+        "meaning": "Dan tidak ada sesiapapun yang setara dengan-Nya."
+      }
+    ],
+    "ruku": {
+      "trans": "Subhana Rabbiyal-'Azim",
+      "meaning": "Maha Suci Tuhanku Yang Maha Agung."
+    },
+    "kavme": {
+      "trans": "Sami'allahu liman hamidah. Rabbana lakal-hamd.",
+      "meaning": "Allah mendengar pujian orang yang memuji-Nya. Wahai Tuhan kami, bagi-Mu segala puji."
+    },
+    "secde": {
+      "trans": "Subhana Rabbiyal-A'la",
+      "meaning": "Maha Suci Tuhanku Yang Maha Tinggi."
+    },
+    "celse": {
+      "trans": "Allahu Akbar (Duduk seketika antara dua sujud)",
+      "meaning": "Bangun daripada sujud dan duduk seketika dengan tamakninah, kemudian melakukan sujud kedua."
+    },
+    "tahiyyatParts": [
+      {
+        "trans": "At-tahiyyatu lillahi was-salawatu wat-tayyibat",
+        "meaning": "Segala penghormatan, keberkatan, selawat dan kebaikan adalah milik Allah."
+      },
+      {
+        "trans": "As-salamu 'alaika ayyuhan-nabiyyu wa rahmatullahi wa barakatuh",
+        "meaning": "Sejahtera ke atasmu wahai Nabi, serta rahmat Allah dan keberkatan-Nya."
+      },
+      {
+        "trans": "As-salamu 'alaina wa 'ala 'ibadillahis-salihin",
+        "meaning": "Sejahtera ke atas kami dan ke atas hamba-hamba Allah yang soleh."
+      },
+      {
+        "trans": "Asyhadu an la ilaha illallah",
+        "meaning": "Aku bersaksi bahawa tiada Tuhan yang berhak disembah melainkan Allah."
+      },
+      {
+        "trans": "Wa asyhadu anna Muhammadan 'abduhu wa rasuluh",
+        "meaning": "Dan aku bersaksi bahawa Nabi Muhammad ialah hamba dan utusan-Nya."
+      }
+    ],
+    "salliParts": [
+      {
+        "trans": "Allahumma salli 'ala Muhammadin wa 'ala ali Muhammad",
+        "meaning": "Ya Allah, limpahkanlah selawat dan rahmat ke atas Nabi Muhammad dan keluarga Nabi Muhammad."
+      },
+      {
+        "trans": "Kama sallaita 'ala Ibrahima wa 'ala ali Ibrahim",
+        "meaning": "Sebagaimana Engkau telah melimpahkan rahmat ke atas Nabi Ibrahim dan keluarga Nabi Ibrahim."
+      },
+      {
+        "trans": "Innaka hamidum-majid",
+        "meaning": "Sesungguhnya Engkau Maha Terpuji lagi Maha Mulia."
+      }
+    ],
+    "barikParts": [
+      {
+        "trans": "Allahumma barik 'ala Muhammadin wa 'ala ali Muhammad",
+        "meaning": "Ya Allah, limpahkanlah keberkatan ke atas Nabi Muhammad dan keluarga Nabi Muhammad."
+      },
+      {
+        "trans": "Kama barakta 'ala Ibrahima wa 'ala ali Ibrahim",
+        "meaning": "Sebagaimana Engkau telah melimpahkan keberkatan ke atas Nabi Ibrahim dan keluarga Nabi Ibrahim."
+      },
+      {
+        "trans": "Innaka hamidum-majid",
+        "meaning": "Sesungguhnya Engkau Maha Terpuji lagi Maha Mulia."
+      }
+    ],
+    "selamSag": {
+      "trans": "As-salamu 'alaikum wa rahmatullah (Ke kanan)",
+      "meaning": "Menoleh kepala ke bahu kanan sambil memberi salam: Sejahtera ke atas kamu serta rahmat Allah."
+    },
+    "selamSol": {
+      "trans": "As-salamu 'alaikum wa rahmatullah (Ke kiri)",
+      "meaning": "Menoleh kepala ke bahu kiri sambil memberi salam: Sejahtera ke atas kamu serta rahmat Allah."
+    }
+  },
+  "vakitler": {
+    "sabah": {
+      "name": "Subuh",
+      "sub": "Solat Subuh",
+      "summary": "Solat fardu 2 rakaat.",
+      "rekatLabel": "2 Rakaat Fardu",
+      "niyet": "Sahaja aku solat fardu Subuh dua rakaat tunai kerana Allah Taala."
+    },
+    "ogle": {
+      "name": "Zohor",
+      "sub": "Solat Zohor",
+      "summary": "Solat fardu 4 rakaat.",
+      "rekatLabel": "4 Rakaat Fardu",
+      "niyet": "Sahaja aku solat fardu Zohor empat rakaat tunai kerana Allah Taala."
+    },
+    "ikindi": {
+      "name": "Asar",
+      "sub": "Solat Asar",
+      "summary": "Solat fardu 4 rakaat.",
+      "rekatLabel": "4 Rakaat Fardu",
+      "niyet": "Sahaja aku solat fardu Asar empat rakaat tunai kerana Allah Taala."
+    },
+    "aksam": {
+      "name": "Maghrib",
+      "sub": "Solat Maghrib",
+      "summary": "Solat fardu 3 rakaat.",
+      "rekatLabel": "3 Rakaat Fardu",
+      "niyet": "Sahaja aku solat fardu Maghrib tiga rakaat tunai kerana Allah Taala."
+    },
+    "yatsi": {
+      "name": "Isyak",
+      "sub": "Solat Isyak",
+      "summary": "Solat fardu 4 rakaat.",
+      "rekatLabel": "4 Rakaat Fardu",
+      "niyet": "Sahaja aku solat fardu Isyak empat rakaat tunai kerana Allah Taala."
+    }
+  },
+  "abdestSteps": [
+    {
+      "title": "Niat dan Bismillah",
+      "farz": false,
+      "badge": "Sunat",
+      "desc": "Berniat dalam hati “Sahaja aku mengambil wuduk kerana Allah Taala” serta membaca “Bismillahir-rahmanir-rahim”."
+    },
+    {
+      "title": "Membasuh Kedua-dua Tangan Hingga Pergelangan",
+      "farz": false,
+      "badge": "Sunat",
+      "desc": "Membasuh kedua-dua belah tangan hingga ke pergelangan tangan sebanyak tiga kali sambil menyelati celah-celah jari."
+    },
+    {
+      "title": "Berkumur-kumur (Madmadah)",
+      "farz": false,
+      "badge": "Sunat",
+      "desc": "Memasukkan air ke dalam mulut dengan tangan kanan lalu berkumur sebanyak tiga kali."
+    },
+    {
+      "title": "Memasukkan Air ke Hidung (Istinsyaq)",
+      "farz": false,
+      "badge": "Sunat",
+      "desc": "Menyedut sedikit air ke dalam hidung menggunakan tangan kanan sebanyak tiga kali lalu menghembuskannya dengan tangan kiri."
+    },
+    {
+      "title": "Membasuh Muka",
+      "farz": true,
+      "badge": "Fardu",
+      "desc": "Membasuh seluruh muka dari tempat tumbuh rambut di dahi hingga ke bawah dagu, dan dari telinga kanan hingga ke telinga kiri sebanyak tiga kali. (Menurut Mazhab Syafii, niat wuduk wajib disertakan ketika membasuh muka.)"
+    },
+    {
+      "title": "Membasuh Kedua-dua Tangan Hingga Siku",
+      "farz": true,
+      "badge": "Fardu",
+      "desc": "Membasuh tangan kanan dahulu, diikuti tangan kiri hingga ke siku sebanyak tiga kali tanpa meninggalkan bahagian yang kering."
+    },
+    {
+      "title": "Menyapu Sebahagian Kepala",
+      "farz": true,
+      "badge": "Fardu",
+      "desc": "Menyapu sekurang-kurangnya sebahagian kepala (atau suku kepala) menggunakan tangan yang basah."
+    },
+    {
+      "title": "Menyapu Telinga dan Leher",
+      "farz": false,
+      "badge": "Sunat",
+      "desc": "Menyapu bahagian dalam telinga dengan jari telunjuk/kelinking, bahagian belakang telinga dengan ibu jari serta menyapu leher dengan belakang jari."
+    },
+    {
+      "title": "Membasuh Kedua-dua Kaki Hingga Buku Lali",
+      "farz": true,
+      "badge": "Fardu",
+      "desc": "Membasuh kaki kanan dahulu, diikuti kaki kiri bermula dari celah-celah jari kaki hingga meliputi buku lali sebanyak tiga kali."
+    }
+  ],
+  "sartlar": {
+    "disTitle": "6 Syarat Sah Solat (Persediaan Sebelum Solat)",
+    "icTitle": "6 Rukun Solat (Amalan Dalam Solat)",
+    "dis": [
+      {
+        "name": "Suci daripada Hadas",
+        "desc": "Menyucikan diri daripada hadas kecil atau hadas besar dengan berwuduk atau mandi wajib."
+      },
+      {
+        "name": "Suci daripada Najis",
+        "desc": "Memastikan tubuh badan, pakaian dan tempat solat bersih daripada sebarang kekotoran dan najis."
+      },
+      {
+        "name": "Menutup Aurat",
+        "desc": "Menutup bahagian tubuh yang wajib ditutup menurut syarak ketika menunaikan solat."
+      },
+      {
+        "name": "Menghadap Kiblat",
+        "desc": "Menghadapkan dada ke arah Kaabah (Kiblat) di Mekah ketika menunaikan solat."
+      },
+      {
+        "name": "Masuk Waktu Solat",
+        "desc": "Menunaikan setiap solat fardu setelah yakin masuk waktunya yang telah ditetapkan."
+      },
+      {
+        "name": "Niat",
+        "desc": "Menghadirkan niat dalam hati untuk menunaikan solat tertentu kerana Allah Taala."
+      }
+    ],
+    "ic": [
+      {
+        "name": "Takbiratul Ihram",
+        "desc": "Memulakan solat dengan melafazkan takbir permulaan “Allahu Akbar”."
+      },
+      {
+        "name": "Qiam (Berdiri Tegak)",
+        "desc": "Berdiri tegak dalam solat bagi orang yang berkemampuan."
+      },
+      {
+        "name": "Qiraat (Bacaan Al-Quran)",
+        "desc": "Membaca Surah Al-Fatihah dan surah lazim daripada Al-Quran semasa berdiri."
+      },
+      {
+        "name": "Rukuk",
+        "desc": "Membongkokkan badan sehingga tapak tangan mencapai lutut dan berhenti seketika dengan tamakninah."
+      },
+      {
+        "name": "Sujud",
+        "desc": "Meletakkan dahi, hidung, kedua-dua tapak tangan, lutut dan hujung jari kaki ke lantai dengan penuh tunduk dan patuh."
+      },
+      {
+        "name": "Duduk Tahiyat Akhir",
+        "desc": "Duduk pada penghujung solat sekurang-kurangnya kadar membaca bacaan Tahiyat sebelum memberi salam."
+      }
+    ]
+  },
+  "poseMeta": {
+    "niyet": {
+      "title": "Niat",
+      "cue": "Menghadap kiblat dan berniat dalam hati."
+    },
+    "tekbir": {
+      "title": "Takbiratul Ihram",
+      "cue": "Mengangkat kedua-dua tangan sambil bertakbir."
+    },
+    "kiyam": {
+      "title": "Qiam (Berdiri)",
+      "cue": "Berdiri tegak sambil qiam dan membaca bacaan."
+    },
+    "ruku": {
+      "title": "Rukuk",
+      "cue": "Membongkok dengan belakang lurus, tangan diletakkan di atas lutut."
+    },
+    "kavme": {
+      "title": "Iktidal",
+      "cue": "Bangun daripada rukuk hingga berdiri tegak semula."
+    },
+    "secde": {
+      "title": "Sujud",
+      "cue": "Meletakkan dahi, hidung, tapak tangan, lutut dan jari kaki ke lantai."
+    },
+    "celse": {
+      "title": "Duduk Antara Dua Sujud",
+      "cue": "Duduk seketika di antara dua sujud."
+    },
+    "oturus": {
+      "title": "Duduk (Tahiyat)",
+      "cue": "Duduk di atas kaki dengan tangan diletakkan di atas paha."
+    },
+    "selam_sag": {
+      "title": "Salam ke Kanan",
+      "cue": "Menoleh kepala ke bahu kanan sambil memberi salam."
+    },
+    "selam_sol": {
+      "title": "Salam ke Kiri",
+      "cue": "Menoleh kepala ke bahu kiri sambil memberi salam."
+    }
+  },
+  "steps": {
+    "prepLabel": "Persediaan",
+    "niyetBanner": "Niat Dilafazkan",
+    "niyetMeaning": "Menghadap kiblat dan berniat dalam hati untuk menunaikan solat.",
+    "startLabel": "Permulaan",
+    "iftitahBanner": "Takbiratul Ihram",
+    "rekatLabelTpl": "Rakaat ke-{r}",
+    "subhaneke": "Doa Iftitah (Subhanaka)",
+    "euzu": "Ta'awuz",
+    "besmele": "Basmalah",
+    "fatiha": "Surah Al-Fatihah",
+    "kevser": "Surah Al-Kauthar",
+    "ihlas": "Surah Al-Ikhlas",
+    "rukuTekbir": "Takbir Rukuk",
+    "rukuTekbirMeaning": "Membongkok untuk rukuk sambil melafazkan “Allahu Akbar” (Allah Maha Besar).",
+    "ruku": "Rukuk",
+    "kavme": "Bangun daripada Rukuk (Iktidal)",
+    "secde1Tekbir": "Takbir Sujud",
+    "secde1TekbirMeaning": "Turun untuk sujud sambil melafazkan “Allahu Akbar” (Allah Maha Besar).",
+    "secde1": "Sujud Pertama",
+    "celseTekbir": "Takbir Duduk Antara Dua Sujud",
+    "celseTekbirMeaning": "Bangun daripada sujud sambil melafazkan “Allahu Akbar” (Allah Maha Besar) dan duduk seketika antara dua sujud.",
+    "secde2Tekbir": "Takbir Sujud",
+    "secde2TekbirMeaning": "Turun untuk sujud kedua sambil melafazkan “Allahu Akbar” (Allah Maha Besar).",
+    "secde2": "Sujud Kedua",
+    "rekat2End": "Akhir Rakaat ke-2",
+    "firstSitTekbir": "Takbir Tahiyat Awal",
+    "sitTekbirMeaning": "Melafazkan “Allahu Akbar” (Allah Maha Besar) ketika duduk untuk tahiyat.",
+    "firstSitTahiyyat": "Tahiyat Awal · At-Tahiyyat",
+    "lastSitLabel": "Tahiyat Akhir",
+    "lastSitTekbir": "Takbir Tahiyat Akhir",
+    "lastSitTahiyyat": "Tahiyat Akhir · At-Tahiyyat",
+    "salli": "Selawat (Allahumma Salli)",
+    "barik": "Selawat (Allahumma Barik)",
+    "finishLabel": "Penutup",
+    "selamSag": "Salam ke Kanan",
+    "selamSol": "Salam ke Kiri",
+    "standNextLabelTpl": "Bangun ke Rakaat ke-{r}",
+    "standNextTekbirTpl": "Takbir Rakaat ke-{r}",
+    "standNextMeaningTpl": "Bangun berdiri daripada sujud sambil melafazkan “Allahu Akbar” (Allah Maha Besar) untuk rakaat ke-{r}.",
+    "stand3Label": "Bangun ke Rakaat ke-3",
+    "stand3Tekbir": "Takbir Rakaat ke-3",
+    "stand3Meaning": "Bangun berdiri daripada tahiyat awal sambil melafazkan “Allahu Akbar” (Allah Maha Besar) untuk rakaat ke-3."
+  },
+  "methodShort": {
+    "DIYANET": "Diyanet",
+    "MWL": "MWL",
+    "ISNA": "ISNA",
+    "UMM_AL_QURA": "Umm al-Qura",
+    "EGYPTIAN": "Mesir",
+    "KARACHI": "Karachi",
+    "SINGAPORE": "Singapura / MY",
+    "DUBAI": "Dubai",
+    "KUWAIT": "Kuwait",
+    "QATAR": "Qatar",
+    "TEHRAN": "Tehran"
+  },
+  "methodFull": {
+    "AUTO": "Automatik (Mengikut Wilayah)",
+    "DIYANET": "Diyanet (Turki)",
+    "MWL": "Liga Dunia Islam (MWL)",
+    "ISNA": "ISNA (Amerika Utara)",
+    "UMM_AL_QURA": "Umm al-Qura (Mekah)",
+    "EGYPTIAN": "Pihak Berkuasa Am Mesir",
+    "KARACHI": "Universiti Sains Islam Karachi",
+    "SINGAPORE": "Singapura / Malaysia (MUIS / JAKIM)",
+    "DUBAI": "Dubai / UAE",
+    "KUWAIT": "Kuwait",
+    "QATAR": "Qatar",
+    "TEHRAN": "Tehran"
+  },
+  "timeRows": {
+    "imsak": "Imsak",
+    "gunes": "Syuruk",
+    "ogle": "Zohor",
+    "ikindi": "Asar",
+    "aksam": "Maghrib",
+    "yatsi": "Isyak",
+    "nextBadge": "Seterusnya"
+  },
+  "vakitLabels": {
+    "sabah": "Subuh",
+    "ogle": "Zohor",
+    "ikindi": "Asar",
+    "aksam": "Maghrib",
+    "yatsi": "Isyak"
+  },
+  "statusLabels": {
+    "on_time_30": "30 min pertama",
+    "in_time": "31-60 min",
+    "qada": "60 min+"
+  },
+  "ui": {
+    "progressPillTpl": "{done} / {total} fardu",
+    "stepMetaTpl": "Langkah {idx} / {total}",
+    "playAria": "Main",
+    "pauseAria": "Jeda",
+    "audioVoice": "Suara",
+    "audioChime": "Bunyi",
+    "audioSilent": "Senyap",
+    "genderMalePill": "Untuk Lelaki",
+    "genderFemalePill": "Untuk Perempuan",
+    "copiedBtn": "Disalin ✓",
+    "copyBtn": "Salin Kod",
+    "offlineFoundTpl": "{n} lokasi ditemui (katalog luar talian). Tekan \"Cari Global\" untuk kawasan lebih kecil.",
+    "offlineNotFound": "Tiada padanan dalam katalog tersimpan. Anda boleh mencari dalam talian menggunakan \"Cari Global\".",
+    "searchMinChars": "Masukkan sekurang-kurangnya 2 aksara untuk mencari.",
+    "searchingOnline": "Mencari di seluruh dunia...",
+    "onlineFoundTpl": "{n} keputusan ditemui di seluruh dunia:",
+    "onlineNotFound": "Tiada keputusan dalam talian diperoleh atau tiada padanan ditemui. Sila semak sambungan internet anda.",
+    "searchError": "Ralat berlaku semasa carian.",
+    "selectedLocTpl": "Lokasi dipilih: {prov} / {dist}",
+    "selectedCustomLocTpl": "Dipilih daripada lokasi global: {prov} / {dist}",
+    "tzPillTpl": "Zon Masa: {tz} · Kaedah: {method}",
+    "localTimeTpl": "Waktu Tempatan: {hm}",
+    "syncOfflineTpl": "Mod luar talian: {n} rekod menunggu dalam storan peranti. Ia akan disegerakkan ke awan secara automatik apabila internet tersedia.",
+    "syncPendingTpl": "Menunggu penyegerakan awan ({n} rekod). Akan dihantar secara automatik apabila sambungan internet pulih.",
+    "syncSuccess": "Semua rekod tempatan yang tertunda telah berjaya disegerakkan ke awan ✓",
+    "optLoggedTpl": "{base} (Direkod hari ini)",
+    "optActiveTpl": "{base} (Waktu aktif)",
+    "optQadaTpl": "{base} (Qada · Waktu lalu)",
+    "optClosedTpl": "{base} (Ditutup)",
+    "errInvalidName": "Sila masukkan Nama Pengguna yang sah.",
+    "errBirthFormat": "Sila masukkan tarikh lahir dalam format Hari (2), Bulan (2) dan Tahun (4) digit.",
+    "errBridgeUnavailable": "Jambatan data aplikasi tidak dapat dicapai.",
+    "errInvalidBirth": "Sila masukkan tarikh lahir yang sah.",
+    "errProfileCreate": "Profil gagal dicipta. Sila semak maklumat anda.",
+    "regOfflineHint": "Disimpan di luar talian; akan disegerakkan ke awan secara automatik apabila sambungan internet tersedia.",
+    "errRegisterGeneric": "Ralat berlaku semasa pendaftaran.",
+    "errSelectCode": "Sila pilih nombor peribadi 10 digit anda daripada menu lungsur.",
+    "errSelectCodeFirst": "Sila pilih nombor peribadi 10 digit anda daripada menu lungsur terlebih dahulu.",
+    "errCloudUnavailable": "Pangkalan data awan tidak dapat dicapai. Sila semak sambungan internet anda.",
+    "errCodeRecordsNotFound": "Tiada rekod ditemui untuk nombor 10 digit ini.",
+    "errDateTimeRequired": "Sila pilih tarikh dan masa.",
+    "savingStatus": "Sedang menyimpan...",
+    "errCodeNotFound": "Nombor 10 digit tidak ditemui. Anda boleh menjana nombor baharu di bawah terlebih dahulu.",
+    "errDuplicatePrayer": "Solat bagi waktu ini telah direkodkan hari ini; rekod kedua bagi waktu yang sama tidak dibenarkan.",
+    "errPastDate": "Rekod solat untuk semalam dan hari-hari lepas tidak diterima.",
+    "errFutureDate": "Rekod solat tidak boleh dibuat untuk tarikh akan datang.",
+    "errFutureTime": "Rekod solat tidak boleh dibuat untuk masa akan datang.",
+    "errFuturePrayer": "Solat yang belum masuk waktunya tidak boleh direkodkan.",
+    "errOldQada": "Waktu solat ini telah tamat; hanya waktu solat semasa yang aktif boleh direkodkan.",
+    "errBeforeStart": "Masa yang dipilih tidak boleh lebih awal daripada waktu masuk solat ini.",
+    "errInvalidDateTime": "Sila masukkan tarikh dan masa yang sah.",
+    "errCloudConnect": "Gagal menyambung ke pangkalan data awan. Sila semak sambungan internet anda dan cuba lagi.",
+    "errSaveGeneric": "Gagal menyimpan rekod solat. Sila semak maklumat anda.",
+    "savedCloudTpl": "Solat {vakit} telah direkodkan dan disegerakkan ke awan ({status}: +{score} markah).",
+    "savedLocalTpl": "Solat {vakit} disimpan dalam peranti ({status}: +{score} markah). Ia akan dihantar ke awan secara automatik apabila internet tersedia.",
+    "errSaveException": "Ralat berlaku semasa menyimpan.",
+    "errPickUserToDelete": "Sila pilih pengguna yang ingin dialih keluar daripada senarai \"Sila pilih\" terlebih dahulu.",
+    "errNoUsersToDelete": "Tiada pengguna berdaftar untuk dipadam dalam sistem.",
+    "confirmDeleteUserTpl": "Anda akan mengalih keluar pengguna {label} daripada senarai tempatan pada peranti ini sahaja (rekod di pelayan kekal terpelihara). Adakah anda pasti?",
+    "deletingUserStatus": "Sedang mengalih keluar pengguna daripada senarai tempatan...",
+    "errDeleteUserFailed": "Gagal memadam pengguna.",
+    "deletedUserDoneTpl": "Pengguna {label} telah dialih keluar daripada senarai tempatan. Data di pelayan kekal terpelihara; jika anda mencipta pengguna baharu, nombor 10 digit baharu akan diberikan.",
+    "errDeleteUserException": "Ralat berlaku semasa memadam pengguna.",
+    "errPickRecordToDelete": "Sila ketik untuk memilih rekod solat di bawah yang ingin dipadam.",
+    "confirmDeleteRecordTpl": "Adakah anda pasti mahu memadam rekod {date} · {vakit} · {time} ({score} markah) secara kekal?",
+    "deletingRecordStatus": "Sedang memadam rekod...",
+    "errCloudPermDenied": "Kebenaran memadam di awan ditolak. Sila semak peraturan Firestore.",
+    "errDeleteRecordFailed": "Gagal memadam rekod.",
+    "deletedRecordCloudTpl": "Rekod {date} · {vakit} telah dipadam daripada peranti dan awan.",
+    "deletedRecordLocalTpl": "Rekod {date} · {vakit} telah dipadam daripada peranti. Ia juga akan dipadam daripada awan apabila internet tersedia.",
+    "errDeleteRecordException": "Ralat berlaku semasa memadam rekod.",
+    "profileMetaTpl": "Tarikh Lahir: {birth} · Kod: {code}",
+    "noRecordsYet": "Belum ada rekod solat lagi.",
+    "localPendingBadge": "⏳ Tempatan",
+    "ptsShortTpl": "{score} m",
+    "pageAriaTpl": "Halaman {n}",
+    "totalScoreLeftTpl": "Jumlah Markah ({n} Solat)",
+    "totalScoreRightTpl": "{score} Markah",
+    "errEnterFullCode": "Sila masukkan nombor peribadi 10 digit dengan lengkap.",
+    "errUserNotFound": "Tiada pengguna ditemui bagi nombor 10 digit ini.",
+    "errQueryException": "Ralat berlaku semasa membuat semakan.",
+    "tabAllTpl": "Semua ({n})",
+    "tabPageTpl": "Tab {n}",
+    "noRecordsInTab": "Tiada rekod solat dalam tab ini.",
+    "tabScoreLeftTpl": "Tab: {tabScore} Markah · Jumlah Keseluruhan",
+    "pdfNotReady": "Penjana PDF belum bersedia.",
+    "pdfPreparing": "Sedang menyediakan PDF...",
+    "pdfCreated": "Laporan PDF telah dijana.",
+    "errCloudUserNotFound": "Pengguna bagi nombor 10 digit ini tidak ditemui di awan.",
+    "errPdfCreate": "Gagal menjana PDF.",
+    "errPdfException": "Ralat berlaku semasa menjana PDF."
+  }
+};
+</script>
+<script src="../vendor/firebase/firebase-app-compat.js"></script>
+<script src="../vendor/firebase/firebase-auth-compat.js"></script>
+<script src="../vendor/firebase/firebase-firestore-compat.js"></script>
+<script src="../locations_data.js"></script>
+<script src="../namaz-web-bridge.js"></script>
+<script src="app-engine.js"></script>
+</body>
+</html>

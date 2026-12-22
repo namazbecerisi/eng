@@ -61,7 +61,6 @@
               <h2 class="home-heading">예배 선택</h2>
               <p class="home-lede">모든 연령대가 쉽게 예배를 드릴 수 있도록...</p>
             </div>
-            <span id="homeProgressPill" class="progress-pill">0 / 5 파르드</span>
           </div>
 
           <button id="resumeBanner" class="resume-banner hidden" type="button">
@@ -745,11 +744,9 @@
             </div>
           </div>
 
-          <div class="info-box">
-            <span class="setting-label">저장된 진행 상태</span>
-            <p>하루에 예배를 하나씩 마칠 때마다 홈 화면의 해당 그림 테두리에 초록색 선이 표시됩니다. 이 초록색 테두리는 그날 드린 예배 수를 나타냅니다. 여기에서 완료한 예배 표시와 진행 상태를 초기화할 수 있습니다.</p>
-            <button id="resetProgressBtn" class="danger-btn" type="button">진행 상태 초기화</button>
-            <div id="resetStatus" class="status-toast" aria-live="polite"></div>
+          <div id="mezhepInfoBox" class="info-box mezhep-info-box">
+            <span class="setting-label">법학파(마즈합) 안내</span>
+            <p class="mezhep-info-text">본 앱의 예배 가이드는 특히 예배를 처음 배우기 시작하는 형제자매님들을 위해 준비되었습니다. 따라서 특정한 한 법학파(마즈합)만이 아니라 모든 학파의 공통된 실천 방식을 바탕으로 구성되었습니다. 점수와 기록 시스템은 남녀노소 모두를 위한 기능으로, 자신의 예배 습관을 스스로 확인하고 제시간에 예배를 드리는 습관을 기르는 데 도움을 줍니다.</p>
           </div>
         </section>
       </main>
@@ -836,7 +833,7 @@ window.NAMAZ_I18N = {
       { trans: "와 람 야쿤 라후 쿠푸완 아하드", meaning: "그분과 대등한 것은 아무것도 없느니라." }
     ],
     ruku: {
-      trans: "수브하나 랍비얄 아짐 (3회)",
+      trans: "수브하나 랍비얄 아짐",
       meaning: "위대하신 나의 주님은 모든 결점에서 초월하신 분이십니다."
     },
     kavme: {
@@ -844,7 +841,7 @@ window.NAMAZ_I18N = {
       meaning: "알라는 자신을 찬미하는 자의 소리를 들으십니다. 우리 주님, 모든 찬미는 당신께 속합니다."
     },
     secde: {
-      trans: "수브하나 랍비얄 아알라 (3회)",
+      trans: "수브하나 랍비얄 아알라",
       meaning: "지극히 높으신 나의 주님은 모든 결점에서 초월하신 분이십니다."
     },
     celse: {
@@ -945,16 +942,16 @@ window.NAMAZ_I18N = {
     fatiha: "파티하 장 (수라 알파티하)",
     kevser: "카우사르 장 (수라 알카우사르)",
     ihlas: "이클라스 장 (수라 알이클라스)",
-    rukuTekbir: "루쿠로 내려가는 탁비르",
+    rukuTekbir: "루쿠 탁비르",
     rukuTekbirMeaning: "“알라후 아크바르(알라는 가장 위대하십니다)”라고 말하며 루쿠로 허리를 굽힙니다.",
     ruku: "루쿠",
-    kavme: "루쿠에서 바로 서기 (카우마)",
-    secde1Tekbir: "첫 번째 수주드 탁비르",
+    kavme: "루쿠에서 바로 서기 (이티달)",
+    secde1Tekbir: "수주드 탁비르",
     secde1TekbirMeaning: "“알라후 아크바르(알라는 가장 위대하십니다)”라고 말하며 수주드로 내려갑니다.",
     secde1: "첫 번째 수주드",
-    celseTekbir: "두 수주드 사이 앉음 탁비르 (잘사)",
+    celseTekbir: "수주드 사이 앉음 탁비르",
     celseTekbirMeaning: "“알라후 아크바르(알라는 가장 위대하십니다)”라고 말하며 수주드에서 일어나 두 수주드 사이에 잠시 앉습니다.",
-    secde2Tekbir: "두 번째 수주드 탁비르",
+    secde2Tekbir: "수주드 탁비르",
     secde2TekbirMeaning: "“알라후 아크바르(알라는 가장 위대하십니다)”라고 말하며 두 번째 수주드로 내려갑니다.",
     secde2: "두 번째 수주드",
     rekat2End: "2 라카트 마침",
@@ -970,10 +967,10 @@ window.NAMAZ_I18N = {
     selamSag: "오른쪽 살람",
     selamSol: "왼쪽 살람",
     standNextLabelTpl: "{r} 라카트로 일어남",
-    standNextTekbirTpl: "{r} 라카트 기립 탁비르",
+    standNextTekbirTpl: "{r} 라카트 탁비르",
     standNextMeaningTpl: "수주드에서 “알라후 아크바르”(알라는 가장 위대하십니다)라고 말하며 {r} 라카트를 위해 일어섭니다.",
     stand3Label: "3 라카트로 일어남",
-    stand3Tekbir: "3 라카트 기립 탁비르",
+    stand3Tekbir: "3 라카트 탁비르",
     stand3Meaning: "첫 번째 앉음에서 “알라후 아크바르”(알라는 가장 위대하십니다)라고 말하며 3 라카트를 위해 일어섭니다."
   },
 
@@ -1007,7 +1004,7 @@ window.NAMAZ_I18N = {
   },
 
   timeRows: {
-    imsak: "파즈르 (임사크/새벽)",
+    imsak: "파즈르",
     gunes: "일출",
     ogle: "주흐르 (정오)",
     ikindi: "아스르 (오후)",
@@ -1042,9 +1039,6 @@ window.NAMAZ_I18N = {
     genderFemalePill: "여성용",
     copiedBtn: "복사됨 ✓",
     copyBtn: "번호 복사",
-    resetConfirmBtn: "확인하려면 다시 탭하세요",
-    resetBtn: "진행 상태 초기화",
-    resetDone: "저장된 모든 진행 상태가 초기화되었습니다.",
     offlineFoundTpl: "{n}개의 위치를 찾았습니다 (오프라인 목록). 더 작은 지역은 \"전 세계 검색\"을 눌러 주세요.",
     offlineNotFound: "저장된 목록에서 일치하는 위치를 찾지 못했습니다. \"전 세계 검색\"으로 온라인 검색을 이용하세요.",
     searchMinChars: "검색하려면 최소 2글자 이상 입력해 주세요.",

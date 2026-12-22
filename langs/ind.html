@@ -61,7 +61,6 @@
               <h2 class="home-heading">Pilih Waktu Salat</h2>
               <p class="home-lede">Agar siapa saja dari segala usia dapat menunaikan salat dengan mudah...</p>
             </div>
-            <span id="homeProgressPill" class="progress-pill">0 / 5 fardu</span>
           </div>
 
           <button id="resumeBanner" class="resume-banner hidden" type="button">
@@ -745,11 +744,9 @@
             </div>
           </div>
 
-          <div class="info-box">
-            <span class="setting-label">Progres Tersimpan</span>
-            <p>Untuk setiap salat harian yang telah dikerjakan, garis tepi berwarna hijau akan muncul di sekeliling gambar pada layar utama. Garis hijau tersebut menunjukkan jumlah salat yang telah dikerjakan hari itu. Dari sini Anda dapat mengatur ulang catatan salat yang selesai dan progres Anda.</p>
-            <button id="resetProgressBtn" class="danger-btn" type="button">Atur Ulang Progres</button>
-            <div id="resetStatus" class="status-toast" aria-live="polite"></div>
+          <div id="mezhepInfoBox" class="info-box mezhep-info-box">
+            <span class="setting-label">Informasi Mazhab</span>
+            <p class="mezhep-info-text">Panduan salat dalam aplikasi kami disusun secara khusus bagi saudara-saudari kita yang baru mengenal dan belajar salat. Oleh karena itu, alih-alih hanya mengikuti satu mazhab saja, panduan ini berpedoman pada tata cara bersama dari seluruh mazhab. Sementara itu, sistem poin dan pencatatan ditujukan untuk semua kalangan, baik tua maupun muda; membantu setiap orang melihat keteraturan ibadahnya sendiri serta membiasakan diri menunaikan salat tepat waktu.</p>
           </div>
         </section>
       </main>
@@ -836,7 +833,7 @@ window.NAMAZ_I18N = {
       { trans: "Wa lam yakun lahu kufuwan ahad", meaning: "Dan tidak ada sesuatu pun yang setara dengan Dia." }
     ],
     ruku: {
-      trans: "Subhana Rabbiyal-'Azhim (3 kali)",
+      trans: "Subhana Rabbiyal-'Azhim",
       meaning: "Mahasuci Tuhanku Yang Maha Agung dari segala kekurangan."
     },
     kavme: {
@@ -844,7 +841,7 @@ window.NAMAZ_I18N = {
       meaning: "Allah mendengar orang yang memuji-Nya. Ya Tuhan kami, segala puji hanya bagi-Mu."
     },
     secde: {
-      trans: "Subhana Rabbiyal-A'la (3 kali)",
+      trans: "Subhana Rabbiyal-A'la",
       meaning: "Mahasuci Tuhanku Yang Maha Tinggi dari segala kekurangan."
     },
     celse: {
@@ -945,16 +942,16 @@ window.NAMAZ_I18N = {
     fatiha: "Surah Al-Fatihah",
     kevser: "Surah Al-Kautsar",
     ihlas: "Surah Al-Ikhlas",
-    rukuTekbir: "Takbir Menuju Rukuk",
+    rukuTekbir: "Takbir Rukuk",
     rukuTekbirMeaning: "Membungkuk menuju rukuk sambil mengucapkan Allahu Akbar (Allah Maha Besar).",
     ruku: "Rukuk",
     kavme: "Bangkit dari Rukuk (Iktidal)",
-    secde1Tekbir: "Takbir Menuju Sujud ke-1",
+    secde1Tekbir: "Takbir Sujud",
     secde1TekbirMeaning: "Turun bersujud sambil mengucapkan Allahu Akbar (Allah Maha Besar).",
     secde1: "Sujud ke-1",
-    celseTekbir: "Takbir Duduk di Antara Dua Sujud",
+    celseTekbir: "Takbir Duduk di Antara Sujud",
     celseTekbirMeaning: "Bangkit dari sujud sambil mengucapkan Allahu Akbar (Allah Maha Besar) lalu duduk sejenak di antara dua sujud.",
-    secde2Tekbir: "Takbir Menuju Sujud ke-2",
+    secde2Tekbir: "Takbir Sujud",
     secde2TekbirMeaning: "Turun ke sujud kedua sambil mengucapkan Allahu Akbar (Allah Maha Besar).",
     secde2: "Sujud ke-2",
     rekat2End: "Akhir Rakaat ke-2",
@@ -970,10 +967,10 @@ window.NAMAZ_I18N = {
     selamSag: "Salam ke Kanan",
     selamSol: "Salam ke Kiri",
     standNextLabelTpl: "Berdiri ke Rakaat ke-{r}",
-    standNextTekbirTpl: "Takbir Berdiri ke Rakaat ke-{r}",
+    standNextTekbirTpl: "Takbir Rakaat ke-{r}",
     standNextMeaningTpl: "Bangkit dari sujud menuju rakaat ke-{r} sambil mengucapkan “Allahu Akbar” (Allah Maha Besar).",
     stand3Label: "Berdiri ke Rakaat ke-3",
-    stand3Tekbir: "Takbir Berdiri ke Rakaat ke-3",
+    stand3Tekbir: "Takbir Rakaat ke-3",
     stand3Meaning: "Bangkit dari duduk tasyahud awal menuju rakaat ke-3 sambil mengucapkan “Allahu Akbar” (Allah Maha Besar)."
   },
 
@@ -1007,7 +1004,7 @@ window.NAMAZ_I18N = {
   },
 
   timeRows: {
-    imsak: "Imsak (Subuh)",
+    imsak: "Imsak",
     gunes: "Terbit",
     ogle: "Zuhur",
     ikindi: "Asar",
@@ -1042,9 +1039,6 @@ window.NAMAZ_I18N = {
     genderFemalePill: "Untuk Perempuan",
     copiedBtn: "Tersalin ✓",
     copyBtn: "Salin Kode",
-    resetConfirmBtn: "Ketuk lagi untuk konfirmasi",
-    resetBtn: "Atur Ulang Progres",
-    resetDone: "Semua progres tersimpan telah diatur ulang.",
     offlineFoundTpl: "{n} lokasi ditemukan (katalog offline). Untuk wilayah yang lebih kecil, tekan \"Cari di Dunia\".",
     offlineNotFound: "Tidak ditemukan kecocokan di katalog tersimpan. Anda dapat mencari secara online dengan \"Cari di Dunia\".",
     searchMinChars: "Ketik minimal 2 karakter untuk mencari.",

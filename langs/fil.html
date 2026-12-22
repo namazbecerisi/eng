@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="fil" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kasanayan sa Salah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="app" id="appRoot">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="backBtn" class="icon-btn hidden" type="button" aria-label="Bumalik">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+          </button>
+          <div class="topbar-title-group">
+            <span id="topbarEyebrow" class="topbar-eyebrow">Gabay hakbang-hakbang</span>
+            <h1 id="topbarTitle" class="topbar-title">Kasanayan sa Salah</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button id="topVakitlerBtn" class="icon-btn" type="button" aria-label="Mga Oras ng Salah" title="Mga Oras ng Salah">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 15.5 14" />
+            </svg>
+          </button>
+          <button id="topEgitimciBtn" class="icon-btn" type="button" aria-label="Pahina ng Guro at Magulang" title="Pahina ng Guro at Magulang">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="12" rx="1.8" fill="#10b981" stroke="#065f46" stroke-width="1.6"/>
+              <path d="M7 10h6M7 13h4" stroke="#ecfdf5" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M8 16l-2 4M16 16l2 4M12 16v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button id="topSartlarBtn" class="icon-btn" type="button" aria-label="Wudu at Mga Kondisyon ng Salah" title="Wudu at Mga Kondisyon ng Salah">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7.5C4 6.7 4.7 6 5.5 6H12v9H5.5C4.7 15 4 14.3 4 13.5v-6z" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
+              <path d="M20 7.5C20 6.7 19.3 6 18.5 6H12v9h6.5c.8 0 1.5-.7 1.5-1.5v-6z" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>
+              <path d="M7 19l5-4 5 4" stroke="#78350f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button id="settingsBtn" class="icon-btn" type="button" aria-label="Mga Setting" title="Mga Setting">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent">
+        <section id="homeView" class="view" aria-label="Pagpili ng oras ng salah">
+          <div class="home-intro">
+            <div>
+              <h2 class="home-heading">Pumili ng Oras ng Salah</h2>
+              <p class="home-lede">Upang madaling makapag-salah ang bawat isa, anuman ang edad...</p>
+            </div>
+          </div>
+
+          <button id="resumeBanner" class="resume-banner hidden" type="button">
+            <div>
+              <span class="resume-label">Kung saan ka tumigil</span>
+              <span id="resumeTitle" class="resume-title"></span>
+            </div>
+            <span class="resume-cta">Ipagpatuloy ›</span>
+          </button>
+
+          <div class="vakit-grid">
+            <button class="vakit-card" type="button" data-vakit="sabah">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gSabah" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#3b537d"/>
+                      <stop offset="50%" stop-color="#a291a8"/>
+                      <stop offset="82%" stop-color="#f2cba8"/>
+                      <stop offset="100%" stop-color="#fae4c4"/>
+                    </linearGradient>
+                    <radialGradient id="sSabah" cx="50%" cy="82%" r="36%">
+                      <stop offset="0%" stop-color="#fffef5"/>
+                      <stop offset="45%" stop-color="#fde39b" stop-opacity="0.85"/>
+                      <stop offset="100%" stop-color="#f5ba88" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gSabah)"/>
+                  <circle cx="60" cy="94" r="38" fill="url(#sSabah)"/>
+                  <circle cx="60" cy="96" r="14" fill="#fffdf0"/>
+                  <path d="M0 98 Q30 88 60 96 T120 94 L120 120 L0 120 Z" fill="#c7b8a8" opacity="0.55"/>
+                  <path d="M0 106 Q38 98 74 106 T120 104 L120 120 L0 120 Z" fill="#9d9087" opacity="0.65"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Fajr (Madaling-Araw)</div>
+                <div class="vakit-sub">2 Raka'at Fard</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="ogle">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gOgle" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#b8d9eb"/>
+                      <stop offset="60%" stop-color="#e5f0ea"/>
+                      <stop offset="100%" stop-color="#f9edd2"/>
+                    </linearGradient>
+                    <radialGradient id="sOgle" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#fff6b8"/>
+                      <stop offset="55%" stop-color="#f6cc52"/>
+                      <stop offset="100%" stop-color="#f6cc52" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gOgle)"/>
+                  <circle cx="74" cy="36" r="24" fill="url(#sOgle)"/>
+                  <circle cx="74" cy="36" r="10.5" fill="#ffd95a"/>
+                  <path d="M12 48 Q26 40 42 46 Q52 42 60 48 L12 48 Z" fill="#ffffff" opacity="0.72"/>
+                  <path d="M72 68 Q86 60 100 66 Q110 62 118 68 L72 68 Z" fill="#ffffff" opacity="0.65"/>
+                  <path d="M0 90 Q28 70 58 88 T120 82 L120 120 L0 120 Z" fill="#e6cf9f"/>
+                  <path d="M0 102 Q44 86 82 104 T120 98 L120 120 L0 120 Z" fill="#d3b479"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Dhuhr (Tanghali)</div>
+                <div class="vakit-sub">4 Raka'at Fard</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="ikindi">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gIkindi" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#879da8"/>
+                      <stop offset="45%" stop-color="#e9b26a"/>
+                      <stop offset="100%" stop-color="#f7c873"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gIkindi)"/>
+                  <polygon points="78,34 14,92 38,98" fill="#ffe6a3" opacity="0.28"/>
+                  <polygon points="78,34 46,98 72,102" fill="#ffe6a3" opacity="0.22"/>
+                  <circle cx="78" cy="34" r="11" fill="#fff1b0"/>
+                  <path d="M8 52 Q24 42 42 50 Q56 44 68 54 L8 54 Z" fill="#f9d89c" opacity="0.6"/>
+                  <path d="M0 88 Q32 72 62 88 T120 82 L120 120 L0 120 Z" fill="#d48446"/>
+                  <path d="M0 100 Q40 84 78 100 T120 96 L120 120 L0 120 Z" fill="#9c4e2b"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Asr (Hapon)</div>
+                <div class="vakit-sub">4 Raka'at Fard</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="aksam">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gAksam" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#6b5c82"/>
+                      <stop offset="45%" stop-color="#d26c68"/>
+                      <stop offset="85%" stop-color="#f59e56"/>
+                      <stop offset="100%" stop-color="#f7b963"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gAksam)"/>
+                  <circle cx="60" cy="72" r="18" fill="#ffd27d" opacity="0.45"/>
+                  <circle cx="60" cy="72" r="11.5" fill="#ffb84d"/>
+                  <path d="M0 80 Q28 68 58 80 T120 76 L120 120 L0 120 Z" fill="#a85354" opacity="0.72"/>
+                  <path d="M0 94 Q38 82 74 96 T120 92 L120 120 L0 120 Z" fill="#63324b" opacity="0.88"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Maghrib (Takipsilim)</div>
+                <div class="vakit-sub">3 Raka'at Fard</div>
+              </div>
+            </button>
+
+            <button class="vakit-card yatsi" type="button" data-vakit="yatsi">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gYatsi" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#111830"/>
+                      <stop offset="60%" stop-color="#1e294b"/>
+                      <stop offset="100%" stop-color="#2c3a63"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gYatsi)"/>
+                  <path d="M40 24 A13 13 0 1 0 54 44 A10.5 10.5 0 1 1 40 24 Z" fill="#fcd34d"/>
+                  <circle cx="76" cy="28" r="1.4" fill="#fde68a"/>
+                  <circle cx="90" cy="44" r="1.2" fill="#e2e8f0"/>
+                  <circle cx="66" cy="50" r="1.1" fill="#fde68a"/>
+                  <circle cx="28" cy="56" r="1.2" fill="#cbd5e1"/>
+                  <circle cx="96" cy="64" r="1.3" fill="#fde68a"/>
+                  <path d="M0 90 Q34 74 68 88 T120 84 L120 120 L0 120 Z" fill="#17223e"/>
+                  <path d="M0 102 Q42 88 82 102 T120 98 L120 120 L0 120 Z" fill="#0d1326"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Isha (Gabi)</div>
+                <div class="vakit-sub">4 Raka'at Fard</div>
+              </div>
+            </button>
+          </div>
+
+
+        </section>
+
+        <section id="prayerView" class="view hidden" aria-label="Kasanayan sa Salah">
+          <div class="prayer-top-strip">
+            <span id="prayerContextChip" class="prayer-context-chip">Fajr · 2 Raka'at Fard</span>
+            <div class="prayer-quick-actions">
+              <button id="stepListToggleBtn" class="chip-action-btn" type="button" aria-expanded="false"><span class="step-check-dot" aria-hidden="true"></span><span>Mga Hakbang</span></button>
+              <span id="stepMeta" class="chip-action-btn" style="cursor:default;pointer-events:none;">Hakbang 1 / 1</span>
+            </div>
+          </div>
+
+          <div class="progress-strip" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+
+          <div id="stepDrawer" class="step-drawer hidden" aria-label="Listahan ng mga hakbang">
+            <div class="step-drawer-header">
+              <span class="step-drawer-title">Mga Hakbang ng Salah</span>
+              <div class="step-drawer-actions">
+                <button id="jumpToScoreStepBtn" class="step-score-pill-btn" type="button"><span class="step-check-dot" aria-hidden="true"></span><span>Puntos</span></button>
+                <button id="closeDrawerBtn" class="chip-action-btn" type="button">Isara</button>
+              </div>
+            </div>
+            <div id="stepDrawerList" style="display:flex;flex-direction:column;gap:var(--space-xs);"></div>
+          </div>
+
+          <div id="poseStage" class="pose-stage">
+            <div id="poseSvgWrap" class="pose-svg-wrap" aria-hidden="true"></div>
+            <div class="pose-info-col">
+              <span id="poseRekatTag" class="pose-rekat-tag">Simula</span>
+              <div id="poseTitle" class="pose-title">Niyyah (Intensyon)</div>
+              <div id="poseCue" class="pose-cue">Humarap sa Qibla at gawin ang intensyon sa puso.</div>
+            </div>
+            <div class="step-timer-track">
+              <div id="stepTimerFill" class="step-timer-fill"></div>
+            </div>
+          </div>
+
+          <div id="stepBanner" class="step-banner">Pagbigkas ng Niyyah</div>
+
+          <div class="reading-stage">
+            <div id="arabicLine" class="arabic-text"></div>
+            <div id="transLine" class="trans-text"></div>
+            <div id="meaningLine" class="meaning-text"></div>
+          </div>
+
+          <div id="completeCard" class="complete-card hidden">
+            <div class="complete-title">Natapos na ang bahaging ito</div>
+            <p style="margin:0;font-size:var(--label-size);color:var(--on-surface-variant);">
+              Maaari mong i-save ang iyong natapos na salah sa loob ng app gamit ang iyong 10-digit na personal na code, ulitin ito mula sa simula, o bumalik sa mga oras ng salah.
+            </p>
+            <div style="display:flex;flex-direction:column;gap:var(--space-sm);align-items:center;width:100%;">
+              <button id="openNamazKayitBtn" class="btn-primary" type="button" style="width:100%;">
+                I-save ang Aking Salah
+              </button>
+              <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;justify-content:center;width:100%;">
+                <button id="restartPrayerBtn" class="btn-secondary" type="button" style="flex:1;">Ulitin Mula sa Simula</button>
+                <button id="backToRekatBtn" class="btn-primary" type="button" style="flex:1;">Bumalik sa Mga Oras</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="sartlarView" class="view hidden" aria-label="Wudu at Mga Kondisyon ng Salah">
+          <div class="sartlar-tab-container">
+            <div class="sartlar-sub-tab-bar">
+              <button id="sartlarMainTabBilgiler" class="sartlar-main-tab-btn" type="button">
+                <span>Mahahalagang Paalala</span>
+              </button>
+            </div>
+            <div class="sartlar-main-tab-bar">
+              <button id="sartlarMainTabAbdest" class="sartlar-main-tab-btn active" type="button">
+                <span>Mga Kondisyon ng Wudu</span>
+              </button>
+              <button id="sartlarMainTabSartlar" class="sartlar-main-tab-btn" type="button">
+                <span>Mga Kondisyon ng Salah</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="sartlarAbdestContent">
+            <div id="abdestHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">PAGHAHANDA BAGO ANG SALAH</div>
+                <h2 class="abdest-header-title">Paano Magsagawa ng Wudu (Paghuhugas)?</h2>
+                <p class="abdest-header-desc">Bago simulan ang Wudu, gawin ang intensyon (niyyah) at bigkasin ang “Bismillahir-Rahmanir-Rahim”. Hugasan ang mga bahagi ng katawan ayon sa pagkakasunod-sunod simula sa kanang bahagi, at iwasan ang pag-aaksaya ng tubig.</p>
+              </div>
+            </div>
+            <div id="abdestStepsList" class="abdest-steps-list"></div>
+          </div>
+
+          <div id="sartlarNamazContent" class="hidden">
+            <div id="sartlarHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">12 PANGUNAHING HALIGI AT PAGHAHANDA</div>
+                <h2 class="abdest-header-title">Mga Kondisyon ng Salah</h2>
+                <p class="abdest-header-desc">Upang maging wasto ang salah, may anim na kondisyon ng paghahanda na dapat gawin bago magsimula (panlabas) at anim na haligi na dapat sundin habang nagsasalah (panloob).</p>
+              </div>
+            </div>
+            <div id="sartlarList" class="abdest-steps-list"></div>
+          </div>
+
+          <div id="sartlarBilgilerContent" class="hidden">
+            <div id="bilgilerHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">GABAY AT MGA PAALALA</div>
+                <h2 class="abdest-header-title">Mahahalagang Paalala</h2>
+                <p class="abdest-header-desc">Sa pahinang ito matatagpuan ang mahahalagang impormasyon at mga bagay na dapat bigyang-pansin tungkol sa Wudu at Salah. Kabilang dito ang mga sumusunod:</p>
+              </div>
+            </div>
+
+            <div class="abdest-steps-list">
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">1</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Sa sujud (pagpapatirapa), dapat nakadikit sa sahig at nakatayo ang ilalim ng mga daliri ng paa.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">2</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Sa sujud, dapat walang nakaharang sa noo at direktang nakadikit ito sa pinagpapatirapaan.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">3</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Sa ruku at sujud, hindi tulad ng mga lalaki, dapat panatilihing malapit ng mga babae ang kanilang mga siko sa katawan at hindi nakabuka sa gilid.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">4</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Sa ruku, sujud, at pag-upo, dapat manatiling kalmado at hindi gumagalaw nang kahit kasingtagal man lang ng isang pagbigkas ng "Subhanallah".</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">5</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Ang panimulang takbir na "Allahu Akbar" ay dapat bigkasin habang nakatayo nang tuwid, at hindi habang yumuyuko papunta sa ruku.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">6</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Ang takbir, mga surah, at mga du'a ay hindi lamang sa isip binibigkas; dapat igalaw ang mga labi nang sapat upang marinig ng sarili.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">7</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Sa buong sujud, tiyaking hindi sabay na umaangat ang dalawang paa mula sa sahig.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">8</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Ang pinagpapatirapaan ay hindi dapat sobrang mas mataas kaysa sa antas ng mga paa at tuhod.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">9</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Iwasan ang mga hindi kinakailangan at sunod-sunod na paggalaw habang nagsasalah.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">10</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Habang nagsasalah, hindi dapat ibaling ang dibdib at katawan palayo sa direksyon ng Qibla.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">11</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Ang pagsasalita, malakas na pagtawa, at pagkain o pag-inom habang nagsasalah ay nagpapawalang-bisa sa salah.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">12</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Sa huling pag-upo, dapat umupo nang sapat upang mabigkas ang "At-Tahiyyat" at tapusin ang salah sa pamamagitan ng pagbibigay ng salam.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-warning-box">
+              <div class="warning-title-row">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <span>Mahalagang Tala</span>
+              </div>
+              <p>Ang salah app na ito ay maaaring gamitin para sa edukasyon at pag-aaral. Kapag natutuhan mo nang magsagawa ng salah nang mag-isa, hindi na dapat gamitin ang app bilang gabay habang aktuwal na nagsasalah.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="egitimciView" class="view hidden" aria-label="Gabay ng Guro at Magulang">
+          <div class="abdest-header-card">
+            <div>
+              <div class="abdest-header-kicker">SISTEMA NG PAGSUBAYBAY PARA SA GURO AT MAGULANG</div>
+              <h2 class="abdest-header-title">Pahina ng Guro at Magulang</h2>
+              <p class="abdest-header-desc">Walang hiwalay na password ang pahinang ito. Ang 10-digit na personal na numero ay nasa user lamang at sa guro o magulang na pinagbigyan niya nito. Ilagay ang 10-digit na numero sa ibaba upang makita ang mga naisagawang salah ng iyong mag-aaral/anak, oras, puntos, kabuuang puntos, at gumawa ng ulat na PDF.</p>
+            </div>
+            <div class="egitimci-avatar-badge" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+          </div>
+
+          <div class="info-box attention-box">
+            <span class="setting-label" style="color:var(--primary);">Paalala</span>
+            <p style="margin:0;">Ang mga nagsasalah nang hindi ginagamit ang gabay ng app ay maaari pa ring makakuha ng puntos sa pamamagitan ng pagpunta nang direkta sa huling hakbang mula sa tab na <strong>Mga Hakbang</strong> sa alinmang pahina ng salah upang punan ang form ng pagtatala. Samakatuwid, ang pagpuno ng form ay hindi nangangahulugang sinundan ang bawat hakbang ng app habang nagsasalah.</p>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Paghahanap Gamit ang 10-Digit na Numero</span>
+            <p>Ilagay ang 10-digit na personal na numero ng taong nais mong subaybayan.</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="eduCodeInput">10-Digit na Personal na Numero</label>
+                <div class="code-input-row">
+                  <input id="eduCodeInput" class="form-input" type="text" inputmode="numeric" maxlength="10" placeholder="Hal.: 4829103756">
+                  <button id="eduSearchBtn" class="btn-primary" type="button" style="flex-shrink:0;padding:0 18px;">Suriin</button>
+                </div>
+              </div>
+            </div>
+            <div id="eduError" class="error-toast" aria-live="polite"></div>
+            <div id="eduBatchSection" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--outline-variant);display:flex;flex-direction:column;gap:8px;">
+              <span class="setting-label" style="margin-bottom:0;">Maramihang Pagsusuri para sa mga Guro</span>
+              <p style="margin:0;font-size:var(--label-size);color:var(--on-surface-variant);line-height:1.45;">Isulat ang mga 10-digit na personal na numero na pinaghihiwalay ng kuwit (,). Ihahanda ang lahat ng mag-aaral sa iisang PDF file, kung saan ang bawat isa ay magsisimula sa bagong pahina.</p>
+              <textarea id="eduBatchCodesInput" class="form-input" rows="3" placeholder="Hal.: 4829103756, 1928374650, 7391048265" aria-label="Maramihang Pagsusuri para sa mga Guro" style="width:100%;min-height:76px;padding:10px 12px;resize:vertical;font-family:inherit;line-height:1.45;box-sizing:border-box;"></textarea>
+              <button id="eduBatchSearchBtn" class="btn-primary" type="button" style="width:100%;">Maramihang Suriin</button>
+              <div id="eduBatchStatus" class="status-toast" style="margin-top:0;min-height:0;" aria-live="polite"></div>
+              <div id="eduBatchError" class="error-toast" style="margin-top:0;min-height:0;" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div id="eduReportCard" class="info-box hidden">
+            <div class="edu-report-header">
+              <div id="eduProfileSummary" style="min-width:0;display:flex;flex-direction:column;gap:2px;"></div>
+              <button id="eduPdfBtn" class="pdf-btn" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="12" y1="18" x2="12" y2="12"></line>
+                  <polyline points="9 15 12 18 15 15"></polyline>
+                </svg>
+                <span>Gawing PDF</span>
+              </button>
+            </div>
+            <div id="eduPdfStatus" class="status-toast" aria-live="polite"></div>
+            <div id="eduFilterTabs" class="edu-tabs-row" role="tablist" aria-label="Mga tab ng salah"></div>
+            <div id="eduPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="Mga tab ng pahina"></div>
+            <div id="eduRecordsList" class="record-list"></div>
+            <div id="eduTotalScoreBar" class="total-score-bar"></div>
+          </div>
+        </section>
+
+        <section id="vakitlerView" class="view hidden" aria-label="Mga Oras ng Salah">
+          <div class="info-box">
+            <span class="setting-label">Pagpili ng Lokasyon (Bansa / Lalawigan / Lungsod / Buong Mundo)</span>
+            <p>Maaari kang pumili mula sa lahat ng bansa at lungsod sa buong mundo (kabilang ang lahat ng 81 lalawigan at 973 distrito sa Turkey) o gamitin ang kahon ng paghahanap upang mabilis na mahanap ang anumang lugar.</p>
+            <div class="vakit-search-wrap">
+              <label class="form-label" for="vakitSearchInput">Mabilisang Paghahanap ng Lokasyon sa Buong Mundo (Lalawigan / Distrito / Lungsod)</label>
+              <div class="vakit-search-row">
+                <input id="vakitSearchInput" class="form-input" type="search" placeholder="Hal.: Manila, Cebu, Makkah, Tokyo...">
+                <button id="vakitSearchOnlineBtn" class="btn-secondary" type="button" style="flex-shrink:0;padding:0 12px;">Hanapin sa Mundo</button>
+              </div>
+              <div id="vakitSearchStatus" class="vakit-search-status"></div>
+              <div id="vakitSearchResults" class="vakit-search-results hidden"></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="vakitCountrySelect">Bansa</label>
+                <select id="vakitCountrySelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitProvinceSelect">Lalawigan / Rehiyon</label>
+                <select id="vakitProvinceSelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitDistrictSelect">Distrito / Lungsod</label>
+                <select id="vakitDistrictSelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitMethodSelect">Pamantayan sa Pagkalkula ng Oras</label>
+                <select id="vakitMethodSelect" class="form-select"></select>
+              </div>
+            </div>
+            <div id="vakitTzPill" class="tz-meta-pill">Time Zone: Asia/Manila</div>
+          </div>
+
+          <div class="info-box">
+            <div class="vakit-times-header">
+              <div>
+                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">Araw-araw na Oras ng Salah</span>
+                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+              </div>
+            </div>
+            <div id="vakitTimesList" class="vakit-times-list"></div>
+          </div>
+        </section>
+
+        <section id="namazKayitView" class="view hidden" aria-label="Pagtatala ng Natapos na Salah">
+          <div class="info-box">
+            <span class="setting-label">Screen ng Pagtatala ng Salah (Gamit ang 10-Digit na Code)</span>
+            <p>Piliin ang iyong 10-digit na personal na numero mula sa dropdown menu upang itala ang iyong naisagawang salah. Ang puntos ay kinakalkula batay sa mga oras ng salah ng napili mong lokasyon.</p>
+            <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">Pagpupuntos: 100 puntos sa unang 30 minuto, 80 puntos sa susunod na 30 minuto, 50 puntos pagkalipas ng 1 oras.</div>
+            <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="kayitCodeSelect">10-Digit na Personal na Numero (Dropdown Menu)</label>
+                <div class="code-input-row">
+                  <select id="kayitCodeSelect" class="form-select" aria-label="10-Digit na Personal na Numero" style="flex:1;min-width:0;">
+                    <option value="">Pumili</option>
+                  </select>
+                  <button id="kayitUserDeleteBtn" class="btn-danger-outline" type="button" disabled aria-label="Burahin ang napiling user">Burahin ang User</button>
+                </div>
+                <div id="kayitUserDeleteConfirmBox" class="delete-confirm-box hidden" role="alert">
+                  <div id="kayitUserDeleteConfirmText" style="font-size:var(--label-size);font-weight:600;color:var(--error);line-height:1.4;"></div>
+                  <div class="delete-confirm-actions">
+                    <button id="kayitUserDeleteCancelBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 12px;font-size:var(--label-size);">Kanselahin</button>
+                    <button id="kayitUserDeleteConfirmBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 14px;font-size:var(--label-size);background:var(--error);color:#fff;border-color:var(--error);">Oo, Burahin</button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="kayitVakitSelect">Naisagawang Salah</label>
+                <select id="kayitVakitSelect" class="form-select">
+                  <option value="sabah">Fajr (Madaling-Araw)</option>
+                  <option value="ogle">Dhuhr (Tanghali)</option>
+                  <option value="ikindi">Asr (Hapon)</option>
+                  <option value="aksam">Maghrib (Takipsilim)</option>
+                  <option value="yatsi">Isha (Gabi)</option>
+                </select>
+              </div>
+              <div class="two-col-row">
+                <div class="form-field">
+                  <label class="form-label" for="kayitDateInput">Petsa (Ngayon)</label>
+                  <input id="kayitDateInput" class="form-input kayit-locked-input" type="date" readonly disabled aria-readonly="true" tabindex="-1">
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="kayitTimeInput">Oras</label>
+                  <input id="kayitTimeInput" class="form-input kayit-locked-input" type="time" readonly disabled aria-readonly="true" tabindex="-1">
+                </div>
+              </div>
+              <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">I-save at Bigyan ng Puntos ang Salah</button>
+            </div>
+            <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
+            <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Wala ka pang 10-Digit na Numero? (Bagong Profile)</span>
+            <p>Sa paglalagay ng Username at Petsa ng Kapanganakan, makakakuha ka ng natatanging 10-digit na numero para sa pagtatala at pagsusuri ng datos.</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="regFullNameInput">Username</label>
+                <input id="regFullNameInput" class="form-input" type="text" placeholder="Hal.: ahmad_santos">
+              </div>
+              <div class="form-field">
+                <label class="form-label">Petsa ng Kapanganakan (Araw - Buwan - Taon)</label>
+                <div class="birth-row">
+                  <select id="regBirthDay" class="form-select" aria-label="Araw ng kapanganakan">
+                    <option value="">Araw</option>
+                    <option value="01">1</option>
+                    <option value="02">2</option>
+                    <option value="03">3</option>
+                    <option value="04">4</option>
+                    <option value="05">5</option>
+                    <option value="06">6</option>
+                    <option value="07">7</option>
+                    <option value="08">8</option>
+                    <option value="09">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                    <option value="21">21</option>
+                    <option value="22">22</option>
+                    <option value="23">23</option>
+                    <option value="24">24</option>
+                    <option value="25">25</option>
+                    <option value="26">26</option>
+                    <option value="27">27</option>
+                    <option value="28">28</option>
+                    <option value="29">29</option>
+                    <option value="30">30</option>
+                    <option value="31">31</option>
+                  </select>
+                  <select id="regBirthMonth" class="form-select" aria-label="Buwan ng kapanganakan">
+                    <option value="">Buwan</option>
+                    <option value="01">Enero</option>
+                    <option value="02">Pebrero</option>
+                    <option value="03">Marso</option>
+                    <option value="04">Abril</option>
+                    <option value="05">Mayo</option>
+                    <option value="06">Hunyo</option>
+                    <option value="07">Hulyo</option>
+                    <option value="08">Agosto</option>
+                    <option value="09">Setyembre</option>
+                    <option value="10">Oktubre</option>
+                    <option value="11">Nobyembre</option>
+                    <option value="12">Disyembre</option>
+                  </select>
+                  <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="Taon" aria-label="Taon ng kapanganakan">
+                </div>
+              </div>
+              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">Gumawa ng 10-Digit na Personal na Numero</button>
+            </div>
+            <div id="regError" class="error-toast" aria-live="polite"></div>
+            <div id="regResultBox" class="generated-code-box hidden">
+              <div style="font-size:var(--label-size);font-weight:600;color:var(--positive);">Nagawa na ang Iyong 10-Digit na Personal na Numero</div>
+              <div id="regGeneratedCode" class="generated-code-value"></div>
+              <div style="font-size:var(--label-size);color:var(--on-surface-variant);">Ang numerong ito ang iyong code sa pagtatala at pagsusuri ng datos; ibahagi lamang ito sa iyong guro o magulang.</div>
+              <div id="regSyncHint" class="hidden" style="font-size:var(--label-size);color:#b45309;margin-top:4px;"></div>
+              <button id="regCopyCodeBtn" class="btn-secondary" type="button" style="margin-top:8px;min-height:36px;padding:4px 14px;font-size:var(--label-size);">Kopyahin ang Code</button>
+            </div>
+          </div>
+
+          <div id="kayitReportCard" class="info-box hidden">
+            <span class="setting-label">Mga Personal na Tala ng Salah</span>
+            <div id="kayitProfileSummary" class="profile-summary-bar"></div>
+            <div id="kayitRecordsActionBar" class="records-action-bar">
+              <div id="kayitSelectHint" style="font-size:0.74rem;color:var(--on-surface-variant);flex:1;">Pindutin ang tala na nais mong burahin, pagkatapos ay pindutin ang button na "Burahin".</div>
+              <button id="kayitDeleteBtn" class="btn-danger-outline" type="button" style="min-height:36px;padding:0 14px;">Burahin</button>
+            </div>
+            <div id="kayitDeleteConfirmBox" class="delete-confirm-box hidden" role="alert" style="margin-top:0;margin-bottom:8px;">
+              <div id="kayitDeleteConfirmText" style="font-size:var(--label-size);font-weight:600;color:var(--error);line-height:1.4;"></div>
+              <div class="delete-confirm-actions">
+                <button id="kayitDeleteCancelBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 12px;font-size:var(--label-size);">Kanselahin</button>
+                <button id="kayitDeleteConfirmBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 14px;font-size:var(--label-size);background:var(--error);color:#fff;border-color:var(--error);">Oo, Burahin</button>
+              </div>
+            </div>
+            <div id="kayitRecordStatus" class="status-toast" style="margin-top:0;margin-bottom:4px;" aria-live="polite"></div>
+            <div id="kayitRecordError" class="error-toast" style="margin-top:0;margin-bottom:4px;min-height:0;" aria-live="polite"></div>
+            <div id="kayitTotalScoreBar" class="total-score-bar" style="margin-top:0;margin-bottom:10px;"></div>
+            <div id="kayitRecordsList" class="record-list"></div>
+            <div id="kayitPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="Mga pahina ng personal na tala" style="margin-top:8px;margin-bottom:4px;flex-wrap:wrap;"></div>
+          </div>
+        </section>
+
+        <section id="settingsView" class="view hidden" aria-label="Mga Setting">
+          <div class="info-box">
+            <span class="setting-label">Wika ng App / Language</span>
+            <p>Piliin ang wika ng app. Kapag nagpalit ng wika, magpapatuloy ka sa kasalukuyan mong pahina.</p>
+            <div class="pill-row" id="langRow"></div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">TEMA (ANYO)</span>
+            <p>Piliin ang maliwanag na tema o madilim (gabi) na mode.</p>
+            <div class="pill-row" id="themeRow">
+              <button class="pill-btn active" type="button" data-theme="light">Maliwanag na Mode</button>
+              <button class="pill-btn" type="button" data-theme="dark">Madilim na Mode</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">PUMILI NG KASARIAN</span>
+            <p>Ipapakita ang mga larawan ng posisyon sa salah ayon sa napili mong kasarian.</p>
+            <div class="pill-row" id="genderRow">
+              <button class="pill-btn active" type="button" data-gender="e">Lalaki</button>
+              <button class="pill-btn" type="button" data-gender="k">Babae</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Laki ng Teksto</span>
+            <p>I-adjust ang laki ng teksto ng pagbigkas at kahulugan sa Filipino.</p>
+            <div class="pill-row" id="fontScaleRow">
+              <button class="pill-btn" type="button" data-scale="0.9">Maliit</button>
+              <button class="pill-btn active" type="button" data-scale="1">Normal</button>
+              <button class="pill-btn" type="button" data-scale="1.2">Malaki</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Gabay na Tunog</span>
+            <p>Piliin kung nais ng binibigkas na boses o banayad na tunog sa paglipat ng bawat hakbang.</p>
+            <div class="pill-row" id="audioModeRow">
+              <button class="pill-btn active" type="button" data-audio="voice">May Boses</button>
+              <button class="pill-btn" type="button" data-audio="chime">Tunog ng Paglipat</button>
+              <button class="pill-btn" type="button" data-audio="silent">Tahimik</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Bilis ng Awtomatikong Daloy</span>
+            <p>Itakda ang bilis ng paglipat sa susunod na hakbang habang aktibo ang button na I-play (▶).</p>
+            <div class="pill-row" id="speedSettingRow">
+              <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
+              <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
+              <button class="pill-btn" type="button" data-speed="1.25">1.25x</button>
+              <button class="pill-btn" type="button" data-speed="1.5">1.5x</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Mga Layer ng Teksto</span>
+            <p>Piliin kung aling mga teksto ang ipapakita sa screen ng mga hakbang ng salah.</p>
+            <div class="toggle-list">
+              <div class="toggle-row">
+                <span class="toggle-text">Sulat Arabe</span>
+                <button id="toggleArabicBtn" class="switch-btn" type="button" role="switch" aria-checked="false" aria-label="Ipakita ang sulat Arabe"><span class="switch-thumb"></span></button>
+              </div>
+              <div class="toggle-row">
+                <span class="toggle-text">Pagbigkas sa Filipino</span>
+                <button id="toggleTransBtn" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="Ipakita ang pagbigkas sa Filipino"><span class="switch-thumb"></span></button>
+              </div>
+              <div class="toggle-row">
+                <span class="toggle-text">Kahulugan sa Filipino</span>
+                <button id="toggleMeaningBtn" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="Ipakita ang kahulugan sa Filipino"><span class="switch-thumb"></span></button>
+              </div>
+            </div>
+          </div>
+
+          <div id="mezhepInfoBox" class="info-box mezhep-info-box">
+            <span class="setting-label">Impormasyon Tungkol sa Madhhab</span>
+            <p class="mezhep-info-text">Ang gabay sa pagsasagawa ng salah sa aming app ay inihanda lalo na para sa mga kapatid na bago pa lamang natututo ng salah. Dahil dito, sa halip na isang Madhhab lamang, ang pinagsama-samang karaniwang kasanayan ng lahat ng Madhhab ang ginawang batayan. Samantala, ang sistema ng pagpupuntos at pagsubaybay ay para sa lahat, bata man o matanda; nakatutulong ito upang makita ang sariling kaayusan sa pagsamba at malinang ang ugali ng pagsasalah sa tamang oras.</p>
+          </div>
+
+          <div class="info-box feedback-box">
+            <button id="feedbackToggleBtn" class="feedback-toggle-btn" type="button" aria-expanded="false" aria-controls="feedbackBody">
+              <span class="feedback-toggle-main">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span>Komento at Mungkahi</span>
+              </span>
+              <svg class="feedback-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="feedbackBody" class="feedback-collapse" aria-hidden="true">
+              <div class="feedback-collapse-inner">
+                <textarea id="feedbackInput" class="form-input feedback-textarea" rows="4" maxlength="2000" aria-label="Komento at Mungkahi" placeholder="Maaari mong isulat dito ang iyong komento, mungkahi, o anumang problemang naranasan..."></textarea>
+                <button id="feedbackSendBtn" class="btn-primary feedback-send-btn" type="button">Ipadala</button>
+                <div id="feedbackError" class="error-toast" aria-live="polite"></div>
+              </div>
+            </div>
+            <div id="feedbackStatus" class="status-toast" aria-live="polite"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="playerBar" class="player-bar hidden">
+        <button id="speedBtn" class="player-mini-btn" type="button" aria-label="Bilis ng pag-play">1.0x</button>
+        <button id="prevStepBtn" class="player-mini-btn" type="button" aria-label="Nakaraang hakbang">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+        </button>
+        <button id="playToggleBtn" class="play-circle" type="button" aria-label="I-play o I-pause">
+          <svg id="playIconSvg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        </button>
+        <button id="nextStepBtn" class="player-mini-btn" type="button" aria-label="Susunod na hakbang">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+        </button>
+        <button id="fontCycleBtn" class="player-mini-btn" type="button" aria-label="Baguhin ang laki ng teksto">Aa</button>
+      </footer>
+    </div>
+  </div>
+<script>
+window.NAMAZ_I18N = {
+  "lang": "fil",
+  "locale": "fil-PH",
+  "speechLang": "fil-PH",
+  "isRootPage": false,
+  "assetBase": "../",
+  "langSelectAria": "Wika ng App / Language",
+  "choosePlaceholder": "Pumili",
+  "topbar": {
+    "homeEyebrow": "Gabay hakbang-hakbang",
+    "homeTitle": "Kasanayan sa Salah",
+    "rekatEyebrowTpl": "Oras ng {sub}",
+    "rekatTitleTpl": "Salah sa {name}",
+    "prayerEyebrowTpl": "Salah sa {name}",
+    "sartlarEyebrow": "Pangunahing Kondisyon at Wudu",
+    "sartlarTitle": "Wudu at Mga Kondisyon ng Salah",
+    "egitimciEyebrow": "Paggabay at Pagsubaybay",
+    "egitimciTitle": "Pahina ng Guro at Magulang",
+    "vakitlerEyebrow": "Lokasyon at Time Zone",
+    "vakitlerTitle": "Mga Oras ng Salah",
+    "kayitEyebrow": "Pagsubaybay na May Puntos",
+    "kayitTitle": "Screen ng Pagtatala ng Salah",
+    "settingsEyebrow": "Mga Kagustuhan",
+    "settingsTitle": "Mga Setting ng Anyo at Tunog"
+  },
+  "texts": {
+    "tekbir": {
+      "trans": "Allahu Akbar",
+      "meaning": "Si Allah ang Pinakadakila."
+    },
+    "subhanekeParts": [
+      {
+        "trans": "Subhanakallahumma wa bi hamdik",
+        "meaning": "O Allah! Luwalhati sa Iyo at papuri sa Iyo; Ikaw ay malaya sa lahat ng pagkukulang."
+      },
+      {
+        "trans": "Wa tabarakasmuk",
+        "meaning": "Pinagpala ang Iyong pangalan."
+      },
+      {
+        "trans": "Wa ta'ala jadduk",
+        "meaning": "Kataas-taasan ang Iyong kadakilaan."
+      },
+      {
+        "trans": "Wa la ilaha ghayruk",
+        "meaning": "At walang ibang diyos na karapat-dapat sambahin kundi Ikaw."
+      }
+    ],
+    "euzu": {
+      "trans": "A'udhu billahi minash-shaytanir-rajim",
+      "meaning": "Nagpapakupkop ako kay Allah laban sa isinumpang satanas."
+    },
+    "besmele": {
+      "trans": "Bismillahir-Rahmanir-Rahim",
+      "meaning": "Sa ngalan ni Allah, ang Pinakamahabagin, ang Pinakamaawain."
+    },
+    "fatihaParts": [
+      {
+        "trans": "Al-hamdu lillahi Rabbil-'alamin",
+        "meaning": "Ang lahat ng papuri ay ukol kay Allah, ang Panginoon ng lahat ng nilikha."
+      },
+      {
+        "trans": "Ar-Rahmanir-Rahim",
+        "meaning": "Ang Pinakamahabagin, ang Pinakamaawain."
+      },
+      {
+        "trans": "Maliki yawmid-din",
+        "meaning": "Ang Hari sa Araw ng Paghuhukom."
+      },
+      {
+        "trans": "Iyyaka na'budu wa iyyaka nasta'in",
+        "meaning": "Ikaw lamang ang aming sinasamba at sa Iyo lamang kami humihingi ng tulong."
+      },
+      {
+        "trans": "Ihdinas-siratal-mustaqim",
+        "meaning": "Patnubayan Mo kami sa matuwid na landas;"
+      },
+      {
+        "trans": "Siratal-ladhina an'amta 'alayhim",
+        "meaning": "Ang landas ng mga biniyayaan Mo;"
+      },
+      {
+        "trans": "Ghayril-maghdubi 'alayhim wa lad-dallin",
+        "meaning": "Hindi ang landas ng mga kinapootan Mo, ni ng mga naligaw."
+      },
+      {
+        "trans": "Amin",
+        "meaning": "O aming Panginoon, dinggin Mo ang aming panalangin."
+      }
+    ],
+    "kevserParts": [
+      {
+        "trans": "Inna a'taynakal-kawthar",
+        "meaning": "Katotohanan, ipinagkaloob Namin sa iyo ang Al-Kawthar (masaganang biyaya)."
+      },
+      {
+        "trans": "Fasalli lirabbika wanhar",
+        "meaning": "Kaya mag-salah ka para sa iyong Panginoon at mag-alay ng sakripisyo."
+      },
+      {
+        "trans": "Inna shani'aka huwal-abtar",
+        "meaning": "Katotohanan, ang sinumang napopoot sa iyo ang siyang mapuputulan ng biyaya."
+      }
+    ],
+    "ihlasParts": [
+      {
+        "trans": "Qul huwallahu ahad",
+        "meaning": "Sabihin mo: Siya si Allah, ang Nag-iisa."
+      },
+      {
+        "trans": "Allahus-samad",
+        "meaning": "Si Allah ay As-Samad (ang Walang Hanggang Kanlungan na inaasahan ng lahat)."
+      },
+      {
+        "trans": "Lam yalid wa lam yulad",
+        "meaning": "Hindi Siya nagkaanak at hindi Siya ipinanganak."
+      },
+      {
+        "trans": "Wa lam yakun lahu kufuwan ahad",
+        "meaning": "At walang sinuman o anuman ang maihahalintulad sa Kanya."
+      }
+    ],
+    "ruku": {
+      "trans": "Subhana Rabbiyal-'Azim",
+      "meaning": "Luwalhati sa aking Panginoon, ang Pinakadakila."
+    },
+    "kavme": {
+      "trans": "Sami'allahu liman hamidah. Rabbana lakal-hamd.",
+      "meaning": "Dinirinig ni Allah ang sinumang pumupuri sa Kanya. O aming Panginoon, sa Iyo ang lahat ng papuri."
+    },
+    "secde": {
+      "trans": "Subhana Rabbiyal-A'la",
+      "meaning": "Luwalhati sa aking Panginoon, ang Kataas-taasan."
+    },
+    "celse": {
+      "trans": "Allahu Akbar (Maikling pag-upo sa pagitan ng dalawang sujud)",
+      "meaning": "Umupo nang sandali mula sa unang sujud nang kasingtagal ng isang tasbih, pagkatapos ay bumalik sa ikalawang sujud."
+    },
+    "tahiyyatParts": [
+      {
+        "trans": "At-tahiyyatu lillahi was-salawatu wat-tayyibat",
+        "meaning": "Ang lahat ng pagbati, pagsamba, at mabubuting gawa ay ukol lamang kay Allah."
+      },
+      {
+        "trans": "As-salamu 'alayka ayyuhan-nabiyyu wa rahmatullahi wa barakatuh",
+        "meaning": "Sumaiyo ang kapayapaan, O Propeta, gayundin ang habag at mga pagpapala ni Allah."
+      },
+      {
+        "trans": "As-salamu 'alayna wa 'ala 'ibadillahis-salihin",
+        "meaning": "Sumasaamin ang kapayapaan at sa lahat ng matutuwid na lingkod ni Allah."
+      },
+      {
+        "trans": "Ash-hadu an la ilaha illallah",
+        "meaning": "Sumasaksi ako na walang ibang diyos na karapat-dapat sambahin kundi si Allah."
+      },
+      {
+        "trans": "Wa ash-hadu anna Muhammadan 'abduhu wa rasuluh",
+        "meaning": "At sumasaksi ako na si Muhammad ay Kanyang lingkod at sugo."
+      }
+    ],
+    "salliParts": [
+      {
+        "trans": "Allahumma salli 'ala Muhammadin wa 'ala ali Muhammad",
+        "meaning": "O Allah! Ipagkaloob Mo ang Iyong habag at pagpapala kay Muhammad at sa pamilya ni Muhammad."
+      },
+      {
+        "trans": "Kama sallayta 'ala Ibrahima wa 'ala ali Ibrahim",
+        "meaning": "Gaya ng pagkakaloob Mo ng habag kay Ibrahim at sa pamilya ni Ibrahim."
+      },
+      {
+        "trans": "Innaka hamidun majid",
+        "meaning": "Katotohanan, Ikaw ang Karapat-dapat sa Papuri at ang Maluwalhati."
+      }
+    ],
+    "barikParts": [
+      {
+        "trans": "Allahumma barik 'ala Muhammadin wa 'ala ali Muhammad",
+        "meaning": "O Allah! Pagpalain Mo si Muhammad at ang pamilya ni Muhammad."
+      },
+      {
+        "trans": "Kama barakta 'ala Ibrahima wa 'ala ali Ibrahim",
+        "meaning": "Gaya ng pagpapala Mo kay Ibrahim at sa pamilya ni Ibrahim."
+      },
+      {
+        "trans": "Innaka hamidun majid",
+        "meaning": "Katotohanan, Ikaw ang Karapat-dapat sa Papuri at ang Maluwalhati."
+      }
+    ],
+    "selamSag": {
+      "trans": "As-salamu 'alaykum wa rahmatullah (Sa Kanan)",
+      "meaning": "Ibaling ang ulo sa kanang balikat at magbigay ng salam: Sumainyo ang kapayapaan at habag ni Allah."
+    },
+    "selamSol": {
+      "trans": "As-salamu 'alaykum wa rahmatullah (Sa Kaliwa)",
+      "meaning": "Ibaling ang ulo sa kaliwang balikat at magbigay ng salam: Sumainyo ang kapayapaan at habag ni Allah."
+    }
+  },
+  "vakitler": {
+    "sabah": {
+      "name": "Fajr",
+      "sub": "Salah sa Fajr (Madaling-Araw)",
+      "summary": "2 raka'at na fard na salah.",
+      "rekatLabel": "2 Raka'at Fard",
+      "niyet": "Nagpapasya akong isagawa ang fard na salah sa Fajr (Madaling-Araw) ngayong araw para sa kaluguran ni Allah."
+    },
+    "ogle": {
+      "name": "Dhuhr",
+      "sub": "Salah sa Dhuhr (Tanghali)",
+      "summary": "4 raka'at na fard na salah.",
+      "rekatLabel": "4 Raka'at Fard",
+      "niyet": "Nagpapasya akong isagawa ang fard na salah sa Dhuhr (Tanghali) ngayong araw para sa kaluguran ni Allah."
+    },
+    "ikindi": {
+      "name": "Asr",
+      "sub": "Salah sa Asr (Hapon)",
+      "summary": "4 raka'at na fard na salah.",
+      "rekatLabel": "4 Raka'at Fard",
+      "niyet": "Nagpapasya akong isagawa ang fard na salah sa Asr (Hapon) ngayong araw para sa kaluguran ni Allah."
+    },
+    "aksam": {
+      "name": "Maghrib",
+      "sub": "Salah sa Maghrib (Takipsilim)",
+      "summary": "3 raka'at na fard na salah.",
+      "rekatLabel": "3 Raka'at Fard",
+      "niyet": "Nagpapasya akong isagawa ang fard na salah sa Maghrib (Takipsilim) ngayong araw para sa kaluguran ni Allah."
+    },
+    "yatsi": {
+      "name": "Isha",
+      "sub": "Salah sa Isha (Gabi)",
+      "summary": "4 raka'at na fard na salah.",
+      "rekatLabel": "4 Raka'at Fard",
+      "niyet": "Nagpapasya akong isagawa ang fard na salah sa Isha (Gabi) ngayong araw para sa kaluguran ni Allah."
+    }
+  },
+  "abdestSteps": [
+    {
+      "title": "Niyyah (Intensyon) at Bismillah",
+      "farz": false,
+      "badge": "Sunnah",
+      "desc": "Gawin ang intensyon sa puso na “Nagpapasya akong magsagawa ng Wudu para sa kaluguran ni Allah” at bigkasin ang “Bismillahir-Rahmanir-Rahim”."
+    },
+    {
+      "title": "Paghuhugas ng mga Kamay Hanggang Pulso",
+      "farz": false,
+      "badge": "Sunnah",
+      "desc": "Hugasan nang tatlong beses ang magkabilang kamay hanggang pulso habang kinukuskos ang pagitan ng mga daliri."
+    },
+    {
+      "title": "Pagmumumog (Madmadah)",
+      "farz": false,
+      "badge": "Sunnah",
+      "desc": "Kumuha ng tubig gamit ang kanang palad at magmumog nang tatlong beses."
+    },
+    {
+      "title": "Paglilinis ng Ilong (Istinshaq)",
+      "farz": false,
+      "badge": "Sunnah",
+      "desc": "Suminghot ng kaunting tubig sa ilong gamit ang kanang palad nang tatlong beses at linisin ito gamit ang kaliwang kamay."
+    },
+    {
+      "title": "Paghuhugas ng Mukha",
+      "farz": true,
+      "badge": "Fard",
+      "desc": "Hugasan nang tatlong beses ang buong mukha mula sa tinutubuan ng buhok sa noo hanggang sa ilalim ng baba, at mula sa isang tainga hanggang sa kabilang tainga. (Ayon sa Shafi'i Madhhab, kailangan ding isabay ang intensyon ng Wudu habang hinuhugasan ang mukha.)"
+    },
+    {
+      "title": "Paghuhugas ng mga Braso Kasama ang Siko",
+      "farz": true,
+      "badge": "Fard",
+      "desc": "Una ang kanang braso, pagkatapos ang kaliwang braso; hugasan nang tig-tatlong beses kasama ang mga siko nang walang maiiwang tuyong bahagi."
+    },
+    {
+      "title": "Paghaplos sa Ulo (Masah)",
+      "farz": true,
+      "badge": "Fard",
+      "desc": "Haplusin gamit ang basang kamay ang kahit sangkapat man lang ng ulo."
+    },
+    {
+      "title": "Paghaplos sa mga Tainga at Leeg",
+      "farz": false,
+      "badge": "Sunnah",
+      "desc": "Haplusin ang loob ng mga tainga gamit ang hinliliit, ang likod ng tainga gamit ang hinlalaki, at ang leeg gamit ang likod ng mga kamay."
+    },
+    {
+      "title": "Paghuhugas ng mga Paa Kasama ang Bukong-bukong",
+      "farz": true,
+      "badge": "Fard",
+      "desc": "Una ang kanang paa, pagkatapos ang kaliwang paa; hugasan nang tig-tatlong beses simula sa pagitan ng mga daliri ng paa hanggang sa bukong-bukong."
+    }
+  ],
+  "sartlar": {
+    "disTitle": "6 na Panlabas na Kondisyon (Mga Paghahanda)",
+    "icTitle": "6 na Panloob na Kondisyon (Mga Haligi ng Salah)",
+    "dis": [
+      {
+        "name": "Paglilinis mula sa Hadath",
+        "desc": "Ang pagpapadalisay mula sa ritwal na karumihan sa pamamagitan ng Wudu (paghuhugas) o Ghusl (ganap na paliligo)."
+      },
+      {
+        "name": "Paglilinis mula sa Najasah",
+        "desc": "Ang pagiging malinis ng katawan, kasuotan, at lugar ng pagsasalah mula sa anumang nakikitang dumi o karumihan."
+      },
+      {
+        "name": "Pagtakip ng Awrah",
+        "desc": "Ang maayos na pagtakip sa mga bahagi ng katawan na ipinag-uutos ng Islam na takpan sa salah."
+      },
+      {
+        "name": "Pagharap sa Qibla",
+        "desc": "Ang pagharap sa direksyon ng Ka'bah sa Makkah (Qibla) habang nagsasalah."
+      },
+      {
+        "name": "Takdang Oras ng Salah",
+        "desc": "Ang pagsasagawa ng bawat salah pagkapasok ng nakatakdang oras nito."
+      },
+      {
+        "name": "Niyyah (Intensyon)",
+        "desc": "Ang pag-alam sa puso kung aling salah ang isasagawa at pagtutuon nito para kay Allah."
+      }
+    ],
+    "ic": [
+      {
+        "name": "Takbiratul Ihram",
+        "desc": "Ang pagpasok sa salah sa pamamagitan ng pagbigkas ng panimulang takbir na “Allahu Akbar”."
+      },
+      {
+        "name": "Qiyam (Pagtayo)",
+        "desc": "Ang pagtayo nang tuwid sa salah para sa sinumang may kakayahang tumayo."
+      },
+      {
+        "name": "Qira'ah (Pagbigkas)",
+        "desc": "Ang pagbigkas ng Surah Al-Fatihah at karagdagang surah mula sa Banal na Qur'an habang nakatayo."
+      },
+      {
+        "name": "Ruku (Pagyuko)",
+        "desc": "Ang pagyuko mula sa baywang nang nakahawak ang mga kamay sa mga tuhod at pagtigil nang sandali."
+      },
+      {
+        "name": "Sujud (Pagpapatirapa)",
+        "desc": "Ang ganap na pagpapatirapa kung saan nakalapat sa sahig ang noo, ilong, mga palad, mga tuhod, at mga daliri ng paa."
+      },
+      {
+        "name": "Qa'dah Akhirah (Huling Pag-upo)",
+        "desc": "Ang pag-upo sa pagtatapos ng salah nang sapat ang tagal upang mabigkas ang At-Tahiyyat."
+      }
+    ]
+  },
+  "poseMeta": {
+    "niyet": {
+      "title": "Niyyah (Intensyon)",
+      "cue": "Humarap sa Qibla at gawin ang intensyon sa puso."
+    },
+    "tekbir": {
+      "title": "Takbiratul Ihram",
+      "cue": "Itaas ang mga kamay at bigkasin ang takbir."
+    },
+    "kiyam": {
+      "title": "Qiyam (Pagtayo)",
+      "cue": "Tumayo nang tuwid habang nakalagay ang mga kamay at bigkasin ang Qira'ah."
+    },
+    "ruku": {
+      "title": "Ruku (Pagyuko)",
+      "cue": "Yumuko nang tuwid ang likod at ilagay ang mga kamay sa mga tuhod."
+    },
+    "kavme": {
+      "title": "Qawmah (Pagtayo mula sa Ruku)",
+      "cue": "Bumalik sa ganap na tuwid na pagtayo mula sa ruku."
+    },
+    "secde": {
+      "title": "Sujud (Pagpapatirapa)",
+      "cue": "Ilapat sa sahig ang noo, ilong, mga palad, mga tuhod, at mga daliri ng paa."
+    },
+    "celse": {
+      "title": "Jalsah (Pagitan ng Sujud)",
+      "cue": "Umupo nang sandali sa pagitan ng dalawang sujud."
+    },
+    "oturus": {
+      "title": "Pag-upo (Qa'dah)",
+      "cue": "Umupo nang maayos at ilagay ang mga kamay sa mga hita/tuhod."
+    },
+    "selam_sag": {
+      "title": "Salam sa Kanan",
+      "cue": "Ibaling ang ulo sa kanang balikat at magbigay ng salam."
+    },
+    "selam_sol": {
+      "title": "Salam sa Kaliwa",
+      "cue": "Ibaling ang ulo sa kaliwang balikat at magbigay ng salam."
+    }
+  },
+  "steps": {
+    "prepLabel": "Paghahanda",
+    "niyetBanner": "Pagbigkas ng Niyyah",
+    "niyetMeaning": "Humarap sa Qibla at gawin sa puso ang intensyon para sa salah na isasagawa.",
+    "startLabel": "Simula",
+    "iftitahBanner": "Takbiratul Ihram",
+    "rekatLabelTpl": "Ika-{r} Raka'at",
+    "subhaneke": "Du'a na Subhanaka",
+    "euzu": "Ta'awwudh (A'udhu)",
+    "besmele": "Bismillah",
+    "fatiha": "Surah Al-Fatihah",
+    "kevser": "Surah Al-Kawthar",
+    "ihlas": "Surah Al-Ikhlas",
+    "rukuTekbir": "Takbir para sa Ruku",
+    "rukuTekbirMeaning": "Yumuko sa ruku habang binibigkas ang “Allahu Akbar” (Si Allah ang Pinakadakila).",
+    "ruku": "Ruku",
+    "kavme": "Pagtayo mula sa Ruku (I'tidal)",
+    "secde1Tekbir": "Takbir para sa Sujud",
+    "secde1TekbirMeaning": "Magpatirapa sa sujud habang binibigkas ang “Allahu Akbar” (Si Allah ang Pinakadakila).",
+    "secde1": "Unang Sujud",
+    "celseTekbir": "Takbir sa Pag-upo sa Pagitan ng Sujud",
+    "celseTekbirMeaning": "Umupo nang sandali mula sa sujud sa pagitan ng dalawang sujud habang binibigkas ang “Allahu Akbar” (Si Allah ang Pinakadakila).",
+    "secde2Tekbir": "Takbir para sa Sujud",
+    "secde2TekbirMeaning": "Magpatirapa sa ikalawang sujud habang binibigkas ang “Allahu Akbar” (Si Allah ang Pinakadakila).",
+    "secde2": "Ikalawang Sujud",
+    "rekat2End": "Katapusan ng Ika-2 Raka'at",
+    "firstSitTekbir": "Takbir para sa Unang Pag-upo",
+    "sitTekbirMeaning": "Bigkasin ang “Allahu Akbar” (Si Allah ang Pinakadakila) habang pumupwesto sa pag-upo.",
+    "firstSitTahiyyat": "Unang Pag-upo · At-Tahiyyat",
+    "lastSitLabel": "Huling Pag-upo",
+    "lastSitTekbir": "Takbir para sa Huling Pag-upo",
+    "lastSitTahiyyat": "Huling Pag-upo · At-Tahiyyat",
+    "salli": "Allahumma Salli",
+    "barik": "Allahumma Barik",
+    "finishLabel": "Pagtatapos",
+    "selamSag": "Salam sa Kanan",
+    "selamSol": "Salam sa Kaliwa",
+    "standNextLabelTpl": "Pagtayo para sa Ika-{r} Raka'at",
+    "standNextTekbirTpl": "Takbir para sa Ika-{r} Raka'at",
+    "standNextMeaningTpl": "Tumayo mula sa sujud para sa ika-{r} raka'at habang binibigkas ang “Allahu Akbar” (Si Allah ang Pinakadakila).",
+    "stand3Label": "Pagtayo para sa Ika-3 Raka'at",
+    "stand3Tekbir": "Takbir para sa Ika-3 Raka'at",
+    "stand3Meaning": "Tumayo mula sa unang pag-upo para sa ika-3 raka'at habang binibigkas ang “Allahu Akbar” (Si Allah ang Pinakadakila)."
+  },
+  "methodShort": {
+    "DIYANET": "Diyanet",
+    "MWL": "MWL",
+    "ISNA": "ISNA",
+    "UMM_AL_QURA": "Umm al-Qura",
+    "EGYPTIAN": "Ehipto",
+    "KARACHI": "Karachi",
+    "SINGAPORE": "Singapore",
+    "DUBAI": "Dubai",
+    "KUWAIT": "Kuwait",
+    "QATAR": "Qatar",
+    "TEHRAN": "Tehran"
+  },
+  "methodFull": {
+    "AUTO": "Awtomatiko (Ayon sa Rehiyon)",
+    "DIYANET": "Diyanet (Turkey)",
+    "MWL": "Muslim World League (MWL)",
+    "ISNA": "ISNA (Hilagang Amerika)",
+    "UMM_AL_QURA": "Umm al-Qura (Makkah)",
+    "EGYPTIAN": "Egyptian General Authority",
+    "KARACHI": "University of Islamic Sciences, Karachi",
+    "SINGAPORE": "Singapore / Malaysia (MUIS)",
+    "DUBAI": "Dubai / UAE",
+    "KUWAIT": "Kuwait",
+    "QATAR": "Qatar",
+    "TEHRAN": "Tehran"
+  },
+  "timeRows": {
+    "imsak": "Imsak",
+    "gunes": "Pagsikat ng Araw",
+    "ogle": "Dhuhr (Tanghali)",
+    "ikindi": "Asr (Hapon)",
+    "aksam": "Maghrib (Takipsilim)",
+    "yatsi": "Isha (Gabi)",
+    "nextBadge": "Susunod"
+  },
+  "vakitLabels": {
+    "sabah": "Fajr",
+    "ogle": "Dhuhr",
+    "ikindi": "Asr",
+    "aksam": "Maghrib",
+    "yatsi": "Isha"
+  },
+  "statusLabels": {
+    "on_time_30": "Unang 30 min",
+    "in_time": "31-60 min",
+    "qada": "60 min+"
+  },
+  "ui": {
+    "progressPillTpl": "{done} / {total} fard",
+    "stepMetaTpl": "Hakbang {idx} / {total}",
+    "playAria": "I-play",
+    "pauseAria": "I-pause",
+    "audioVoice": "Boses",
+    "audioChime": "Tunog",
+    "audioSilent": "Tahimik",
+    "genderMalePill": "Para sa Lalaki",
+    "genderFemalePill": "Para sa Babae",
+    "copiedBtn": "Nakopya ✓",
+    "copyBtn": "Kopyahin ang Code",
+    "offlineFoundTpl": "Nakahanap ng {n} lokasyon (offline na katalogo). Para sa mas maliliit na lugar, pindutin ang \"Hanapin sa Mundo\".",
+    "offlineNotFound": "Walang tugma sa naka-save na katalogo. Maaari kang maghanap online gamit ang \"Hanapin sa Mundo\".",
+    "searchMinChars": "Maglagay ng kahit 2 letra upang maghanap.",
+    "searchingOnline": "Naghahanap sa buong mundo...",
+    "onlineFoundTpl": "Nakahanap ng {n} resulta sa buong mundo:",
+    "onlineNotFound": "Walang nakuhang resulta online o walang tugma. Suriin ang iyong koneksyon sa internet.",
+    "searchError": "Nagkaroon ng error habang naghahanap.",
+    "selectedLocTpl": "Napiling lokasyon: {prov} / {dist}",
+    "selectedCustomLocTpl": "Napili mula sa pandaigdigang lokasyon: {prov} / {dist}",
+    "tzPillTpl": "Time Zone: {tz} · Pamantayan: {method}",
+    "localTimeTpl": "Lokal na Oras: {hm}",
+    "syncOfflineTpl": "Offline mode: {n} tala ang naghihintay sa lokal na memorya. Awtomatiko itong ipapadala sa cloud kapag may internet na.",
+    "syncPendingTpl": "Naghihintay ng cloud sync ({n} tala). Awtomatiko itong maipapadala kapag nakakonekta sa internet.",
+    "syncSuccess": "Matagumpay na na-sync sa cloud ang lahat ng nakabinbing lokal na tala ✓",
+    "optLoggedTpl": "{base} (Naitala na ngayon)",
+    "optActiveTpl": "{base} (Kasalukuyang oras)",
+    "optQadaTpl": "{base} (Qada · Nakaraang oras)",
+    "optClosedTpl": "{base} (Sarado)",
+    "errInvalidName": "Mangyaring maglagay ng wastong Username.",
+    "errBirthFormat": "Ilagay ang petsa ng kapanganakan bilang Araw (2), Buwan (2), at Taon (4) na mga numero.",
+    "errBridgeUnavailable": "Hindi maabot ang tulay ng datos ng app.",
+    "errInvalidBirth": "Mangyaring maglagay ng wastong petsa ng kapanganakan.",
+    "errProfileCreate": "Hindi nagawa ang profile. Pakisuri ang mga detalye.",
+    "regOfflineHint": "Nai-save nang offline; awtomatiko itong ipapadala sa cloud kapag bumalik ang koneksyon sa internet.",
+    "errRegisterGeneric": "Nagkaroon ng error habang nagrerehistro.",
+    "errSelectCode": "Mangyaring piliin ang iyong 10-digit na personal na numero mula sa dropdown menu.",
+    "errSelectCodeFirst": "Mangyaring piliin muna ang iyong 10-digit na personal na numero mula sa dropdown menu.",
+    "errCloudUnavailable": "Hindi makakonekta sa cloud database. Suriin ang iyong koneksyon sa internet.",
+    "errCodeRecordsNotFound": "Walang nahanap na tala para sa 10-digit na numerong ito.",
+    "errDateTimeRequired": "Mangyaring pumili ng petsa at oras.",
+    "savingStatus": "Sine-save...",
+    "errCodeNotFound": "Hindi nahanap ang 10-digit na numero. Maaari kang gumawa muna ng bagong numero sa ibaba.",
+    "errDuplicatePrayer": "May naitala nang salah para sa oras na ito ngayong araw; hindi pinapayagan ang pangalawang tala para sa parehong oras.",
+    "errPastDate": "Hindi tinatanggap ang mga salah mula kahapon at mga nakaraang araw.",
+    "errFutureDate": "Hindi maaaring magtala ng salah para sa hinaharap na petsa.",
+    "errFutureTime": "Hindi maaaring magtala ng salah para sa hinaharap na oras.",
+    "errFuturePrayer": "Hindi maaaring itala ang mga susunod na salah na hindi pa pumapasok ang oras.",
+    "errOldQada": "Lumipas na ang oras ng salah na ito; tanging ang kasalukuyang aktibong oras lamang ang maaaring itala.",
+    "errBeforeStart": "Hindi maaaring mas maaga ang napiling oras kaysa sa simula ng oras ng salah na ito.",
+    "errInvalidDateTime": "Mangyaring maglagay ng wastong petsa at oras.",
+    "errCloudConnect": "Hindi makakonekta sa cloud database. Suriin ang iyong koneksyon sa internet at subukan muli.",
+    "errSaveGeneric": "Hindi nai-save ang salah. Pakisuri ang mga detalye.",
+    "savedCloudTpl": "Nai-save ang salah sa {vakit} at naipadala sa cloud ({status}: +{score} puntos).",
+    "savedLocalTpl": "Nai-save ang salah sa {vakit} sa lokal na memorya ({status}: +{score} puntos). Awtomatiko itong ipapadala sa cloud kapag may internet na.",
+    "errSaveException": "Nagkaroon ng error habang sine-save.",
+    "errPickUserToDelete": "Mangyaring piliin muna ang user na nais mong alisin mula sa listahang \"Pumili\".",
+    "errNoUsersToDelete": "Walang nakarehistrong user na maaaring burahin sa sistema.",
+    "confirmDeleteUserTpl": "Aalisin mo lamang ang user na {label} mula sa lokal na listahan sa device na ito (mananatili ang mga tala sa server). Sigurado ka ba?",
+    "deletingUserStatus": "Inaalis ang user mula sa lokal na listahan...",
+    "errDeleteUserFailed": "Hindi nabura ang user.",
+    "deletedUserDoneTpl": "Naalis na ang user na {label} mula sa lokal na listahan. Napanatili ang datos sa server; kung gagawa ka ng bagong user, bibigyan ito ng bagong 10-digit na numero.",
+    "errDeleteUserException": "Nagkaroon ng error habang binubura ang user.",
+    "errPickRecordToDelete": "Mangyaring pindutin sa ibaba ang tala ng salah na nais mong burahin upang piliin ito.",
+    "confirmDeleteRecordTpl": "Nais mo bang permanenteng burahin ang talang {date} · {vakit} · {time} ({score} puntos)?",
+    "deletingRecordStatus": "Binubura ang tala...",
+    "errCloudPermDenied": "Tinanggihan ang pahintulot na magbura sa cloud. Suriin ang mga panuntunan ng Firestore.",
+    "errDeleteRecordFailed": "Hindi nabura ang tala.",
+    "deletedRecordCloudTpl": "Nabura na ang talang {date} · {vakit} mula sa device at cloud.",
+    "deletedRecordLocalTpl": "Nabura na ang talang {date} · {vakit} sa device. Mabubura rin ito sa cloud kapag may internet na.",
+    "errDeleteRecordException": "Nagkaroon ng error habang binubura ang tala.",
+    "profileMetaTpl": "Petsa ng Kapanganakan: {birth} · Code: {code}",
+    "noRecordsYet": "Wala pang tala ng salah.",
+    "localPendingBadge": "⏳ Lokal",
+    "ptsShortTpl": "{score} pts",
+    "pageAriaTpl": "Pahina {n}",
+    "totalScoreLeftTpl": "Kabuuang Puntos ({n} Salah)",
+    "totalScoreRightTpl": "{score} Puntos",
+    "errEnterFullCode": "Mangyaring ilagay nang kumpleto ang 10-digit na personal na numero.",
+    "errUserNotFound": "Walang nahanap na user para sa 10-digit na numerong ito.",
+    "errQueryException": "Nagkaroon ng error habang nagsusuri.",
+    "tabAllTpl": "Lahat ({n})",
+    "tabPageTpl": "Tab {n}",
+    "noRecordsInTab": "Walang tala ng salah sa tab na ito.",
+    "tabScoreLeftTpl": "Tab: {tabScore} Puntos · Kabuuang Pangkalahatan",
+    "pdfNotReady": "Hindi pa handa ang tagagawa ng PDF.",
+    "pdfPreparing": "Inihahanda ang PDF...",
+    "pdfCreated": "Nagawa na ang ulat na PDF.",
+    "errCloudUserNotFound": "Walang nahanap na user sa cloud para sa 10-digit na numerong ito.",
+    "errPdfCreate": "Hindi nagawa ang PDF.",
+    "errPdfException": "Nagkaroon ng error habang ginagawa ang PDF."
+  }
+};
+</script>
+<script src="../vendor/firebase/firebase-app-compat.js"></script>
+<script src="../vendor/firebase/firebase-auth-compat.js"></script>
+<script src="../vendor/firebase/firebase-firestore-compat.js"></script>
+<script src="../locations_data.js"></script>
+<script src="../namaz-web-bridge.js"></script>
+<script src="app-engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="sq" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shkathtësia e Namazit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="app" id="appRoot">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="backBtn" class="icon-btn hidden" type="button" aria-label="Kthehu mbrapa">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+          </button>
+          <div class="topbar-title-group">
+            <span id="topbarEyebrow" class="topbar-eyebrow">Udhëzues hap pas hapi</span>
+            <h1 id="topbarTitle" class="topbar-title">Shkathtësia e Namazit</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button id="topVakitlerBtn" class="icon-btn" type="button" aria-label="Kohët e Namazit" title="Kohët e Namazit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 15.5 14" />
+            </svg>
+          </button>
+          <button id="topEgitimciBtn" class="icon-btn" type="button" aria-label="Faqja e Mësuesit" title="Faqja e Mësuesit">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="12" rx="1.8" fill="#10b981" stroke="#065f46" stroke-width="1.6"/>
+              <path d="M7 10h6M7 13h4" stroke="#ecfdf5" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M8 16l-2 4M16 16l2 4M12 16v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button id="topSartlarBtn" class="icon-btn" type="button" aria-label="Abdesi dhe Kushtet e Namazit" title="Abdesi dhe Kushtet e Namazit">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7.5C4 6.7 4.7 6 5.5 6H12v9H5.5C4.7 15 4 14.3 4 13.5v-6z" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
+              <path d="M20 7.5C20 6.7 19.3 6 18.5 6H12v9h6.5c.8 0 1.5-.7 1.5-1.5v-6z" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>
+              <path d="M7 19l5-4 5 4" stroke="#78350f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button id="settingsBtn" class="icon-btn" type="button" aria-label="Cilësimet" title="Cilësimet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent">
+        <section id="homeView" class="view" aria-label="Zgjedhja e kohës së namazit">
+          <div class="home-intro">
+            <div>
+              <h2 class="home-heading">Zgjidhni Namazin</h2>
+              <p class="home-lede">Që çdokush i çdo moshe ta falë namazin me lehtësi...</p>
+            </div>
+          </div>
+
+          <button id="resumeBanner" class="resume-banner hidden" type="button">
+            <div>
+              <span class="resume-label">Ku keni mbetur</span>
+              <span id="resumeTitle" class="resume-title"></span>
+            </div>
+            <span class="resume-cta">Vazhdo ›</span>
+          </button>
+
+          <div class="vakit-grid">
+            <button class="vakit-card" type="button" data-vakit="sabah">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gSabah" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#3b537d"/>
+                      <stop offset="50%" stop-color="#a291a8"/>
+                      <stop offset="82%" stop-color="#f2cba8"/>
+                      <stop offset="100%" stop-color="#fae4c4"/>
+                    </linearGradient>
+                    <radialGradient id="sSabah" cx="50%" cy="82%" r="36%">
+                      <stop offset="0%" stop-color="#fffef5"/>
+                      <stop offset="45%" stop-color="#fde39b" stop-opacity="0.85"/>
+                      <stop offset="100%" stop-color="#f5ba88" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gSabah)"/>
+                  <circle cx="60" cy="94" r="38" fill="url(#sSabah)"/>
+                  <circle cx="60" cy="96" r="14" fill="#fffdf0"/>
+                  <path d="M0 98 Q30 88 60 96 T120 94 L120 120 L0 120 Z" fill="#c7b8a8" opacity="0.55"/>
+                  <path d="M0 106 Q38 98 74 106 T120 104 L120 120 L0 120 Z" fill="#9d9087" opacity="0.65"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Sabahu</div>
+                <div class="vakit-sub">2 Rekate Farz</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="ogle">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gOgle" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#b8d9eb"/>
+                      <stop offset="60%" stop-color="#e5f0ea"/>
+                      <stop offset="100%" stop-color="#f9edd2"/>
+                    </linearGradient>
+                    <radialGradient id="sOgle" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#fff6b8"/>
+                      <stop offset="55%" stop-color="#f6cc52"/>
+                      <stop offset="100%" stop-color="#f6cc52" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gOgle)"/>
+                  <circle cx="74" cy="36" r="24" fill="url(#sOgle)"/>
+                  <circle cx="74" cy="36" r="10.5" fill="#ffd95a"/>
+                  <path d="M12 48 Q26 40 42 46 Q52 42 60 48 L12 48 Z" fill="#ffffff" opacity="0.72"/>
+                  <path d="M72 68 Q86 60 100 66 Q110 62 118 68 L72 68 Z" fill="#ffffff" opacity="0.65"/>
+                  <path d="M0 90 Q28 70 58 88 T120 82 L120 120 L0 120 Z" fill="#e6cf9f"/>
+                  <path d="M0 102 Q44 86 82 104 T120 98 L120 120 L0 120 Z" fill="#d3b479"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Dreka</div>
+                <div class="vakit-sub">4 Rekate Farz</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="ikindi">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gIkindi" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#879da8"/>
+                      <stop offset="45%" stop-color="#e9b26a"/>
+                      <stop offset="100%" stop-color="#f7c873"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gIkindi)"/>
+                  <polygon points="78,34 14,92 38,98" fill="#ffe6a3" opacity="0.28"/>
+                  <polygon points="78,34 46,98 72,102" fill="#ffe6a3" opacity="0.22"/>
+                  <circle cx="78" cy="34" r="11" fill="#fff1b0"/>
+                  <path d="M8 52 Q24 42 42 50 Q56 44 68 54 L8 54 Z" fill="#f9d89c" opacity="0.6"/>
+                  <path d="M0 88 Q32 72 62 88 T120 82 L120 120 L0 120 Z" fill="#d48446"/>
+                  <path d="M0 100 Q40 84 78 100 T120 96 L120 120 L0 120 Z" fill="#9c4e2b"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Ikindia</div>
+                <div class="vakit-sub">4 Rekate Farz</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="aksam">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gAksam" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#6b5c82"/>
+                      <stop offset="45%" stop-color="#d26c68"/>
+                      <stop offset="85%" stop-color="#f59e56"/>
+                      <stop offset="100%" stop-color="#f7b963"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gAksam)"/>
+                  <circle cx="60" cy="72" r="18" fill="#ffd27d" opacity="0.45"/>
+                  <circle cx="60" cy="72" r="11.5" fill="#ffb84d"/>
+                  <path d="M0 80 Q28 68 58 80 T120 76 L120 120 L0 120 Z" fill="#a85354" opacity="0.72"/>
+                  <path d="M0 94 Q38 82 74 96 T120 92 L120 120 L0 120 Z" fill="#63324b" opacity="0.88"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Akshami</div>
+                <div class="vakit-sub">3 Rekate Farz</div>
+              </div>
+            </button>
+
+            <button class="vakit-card yatsi" type="button" data-vakit="yatsi">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gYatsi" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#111830"/>
+                      <stop offset="60%" stop-color="#1e294b"/>
+                      <stop offset="100%" stop-color="#2c3a63"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gYatsi)"/>
+                  <path d="M40 24 A13 13 0 1 0 54 44 A10.5 10.5 0 1 1 40 24 Z" fill="#fcd34d"/>
+                  <circle cx="76" cy="28" r="1.4" fill="#fde68a"/>
+                  <circle cx="90" cy="44" r="1.2" fill="#e2e8f0"/>
+                  <circle cx="66" cy="50" r="1.1" fill="#fde68a"/>
+                  <circle cx="28" cy="56" r="1.2" fill="#cbd5e1"/>
+                  <circle cx="96" cy="64" r="1.3" fill="#fde68a"/>
+                  <path d="M0 90 Q34 74 68 88 T120 84 L120 120 L0 120 Z" fill="#17223e"/>
+                  <path d="M0 102 Q42 88 82 102 T120 98 L120 120 L0 120 Z" fill="#0d1326"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Jacia</div>
+                <div class="vakit-sub">4 Rekate Farz</div>
+              </div>
+            </button>
+          </div>
+
+
+        </section>
+
+        <section id="prayerView" class="view hidden" aria-label="Shkathtësia e Namazit">
+          <div class="prayer-top-strip">
+            <span id="prayerContextChip" class="prayer-context-chip">Sabahu · 2 Rekate Farz</span>
+            <div class="prayer-quick-actions">
+              <button id="stepListToggleBtn" class="chip-action-btn" type="button" aria-expanded="false"><span class="step-check-dot" aria-hidden="true"></span><span>Hapat</span></button>
+              <span id="stepMeta" class="chip-action-btn" style="cursor:default;pointer-events:none;">Hapi 1 / 1</span>
+            </div>
+          </div>
+
+          <div class="progress-strip" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+
+          <div id="stepDrawer" class="step-drawer hidden" aria-label="Lista e hapave">
+            <div class="step-drawer-header">
+              <span class="step-drawer-title">Hapat e Namazit</span>
+              <div class="step-drawer-actions">
+                <button id="jumpToScoreStepBtn" class="step-score-pill-btn" type="button"><span class="step-check-dot" aria-hidden="true"></span><span>Pikët</span></button>
+                <button id="closeDrawerBtn" class="chip-action-btn" type="button">Mbyll</button>
+              </div>
+            </div>
+            <div id="stepDrawerList" style="display:flex;flex-direction:column;gap:var(--space-xs);"></div>
+          </div>
+
+          <div id="poseStage" class="pose-stage">
+            <div id="poseSvgWrap" class="pose-svg-wrap" aria-hidden="true"></div>
+            <div class="pose-info-col">
+              <span id="poseRekatTag" class="pose-rekat-tag">Fillimi</span>
+              <div id="poseTitle" class="pose-title">Nijeti</div>
+              <div id="poseCue" class="pose-cue">Kthehemi kah Kibla dhe bëjmë nijet me zemër.</div>
+            </div>
+            <div class="step-timer-track">
+              <div id="stepTimerFill" class="step-timer-fill"></div>
+            </div>
+          </div>
+
+          <div id="stepBanner" class="step-banner">Bëhet Nijeti</div>
+
+          <div class="reading-stage">
+            <div id="arabicLine" class="arabic-text"></div>
+            <div id="transLine" class="trans-text"></div>
+            <div id="meaningLine" class="meaning-text"></div>
+          </div>
+
+          <div id="completeCard" class="complete-card hidden">
+            <div class="complete-title">Kjo pjesë u përfundua</div>
+            <p style="margin:0;font-size:var(--label-size);color:var(--on-surface-variant);">
+              Namazin që falët mund ta regjistroni brenda aplikacionit me kodin tuaj personal 10-shifror, ta përsëritni nga fillimi ose të ktheheni në ekranin e kohëve të namazit.
+            </p>
+            <div style="display:flex;flex-direction:column;gap:var(--space-sm);align-items:center;width:100%;">
+              <button id="openNamazKayitBtn" class="btn-primary" type="button" style="width:100%;">
+                Regjistro Namazin Tim
+              </button>
+              <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;justify-content:center;width:100%;">
+                <button id="restartPrayerBtn" class="btn-secondary" type="button" style="flex:1;">Përsërit nga Fillimi</button>
+                <button id="backToRekatBtn" class="btn-primary" type="button" style="flex:1;">Kthehu te Namazet</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="sartlarView" class="view hidden" aria-label="Abdesi dhe Kushtet e Namazit">
+          <div class="sartlar-tab-container">
+            <div class="sartlar-sub-tab-bar">
+              <button id="sartlarMainTabBilgiler" class="sartlar-main-tab-btn" type="button">
+                <span>Informacione të Rëndësishme</span>
+              </button>
+            </div>
+            <div class="sartlar-main-tab-bar">
+              <button id="sartlarMainTabAbdest" class="sartlar-main-tab-btn active" type="button">
+                <span>Kushtet e Abdesit</span>
+              </button>
+              <button id="sartlarMainTabSartlar" class="sartlar-main-tab-btn" type="button">
+                <span>Kushtet e Namazit</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="sartlarAbdestContent">
+            <div id="abdestHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">PËRGATITJA PARA NAMAZIT</div>
+                <h2 class="abdest-header-title">Si merret Abdesi?</h2>
+                <p class="abdest-header-desc">Para se të fillohet abdesi, bëhet nijeti dhe thuhet «Bismil-lahir-rahmanir-rahim». Gjymtyrët lahen me radhë duke filluar nga ana e djathtë dhe duke pasur kujdes që të mos shpërdorohet uji.</p>
+              </div>
+            </div>
+            <div id="abdestStepsList" class="abdest-steps-list"></div>
+          </div>
+
+          <div id="sartlarNamazContent" class="hidden">
+            <div id="sartlarHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">12 SHTYLLA THEMELORE DHE PËRGATITJA</div>
+                <h2 class="abdest-header-title">Kushtet e Namazit</h2>
+                <p class="abdest-header-desc">Që namazi të jetë i vlefshëm, ekzistojnë gjashtë kushte përgatitore (jashtë namazit) që duhen plotësuar para fillimit dhe gjashtë shtylla (brenda namazit) që duhen zbatuar gjatë faljes.</p>
+              </div>
+            </div>
+            <div id="sartlarList" class="abdest-steps-list"></div>
+          </div>
+
+          <div id="sartlarBilgilerContent" class="hidden">
+            <div id="bilgilerHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">UDHËZUES DHE VËREJTJE</div>
+                <h2 class="abdest-header-title">Informacione të Rëndësishme</h2>
+                <p class="abdest-header-desc">Në këtë faqe gjenden informacione të rëndësishme dhe pika që kërkojnë vëmendje lidhur me abdesin dhe namazin. Disa prej tyre janë si më poshtë:</p>
+              </div>
+            </div>
+
+            <div class="abdest-steps-list">
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">1</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Në sexhde, pjesa e poshtme e gishtave të këmbëve duhet të prekë tokën dhe gishtat të jenë të mbështetur drejt Kibles.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">2</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Në sexhde, balli duhet të jetë i zbuluar dhe të prekë drejtpërdrejt vendin e sexhdes.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">3</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Gratë, në dallim nga burrat, gjatë rukusë dhe sexhdes nuk duhet t'i hapin bërrylat anash, por t'i mbajnë afër trupit.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">4</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Në ruku, sexhde dhe ulje duhet të qëndrohet i qetë pa lëvizur të paktën aq kohë sa të thuhet një herë «Subhanallah».</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">5</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Tekbiri fillestar «Allahu Ekber» duhet të merret duke qëndruar plotësisht në këmbë, jo duke u përkulur për ruku.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">6</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Tekbiret, suret dhe duatë nuk duhen lexuar vetëm me mendje, por duke lëvizur buzët aq sa t'i dëgjojë vetë personi.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">7</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Gjatë gjithë sexhdes duhet pasur kujdes që të dyja këmbët të mos shkëputen njëkohësisht nga toka.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">8</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Vendi ku bëhet sexhdja nuk duhet të jetë tepër i lartë në raport me nivelin e këmbëve dhe gjunjëve.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">9</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Gjatë namazit duhen shmangur lëvizjet e panevojshme dhe të njëpasnjëshme.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">10</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Gjatë namazit gjoksi dhe trupi nuk duhen kthyer larg drejtimit të Kibles.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">11</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Të folurit, e qeshura me zë dhe ngrënia ose pirja gjatë namazit e prishin namazin.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">12</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Në uljen e fundit duhet të ulemi të paktën aq kohë sa të lexohet «Et-Tehijjatu» dhe të dalim nga namazi duke dhënë selam.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-warning-box">
+              <div class="warning-title-row">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <span>Shënim i Rëndësishëm</span>
+              </div>
+              <p>Ky aplikacion namazi mund të përdoret për qëllime edukimi dhe mësimi. Nëse keni mësuar ta falni namazin vetë, nuk duhet ta përdorni aplikacionin si udhëzues gjatë faljes së namazit.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="egitimciView" class="view hidden" aria-label="Udhëzuesi për Mësuesin dhe Prindin">
+          <div class="abdest-header-card">
+            <div>
+              <div class="abdest-header-kicker">SISTEMI I NDJEKJES PËR MËSUES DHE PRINDËR</div>
+              <h2 class="abdest-header-title">Faqja e Mësuesit dhe Prindit</h2>
+              <p class="abdest-header-desc">Ky sistem nuk ka fjalëkalim të veçantë për faqen. Numri personal 10-shifror që i jepet përdoruesit gjendet vetëm te përdoruesi dhe te mësuesi apo prindi me të cilin ai e ndan atë. Duke shkruar më poshtë numrin 10-shifror, mund të shihni namazet e falura nga nxënësi/fëmija juaj, oraret, pikët dhe pikët totale, si dhe të krijoni raport PDF.</p>
+            </div>
+            <div class="egitimci-avatar-badge" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+          </div>
+
+          <div class="info-box attention-box">
+            <span class="setting-label" style="color:var(--primary);">Kujdes</span>
+            <p style="margin:0;">Edhe ata që e falin namazin pa përdorur aplikacionin mund të kalojnë drejtpërdrejt në hapin e fundit nga skeda <strong>Hapat</strong> e çdo faqeje namazi për të plotësuar formularin e regjistrimit dhe për të mbledhur pikë. Prandaj, plotësimi i formularit nuk do të thotë se namazi është falur hap pas hapi me aplikacionin.</p>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Kërkim me Numrin 10-Shifror</span>
+            <p>Shkruani numrin personal 10-shifror të personit që dëshironi të ndiqni.</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="eduCodeInput">Numri Personal 10-Shifror</label>
+                <div class="code-input-row">
+                  <input id="eduCodeInput" class="form-input" type="text" inputmode="numeric" maxlength="10" placeholder="P.sh.: 4829103756">
+                  <button id="eduSearchBtn" class="btn-primary" type="button" style="flex-shrink:0;padding:0 18px;">Kërko</button>
+                </div>
+              </div>
+            </div>
+            <div id="eduError" class="error-toast" aria-live="polite"></div>
+            <div id="eduBatchSection" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--outline-variant);display:flex;flex-direction:column;gap:8px;">
+              <span class="setting-label" style="margin-bottom:0;">Kërkim në Grup për Mësuesit</span>
+              <p style="margin:0;font-size:var(--label-size);color:var(--on-surface-variant);line-height:1.45;">Shkruani numrat personalë 10-shifrorë të ndarë me presje (,). Të gjithë nxënësit përgatiten në një skedar të vetëm PDF, ku secili fillon në faqe të re.</p>
+              <textarea id="eduBatchCodesInput" class="form-input" rows="3" placeholder="P.sh.: 4829103756, 1928374650, 7391048265" aria-label="Kërkim në Grup për Mësuesit" style="width:100%;min-height:76px;padding:10px 12px;resize:vertical;font-family:inherit;line-height:1.45;box-sizing:border-box;"></textarea>
+              <button id="eduBatchSearchBtn" class="btn-primary" type="button" style="width:100%;">Kërko në Grup</button>
+              <div id="eduBatchStatus" class="status-toast" style="margin-top:0;min-height:0;" aria-live="polite"></div>
+              <div id="eduBatchError" class="error-toast" style="margin-top:0;min-height:0;" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div id="eduReportCard" class="info-box hidden">
+            <div class="edu-report-header">
+              <div id="eduProfileSummary" style="min-width:0;display:flex;flex-direction:column;gap:2px;"></div>
+              <button id="eduPdfBtn" class="pdf-btn" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="12" y1="18" x2="12" y2="12"></line>
+                  <polyline points="9 15 12 18 15 15"></polyline>
+                </svg>
+                <span>Eksporto në PDF</span>
+              </button>
+            </div>
+            <div id="eduPdfStatus" class="status-toast" aria-live="polite"></div>
+            <div id="eduFilterTabs" class="edu-tabs-row" role="tablist" aria-label="Skedat e namazeve"></div>
+            <div id="eduPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="Skedat e faqeve"></div>
+            <div id="eduRecordsList" class="record-list"></div>
+            <div id="eduTotalScoreBar" class="total-score-bar"></div>
+          </div>
+        </section>
+
+        <section id="vakitlerView" class="view hidden" aria-label="Kohët e Namazit">
+          <div class="info-box">
+            <span class="setting-label">Zgjedhja e Vendndodhjes (Shtet / Qark / Qytet / Bota)</span>
+            <p>Mund të zgjidhni nga të gjitha 81 provincat dhe 973 rrethet e Turqisë si dhe nga të gjitha shtetet e qytetet në mbarë botën, ose të gjeni menjëherë vendbanimin që dëshironi me kutinë e kërkimit.</p>
+            <div class="vakit-search-wrap">
+              <label class="form-label" for="vakitSearchInput">Kërkim i Shpejtë Global i Vendndodhjes (Qark / Rreth / Qytet)</label>
+              <div class="vakit-search-row">
+                <input id="vakitSearchInput" class="form-input" type="search" placeholder="P.sh.: Tiranë, Prishtinë, Shkup, Berlin, Mekë...">
+                <button id="vakitSearchOnlineBtn" class="btn-secondary" type="button" style="flex-shrink:0;padding:0 12px;">Kërko në Botë</button>
+              </div>
+              <div id="vakitSearchStatus" class="vakit-search-status"></div>
+              <div id="vakitSearchResults" class="vakit-search-results hidden"></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="vakitCountrySelect">Shteti</label>
+                <select id="vakitCountrySelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitProvinceSelect">Qarku / Rajoni</label>
+                <select id="vakitProvinceSelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitDistrictSelect">Rrethi / Qyteti</label>
+                <select id="vakitDistrictSelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitMethodSelect">Standardi i Llogaritjes së Kohëve</label>
+                <select id="vakitMethodSelect" class="form-select"></select>
+              </div>
+            </div>
+            <div id="vakitTzPill" class="tz-meta-pill">Zona kohore: Europe/Tirane</div>
+          </div>
+
+          <div class="info-box">
+            <div class="vakit-times-header">
+              <div>
+                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">Kohët Ditore të Namazit</span>
+                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+              </div>
+            </div>
+            <div id="vakitTimesList" class="vakit-times-list"></div>
+          </div>
+        </section>
+
+        <section id="namazKayitView" class="view hidden" aria-label="Regjistrimi pas Namazit">
+          <div class="info-box">
+            <span class="setting-label">Ekrani i Regjistrimit të Namazit (me Kod 10-Shifror)</span>
+            <p>Zgjidhni numrin tuaj personal 10-shifror nga menyja zbritëse dhe regjistroni namazin që falët. Pikëzimi llogaritet sipas kohëve të namazit të vendndodhjes suaj të zgjedhur.</p>
+            <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">Pikëzimi: 100 pikë në 30 minutat e para, 80 pikë në 30 minutat pasuese, 50 pikë pas 1 ore.</div>
+            <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="kayitCodeSelect">Numri Personal 10-Shifror (Menyja Zbritëse)</label>
+                <div class="code-input-row">
+                  <select id="kayitCodeSelect" class="form-select" aria-label="Numri Personal 10-Shifror" style="flex:1;min-width:0;">
+                    <option value="">Zgjidhni</option>
+                  </select>
+                  <button id="kayitUserDeleteBtn" class="btn-danger-outline" type="button" disabled aria-label="Fshi përdoruesin e zgjedhur">Fshi Përdoruesin</button>
+                </div>
+                <div id="kayitUserDeleteConfirmBox" class="delete-confirm-box hidden" role="alert">
+                  <div id="kayitUserDeleteConfirmText" style="font-size:var(--label-size);font-weight:600;color:var(--error);line-height:1.4;"></div>
+                  <div class="delete-confirm-actions">
+                    <button id="kayitUserDeleteCancelBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 12px;font-size:var(--label-size);">Anulo</button>
+                    <button id="kayitUserDeleteConfirmBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 14px;font-size:var(--label-size);background:var(--error);color:#fff;border-color:var(--error);">Po, Fshije</button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="kayitVakitSelect">Namazi i Falur</label>
+                <select id="kayitVakitSelect" class="form-select">
+                  <option value="sabah">Sabahu</option>
+                  <option value="ogle">Dreka</option>
+                  <option value="ikindi">Ikindia</option>
+                  <option value="aksam">Akshami</option>
+                  <option value="yatsi">Jacia</option>
+                </select>
+              </div>
+              <div class="two-col-row">
+                <div class="form-field">
+                  <label class="form-label" for="kayitDateInput">Data (Sot)</label>
+                  <input id="kayitDateInput" class="form-input kayit-locked-input" type="date" readonly disabled aria-readonly="true" tabindex="-1">
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="kayitTimeInput">Ora</label>
+                  <input id="kayitTimeInput" class="form-input kayit-locked-input" type="time" readonly disabled aria-readonly="true" tabindex="-1">
+                </div>
+              </div>
+              <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">Regjistro dhe Pikëzo Namazin</button>
+            </div>
+            <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
+            <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Nuk keni Numër 10-Shifror? (Profil i Ri)</span>
+            <p>Duke futur Emrin e Përdoruesit dhe Datëlindjen, mund të merrni një numër unik 10-shifror vetëm për ju për regjistrim dhe kërkim të dhënash.</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="regFullNameInput">Emri i Përdoruesit</label>
+                <input id="regFullNameInput" class="form-input" type="text" placeholder="P.sh.: arben_krasniqi">
+              </div>
+              <div class="form-field">
+                <label class="form-label">Datëlindja (Ditë - Muaj - Vit)</label>
+                <div class="birth-row">
+                  <select id="regBirthDay" class="form-select" aria-label="Dita e lindjes">
+                    <option value="">Ditë</option>
+                    <option value="01">1</option>
+                    <option value="02">2</option>
+                    <option value="03">3</option>
+                    <option value="04">4</option>
+                    <option value="05">5</option>
+                    <option value="06">6</option>
+                    <option value="07">7</option>
+                    <option value="08">8</option>
+                    <option value="09">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                    <option value="21">21</option>
+                    <option value="22">22</option>
+                    <option value="23">23</option>
+                    <option value="24">24</option>
+                    <option value="25">25</option>
+                    <option value="26">26</option>
+                    <option value="27">27</option>
+                    <option value="28">28</option>
+                    <option value="29">29</option>
+                    <option value="30">30</option>
+                    <option value="31">31</option>
+                  </select>
+                  <select id="regBirthMonth" class="form-select" aria-label="Muaji i lindjes">
+                    <option value="">Muaj</option>
+                    <option value="01">Janar</option>
+                    <option value="02">Shkurt</option>
+                    <option value="03">Mars</option>
+                    <option value="04">Prill</option>
+                    <option value="05">Maj</option>
+                    <option value="06">Qershor</option>
+                    <option value="07">Korrik</option>
+                    <option value="08">Gusht</option>
+                    <option value="09">Shtator</option>
+                    <option value="10">Tetor</option>
+                    <option value="11">Nëntor</option>
+                    <option value="12">Dhjetor</option>
+                  </select>
+                  <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="Vit" aria-label="Viti i lindjes">
+                </div>
+              </div>
+              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">Krijo Numër Personal 10-Shifror</button>
+            </div>
+            <div id="regError" class="error-toast" aria-live="polite"></div>
+            <div id="regResultBox" class="generated-code-box hidden">
+              <div style="font-size:var(--label-size);font-weight:600;color:var(--positive);">Numri Juaj Personal 10-Shifror u Krijua</div>
+              <div id="regGeneratedCode" class="generated-code-value"></div>
+              <div style="font-size:var(--label-size);color:var(--on-surface-variant);">Ky numër është fjalëkalimi juaj për regjistrim dhe kërkim; ndajeni atë vetëm me mësuesin ose prindin tuaj.</div>
+              <div id="regSyncHint" class="hidden" style="font-size:var(--label-size);color:#b45309;margin-top:4px;"></div>
+              <button id="regCopyCodeBtn" class="btn-secondary" type="button" style="margin-top:8px;min-height:36px;padding:4px 14px;font-size:var(--label-size);">Kopjo Kodin</button>
+            </div>
+          </div>
+
+          <div id="kayitReportCard" class="info-box hidden">
+            <span class="setting-label">Regjistrimet Personale të Namazit</span>
+            <div id="kayitProfileSummary" class="profile-summary-bar"></div>
+            <div id="kayitRecordsActionBar" class="records-action-bar">
+              <div id="kayitSelectHint" style="font-size:0.74rem;color:var(--on-surface-variant);flex:1;">Prekni mbi regjistrimin që dëshironi të fshini, pastaj shtypni butonin "Fshi".</div>
+              <button id="kayitDeleteBtn" class="btn-danger-outline" type="button" style="min-height:36px;padding:0 14px;">Fshi</button>
+            </div>
+            <div id="kayitDeleteConfirmBox" class="delete-confirm-box hidden" role="alert" style="margin-top:0;margin-bottom:8px;">
+              <div id="kayitDeleteConfirmText" style="font-size:var(--label-size);font-weight:600;color:var(--error);line-height:1.4;"></div>
+              <div class="delete-confirm-actions">
+                <button id="kayitDeleteCancelBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 12px;font-size:var(--label-size);">Anulo</button>
+                <button id="kayitDeleteConfirmBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 14px;font-size:var(--label-size);background:var(--error);color:#fff;border-color:var(--error);">Po, Fshije</button>
+              </div>
+            </div>
+            <div id="kayitRecordStatus" class="status-toast" style="margin-top:0;margin-bottom:4px;" aria-live="polite"></div>
+            <div id="kayitRecordError" class="error-toast" style="margin-top:0;margin-bottom:4px;min-height:0;" aria-live="polite"></div>
+            <div id="kayitTotalScoreBar" class="total-score-bar" style="margin-top:0;margin-bottom:10px;"></div>
+            <div id="kayitRecordsList" class="record-list"></div>
+            <div id="kayitPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="Faqet e regjistrimeve personale" style="margin-top:8px;margin-bottom:4px;flex-wrap:wrap;"></div>
+          </div>
+        </section>
+
+        <section id="settingsView" class="view hidden" aria-label="Cilësimet">
+          <div class="info-box">
+            <span class="setting-label">Gjuha e Aplikacionit / Language</span>
+            <p>Zgjidhni gjuhën e aplikacionit. Kur ndryshoni gjuhën, do të vazhdoni në faqen ku ndodheni.</p>
+            <div class="pill-row" id="langRow"></div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">TEMA (PAMJA)</span>
+            <p>Zgjidhni temën e çelët ose modalitetin e errët (të natës).</p>
+            <div class="pill-row" id="themeRow">
+              <button class="pill-btn active" type="button" data-theme="light">Modaliteti i Çelët</button>
+              <button class="pill-btn" type="button" data-theme="dark">Modaliteti i Natës</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">ZGJIDHNI GJININË</span>
+            <p>Ilustrimet e pozicioneve të namazit shfaqen sipas gjinisë që zgjidhni.</p>
+            <div class="pill-row" id="genderRow">
+              <button class="pill-btn active" type="button" data-gender="e">Mashkull</button>
+              <button class="pill-btn" type="button" data-gender="k">Femër</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Madhësia e Shkrimit</span>
+            <p>Rregulloni madhësinë e rreshtave të leximit dhe kuptimit në shqip.</p>
+            <div class="pill-row" id="fontScaleRow">
+              <button class="pill-btn" type="button" data-scale="0.9">I vogël</button>
+              <button class="pill-btn active" type="button" data-scale="1">Normal</button>
+              <button class="pill-btn" type="button" data-scale="1.2">I madh</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Udhëzuesi me Zë</span>
+            <p>Zgjidhni leximin me zë ose tingullin e butë sinjalizues gjatë kalimit nga një hap në tjetrin.</p>
+            <div class="pill-row" id="audioModeRow">
+              <button class="pill-btn active" type="button" data-audio="voice">Lexim me Zë</button>
+              <button class="pill-btn" type="button" data-audio="chime">Tingull Kalimi</button>
+              <button class="pill-btn" type="button" data-audio="silent">Pa Zë</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Shpejtësia e Rrjedhës Automatike</span>
+            <p>Caktoni shpejtësinë e kalimit në hapin tjetër kur butoni Luaj (▶) është aktiv.</p>
+            <div class="pill-row" id="speedSettingRow">
+              <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
+              <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
+              <button class="pill-btn" type="button" data-speed="1.25">1.25x</button>
+              <button class="pill-btn" type="button" data-speed="1.5">1.5x</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Shtresat e Pamjes</span>
+            <p>Zgjidhni cilat tekste të shfaqen në ekranin e hapave të namazit.</p>
+            <div class="toggle-list">
+              <div class="toggle-row">
+                <span class="toggle-text">Leximi në Arabisht</span>
+                <button id="toggleArabicBtn" class="switch-btn" type="button" role="switch" aria-checked="false" aria-label="Shfaq leximin në arabisht"><span class="switch-thumb"></span></button>
+              </div>
+              <div class="toggle-row">
+                <span class="toggle-text">Leximi në Shqip</span>
+                <button id="toggleTransBtn" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="Shfaq leximin në shqip"><span class="switch-thumb"></span></button>
+              </div>
+              <div class="toggle-row">
+                <span class="toggle-text">Kuptimi në Shqip</span>
+                <button id="toggleMeaningBtn" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="Shfaq kuptimin në shqip"><span class="switch-thumb"></span></button>
+              </div>
+            </div>
+          </div>
+
+          <div id="mezhepInfoBox" class="info-box mezhep-info-box">
+            <span class="setting-label">Informacion mbi Medhhebin</span>
+            <p class="mezhep-info-text">Udhëzuesi i faljes së namazit në aplikacionin tonë është përgatitur veçanërisht për vëllezërit dhe motrat që po njihen rishtazi me namazin. Për këtë arsye, në vend të një medhhebi të vetëm, janë marrë si bazë praktikat e përbashkëta të të gjitha medhhebeve. Ndërsa sistemi i pikëzimit dhe i ndjekjes është për të vegjël e të mëdhenj; ai e ndihmon personin të shohë rregullsinë e adhurimit të tij dhe të fitojë shprehinë e faljes së namazit në kohë.</p>
+          </div>
+
+          <div class="info-box feedback-box">
+            <button id="feedbackToggleBtn" class="feedback-toggle-btn" type="button" aria-expanded="false" aria-controls="feedbackBody">
+              <span class="feedback-toggle-main">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span>Mendime dhe Sugjerime</span>
+              </span>
+              <svg class="feedback-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="feedbackBody" class="feedback-collapse" aria-hidden="true">
+              <div class="feedback-collapse-inner">
+                <textarea id="feedbackInput" class="form-input feedback-textarea" rows="4" maxlength="2000" aria-label="Mendime dhe Sugjerime" placeholder="Këtu mund të shkruani mendimet, sugjerimet ose ndonjë situatë me të cilën jeni hasur..."></textarea>
+                <button id="feedbackSendBtn" class="btn-primary feedback-send-btn" type="button">Dërgo</button>
+                <div id="feedbackError" class="error-toast" aria-live="polite"></div>
+              </div>
+            </div>
+            <div id="feedbackStatus" class="status-toast" aria-live="polite"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="playerBar" class="player-bar hidden">
+        <button id="speedBtn" class="player-mini-btn" type="button" aria-label="Shpejtësia e luajtjes">1.0x</button>
+        <button id="prevStepBtn" class="player-mini-btn" type="button" aria-label="Hapi i mëparshëm">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+        </button>
+        <button id="playToggleBtn" class="play-circle" type="button" aria-label="Luaj ose Ndalo">
+          <svg id="playIconSvg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        </button>
+        <button id="nextStepBtn" class="player-mini-btn" type="button" aria-label="Hapi tjetër">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+        </button>
+        <button id="fontCycleBtn" class="player-mini-btn" type="button" aria-label="Ndrysho madhësinë e shkrimit">Aa</button>
+      </footer>
+    </div>
+  </div>
+<script>
+window.NAMAZ_I18N = {
+  "lang": "sq",
+  "locale": "sq-AL",
+  "speechLang": "sq-AL",
+  "isRootPage": false,
+  "assetBase": "../",
+  "langSelectAria": "Gjuha e Aplikacionit / Language",
+  "choosePlaceholder": "Zgjidhni",
+  "topbar": {
+    "homeEyebrow": "Udhëzues hap pas hapi",
+    "homeTitle": "Shkathtësia e Namazit",
+    "rekatEyebrowTpl": "Koha · {sub}",
+    "rekatTitleTpl": "{sub}",
+    "prayerEyebrowTpl": "{sub}",
+    "sartlarEyebrow": "Kushtet Themelore dhe Abdesi",
+    "sartlarTitle": "Abdesi dhe Kushtet e Namazit",
+    "egitimciEyebrow": "Udhëzim dhe Ndjekje",
+    "egitimciTitle": "Faqja e Mësuesit",
+    "vakitlerEyebrow": "Vendndodhja dhe Zona Kohore",
+    "vakitlerTitle": "Kohët e Namazit",
+    "kayitEyebrow": "Ndjekje me Pikë",
+    "kayitTitle": "Ekrani i Regjistrimit të Namazit",
+    "settingsEyebrow": "Preferencat",
+    "settingsTitle": "Cilësimet e Pamjes dhe Zërit"
+  },
+  "texts": {
+    "tekbir": {
+      "trans": "Allahu Ekber",
+      "meaning": "Allahu është më i Madhi."
+    },
+    "subhanekeParts": [
+      {
+        "trans": "Subhanekellahumme ve bi hamdik",
+        "meaning": "O Allah! Ti je i pastër nga çdo e metë dhe unë të madhëroj Ty me falënderim."
+      },
+      {
+        "trans": "Ve tebarekesmuk",
+        "meaning": "I bekuar është emri Yt."
+      },
+      {
+        "trans": "Ve teala xhedduk",
+        "meaning": "E lartësuar është madhështia Jote."
+      },
+      {
+        "trans": "Ve la ilahe gajruk",
+        "meaning": "Dhe nuk ka zot tjetër veç Teje."
+      }
+    ],
+    "euzu": {
+      "trans": "Eudhu bil-lahi minesh-shejtanir-raxhim",
+      "meaning": "I mbështetem Allahut nga shejtani i mallkuar."
+    },
+    "besmele": {
+      "trans": "Bismil-lahir-rahmanir-rahim",
+      "meaning": "Me emrin e Allahut, Mëshiruesit, Mëshirëbërësit."
+    },
+    "fatihaParts": [
+      {
+        "trans": "El-hamdu lil-lahi rabbil-alemin",
+        "meaning": "Falënderimi i takon Allahut, Zotit të botëve."
+      },
+      {
+        "trans": "Er-rahmanir-rahim",
+        "meaning": "Mëshiruesit, Mëshirëbërësit."
+      },
+      {
+        "trans": "Maliki jevmid-din",
+        "meaning": "Sunduesit të Ditës së Gjykimit."
+      },
+      {
+        "trans": "Ijjake na'budu ve ijjake nestein",
+        "meaning": "Vetëm Ty të adhurojmë dhe vetëm prej Teje ndihmë kërkojmë."
+      },
+      {
+        "trans": "Ihdines-siratal-mustekim",
+        "meaning": "Udhëzona në rrugën e drejtë;"
+      },
+      {
+        "trans": "Siratal-ledhine en'amte alejhim",
+        "meaning": "Në rrugën e atyre që u ke dhuruar mirësi;"
+      },
+      {
+        "trans": "Gajril-magdubi alejhim ve led-dal-lin",
+        "meaning": "Jo në të atyre që kanë shkaktuar zemërimin Tënd, e as të atyre që kanë humbur."
+      },
+      {
+        "trans": "Amin",
+        "meaning": "O Zoti ynë, pranoje lutjen tonë."
+      }
+    ],
+    "kevserParts": [
+      {
+        "trans": "Inna e'tajnakel-kevther",
+        "meaning": "Me të vërtetë, Ne ta dhamë ty Kevtherin (të mirat e shumta)."
+      },
+      {
+        "trans": "Fesal-li lirabbike venhar",
+        "meaning": "Prandaj falu për Zotin tënd dhe ther kurban."
+      },
+      {
+        "trans": "Inne shanieke huvel-ebter",
+        "meaning": "Vërtet, urrejtësi yt është ai që mbetet pa pasardhës e pa mirësi."
+      }
+    ],
+    "ihlasParts": [
+      {
+        "trans": "Kul huvallahu ehad",
+        "meaning": "Thuaj: Ai, Allahu, është Një."
+      },
+      {
+        "trans": "Allahus-samed",
+        "meaning": "Allahu është Samed (Gjithçka ka nevojë për Të, ndërsa Ai nuk ka nevojë për asgjë)."
+      },
+      {
+        "trans": "Lem jelid ve lem juled",
+        "meaning": "Nuk ka lindur kënd dhe as nuk është i lindur."
+      },
+      {
+        "trans": "Ve lem jekun lehu kufuven ehad",
+        "meaning": "Dhe askush nuk është i barabartë me Të."
+      }
+    ],
+    "ruku": {
+      "trans": "Subhane Rabbijel-Adhim",
+      "meaning": "I pastër nga çdo e metë është Zoti im i Madhërishëm."
+    },
+    "kavme": {
+      "trans": "Semiallahu limen hamideh. Rabbena lekel-hamd.",
+      "meaning": "Allahu e dëgjon atë që e falënderon. O Zoti ynë, Ty të takon falënderimi."
+    },
+    "secde": {
+      "trans": "Subhane Rabbijel-E'la",
+      "meaning": "I pastër nga çdo e metë është Zoti im më i Larti."
+    },
+    "celse": {
+      "trans": "Allahu Ekber (Ulje e shkurtër mes dy sexhdeve)",
+      "meaning": "Ngrihemi nga sexhdja, ulemi shkurt sa për një tesbih dhe pastaj shkojmë në sexhden e dytë."
+    },
+    "tahiyyatParts": [
+      {
+        "trans": "Et-tehijjatu lil-lahi ves-salevatu vet-tajjibat",
+        "meaning": "Të gjitha nderimet me fjalë, adhurimet trupore dhe ato pasurore i takojnë Allahut."
+      },
+      {
+        "trans": "Es-selamu alejke ejjuhen-nebijju ve rahmetullahi ve berekatuh",
+        "meaning": "Paqja, mëshira dhe bekimet e Allahut qofshin mbi ty, o Pejgamber."
+      },
+      {
+        "trans": "Es-selamu alejna ve ala ibadillahis-salihin",
+        "meaning": "Paqja qoftë mbi ne dhe mbi robërit e mirë të Allahut."
+      },
+      {
+        "trans": "Eshhedu en la ilahe il-lallah",
+        "meaning": "Dëshmoj se nuk ka zot tjetër veç Allahut."
+      },
+      {
+        "trans": "Ve eshhedu enne Muhammeden abduhu ve resuluh",
+        "meaning": "Dhe dëshmoj se Muhammedi është robi dhe i dërguari i Tij."
+      }
+    ],
+    "salliParts": [
+      {
+        "trans": "Allahumme sal-li ala Muhammedin ve ala ali Muhammed",
+        "meaning": "O Allah! Mëshiroje Muhammedin dhe familjen (umetin) e Muhammedit."
+      },
+      {
+        "trans": "Kema sal-lejte ala Ibrahime ve ala ali Ibrahim",
+        "meaning": "Ashtu siç e mëshirove Ibrahimin dhe familjen e Ibrahimit."
+      },
+      {
+        "trans": "Inneke hamidun mexhid",
+        "meaning": "Vërtet Ti je i Lavdëruar dhe i Madhërishëm."
+      }
+    ],
+    "barikParts": [
+      {
+        "trans": "Allahumme barik ala Muhammedin ve ala ali Muhammed",
+        "meaning": "O Allah! Bekoje Muhammedin dhe familjen (umetin) e Muhammedit."
+      },
+      {
+        "trans": "Kema barekte ala Ibrahime ve ala ali Ibrahim",
+        "meaning": "Ashtu siç e bekove Ibrahimin dhe familjen e Ibrahimit."
+      },
+      {
+        "trans": "Inneke hamidun mexhid",
+        "meaning": "Vërtet Ti je i Lavdëruar dhe i Madhërishëm."
+      }
+    ],
+    "selamSag": {
+      "trans": "Es-selamu alejkum ve rahmetullah (Në të djathtë)",
+      "meaning": "Koka kthehet kah supi i djathtë dhe jepet selam: Paqja dhe mëshira e Allahut qofshin mbi ju."
+    },
+    "selamSol": {
+      "trans": "Es-selamu alejkum ve rahmetullah (Në të majtë)",
+      "meaning": "Koka kthehet kah supi i majtë dhe jepet selam: Paqja dhe mëshira e Allahut qofshin mbi ju."
+    }
+  },
+  "vakitler": {
+    "sabah": {
+      "name": "Sabahu",
+      "sub": "Namazi i Sabahut",
+      "summary": "2 rekate farz.",
+      "rekatLabel": "2 Rekate Farz",
+      "niyet": "Bëra nijet të fal për hir të Allahut farzin e namazit të sotëm të sabahut."
+    },
+    "ogle": {
+      "name": "Dreka",
+      "sub": "Namazi i Drekës",
+      "summary": "4 rekate farz.",
+      "rekatLabel": "4 Rekate Farz",
+      "niyet": "Bëra nijet të fal për hir të Allahut farzin e namazit të sotëm të drekës."
+    },
+    "ikindi": {
+      "name": "Ikindia",
+      "sub": "Namazi i Ikindisë",
+      "summary": "4 rekate farz.",
+      "rekatLabel": "4 Rekate Farz",
+      "niyet": "Bëra nijet të fal për hir të Allahut farzin e namazit të sotëm të ikindisë."
+    },
+    "aksam": {
+      "name": "Akshami",
+      "sub": "Namazi i Akshamit",
+      "summary": "3 rekate farz.",
+      "rekatLabel": "3 Rekate Farz",
+      "niyet": "Bëra nijet të fal për hir të Allahut farzin e namazit të sotëm të akshamit."
+    },
+    "yatsi": {
+      "name": "Jacia",
+      "sub": "Namazi i Jacisë",
+      "summary": "4 rekate farz.",
+      "rekatLabel": "4 Rekate Farz",
+      "niyet": "Bëra nijet të fal për hir të Allahut farzin e namazit të sotëm të jacisë."
+    }
+  },
+  "abdestSteps": [
+    {
+      "title": "Nijeti dhe Besmeleja",
+      "farz": false,
+      "badge": "Synet",
+      "desc": "Bëhet nijeti «Bëra nijet të marr abdes për hir të Allahut» dhe thuhet «Bismil-lahir-rahmanir-rahim»."
+    },
+    {
+      "title": "Larja e Duarve deri te Kyçet",
+      "farz": false,
+      "badge": "Synet",
+      "desc": "Të dyja duart lahen nga tri herë deri te kyçet duke fërkuar mes gishtave."
+    },
+    {
+      "title": "Shpëlarja e Gojës (Madmada)",
+      "farz": false,
+      "badge": "Synet",
+      "desc": "Me pëllëmbën e dorës së djathtë merret ujë në gojë tri herë dhe shpëlahet."
+    },
+    {
+      "title": "Shpëlarja e Hundës (Istinshak)",
+      "farz": false,
+      "badge": "Synet",
+      "desc": "Me pëllëmbën e dorës së djathtë thithet ujë në hundë tri herë dhe pastrohet me dorën e majtë."
+    },
+    {
+      "title": "Larja e Fytyrës",
+      "farz": true,
+      "badge": "Farz",
+      "desc": "Fytyra lahet tri herë nga pjesa e sipërme e ballit deri nën mjekër dhe nga njëri vesh te tjetri. (Sipas medhhebit Shafii, nijeti i abdesit duhet sjellë edhe gjatë larjes së fytyrës.)"
+    },
+    {
+      "title": "Larja e Krahëve bashkë me Bërrylat",
+      "farz": true,
+      "badge": "Farz",
+      "desc": "Fillimisht krahu i djathtë e pastaj i majti lahen nga tri herë bashkë me bërrylat, pa lënë asnjë vend të thatë."
+    },
+    {
+      "title": "Dhënia Mes'h e Kokës",
+      "farz": true,
+      "badge": "Farz",
+      "desc": "Me duar të lagura i jepet mes'h të paktën një të katërtës së kokës."
+    },
+    {
+      "title": "Dhënia Mes'h e Veshëve dhe Qafës",
+      "farz": false,
+      "badge": "Synet",
+      "desc": "Me gishtat e vegjël fshihet brendia e veshëve, me gishtat e mëdhenj pjesa e pasme e veshëve dhe me pjesën e jashtme të duarve qafa."
+    },
+    {
+      "title": "Larja e Këmbëve bashkë me Kyçet (Zogjtë e Këmbës)",
+      "farz": true,
+      "badge": "Farz",
+      "desc": "Fillimisht këmba e djathtë e pastaj e majta lahen nga tri herë duke filluar mes gishtave e deri mbi kyçet e këmbëve."
+    }
+  ],
+  "sartlar": {
+    "disTitle": "6 Kushtet Jashtë Namazit (Kushtet Përgatitore)",
+    "icTitle": "6 Kushtet Brenda Namazit (Shtyllat e Namazit)",
+    "dis": [
+      {
+        "name": "Tahareti nga Hadethi",
+        "desc": "Pastrimi nga papastërtia shpirtërore (si gjendja pa abdes ose xhunubllëku) përmes abdesit ose gusulit."
+      },
+      {
+        "name": "Tahareti nga Nexhaseti",
+        "desc": "Pastërtia e trupit, e rrobave dhe e vendit ku falet namazi nga papastërtitë e dukshme."
+      },
+      {
+        "name": "Mbulimi i Avretit (Setr-i Avret)",
+        "desc": "Mbulimi i pjesëve të trupit që është detyrë fetare të mbulohen gjatë namazit."
+      },
+      {
+        "name": "Kthimi nga Kibla (Istikbal-i Kible)",
+        "desc": "Kthimi kah Qabja në Mekë (Kibla) gjatë faljes së namazit."
+      },
+      {
+        "name": "Koha (Vakti)",
+        "desc": "Falja e çdo namazi pasi të ketë hyrë koha e tij e caktuar."
+      },
+      {
+        "name": "Nijeti",
+        "desc": "Vendosja me zemër se cili namaz do të falet dhe drejtimi sinqerisht për hir të Allahut."
+      }
+    ],
+    "ic": [
+      {
+        "name": "Tekbiri Fillestar (Iftitah)",
+        "desc": "Hyrja në namaz me tekbirin fillestar duke thënë «Allahu Ekber»."
+      },
+      {
+        "name": "Kijami (Qëndrimi në Këmbë)",
+        "desc": "Qëndrimi në këmbë gjatë namazit për atë që ka mundësi."
+      },
+      {
+        "name": "Kiraeti (Leximi i Kuranit)",
+        "desc": "Leximi i sures Fatiha dhe një sureje tjetër nga Kurani Famëlartë gjatë kijamit."
+      },
+      {
+        "name": "Rukuja",
+        "desc": "Përkulja nga mesi derisa duart të arrijnë gjunjët dhe qëndrimi shkurt në këtë gjendje."
+      },
+      {
+        "name": "Sexhdja",
+        "desc": "Përulja me nënshtrim të plotë duke vendosur në tokë ballin, hundën, duart, gjunjët dhe majat e gishtave të këmbëve."
+      },
+      {
+        "name": "Ulja e Fundit (Kade-i Ahire)",
+        "desc": "Qëndrimi në uljen e fundit të namazit aq kohë sa të lexohet Et-Tehijjatu."
+      }
+    ]
+  },
+  "poseMeta": {
+    "niyet": {
+      "title": "Nijeti",
+      "cue": "Kthehemi kah Kibla dhe bëjmë nijet me zemër."
+    },
+    "tekbir": {
+      "title": "Tekbiri Fillestar",
+      "cue": "Ngrihen duart dhe merret tekbiri."
+    },
+    "kiyam": {
+      "title": "Kijami",
+      "cue": "Në këmbë lidhen duart dhe lexohet kiraeti."
+    },
+    "ruku": {
+      "title": "Rukuja",
+      "cue": "Përkulemi me shpinë të drejtë dhe duart vendosen mbi gjunjë."
+    },
+    "kavme": {
+      "title": "Kavmja",
+      "cue": "Drejtohemi plotësisht në këmbë nga rukuja."
+    },
+    "secde": {
+      "title": "Sexhdja",
+      "cue": "Balli, hunda, duart, gjunjët dhe këmbët vendosen në tokë."
+    },
+    "celse": {
+      "title": "Xhelsja (Mes Sexhdeve)",
+      "cue": "Ulemi shkurt midis dy sexhdeve."
+    },
+    "oturus": {
+      "title": "Ulja (Kadeja)",
+      "cue": "Ulemi mbi gjunjë dhe duart vendosen mbi kofshë."
+    },
+    "selam_sag": {
+      "title": "Selami në të Djathtë",
+      "cue": "Koka kthehet kah supi i djathtë dhe jepet selam."
+    },
+    "selam_sol": {
+      "title": "Selami në të Majtë",
+      "cue": "Koka kthehet kah supi i majtë dhe jepet selam."
+    }
+  },
+  "steps": {
+    "prepLabel": "Përgatitja",
+    "niyetBanner": "Bëhet Nijeti",
+    "niyetMeaning": "Kthehemi kah Kibla dhe bëjmë nijet me zemër për namazin që do të falim.",
+    "startLabel": "Fillimi",
+    "iftitahBanner": "Tekbiri Fillestar",
+    "rekatLabelTpl": "Rekati {r}",
+    "subhaneke": "Duaja Subhaneke",
+    "euzu": "Eudhu",
+    "besmele": "Besmele",
+    "fatiha": "Surja Fatiha",
+    "kevser": "Surja Kevther",
+    "ihlas": "Surja Ihlas",
+    "rukuTekbir": "Tekbiri i Rukusë",
+    "rukuTekbirMeaning": "Përkulemi në ruku duke thënë «Allahu Ekber» (Allahu është më i Madhi).",
+    "ruku": "Rukuja",
+    "kavme": "Drejtimi nga Rukuja (Itidali)",
+    "secde1Tekbir": "Tekbiri i Sexhdes",
+    "secde1TekbirMeaning": "Shkojmë në sexhde duke thënë «Allahu Ekber» (Allahu është më i Madhi).",
+    "secde1": "Sexhdja e 1-rë",
+    "celseTekbir": "Tekbiri i Uljes mes Sexhdeve",
+    "celseTekbirMeaning": "Duke thënë «Allahu Ekber» (Allahu është më i Madhi), ngrihemi nga sexhdja dhe ulemi shkurt midis dy sexhdeve.",
+    "secde2Tekbir": "Tekbiri i Sexhdes",
+    "secde2TekbirMeaning": "Shkojmë në sexhden e dytë duke thënë «Allahu Ekber» (Allahu është më i Madhi).",
+    "secde2": "Sexhdja e 2-të",
+    "rekat2End": "Fundi i Rekatit të 2-të",
+    "firstSitTekbir": "Tekbiri i Uljes së Parë",
+    "sitTekbirMeaning": "Gjatë kalimit në pozicionin e uljes thuhet «Allahu Ekber» (Allahu është më i Madhi).",
+    "firstSitTahiyyat": "Ulja e Parë · Et-Tehijjatu",
+    "lastSitLabel": "Ulja e Fundit",
+    "lastSitTekbir": "Tekbiri i Uljes së Fundit",
+    "lastSitTahiyyat": "Ulja e Fundit · Et-Tehijjatu",
+    "salli": "Allahumme Sal-li",
+    "barik": "Allahumme Barik",
+    "finishLabel": "Përfundimi",
+    "selamSag": "Selami në të Djathtë",
+    "selamSol": "Selami në të Majtë",
+    "standNextLabelTpl": "Ngritja në Rekatin {r}",
+    "standNextTekbirTpl": "Tekbiri i Rekatit {r}",
+    "standNextMeaningTpl": "Nga sexhdja ngrihemi në këmbë për rekatin {r} duke thënë «Allahu Ekber» (Allahu është më i Madhi).",
+    "stand3Label": "Ngritja në Rekatin e 3-të",
+    "stand3Tekbir": "Tekbiri i Rekatit të 3-të",
+    "stand3Meaning": "Nga ulja e parë ngrihemi në këmbë për rekatin e 3-të duke thënë «Allahu Ekber» (Allahu është më i Madhi)."
+  },
+  "methodShort": {
+    "DIYANET": "Diyanet",
+    "MWL": "MWL",
+    "ISNA": "ISNA",
+    "UMM_AL_QURA": "Umm al-Qura",
+    "EGYPTIAN": "Egjipt",
+    "KARACHI": "Karaçi",
+    "SINGAPORE": "Singapor",
+    "DUBAI": "Dubai",
+    "KUWAIT": "Kuvajt",
+    "QATAR": "Katar",
+    "TEHRAN": "Teheran"
+  },
+  "methodFull": {
+    "AUTO": "Automatik (Sipas Rajonit)",
+    "DIYANET": "Kryesia e Çështjeve Fetare e Turqisë (Diyanet)",
+    "MWL": "Lidhja Botërore Islame (MWL)",
+    "ISNA": "ISNA (Amerika e Veriut)",
+    "UMM_AL_QURA": "Umm al-Qura (Mekë)",
+    "EGYPTIAN": "Autoriteti i Përgjithshëm i Egjiptit",
+    "KARACHI": "Universiteti i Shkencave Islame Karaçi",
+    "SINGAPORE": "Singapor / Malajzi (MUIS)",
+    "DUBAI": "Dubai / EBA",
+    "KUWAIT": "Kuvajt",
+    "QATAR": "Katar",
+    "TEHRAN": "Teheran"
+  },
+  "timeRows": {
+    "imsak": "Imsaku",
+    "gunes": "Lindja e Diellit",
+    "ogle": "Dreka",
+    "ikindi": "Ikindia",
+    "aksam": "Akshami",
+    "yatsi": "Jacia",
+    "nextBadge": "Tjetri"
+  },
+  "vakitLabels": {
+    "sabah": "Sabahu",
+    "ogle": "Dreka",
+    "ikindi": "Ikindia",
+    "aksam": "Akshami",
+    "yatsi": "Jacia"
+  },
+  "statusLabels": {
+    "on_time_30": "30 min e parë",
+    "in_time": "31-60 min",
+    "qada": "60 min+"
+  },
+  "ui": {
+    "progressPillTpl": "{done} / {total} farze",
+    "stepMetaTpl": "Hapi {idx} / {total}",
+    "playAria": "Luaj",
+    "pauseAria": "Ndalo",
+    "audioVoice": "Me zë",
+    "audioChime": "Sinjal",
+    "audioSilent": "Pa zë",
+    "genderMalePill": "Për Meshkuj",
+    "genderFemalePill": "Për Femra",
+    "copiedBtn": "U kopjua ✓",
+    "copyBtn": "Kopjo Kodin",
+    "offlineFoundTpl": "U gjetën {n} vendndodhje (katalogu jashtë linje). Për vendbanime më të vogla shtypni \"Kërko në Botë\".",
+    "offlineNotFound": "Nuk u gjet asnjë përputhje në katalogun e ruajtur. Mund të kërkoni në linjë me \"Kërko në Botë\".",
+    "searchMinChars": "Shkruani të paktën 2 shkronja për të kërkuar.",
+    "searchingOnline": "Duke kërkuar në mbarë botën...",
+    "onlineFoundTpl": "U gjetën {n} rezultate në mbarë botën:",
+    "onlineNotFound": "Nuk u morën rezultate në linjë ose nuk u gjet përputhje. Kontrolloni lidhjen e internetit.",
+    "searchError": "Ndodhi një gabim gjatë kërkimit.",
+    "selectedLocTpl": "Vendndodhja e zgjedhur: {prov} / {dist}",
+    "selectedCustomLocTpl": "Zgjedhur nga vendndodhjet botërore: {prov} / {dist}",
+    "tzPillTpl": "Zona kohore: {tz} · Standardi: {method}",
+    "localTimeTpl": "Ora Lokale: {hm}",
+    "syncOfflineTpl": "Modaliteti jashtë linje: {n} regjistrime po presin në kujtesën lokale. Sapo të keni internet, do të dërgohen automatikisht në re.",
+    "syncPendingTpl": "Në pritje të sinkronizimit në re ({n} regjistrime). Do të dërgohen automatikisht sapo të vendoset lidhja e internetit.",
+    "syncSuccess": "Të gjitha regjistrimet lokale në pritje u sinkronizuan me sukses në re ✓",
+    "optLoggedTpl": "{base} (Regjistruar sot)",
+    "optActiveTpl": "{base} (Koha aktive)",
+    "optQadaTpl": "{base} (Kaza · Koha e kaluar)",
+    "optClosedTpl": "{base} (Mbyllur)",
+    "errInvalidName": "Ju lutemi shkruani një Emër Përdoruesi të vlefshëm.",
+    "errBirthFormat": "Shkruani datëlindjen me shifra: Ditë (2), Muaj (2) dhe Vit (4).",
+    "errBridgeUnavailable": "Nuk u arrit qasja te ura e të dhënave të aplikacionit.",
+    "errInvalidBirth": "Ju lutemi shkruani një datëlindje të vlefshme.",
+    "errProfileCreate": "Profili nuk u krijua dot. Kontrolloni të dhënat.",
+    "regOfflineHint": "U ruajt jashtë linje; sapo të keni internet, do të dërgohet automatikisht në re.",
+    "errRegisterGeneric": "Ndodhi një gabim gjatë regjistrimit.",
+    "errSelectCode": "Ju lutemi zgjidhni numrin tuaj personal 10-shifror nga menyja zbritëse.",
+    "errSelectCodeFirst": "Ju lutemi zgjidhni fillimisht numrin tuaj personal 10-shifror nga menyja zbritëse.",
+    "errCloudUnavailable": "Nuk u arrit lidhja me bazën e të dhënave në re. Kontrolloni lidhjen e internetit.",
+    "errCodeRecordsNotFound": "Nuk u gjetën regjistrime për këtë numër 10-shifror.",
+    "errDateTimeRequired": "Ju lutemi zgjidhni datën dhe orën.",
+    "savingStatus": "Duke u ruajtur...",
+    "errCodeNotFound": "Numri 10-shifror nuk u gjet. Fillimisht mund të krijoni një numër të ri më poshtë.",
+    "errDuplicatePrayer": "Për këtë namaz është bërë tashmë regjistrim sot; nuk pranohet hyrje e dytë për të njëjtën kohë.",
+    "errPastDate": "Namazet e djeshme dhe të ditëve të kaluara nuk pranohen.",
+    "errFutureDate": "Nuk mund të bëhet regjistrim namazi për një datë të ardhshme.",
+    "errFutureTime": "Nuk mund të bëhet regjistrim namazi për një orë të ardhshme.",
+    "errFuturePrayer": "Namazet pasuese koha e të cilave ende nuk ka hyrë nuk mund të regjistrohen.",
+    "errOldQada": "Koha e këtij namazi ka kaluar; mund të regjistrohet vetëm namazi i kohës aktive aktuale.",
+    "errBeforeStart": "Ora e zgjedhur nuk mund të jetë para fillimit të kohës së këtij namazi.",
+    "errInvalidDateTime": "Ju lutemi shkruani një datë dhe orë të vlefshme.",
+    "errCloudConnect": "Nuk u mundësua lidhja me bazën e të dhënave në re. Kontrolloni internetin dhe provoni përsëri.",
+    "errSaveGeneric": "Namazi nuk u ruajt dot. Kontrolloni të dhënat.",
+    "savedCloudTpl": "{vakit} u regjistrua dhe u dërgua në re ({status}: +{score} pikë).",
+    "savedLocalTpl": "{vakit} u regjistrua në kujtesën lokale ({status}: +{score} pikë). Do të dërgohet automatikisht në re sapo të keni internet.",
+    "errSaveException": "Ndodhi një gabim gjatë ruajtjes.",
+    "errPickUserToDelete": "Ju lutemi zgjidhni fillimisht përdoruesin që dëshironi të hiqni nga lista \"Zgjidhni\".",
+    "errNoUsersToDelete": "Nuk ka përdorues të regjistruar për t'u fshirë në sistem.",
+    "confirmDeleteUserTpl": "Jeni gati të hiqni përdoruesin {label} vetëm nga lista lokale e kësaj pajisjeje (regjistrimet në server ruhen). A jeni i sigurt?",
+    "deletingUserStatus": "Duke hequr përdoruesin nga lista lokale...",
+    "errDeleteUserFailed": "Përdoruesi nuk u fshi dot.",
+    "deletedUserDoneTpl": "Përdoruesi {label} u hoq nga lista lokale. Të dhënat në server janë ruajtur; nëse krijoni përdorues të ri, do t'ju jepet një numër i ri 10-shifror.",
+    "errDeleteUserException": "Ndodhi një gabim gjatë fshirjes së përdoruesit.",
+    "errPickRecordToDelete": "Ju lutemi zgjidhni regjistrimin e namazit që dëshironi të fshini duke prekur mbi të më poshtë.",
+    "confirmDeleteRecordTpl": "A dëshironi ta fshini përgjithmonë regjistrimin {date} · {vakit} · {time} ({score} pikë)?",
+    "deletingRecordStatus": "Duke fshirë regjistrimin...",
+    "errCloudPermDenied": "Leja për fshirjen në re u refuzua. Kontrolloni rregullat e Firestore.",
+    "errDeleteRecordFailed": "Regjistrimi nuk u fshi dot.",
+    "deletedRecordCloudTpl": "Regjistrimi {date} · {vakit} u fshi lokalisht dhe nga reja.",
+    "deletedRecordLocalTpl": "Regjistrimi {date} · {vakit} u fshi lokalisht. Do të fshihet edhe nga reja sapo të keni internet.",
+    "errDeleteRecordException": "Ndodhi një gabim gjatë fshirjes së regjistrimit.",
+    "profileMetaTpl": "Datëlindja: {birth} · Kodi: {code}",
+    "noRecordsYet": "Ende nuk ka regjistrime namazi.",
+    "localPendingBadge": "⏳ Lokale",
+    "ptsShortTpl": "{score} p",
+    "pageAriaTpl": "Faqja {n}",
+    "totalScoreLeftTpl": "Pikët Totale ({n} Namaze)",
+    "totalScoreRightTpl": "{score} Pikë",
+    "errEnterFullCode": "Ju lutemi shkruani plotësisht numrin personal 10-shifror.",
+    "errUserNotFound": "Nuk u gjet përdorues për këtë numër 10-shifror.",
+    "errQueryException": "Ndodhi një gabim gjatë kërkimit.",
+    "tabAllTpl": "Të gjitha ({n})",
+    "tabPageTpl": "Skeda {n}",
+    "noRecordsInTab": "Nuk ka regjistrime namazi në këtë skedë.",
+    "tabScoreLeftTpl": "Skeda: {tabScore} Pikë · Totali i Përgjithshëm",
+    "pdfNotReady": "Krijuesi i PDF-së nuk është gati.",
+    "pdfPreparing": "Duke përgatitur PDF-në...",
+    "pdfCreated": "Raporti PDF u krijua.",
+    "errCloudUserNotFound": "Përdoruesi me këtë numër 10-shifror nuk u gjet në re.",
+    "errPdfCreate": "PDF-ja nuk u krijua dot.",
+    "errPdfException": "Ndodhi një gabim gjatë krijimit të PDF-së."
+  }
+};
+</script>
+<script src="../vendor/firebase/firebase-app-compat.js"></script>
+<script src="../vendor/firebase/firebase-auth-compat.js"></script>
+<script src="../vendor/firebase/firebase-firestore-compat.js"></script>
+<script src="../locations_data.js"></script>
+<script src="../namaz-web-bridge.js"></script>
+<script src="app-engine.js"></script>
+</body>
+</html>

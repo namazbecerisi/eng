@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="uz" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Namoz Mahorati</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="app" id="appRoot">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="backBtn" class="icon-btn hidden" type="button" aria-label="Orqaga qaytish">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+          </button>
+          <div class="topbar-title-group">
+            <span id="topbarEyebrow" class="topbar-eyebrow">Bosqichma-bosqich qoʻllanma</span>
+            <h1 id="topbarTitle" class="topbar-title">Namoz Mahorati</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button id="topVakitlerBtn" class="icon-btn" type="button" aria-label="Namoz vaqtlari" title="Namoz vaqtlari">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 15.5 14" />
+            </svg>
+          </button>
+          <button id="topEgitimciBtn" class="icon-btn" type="button" aria-label="Ustoz va ota-ona sahifasi" title="Ustoz va ota-ona sahifasi">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="12" rx="1.8" fill="#10b981" stroke="#065f46" stroke-width="1.6"/>
+              <path d="M7 10h6M7 13h4" stroke="#ecfdf5" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M8 16l-2 4M16 16l2 4M12 16v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button id="topSartlarBtn" class="icon-btn" type="button" aria-label="Tahorat va namoz shartlari" title="Tahorat va namoz shartlari">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7.5C4 6.7 4.7 6 5.5 6H12v9H5.5C4.7 15 4 14.3 4 13.5v-6z" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
+              <path d="M20 7.5C20 6.7 19.3 6 18.5 6H12v9h6.5c.8 0 1.5-.7 1.5-1.5v-6z" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>
+              <path d="M7 19l5-4 5 4" stroke="#78350f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button id="settingsBtn" class="icon-btn" type="button" aria-label="Sozlamalar" title="Sozlamalar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent">
+        <section id="homeView" class="view" aria-label="Namoz vaqtini tanlash">
+          <div class="home-intro">
+            <div>
+              <h2 class="home-heading">Vaqtni tanlang</h2>
+              <p class="home-lede">Har qanday yoshdagi kishi namozni oson oʻqishi uchun...</p>
+            </div>
+          </div>
+
+          <button id="resumeBanner" class="resume-banner hidden" type="button">
+            <div>
+              <span class="resume-label">Toʻxtagan joyingiz</span>
+              <span id="resumeTitle" class="resume-title"></span>
+            </div>
+            <span class="resume-cta">Davom etish ›</span>
+          </button>
+
+          <div class="vakit-grid">
+            <button class="vakit-card" type="button" data-vakit="sabah">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gSabah" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#3b537d"/>
+                      <stop offset="50%" stop-color="#a291a8"/>
+                      <stop offset="82%" stop-color="#f2cba8"/>
+                      <stop offset="100%" stop-color="#fae4c4"/>
+                    </linearGradient>
+                    <radialGradient id="sSabah" cx="50%" cy="82%" r="36%">
+                      <stop offset="0%" stop-color="#fffef5"/>
+                      <stop offset="45%" stop-color="#fde39b" stop-opacity="0.85"/>
+                      <stop offset="100%" stop-color="#f5ba88" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gSabah)"/>
+                  <circle cx="60" cy="94" r="38" fill="url(#sSabah)"/>
+                  <circle cx="60" cy="96" r="14" fill="#fffdf0"/>
+                  <path d="M0 98 Q30 88 60 96 T120 94 L120 120 L0 120 Z" fill="#c7b8a8" opacity="0.55"/>
+                  <path d="M0 106 Q38 98 74 106 T120 104 L120 120 L0 120 Z" fill="#9d9087" opacity="0.65"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Bomdod</div>
+                <div class="vakit-sub">2 Rakat Farz</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="ogle">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gOgle" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#b8d9eb"/>
+                      <stop offset="60%" stop-color="#e5f0ea"/>
+                      <stop offset="100%" stop-color="#f9edd2"/>
+                    </linearGradient>
+                    <radialGradient id="sOgle" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#fff6b8"/>
+                      <stop offset="55%" stop-color="#f6cc52"/>
+                      <stop offset="100%" stop-color="#f6cc52" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gOgle)"/>
+                  <circle cx="74" cy="36" r="24" fill="url(#sOgle)"/>
+                  <circle cx="74" cy="36" r="10.5" fill="#ffd95a"/>
+                  <path d="M12 48 Q26 40 42 46 Q52 42 60 48 L12 48 Z" fill="#ffffff" opacity="0.72"/>
+                  <path d="M72 68 Q86 60 100 66 Q110 62 118 68 L72 68 Z" fill="#ffffff" opacity="0.65"/>
+                  <path d="M0 90 Q28 70 58 88 T120 82 L120 120 L0 120 Z" fill="#e6cf9f"/>
+                  <path d="M0 102 Q44 86 82 104 T120 98 L120 120 L0 120 Z" fill="#d3b479"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Peshin</div>
+                <div class="vakit-sub">4 Rakat Farz</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="ikindi">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gIkindi" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#879da8"/>
+                      <stop offset="45%" stop-color="#e9b26a"/>
+                      <stop offset="100%" stop-color="#f7c873"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gIkindi)"/>
+                  <polygon points="78,34 14,92 38,98" fill="#ffe6a3" opacity="0.28"/>
+                  <polygon points="78,34 46,98 72,102" fill="#ffe6a3" opacity="0.22"/>
+                  <circle cx="78" cy="34" r="11" fill="#fff1b0"/>
+                  <path d="M8 52 Q24 42 42 50 Q56 44 68 54 L8 54 Z" fill="#f9d89c" opacity="0.6"/>
+                  <path d="M0 88 Q32 72 62 88 T120 82 L120 120 L0 120 Z" fill="#d48446"/>
+                  <path d="M0 100 Q40 84 78 100 T120 96 L120 120 L0 120 Z" fill="#9c4e2b"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Asr</div>
+                <div class="vakit-sub">4 Rakat Farz</div>
+              </div>
+            </button>
+
+            <button class="vakit-card" type="button" data-vakit="aksam">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gAksam" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#6b5c82"/>
+                      <stop offset="45%" stop-color="#d26c68"/>
+                      <stop offset="85%" stop-color="#f59e56"/>
+                      <stop offset="100%" stop-color="#f7b963"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gAksam)"/>
+                  <circle cx="60" cy="72" r="18" fill="#ffd27d" opacity="0.45"/>
+                  <circle cx="60" cy="72" r="11.5" fill="#ffb84d"/>
+                  <path d="M0 80 Q28 68 58 80 T120 76 L120 120 L0 120 Z" fill="#a85354" opacity="0.72"/>
+                  <path d="M0 94 Q38 82 74 96 T120 92 L120 120 L0 120 Z" fill="#63324b" opacity="0.88"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Shom</div>
+                <div class="vakit-sub">3 Rakat Farz</div>
+              </div>
+            </button>
+
+            <button class="vakit-card yatsi" type="button" data-vakit="yatsi">
+              <span class="vakit-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="gYatsi" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#111830"/>
+                      <stop offset="60%" stop-color="#1e294b"/>
+                      <stop offset="100%" stop-color="#2c3a63"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="120" height="120" fill="url(#gYatsi)"/>
+                  <path d="M40 24 A13 13 0 1 0 54 44 A10.5 10.5 0 1 1 40 24 Z" fill="#fcd34d"/>
+                  <circle cx="76" cy="28" r="1.4" fill="#fde68a"/>
+                  <circle cx="90" cy="44" r="1.2" fill="#e2e8f0"/>
+                  <circle cx="66" cy="50" r="1.1" fill="#fde68a"/>
+                  <circle cx="28" cy="56" r="1.2" fill="#cbd5e1"/>
+                  <circle cx="96" cy="64" r="1.3" fill="#fde68a"/>
+                  <path d="M0 90 Q34 74 68 88 T120 84 L120 120 L0 120 Z" fill="#17223e"/>
+                  <path d="M0 102 Q42 88 82 102 T120 98 L120 120 L0 120 Z" fill="#0d1326"/>
+                </svg>
+              </span>
+              <div class="vakit-info">
+                <div class="vakit-name">Xufton</div>
+                <div class="vakit-sub">4 Rakat Farz</div>
+              </div>
+            </button>
+          </div>
+
+
+        </section>
+
+        <section id="prayerView" class="view hidden" aria-label="Namoz mahorati">
+          <div class="prayer-top-strip">
+            <span id="prayerContextChip" class="prayer-context-chip">Bomdod · 2 Rakat Farz</span>
+            <div class="prayer-quick-actions">
+              <button id="stepListToggleBtn" class="chip-action-btn" type="button" aria-expanded="false"><span class="step-check-dot" aria-hidden="true"></span><span>Bosqichlar</span></button>
+              <span id="stepMeta" class="chip-action-btn" style="cursor:default;pointer-events:none;">Bosqich 1 / 1</span>
+            </div>
+          </div>
+
+          <div class="progress-strip" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+
+          <div id="stepDrawer" class="step-drawer hidden" aria-label="Bosqichlar roʻyxati">
+            <div class="step-drawer-header">
+              <span class="step-drawer-title">Namoz bosqichlari</span>
+              <div class="step-drawer-actions">
+                <button id="jumpToScoreStepBtn" class="step-score-pill-btn" type="button"><span class="step-check-dot" aria-hidden="true"></span><span>Ball</span></button>
+                <button id="closeDrawerBtn" class="chip-action-btn" type="button">Yopish</button>
+              </div>
+            </div>
+            <div id="stepDrawerList" style="display:flex;flex-direction:column;gap:var(--space-xs);"></div>
+          </div>
+
+          <div id="poseStage" class="pose-stage">
+            <div id="poseSvgWrap" class="pose-svg-wrap" aria-hidden="true"></div>
+            <div class="pose-info-col">
+              <span id="poseRekatTag" class="pose-rekat-tag">Boshlanish</span>
+              <div id="poseTitle" class="pose-title">Niyat</div>
+              <div id="poseCue" class="pose-cue">Qiblaga yuzlanib, qalban niyat qilinadi.</div>
+            </div>
+            <div class="step-timer-track">
+              <div id="stepTimerFill" class="step-timer-fill"></div>
+            </div>
+          </div>
+
+          <div id="stepBanner" class="step-banner">Niyat aytiladi</div>
+
+          <div class="reading-stage">
+            <div id="arabicLine" class="arabic-text"></div>
+            <div id="transLine" class="trans-text"></div>
+            <div id="meaningLine" class="meaning-text"></div>
+          </div>
+
+          <div id="completeCard" class="complete-card hidden">
+            <div class="complete-title">Ushbu boʻlim yakunlandi</div>
+            <p style="margin:0;font-size:var(--label-size);color:var(--on-surface-variant);">
+              Oʻqigan namozingizni 10 xonali shaxsiy kodingiz bilan ilovaga qayd etishingiz, boshidan takrorlashingiz yoki vaqtlar ekraniga qaytishingiz mumkin.
+            </p>
+            <div style="display:flex;flex-direction:column;gap:var(--space-sm);align-items:center;width:100%;">
+              <button id="openNamazKayitBtn" class="btn-primary" type="button" style="width:100%;">
+                Namozimni qayd etish
+              </button>
+              <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;justify-content:center;width:100%;">
+                <button id="restartPrayerBtn" class="btn-secondary" type="button" style="flex:1;">Boshidan takrorlash</button>
+                <button id="backToRekatBtn" class="btn-primary" type="button" style="flex:1;">Vaqtlarga qaytish</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="sartlarView" class="view hidden" aria-label="Tahorat va namoz shartlari">
+          <div class="sartlar-tab-container">
+            <div class="sartlar-sub-tab-bar">
+              <button id="sartlarMainTabBilgiler" class="sartlar-main-tab-btn" type="button">
+                <span>Muhim maʼlumotlar</span>
+              </button>
+            </div>
+            <div class="sartlar-main-tab-bar">
+              <button id="sartlarMainTabAbdest" class="sartlar-main-tab-btn active" type="button">
+                <span>Tahorat shartlari</span>
+              </button>
+              <button id="sartlarMainTabSartlar" class="sartlar-main-tab-btn" type="button">
+                <span>Namoz shartlari</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="sartlarAbdestContent">
+            <div id="abdestHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">NAMOZDAN OLDINGI TAYYORGARLIK</div>
+                <h2 class="abdest-header-title">Tahorat qanday olinadi?</h2>
+                <p class="abdest-header-desc">Tahoratni boshlashdan oldin niyat qilinadi va “Bismillahir rohmanir rohim” deyiladi. Aʼzolar oʻng tarafdan boshlab tartib bilan yuviladi; suvni isrof qilmaslikka eʼtibor beriladi.</p>
+              </div>
+            </div>
+            <div id="abdestStepsList" class="abdest-steps-list"></div>
+          </div>
+
+          <div id="sartlarNamazContent" class="hidden">
+            <div id="sartlarHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">12 ASOSIY RUKN VA TAYYORGARLIK</div>
+                <h2 class="abdest-header-title">Namoz shartlari</h2>
+                <p class="abdest-header-desc">Namozning durust boʻlishi uchun uni boshlashdan oldin bajarilishi kerak boʻlgan olti tayyorgarlik (tashqi) va namoz davomida rioya qilinishi kerak boʻlgan olti amal (ichki) sharti mavjud.</p>
+              </div>
+            </div>
+            <div id="sartlarList" class="abdest-steps-list"></div>
+          </div>
+
+          <div id="sartlarBilgilerContent" class="hidden">
+            <div id="bilgilerHeaderCard" class="abdest-header-card">
+              <div>
+                <div class="abdest-header-kicker">QOʻLLANMA VA ESLATMALAR</div>
+                <h2 class="abdest-header-title">Muhim maʼlumotlar</h2>
+                <p class="abdest-header-desc">Ushbu sahifada tahorat va namoz mavzulariga oid muhim maʼlumotlar hamda eʼtibor qaratish lozim boʻlgan baʼzi jihatlar keltirilgan. Ulardan ayrimlari quyidagilardir:</p>
+              </div>
+            </div>
+
+            <div class="abdest-steps-list">
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">1</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Sajdada oyoq barmoqlarining ostki qismi yerga tegib va tik turishi kerak.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">2</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Sajdada peshona ochiq boʻlishi va bevosita sajda qilinadigan joyga tegishi kerak.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">3</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Ayollar ruku va sajdada erkaklardan farqli oʻlaroq tirsaklarini yon tomonlarga yoymasdan, tanalariga yaqin tutishlari kerak.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">4</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Rukuda, sajdada va oʻtirishlarda kamida bir marta "Subhanalloh" deyiladigan vaqtcha harakatsiz turish kerak.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">5</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Boshlangʻich takbir "Allohu akbar" toʻliq tik turgan holda aytilishi kerak, rukuga egilayotganda aytilmasligi lozim.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">6</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Takbir, sura va duolar faqat ichda emas, balki lablarni qimirlatib, oʻzi eshitadigan darajada oʻqilishi kerak.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">7</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Sajda davomida ikkala oyoqning birdan yerdan uzilib ketmasligiga eʼtibor berish kerak.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">8</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Sajda qilinadigan joy oyoq va tizza sathidan haddan tashqari baland boʻlmasligi kerak.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">9</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Namozda keraksiz va ketma-ket harakatlardan saqlanish lozim.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">10</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Namoz davomida koʻkrak va tana qibla tomondan burilmasligi kerak.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">11</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Namozda gapirish, ovoz chiqarib kulish va biror narsa yeb-ichish namozni buzadi.</p>
+                </div>
+              </div>
+
+              <div class="abdest-step-card">
+                <div class="abdest-step-num">12</div>
+                <div class="abdest-step-body">
+                  <p class="abdest-step-desc" style="font-weight: 500; font-size: var(--body-size); color: var(--on-surface); margin: 0;">Oxirgi oʻtirishda kamida "Attahiyyat" oʻqiladigan vaqtcha oʻtirilib, salom berib chiqilishi kerak.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-warning-box">
+              <div class="warning-title-row">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <span>Muhim eslatma</span>
+              </div>
+              <p>Ushbu namoz ilovasi taʼlim va oʻrganish maqsadida ishlatilishi mumkin. Agar mustaqil ravishda namoz oʻqishni oʻrgangan boʻlsangiz, namoz oʻqiyotganda ilovadan qoʻllanma sifatida foydalanmasligingiz lozim.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="egitimciView" class="view hidden" aria-label="Ustoz va ota-ona qoʻllanmasi">
+          <div class="abdest-header-card">
+            <div>
+              <div class="abdest-header-kicker">USTOZ VA OTA-ONA KUZATUV TIZIMI</div>
+              <h2 class="abdest-header-title">Ustoz va ota-ona sahifasi</h2>
+              <p class="abdest-header-desc">Ushbu tizimda alohida sahifa paroli yoʻq. Foydalanuvchiga berilgan 10 xonali shaxsiy raqam faqat foydalanuvchida va u ulashgan ustoz yoki ota-onada boʻladi. Quyiga 10 xonali raqamni kiritib, oʻquvchingiz yoki farzandingiz oʻqigan namozlarni, vaqtlarini, ballarini va umumiy ballini koʻrishingiz hamda PDF hisobot yaratishingiz mumkin.</p>
+            </div>
+            <div class="egitimci-avatar-badge" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+          </div>
+
+          <div class="info-box attention-box">
+            <span class="setting-label" style="color:var(--primary);">Diqqat</span>
+            <p style="margin:0;">Ilovadan foydalanmasdan namoz oʻqiydiganlar ham ball toʻplash uchun istalgan namoz sahifasidagi <strong>Bosqichlar</strong> boʻlimidan toʻgʻridan-toʻgʻri oxirgi bosqichga oʻtib, qayd shaklini toʻldirishlari mumkin. Shu sababli shaklning toʻldirilishi namoz ilova yordamida bosqichma-bosqich oʻqilganini anglatmaydi.</p>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">10 xonali raqam orqali tekshirish</span>
+            <p>Kuzatmoqchi boʻlgan kishining 10 xonali shaxsiy raqamini kiriting.</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="eduCodeInput">10 xonali shaxsiy raqam</label>
+                <div class="code-input-row">
+                  <input id="eduCodeInput" class="form-input" type="text" inputmode="numeric" maxlength="10" placeholder="Masalan: 4829103756">
+                  <button id="eduSearchBtn" class="btn-primary" type="button" style="flex-shrink:0;padding:0 18px;">Tekshirish</button>
+                </div>
+              </div>
+            </div>
+            <div id="eduError" class="error-toast" aria-live="polite"></div>
+            <div id="eduBatchSection" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--outline-variant);display:flex;flex-direction:column;gap:8px;">
+              <span class="setting-label" style="margin-bottom:0;">Ustozlar uchun ommaviy tekshirish</span>
+              <p style="margin:0;font-size:var(--label-size);color:var(--on-surface-variant);line-height:1.45;">10 xonali shaxsiy raqamlarni vergul (,) bilan ajratib yozing. Barcha oʻquvchilar bitta PDF faylda, har biri yangi sahifadan boshlanadigan qilib tayyorlanadi.</p>
+              <textarea id="eduBatchCodesInput" class="form-input" rows="3" placeholder="Masalan: 4829103756, 1928374650, 7391048265" aria-label="Ustozlar uchun ommaviy tekshirish" style="width:100%;min-height:76px;padding:10px 12px;resize:vertical;font-family:inherit;line-height:1.45;box-sizing:border-box;"></textarea>
+              <button id="eduBatchSearchBtn" class="btn-primary" type="button" style="width:100%;">Ommaviy tekshirish</button>
+              <div id="eduBatchStatus" class="status-toast" style="margin-top:0;min-height:0;" aria-live="polite"></div>
+              <div id="eduBatchError" class="error-toast" style="margin-top:0;min-height:0;" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div id="eduReportCard" class="info-box hidden">
+            <div class="edu-report-header">
+              <div id="eduProfileSummary" style="min-width:0;display:flex;flex-direction:column;gap:2px;"></div>
+              <button id="eduPdfBtn" class="pdf-btn" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="12" y1="18" x2="12" y2="12"></line>
+                  <polyline points="9 15 12 18 15 15"></polyline>
+                </svg>
+                <span>PDFga oʻtkazish</span>
+              </button>
+            </div>
+            <div id="eduPdfStatus" class="status-toast" aria-live="polite"></div>
+            <div id="eduFilterTabs" class="edu-tabs-row" role="tablist" aria-label="Namoz varaqlari"></div>
+            <div id="eduPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="Sahifa varaqlari"></div>
+            <div id="eduRecordsList" class="record-list"></div>
+            <div id="eduTotalScoreBar" class="total-score-bar"></div>
+          </div>
+        </section>
+
+        <section id="vakitlerView" class="view hidden" aria-label="Namoz vaqtlari">
+          <div class="info-box">
+            <span class="setting-label">Joylashuvni tanlash (Davlat / Viloyat / Tuman / Dunyo boʻylab)</span>
+            <p>Dunyo boʻylab barcha davlat va shaharlar hamda batafsil hududlar roʻyxatidan tanlashingiz yoki qidiruv qutisi orqali kerakli manzilni bir zumda topishingiz mumkin.</p>
+            <div class="vakit-search-wrap">
+              <label class="form-label" for="vakitSearchInput">Dunyo boʻylab tezkor joylashuv qidiruvi (Viloyat / Tuman / Shahar)</label>
+              <div class="vakit-search-row">
+                <input id="vakitSearchInput" class="form-input" type="search" placeholder="Masalan: Toshkent, Samarqand, Makka, Berlin...">
+                <button id="vakitSearchOnlineBtn" class="btn-secondary" type="button" style="flex-shrink:0;padding:0 12px;">Dunyodan qidirish</button>
+              </div>
+              <div id="vakitSearchStatus" class="vakit-search-status"></div>
+              <div id="vakitSearchResults" class="vakit-search-results hidden"></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="vakitCountrySelect">Davlat</label>
+                <select id="vakitCountrySelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitProvinceSelect">Viloyat / Hudud</label>
+                <select id="vakitProvinceSelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitDistrictSelect">Tuman / Shahar</label>
+                <select id="vakitDistrictSelect" class="form-select"></select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="vakitMethodSelect">Vaqtni hisoblash standarti</label>
+                <select id="vakitMethodSelect" class="form-select"></select>
+              </div>
+            </div>
+            <div id="vakitTzPill" class="tz-meta-pill">Vaqt mintaqasi: Asia/Tashkent</div>
+          </div>
+
+          <div class="info-box">
+            <div class="vakit-times-header">
+              <div>
+                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">Kunlik namoz vaqtlari</span>
+                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+              </div>
+            </div>
+            <div id="vakitTimesList" class="vakit-times-list"></div>
+          </div>
+        </section>
+
+        <section id="namazKayitView" class="view hidden" aria-label="Namoz yakuni qaydi">
+          <div class="info-box">
+            <span class="setting-label">Namoz qayd etish ekrani (10 xonali kod bilan)</span>
+            <p>Ochiladigan roʻyxatdan 10 xonali shaxsiy raqamingizni tanlab, oʻqigan namozingizni qayd eting. Ball tanlangan joylashuvingizning namoz vaqtlariga qarab hisoblanadi.</p>
+            <div id="kayitScoreInfoHint" class="tz-meta-pill kayit-score-info-pill">Baholash: dastlabki 30 daqiqada 100 ball, keyingi 30 daqiqada 80 ball, 1 soatdan keyin 50 ball.</div>
+            <div id="kayitSyncBadge" class="tz-meta-pill hidden" style="margin-top:6px;display:block;line-height:1.4;"></div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="kayitCodeSelect">10 xonali shaxsiy raqam (Ochiladigan roʻyxat)</label>
+                <div class="code-input-row">
+                  <select id="kayitCodeSelect" class="form-select" aria-label="10 xonali shaxsiy raqam" style="flex:1;min-width:0;">
+                    <option value="">Tanlang</option>
+                  </select>
+                  <button id="kayitUserDeleteBtn" class="btn-danger-outline" type="button" disabled aria-label="Tanlangan foydalanuvchini oʻchirish">Foydalanuvchini oʻchirish</button>
+                </div>
+                <div id="kayitUserDeleteConfirmBox" class="delete-confirm-box hidden" role="alert">
+                  <div id="kayitUserDeleteConfirmText" style="font-size:var(--label-size);font-weight:600;color:var(--error);line-height:1.4;"></div>
+                  <div class="delete-confirm-actions">
+                    <button id="kayitUserDeleteCancelBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 12px;font-size:var(--label-size);">Bekor qilish</button>
+                    <button id="kayitUserDeleteConfirmBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 14px;font-size:var(--label-size);background:var(--error);color:#fff;border-color:var(--error);">Ha, oʻchirish</button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="kayitVakitSelect">Oʻqilgan namoz</label>
+                <select id="kayitVakitSelect" class="form-select">
+                  <option value="sabah">Bomdod</option>
+                  <option value="ogle">Peshin</option>
+                  <option value="ikindi">Asr</option>
+                  <option value="aksam">Shom</option>
+                  <option value="yatsi">Xufton</option>
+                </select>
+              </div>
+              <div class="two-col-row">
+                <div class="form-field">
+                  <label class="form-label" for="kayitDateInput">Sana (Bugun)</label>
+                  <input id="kayitDateInput" class="form-input kayit-locked-input" type="date" readonly disabled aria-readonly="true" tabindex="-1">
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="kayitTimeInput">Vaqt</label>
+                  <input id="kayitTimeInput" class="form-input kayit-locked-input" type="time" readonly disabled aria-readonly="true" tabindex="-1">
+                </div>
+              </div>
+              <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">Namozni saqlash va baholash</button>
+            </div>
+            <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
+            <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">10 xonali raqamingiz yoʻqmi? (Yangi profil)</span>
+            <p>Foydalanuvchi nomi va tugʻilgan sanangizni kiritib, oʻzingizga xos noyob 10 xonali maʼlumot kiritish/tekshirish raqamini olishingiz mumkin.</p>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="regFullNameInput">Foydalanuvchi nomi</label>
+                <input id="regFullNameInput" class="form-input" type="text" placeholder="Masalan: ahmad_karimov">
+              </div>
+              <div class="form-field">
+                <label class="form-label">Tugʻilgan sana (Kun - Oy - Yil)</label>
+                <div class="birth-row">
+                  <select id="regBirthDay" class="form-select" aria-label="Tugʻilgan kun">
+                    <option value="">Kun</option>
+                    <option value="01">1</option>
+                    <option value="02">2</option>
+                    <option value="03">3</option>
+                    <option value="04">4</option>
+                    <option value="05">5</option>
+                    <option value="06">6</option>
+                    <option value="07">7</option>
+                    <option value="08">8</option>
+                    <option value="09">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                    <option value="21">21</option>
+                    <option value="22">22</option>
+                    <option value="23">23</option>
+                    <option value="24">24</option>
+                    <option value="25">25</option>
+                    <option value="26">26</option>
+                    <option value="27">27</option>
+                    <option value="28">28</option>
+                    <option value="29">29</option>
+                    <option value="30">30</option>
+                    <option value="31">31</option>
+                  </select>
+                  <select id="regBirthMonth" class="form-select" aria-label="Tugʻilgan oy">
+                    <option value="">Oy</option>
+                    <option value="01">Yanvar</option>
+                    <option value="02">Fevral</option>
+                    <option value="03">Mart</option>
+                    <option value="04">Aprel</option>
+                    <option value="05">May</option>
+                    <option value="06">Iyun</option>
+                    <option value="07">Iyul</option>
+                    <option value="08">Avgust</option>
+                    <option value="09">Sentabr</option>
+                    <option value="10">Oktabr</option>
+                    <option value="11">Noyabr</option>
+                    <option value="12">Dekabr</option>
+                  </select>
+                  <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="Yil" aria-label="Tugʻilgan yil">
+                </div>
+              </div>
+              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">10 xonali shaxsiy raqam yaratish</button>
+            </div>
+            <div id="regError" class="error-toast" aria-live="polite"></div>
+            <div id="regResultBox" class="generated-code-box hidden">
+              <div style="font-size:var(--label-size);font-weight:600;color:var(--positive);">10 xonali shaxsiy raqamingiz yaratildi</div>
+              <div id="regGeneratedCode" class="generated-code-value"></div>
+              <div style="font-size:var(--label-size);color:var(--on-surface-variant);">Ushbu raqam maʼlumot kiritish va tekshirish kodingizdir; uni faqat ustozingiz yoki ota-onangiz bilan ulashing.</div>
+              <div id="regSyncHint" class="hidden" style="font-size:var(--label-size);color:#b45309;margin-top:4px;"></div>
+              <button id="regCopyCodeBtn" class="btn-secondary" type="button" style="margin-top:8px;min-height:36px;padding:4px 14px;font-size:var(--label-size);">Kodni nusxalash</button>
+            </div>
+          </div>
+
+          <div id="kayitReportCard" class="info-box hidden">
+            <span class="setting-label">Shaxsiy namoz qaydlari</span>
+            <div id="kayitProfileSummary" class="profile-summary-bar"></div>
+            <div id="kayitRecordsActionBar" class="records-action-bar">
+              <div id="kayitSelectHint" style="font-size:0.74rem;color:var(--on-surface-variant);flex:1;">Oʻchirmoqchi boʻlgan qaydingiz ustiga bosing, soʻng "Oʻchirish" tugmasini bosing.</div>
+              <button id="kayitDeleteBtn" class="btn-danger-outline" type="button" style="min-height:36px;padding:0 14px;">Oʻchirish</button>
+            </div>
+            <div id="kayitDeleteConfirmBox" class="delete-confirm-box hidden" role="alert" style="margin-top:0;margin-bottom:8px;">
+              <div id="kayitDeleteConfirmText" style="font-size:var(--label-size);font-weight:600;color:var(--error);line-height:1.4;"></div>
+              <div class="delete-confirm-actions">
+                <button id="kayitDeleteCancelBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 12px;font-size:var(--label-size);">Bekor qilish</button>
+                <button id="kayitDeleteConfirmBtn" class="btn-secondary" type="button" style="min-height:36px;padding:0 14px;font-size:var(--label-size);background:var(--error);color:#fff;border-color:var(--error);">Ha, oʻchirish</button>
+              </div>
+            </div>
+            <div id="kayitRecordStatus" class="status-toast" style="margin-top:0;margin-bottom:4px;" aria-live="polite"></div>
+            <div id="kayitRecordError" class="error-toast" style="margin-top:0;margin-bottom:4px;min-height:0;" aria-live="polite"></div>
+            <div id="kayitTotalScoreBar" class="total-score-bar" style="margin-top:0;margin-bottom:10px;"></div>
+            <div id="kayitRecordsList" class="record-list"></div>
+            <div id="kayitPageTabs" class="edu-tabs-row hidden" role="tablist" aria-label="Shaxsiy qayd sahifalari" style="margin-top:8px;margin-bottom:4px;flex-wrap:wrap;"></div>
+          </div>
+        </section>
+
+        <section id="settingsView" class="view hidden" aria-label="Sozlamalar">
+          <div class="info-box">
+            <span class="setting-label">Ilova tili / Language</span>
+            <p>Ilova tilini tanlang. Til oʻzgarganda siz turgan sahifada davom etasiz.</p>
+            <div class="pill-row" id="langRow"></div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">MAVZU (KOʻRINISH)</span>
+            <p>Yorugʻ mavzu yoki qorongʻi (tungi) rejimni tanlang.</p>
+            <div class="pill-row" id="themeRow">
+              <button class="pill-btn active" type="button" data-theme="light">Yorugʻ rejim</button>
+              <button class="pill-btn" type="button" data-theme="dark">Tungi rejim</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">JINSNI TANLASH</span>
+            <p>Namoz holatlari rasmlari tanlagan jinsingizga qarab koʻrsatiladi.</p>
+            <div class="pill-row" id="genderRow">
+              <button class="pill-btn active" type="button" data-gender="e">Erkak</button>
+              <button class="pill-btn" type="button" data-gender="k">Ayol</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Shrift oʻlchami</span>
+            <p>Oʻqilish va oʻzbekcha maʼno satrlarining oʻlchamini sozlang.</p>
+            <div class="pill-row" id="fontScaleRow">
+              <button class="pill-btn" type="button" data-scale="0.9">Kichik</button>
+              <button class="pill-btn active" type="button" data-scale="1">Oddiy</button>
+              <button class="pill-btn" type="button" data-scale="1.2">Katta</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Ovozli qoʻllanma</span>
+            <p>Bosqichlar almashganda ovozli oʻqish yoki mayin ogohlantirish ovozini tanlang.</p>
+            <div class="pill-row" id="audioModeRow">
+              <button class="pill-btn active" type="button" data-audio="voice">Ovozli oʻqish</button>
+              <button class="pill-btn" type="button" data-audio="chime">Oʻtish ovozi</button>
+              <button class="pill-btn" type="button" data-audio="silent">Ovozsiz</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Avtomatik oʻtish tezligi</span>
+            <p>Ijro (▶) tugmasi faol boʻlganda keyingi bosqichga oʻtish tezligini belgilang.</p>
+            <div class="pill-row" id="speedSettingRow">
+              <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
+              <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
+              <button class="pill-btn" type="button" data-speed="1.25">1.25x</button>
+              <button class="pill-btn" type="button" data-speed="1.5">1.5x</button>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="setting-label">Koʻrinish qatlamlari</span>
+            <p>Namoz bosqichi ekranida qaysi matnlar koʻrsatilishini tanlang.</p>
+            <div class="toggle-list">
+              <div class="toggle-row">
+                <span class="toggle-text">Arabcha matn</span>
+                <button id="toggleArabicBtn" class="switch-btn" type="button" role="switch" aria-checked="false" aria-label="Arabcha matnni koʻrsatish"><span class="switch-thumb"></span></button>
+              </div>
+              <div class="toggle-row">
+                <span class="toggle-text">Oʻzbekcha oʻqilish</span>
+                <button id="toggleTransBtn" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="Oʻzbekcha oʻqilishni koʻrsatish"><span class="switch-thumb"></span></button>
+              </div>
+              <div class="toggle-row">
+                <span class="toggle-text">Oʻzbekcha maʼnosi</span>
+                <button id="toggleMeaningBtn" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="Oʻzbekcha maʼnosini koʻrsatish"><span class="switch-thumb"></span></button>
+              </div>
+            </div>
+          </div>
+
+          <div id="mezhepInfoBox" class="info-box mezhep-info-box">
+            <span class="setting-label">Mazhab haqida maʼlumot</span>
+            <p class="mezhep-info-text">Ilovamizning namoz oʻqish qoʻllanmasi ayniqsa namozni endi oʻrganayotgan birodarlarimiz uchun tayyorlangan. Shu sababli bitta mazhab oʻrniga barcha mazhablarning umumiy qoidalari asos qilib olingan. Baholash va kuzatuv tizimi esa katta-kichik barcha uchun moʻljallangan boʻlib, kishiga oʻz ibodat tartibini koʻrish va namozni oʻz vaqtida oʻqish odatini shakllantirishga yordam beradi.</p>
+          </div>
+
+          <div class="info-box feedback-box">
+            <button id="feedbackToggleBtn" class="feedback-toggle-btn" type="button" aria-expanded="false" aria-controls="feedbackBody">
+              <span class="feedback-toggle-main">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span>Fikr va takliflar</span>
+              </span>
+              <svg class="feedback-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="feedbackBody" class="feedback-collapse" aria-hidden="true">
+              <div class="feedback-collapse-inner">
+                <textarea id="feedbackInput" class="form-input feedback-textarea" rows="4" maxlength="2000" aria-label="Fikr va takliflar" placeholder="Fikr, taklif yoki duch kelgan biror holatni shu yerga yozishingiz mumkin..."></textarea>
+                <button id="feedbackSendBtn" class="btn-primary feedback-send-btn" type="button">Yuborish</button>
+                <div id="feedbackError" class="error-toast" aria-live="polite"></div>
+              </div>
+            </div>
+            <div id="feedbackStatus" class="status-toast" aria-live="polite"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="playerBar" class="player-bar hidden">
+        <button id="speedBtn" class="player-mini-btn" type="button" aria-label="Ijro tezligi">1.0x</button>
+        <button id="prevStepBtn" class="player-mini-btn" type="button" aria-label="Oldingi bosqich">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+        </button>
+        <button id="playToggleBtn" class="play-circle" type="button" aria-label="Ijro etish yoki toʻxtatish">
+          <svg id="playIconSvg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        </button>
+        <button id="nextStepBtn" class="player-mini-btn" type="button" aria-label="Keyingi bosqich">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+        </button>
+        <button id="fontCycleBtn" class="player-mini-btn" type="button" aria-label="Shrift oʻlchamini oʻzgartirish">Aa</button>
+      </footer>
+    </div>
+  </div>
+<script>
+window.NAMAZ_I18N = {
+  "lang": "uz",
+  "locale": "uz-UZ",
+  "speechLang": "uz-UZ",
+  "isRootPage": false,
+  "assetBase": "../",
+  "langSelectAria": "Ilova tili / Language",
+  "choosePlaceholder": "Tanlang",
+  "topbar": {
+    "homeEyebrow": "Bosqichma-bosqich qoʻllanma",
+    "homeTitle": "Namoz Mahorati",
+    "rekatEyebrowTpl": "{sub} vaqti",
+    "rekatTitleTpl": "{name} namozi",
+    "prayerEyebrowTpl": "{name} namozi",
+    "sartlarEyebrow": "Asosiy shartlar va tahorat",
+    "sartlarTitle": "Tahorat va namoz shartlari",
+    "egitimciEyebrow": "Yoʻl-yoʻriq va kuzatuv",
+    "egitimciTitle": "Ustoz sahifasi",
+    "vakitlerEyebrow": "Joylashuv va vaqt mintaqasi",
+    "vakitlerTitle": "Namoz vaqtlari",
+    "kayitEyebrow": "Balli kuzatuv",
+    "kayitTitle": "Namoz qayd etish ekrani",
+    "settingsEyebrow": "Afzalliklar",
+    "settingsTitle": "Koʻrinish va ovoz sozlamalari"
+  },
+  "texts": {
+    "tekbir": {
+      "trans": "Allohu akbar",
+      "meaning": "Alloh eng buyukdir."
+    },
+    "subhanekeParts": [
+      {
+        "trans": "Subhanakallohumma va bihamdik",
+        "meaning": "Ey Allohim! Sen barcha nuqsonlardan poksan, Senga hamd aytib tasbeh aytaman."
+      },
+      {
+        "trans": "Va tabarokasmuk",
+        "meaning": "Sening isming muborakdir."
+      },
+      {
+        "trans": "Va taʼala jadduk",
+        "meaning": "Sening shaning buyukdir."
+      },
+      {
+        "trans": "Va la ilaha gʻoyruk",
+        "meaning": "Sendan oʻzga iloh yoʻqdir."
+      }
+    ],
+    "euzu": {
+      "trans": "Aʼuzu billahi minash-shaytonir rojim",
+      "meaning": "Quvilgan shaytonning yomonligidan Allohdan panoh soʻrayman."
+    },
+    "besmele": {
+      "trans": "Bismillahir rohmanir rohim",
+      "meaning": "Mehribon va rahmli Alloh nomi bilan."
+    },
+    "fatihaParts": [
+      {
+        "trans": "Alhamdulillahi robbil olamin",
+        "meaning": "Barcha hamdu sanolar olamlarning Parvardigori Allohga xosdir."
+      },
+      {
+        "trans": "Ar-rohmanir rohim",
+        "meaning": "U Mehribon va Rahmlidir."
+      },
+      {
+        "trans": "Maliki yavmiddin",
+        "meaning": "Jazo (Qiyomat) kunining egasidir."
+      },
+      {
+        "trans": "Iyyaka naʼbudu va iyyaka nastaʼin",
+        "meaning": "Sengagina ibodat qilamiz va Sendangina yordam soʻraymiz."
+      },
+      {
+        "trans": "Ihdinas-sirotol mustaqim",
+        "meaning": "Bizni toʻgʻri yoʻlga hidoyat qilgin;"
+      },
+      {
+        "trans": "Sirotollazina anʼamta alayhim",
+        "meaning": "Oʻzing neʼmat bergan zotlarning yoʻliga;"
+      },
+      {
+        "trans": "Gʻoyril magʻzubi alayhim valaz-zollin",
+        "meaning": "Gʻazabga uchraganlar va adashganlarning yoʻliga emas."
+      },
+      {
+        "trans": "Omin",
+        "meaning": "Ey Rabbimiz, duoyimizni ijobat qilgin."
+      }
+    ],
+    "kevserParts": [
+      {
+        "trans": "Inna aʼtoynakal-kavsar",
+        "meaning": "Albatta, Biz senga Kavsarni ato etdik."
+      },
+      {
+        "trans": "Fasolli lirobbika vanhar",
+        "meaning": "Bas, Rabbing uchun namoz oʻqi va qurbonlik qil."
+      },
+      {
+        "trans": "Inna shaniʼaka huval-abtar",
+        "meaning": "Albatta, seni yomon koʻruvchining oʻzi nasli kesikdir."
+      }
+    ],
+    "ihlasParts": [
+      {
+        "trans": "Qul huvallohu ahad",
+        "meaning": "Aytgin: U Alloh yagonadir."
+      },
+      {
+        "trans": "Allohus-somad",
+        "meaning": "Alloh Somaddir (barcha mavjudot Unga muhtojdir)."
+      },
+      {
+        "trans": "Lam yalid va lam yulad",
+        "meaning": "U tugʻmagan va tugʻilmagandir."
+      },
+      {
+        "trans": "Va lam yakul-lahu kufuvan ahad",
+        "meaning": "Va Unga hech kim teng emasdir."
+      }
+    ],
+    "ruku": {
+      "trans": "Subhana Robbiyal-azim",
+      "meaning": "Ulugʻ Rabbim barcha nuqsonlardan pokdir."
+    },
+    "kavme": {
+      "trans": "Samiʼallohu liman hamidah. Robbana lakal-hamd.",
+      "meaning": "Alloh Oʻziga hamd aytgan kishini eshitadi. Ey Rabbimiz, barcha hamd Senga xosdir."
+    },
+    "secde": {
+      "trans": "Subhana Robbiyal-aʼla",
+      "meaning": "Eng oliy Rabbim barcha nuqsonlardan pokdir."
+    },
+    "celse": {
+      "trans": "Allohu akbar (Ikki sajda orasidagi qisqa oʻtirish)",
+      "meaning": "Sajdadan bosh koʻtarib, bir tasbeh miqdoricha oʻtiriladi, soʻngra ikkinchi sajdaga boriladi."
+    },
+    "tahiyyatParts": [
+      {
+        "trans": "Attahiyyatu lillahi vas-solavatu vat-toyyibat",
+        "meaning": "Barcha soʻz, badan va mol bilan qilinadigan ibodatlar Allohga xosdir."
+      },
+      {
+        "trans": "Assalamu alayka ayyuhan-nabiyyu va rohmatullohi va barokatuh",
+        "meaning": "Ey Paygʻambar, senga Allohning salomi, rahmati va barakoti boʻlsin."
+      },
+      {
+        "trans": "Assalamu alayna va ala ibadillahis-solihin",
+        "meaning": "Bizga va Allohning solih bandalariga salom boʻlsin."
+      },
+      {
+        "trans": "Ashhadu alla ilaha illalloh",
+        "meaning": "Guvohlik beramanki, Allohdan oʻzga iloh yoʻqdir."
+      },
+      {
+        "trans": "Va ashhadu anna Muhammadan abduhu va rosuluh",
+        "meaning": "Va yana guvohlik beramanki, Muhammad Uning bandasi va elchisidir."
+      }
+    ],
+    "salliParts": [
+      {
+        "trans": "Allohumma solli ala Muhammadin va ala oli Muhammad",
+        "meaning": "Ey Allohim! Muhammadga va Muhammadning oilasiga (ummatiga) rahmat ayla."
+      },
+      {
+        "trans": "Kama sollayta ala Ibrohima va ala oli Ibrohim",
+        "meaning": "Ibrohimga va Ibrohimning oilasiga rahmat aylaganing kabi."
+      },
+      {
+        "trans": "Innaka hamidum-majid",
+        "meaning": "Albatta, Sen maqtovga loyiq va buyuksan."
+      }
+    ],
+    "barikParts": [
+      {
+        "trans": "Allohumma barik ala Muhammadin va ala oli Muhammad",
+        "meaning": "Ey Allohim! Muhammadga va Muhammadning oilasiga (ummatiga) baraka ato et."
+      },
+      {
+        "trans": "Kama barokta ala Ibrohima va ala oli Ibrohim",
+        "meaning": "Ibrohimga va Ibrohimning oilasiga baraka ato etganing kabi."
+      },
+      {
+        "trans": "Innaka hamidum-majid",
+        "meaning": "Albatta, Sen maqtovga loyiq va buyuksan."
+      }
+    ],
+    "selamSag": {
+      "trans": "Assalamu alaykum va rohmatulloh (Oʻngga)",
+      "meaning": "Bosh oʻng yelkaga burilib salom beriladi: Sizga Allohning salomi va rahmati boʻlsin."
+    },
+    "selamSol": {
+      "trans": "Assalamu alaykum va rohmatulloh (Chapga)",
+      "meaning": "Bosh chap yelkaga burilib salom beriladi: Sizga Allohning salomi va rahmati boʻlsin."
+    }
+  },
+  "vakitler": {
+    "sabah": {
+      "name": "Bomdod",
+      "sub": "Bomdod namozi",
+      "summary": "2 rakat farz namozi.",
+      "rekatLabel": "2 Rakat Farz",
+      "niyet": "Alloh roziligi uchun bugungi bomdod namozining farzini oʻqishni niyat qildim."
+    },
+    "ogle": {
+      "name": "Peshin",
+      "sub": "Peshin namozi",
+      "summary": "4 rakat farz namozi.",
+      "rekatLabel": "4 Rakat Farz",
+      "niyet": "Alloh roziligi uchun bugungi peshin namozining farzini oʻqishni niyat qildim."
+    },
+    "ikindi": {
+      "name": "Asr",
+      "sub": "Asr namozi",
+      "summary": "4 rakat farz namozi.",
+      "rekatLabel": "4 Rakat Farz",
+      "niyet": "Alloh roziligi uchun bugungi asr namozining farzini oʻqishni niyat qildim."
+    },
+    "aksam": {
+      "name": "Shom",
+      "sub": "Shom namozi",
+      "summary": "3 rakat farz namozi.",
+      "rekatLabel": "3 Rakat Farz",
+      "niyet": "Alloh roziligi uchun bugungi shom namozining farzini oʻqishni niyat qildim."
+    },
+    "yatsi": {
+      "name": "Xufton",
+      "sub": "Xufton namozi",
+      "summary": "4 rakat farz namozi.",
+      "rekatLabel": "4 Rakat Farz",
+      "niyet": "Alloh roziligi uchun bugungi xufton namozining farzini oʻqishni niyat qildim."
+    }
+  },
+  "abdestSteps": [
+    {
+      "title": "Niyat va Bismilloh",
+      "farz": false,
+      "badge": "Sunnat",
+      "desc": "“Alloh roziligi uchun tahorat olishni niyat qildim” deb niyat qilinadi va “Bismillahir rohmanir rohim” deyiladi."
+    },
+    {
+      "title": "Qoʻllarni bilakkacha yuvish",
+      "farz": false,
+      "badge": "Sunnat",
+      "desc": "Barmoqlar orasi ishqalanib, har ikki qoʻl bilakkacha uch marta yuviladi."
+    },
+    {
+      "title": "Ogʻizni chayish (Mazmaza)",
+      "farz": false,
+      "badge": "Sunnat",
+      "desc": "Oʻng hovuch bilan ogʻizga uch marta suv olib chayiladi."
+    },
+    {
+      "title": "Burunga suv olish (Istinshoq)",
+      "farz": false,
+      "badge": "Sunnat",
+      "desc": "Oʻng hovuch bilan burunga uch marta suv tortilib, chap qoʻl bilan qoqib tozalanadi."
+    },
+    {
+      "title": "Yuzni yuvish",
+      "farz": true,
+      "badge": "Farz",
+      "desc": "Peshonaning yuqorisidan iyak ostigacha, bir quloq yumshogʻidan ikkinchisigacha yuz uch marta yuviladi. (Shofiʼiy mazhabiga koʻra, yuzni yuvish chogʻida ham tahorat niyati qilinishi lozim.)"
+    },
+    {
+      "title": "Qoʻllarni tirsaklar bilan yuvish",
+      "farz": true,
+      "badge": "Farz",
+      "desc": "Avval oʻng, soʻngra chap qoʻl tirsaklar bilan qoʻshib quruq joy qolmaydigan tarzda uch martadan yuviladi."
+    },
+    {
+      "title": "Boshga mash tortish",
+      "farz": true,
+      "badge": "Farz",
+      "desc": "Hoʻl qoʻllar bilan boshning kamida toʻrtdan bir qismiga mash tortiladi."
+    },
+    {
+      "title": "Quloqlar va boʻyinga mash tortish",
+      "farz": false,
+      "badge": "Sunnat",
+      "desc": "Jimjiloqlar bilan quloq ichi, bosh barmoqlar bilan quloq orqasi va qoʻlning orqa tomoni bilan boʻyinga mash tortiladi."
+    },
+    {
+      "title": "Oyoqlarni toʻpiqlar bilan yuvish",
+      "farz": true,
+      "badge": "Farz",
+      "desc": "Avval oʻng, soʻngra chap oyoq barmoqlar orasidan boshlab toʻpiqlar bilan qoʻshib uch martadan yuviladi."
+    }
+  ],
+  "sartlar": {
+    "disTitle": "Tashqi 6 shart (Tayyorgarlik shartlari)",
+    "icTitle": "Ichki 6 shart (Namoz ruknlari)",
+    "dis": [
+      {
+        "name": "Hadasdan poklanish",
+        "desc": "Betahoratlik yoki junublik kabi maʼnaviy nopoklikdan tahorat yoxud gʻusl bilan poklanishdir."
+      },
+      {
+        "name": "Najosatdan poklanish",
+        "desc": "Namoz oʻqiladigan joy, badan va kiyimning koʻrinadigan kir hamda najosatdan pok boʻlishidir."
+      },
+      {
+        "name": "Avratni berkitish (Satri avrat)",
+        "desc": "Namozda berkitilishi sharʼan vojib boʻlgan badan aʼzolarini yopishdir."
+      },
+      {
+        "name": "Qiblaga yuzlanish (Istiqboli qibla)",
+        "desc": "Namoz oʻqiyotganda Makkadagi Kaʼba tomoniga (Qiblaga) yuzlanishdir."
+      },
+      {
+        "name": "Vaqt",
+        "desc": "Har bir namozni oʻzining belgilangan vaqti kirgandan keyin oʻqishdir."
+      },
+      {
+        "name": "Niyat",
+        "desc": "Qaysi namoz oʻqilishini qalban bilish va Alloh roziligi uchun yuzlanishdir."
+      }
+    ],
+    "ic": [
+      {
+        "name": "Takbiri tahrima (Iftitoh takbiri)",
+        "desc": "Namozga “Allohu akbar” deb boshlangʻich takbir bilan kirishdir."
+      },
+      {
+        "name": "Qiyom",
+        "desc": "Qodir boʻlgan kishining namozda tik turishidir."
+      },
+      {
+        "name": "Qiroat",
+        "desc": "Qiyomda turganda Qurʼoni Karimdan Fotiha va zam sura oʻqishdir."
+      },
+      {
+        "name": "Ruku",
+        "desc": "Qoʻllar tizzalarga yetadigan tarzda beldan egilib qisqa muddat turishdir."
+      },
+      {
+        "name": "Sajda",
+        "desc": "Peshona, burun, qoʻllar, tizzalar va oyoq uchlarini yerga qoʻyib, toʻliq itoat bilan egilishdir."
+      },
+      {
+        "name": "Qaʼdai oxira",
+        "desc": "Namoz oxirida Attahiyyat oʻqiladigan vaqtcha soʻnggi oʻtirishda oʻtirishdir."
+      }
+    ]
+  },
+  "poseMeta": {
+    "niyet": {
+      "title": "Niyat",
+      "cue": "Qiblaga yuzlanib, qalban niyat qilinadi."
+    },
+    "tekbir": {
+      "title": "Takbiri tahrima",
+      "cue": "Qoʻllar koʻtarilib takbir aytiladi."
+    },
+    "kiyam": {
+      "title": "Qiyom",
+      "cue": "Tik turib, qoʻllar bogʻlanib qiroat qilinadi."
+    },
+    "ruku": {
+      "title": "Ruku",
+      "cue": "Bel tekis boʻladigan tarzda egilinadi, qoʻllar tizzalarga qoʻyiladi."
+    },
+    "kavme": {
+      "title": "Qavma",
+      "cue": "Rukudan toʻliq tik holatga qad rostlanadi."
+    },
+    "secde": {
+      "title": "Sajda",
+      "cue": "Peshona, burun, qoʻllar, tizzalar va oyoqlar yerga qoʻyiladi."
+    },
+    "celse": {
+      "title": "Jalsa (Sajdalar orasi)",
+      "cue": "Ikki sajda orasida qisqa muddat oʻtiriladi."
+    },
+    "oturus": {
+      "title": "Oʻtirish (Qaʼda)",
+      "cue": "Tizzalar ustida oʻtiriladi, qoʻllar tizzalarga qoʻyiladi."
+    },
+    "selam_sag": {
+      "title": "Oʻngga salom",
+      "cue": "Bosh oʻng yelkaga burilib salom beriladi."
+    },
+    "selam_sol": {
+      "title": "Chapga salom",
+      "cue": "Bosh chap yelkaga burilib salom beriladi."
+    }
+  },
+  "steps": {
+    "prepLabel": "Tayyorgarlik",
+    "niyetBanner": "Niyat aytiladi",
+    "niyetMeaning": "Qiblaga yuzlaniladi va oʻqiladigan namozga qalban niyat qilinadi.",
+    "startLabel": "Boshlanish",
+    "iftitahBanner": "Takbiri tahrima",
+    "rekatLabelTpl": "{r}-rakat",
+    "subhaneke": "Sano (Subhanaka) duosi",
+    "euzu": "Taavvuz (Aʼuzu)",
+    "besmele": "Basmala (Bismilloh)",
+    "fatiha": "Fotiha surasi",
+    "kevser": "Kavsar surasi",
+    "ihlas": "Ixlos surasi",
+    "rukuTekbir": "Ruku takbiri",
+    "rukuTekbirMeaning": "Allohu akbar (Alloh eng buyukdir) deb rukuga egilinadi.",
+    "ruku": "Ruku",
+    "kavme": "Rukudan turish (Qavma)",
+    "secde1Tekbir": "Sajda takbiri",
+    "secde1TekbirMeaning": "Allohu akbar (Alloh eng buyukdir) deb sajdaga boriladi.",
+    "secde1": "1-sajda",
+    "celseTekbir": "Sajdalar orasi oʻtirish takbiri",
+    "celseTekbirMeaning": "Allohu akbar (Alloh eng buyukdir) deb sajdadan koʻtarilib, ikki sajda orasida qisqa muddat oʻtiriladi.",
+    "secde2Tekbir": "Sajda takbiri",
+    "secde2TekbirMeaning": "Allohu akbar (Alloh eng buyukdir) deb ikkinchi sajdaga boriladi.",
+    "secde2": "2-sajda",
+    "rekat2End": "2-rakat yakuni",
+    "firstSitTekbir": "Birinchi oʻtirish takbiri",
+    "sitTekbirMeaning": "Oʻtirish holatiga oʻtayotganda “Allohu akbar” (Alloh eng buyukdir) deyiladi.",
+    "firstSitTahiyyat": "Birinchi oʻtirish · Attahiyyat",
+    "lastSitLabel": "Oxirgi oʻtirish",
+    "lastSitTekbir": "Oxirgi oʻtirish takbiri",
+    "lastSitTahiyyat": "Oxirgi oʻtirish · Attahiyyat",
+    "salli": "Allohumma solli",
+    "barik": "Allohumma barik",
+    "finishLabel": "Yakunlanish",
+    "selamSag": "Oʻngga salom",
+    "selamSol": "Chapga salom",
+    "standNextLabelTpl": "{r}-rakatga turish",
+    "standNextTekbirTpl": "{r}-rakat takbiri",
+    "standNextMeaningTpl": "Sajdadan “Allohu akbar” (Alloh eng buyukdir) deb {r}-rakat uchun oyoqqa turiladi.",
+    "stand3Label": "3-rakatga turish",
+    "stand3Tekbir": "3-rakat takbiri",
+    "stand3Meaning": "Birinchi oʻtirishdan “Allohu akbar” (Alloh eng buyukdir) deb 3-rakat uchun oyoqqa turiladi."
+  },
+  "methodShort": {
+    "DIYANET": "Diyonat",
+    "MWL": "MWL",
+    "ISNA": "ISNA",
+    "UMM_AL_QURA": "Ummul Quro",
+    "EGYPTIAN": "Misr",
+    "KARACHI": "Karachi",
+    "SINGAPORE": "Singapur",
+    "DUBAI": "Dubay",
+    "KUWAIT": "Quvayt",
+    "QATAR": "Qatar",
+    "TEHRAN": "Tehron"
+  },
+  "methodFull": {
+    "AUTO": "Avtomatik (Hududga koʻra)",
+    "DIYANET": "Diyonat ishlari boshqarmasi",
+    "MWL": "Butunjahon Islom uyushmasi (MWL)",
+    "ISNA": "ISNA (Shimoliy Amerika)",
+    "UMM_AL_QURA": "Ummul Quro (Makka)",
+    "EGYPTIAN": "Misr Bosh boshqarmasi",
+    "KARACHI": "Karachi Islom ilmlari universiteti",
+    "SINGAPORE": "Singapur / Malayziya (MUIS)",
+    "DUBAI": "Dubay / BAA",
+    "KUWAIT": "Quvayt",
+    "QATAR": "Qatar",
+    "TEHRAN": "Tehron"
+  },
+  "timeRows": {
+    "imsak": "Imsok",
+    "gunes": "Quyosh",
+    "ogle": "Peshin",
+    "ikindi": "Asr",
+    "aksam": "Shom",
+    "yatsi": "Xufton",
+    "nextBadge": "Keyingi"
+  },
+  "vakitLabels": {
+    "sabah": "Bomdod",
+    "ogle": "Peshin",
+    "ikindi": "Asr",
+    "aksam": "Shom",
+    "yatsi": "Xufton"
+  },
+  "statusLabels": {
+    "on_time_30": "Ilk 30 daq",
+    "in_time": "31-60 daq",
+    "qada": "60 daq+"
+  },
+  "ui": {
+    "progressPillTpl": "{done} / {total} farz",
+    "stepMetaTpl": "Bosqich {idx} / {total}",
+    "playAria": "Ijro etish",
+    "pauseAria": "Toʻxtatish",
+    "audioVoice": "Ovozli",
+    "audioChime": "Signal",
+    "audioSilent": "Ovozsiz",
+    "genderMalePill": "Erkaklar uchun",
+    "genderFemalePill": "Ayollar uchun",
+    "copiedBtn": "Nusxalandi ✓",
+    "copyBtn": "Kodni nusxalash",
+    "offlineFoundTpl": "{n} ta joylashuv topildi (oflayn katalog). Kichikroq aholi punktlari uchun \"Dunyodan qidirish\" tugmasini bosing.",
+    "offlineNotFound": "Saqlangan katalogda moslik topilmadi. \"Dunyodan qidirish\" orqali onlayn qidirishingiz mumkin.",
+    "searchMinChars": "Qidirish uchun kamida 2 ta belgi kiriting.",
+    "searchingOnline": "Dunyo boʻylab qidirilmoqda...",
+    "onlineFoundTpl": "Dunyo boʻylab {n} ta natija topildi:",
+    "onlineNotFound": "Onlayn natija olinmadi yoki moslik topilmadi. Internet aloqangizni tekshiring.",
+    "searchError": "Qidiruv vaqtida xatolik yuz berdi.",
+    "selectedLocTpl": "Tanlangan joylashuv: {prov} / {dist}",
+    "selectedCustomLocTpl": "Dunyo roʻyxatidan tanlandi: {prov} / {dist}",
+    "tzPillTpl": "Vaqt mintaqasi: {tz} · Standart: {method}",
+    "localTimeTpl": "Mahalliy vaqt: {hm}",
+    "syncOfflineTpl": "Oflayn rejim: {n} ta qayd qurilma xotirasida kutmoqda. Internet ulanganda avtomatik ravishda bulutga yuboriladi.",
+    "syncPendingTpl": "Bulut sinxronizatsiyasi kutilmoqda ({n} ta qayd). Internet aloqasi oʻrnatilgach avtomatik yuboriladi.",
+    "syncSuccess": "Kutilayotgan barcha mahalliy qaydlar bulutga muvaffaqiyatli sinxronizatsiya qilindi ✓",
+    "optLoggedTpl": "{base} (Bugun qayd etilgan)",
+    "optActiveTpl": "{base} (Joriy vaqt)",
+    "optQadaTpl": "{base} (Qazo · Oldingi vaqt)",
+    "optClosedTpl": "{base} (Yopiq)",
+    "errInvalidName": "Iltimos, toʻgʻri foydalanuvchi nomini kiriting.",
+    "errBirthFormat": "Tugʻilgan sanani Kun (2), Oy (2) va Yil (4) raqamlari shaklida kiriting.",
+    "errBridgeUnavailable": "Ilova maʼlumotlar koʻprigiga ulanib boʻlmadi.",
+    "errInvalidBirth": "Iltimos, toʻgʻri tugʻilgan sanani kiriting.",
+    "errProfileCreate": "Profil yaratib boʻlmadi. Maʼlumotlarni tekshiring.",
+    "regOfflineHint": "Oflayn saqlandi; internet aloqasi paydo boʻlganda avtomatik ravishda bulutga uzatiladi.",
+    "errRegisterGeneric": "Roʻyxatdan oʻtishda xatolik yuz berdi.",
+    "errSelectCode": "Iltimos, ochiladigan roʻyxatdan 10 xonali shaxsiy raqamingizni tanlang.",
+    "errSelectCodeFirst": "Iltimos, avval ochiladigan roʻyxatdan 10 xonali shaxsiy raqamingizni tanlang.",
+    "errCloudUnavailable": "Bulut maʼlumotlar bazasiga ulanib boʻlmadi. Internet aloqangizni tekshiring.",
+    "errCodeRecordsNotFound": "Ushbu 10 xonali raqamga tegishli qaydlar topilmadi.",
+    "errDateTimeRequired": "Iltimos, sana va vaqt maʼlumotlarini tanlang.",
+    "savingStatus": "Saqlanmoqda...",
+    "errCodeNotFound": "10 xonali raqam topilmadi. Avval quyidan yangi raqam yaratishingiz mumkin.",
+    "errDuplicatePrayer": "Ushbu vaqt uchun bugun allaqachon qayd kiritilgan; bir xil vaqt uchun ikkinchi qayd qabul qilinmaydi.",
+    "errPastDate": "Kechagi va oʻtgan kunlarga oid namozlar qabul qilinmaydi.",
+    "errFutureDate": "Kelajakdagi sanaga namoz qaydi kiritib boʻlmaydi.",
+    "errFutureTime": "Kelajakdagi soatga namoz qaydi kiritib boʻlmaydi.",
+    "errFuturePrayer": "Vaqti hali kirmagan keyingi namozlarni qayd etib boʻlmaydi.",
+    "errOldQada": "Bu namozning vaqti oʻtib ketgan; faqat hozirgi faol vaqtni qayd etish mumkin.",
+    "errBeforeStart": "Tanlangan soat ushbu namozning boshlanish vaqtidan oldin boʻlishi mumkin emas.",
+    "errInvalidDateTime": "Iltimos, toʻgʻri sana va vaqt kiriting.",
+    "errCloudConnect": "Bulut maʼlumotlar bazasiga ulanib boʻlmadi. Internet aloqangizni tekshirib qayta urinib koʻring.",
+    "errSaveGeneric": "Namozni saqlab boʻlmadi. Maʼlumotlarni tekshiring.",
+    "savedCloudTpl": "{vakit} namozi saqlandi va bulutga uzatildi ({status}: +{score} ball).",
+    "savedLocalTpl": "{vakit} namozi mahalliy xotiraga saqlandi ({status}: +{score} ball). Internet ulanganda avtomatik ravishda bulutga yuboriladi.",
+    "errSaveException": "Saqlash vaqtida xatolik yuz berdi.",
+    "errPickUserToDelete": "Iltimos, avval \"Tanlang\" roʻyxatidan olib tashlamoqchi boʻlgan foydalanuvchini tanlang.",
+    "errNoUsersToDelete": "Tizimda oʻchirish uchun saqlangan foydalanuvchi mavjud emas.",
+    "confirmDeleteUserTpl": "{label} foydalanuvchisini faqat ushbu qurilmadagi mahalliy roʻyxatdan olib tashlamoqchisiz (serverdagi qaydlar saqlanib qoladi). Ishonchingiz komilmi?",
+    "deletingUserStatus": "Foydalanuvchi mahalliy roʻyxatdan olib tashlanmoqda...",
+    "errDeleteUserFailed": "Foydalanuvchini oʻchirib boʻlmadi.",
+    "deletedUserDoneTpl": "{label} foydalanuvchisi mahalliy roʻyxatdan olib tashlandi. Serverdagi maʼlumotlar saqlanib qoldi; yangi foydalanuvchi yaratsangiz, yangi 10 xonali raqam beriladi.",
+    "errDeleteUserException": "Foydalanuvchini oʻchirishda xatolik yuz berdi.",
+    "errPickRecordToDelete": "Iltimos, quyidan oʻchirmoqchi boʻlgan namoz qaydingiz ustiga bosib tanlang.",
+    "confirmDeleteRecordTpl": "{date} · {vakit} · {time} ({score} ball) qaydini butunlay oʻchirmoqchimisiz?",
+    "deletingRecordStatus": "Qayd oʻchirilmoqda...",
+    "errCloudPermDenied": "Bulutdan oʻchirish ruxsati rad etildi. Firestore qoidalarini tekshiring.",
+    "errDeleteRecordFailed": "Qaydni oʻchirib boʻlmadi.",
+    "deletedRecordCloudTpl": "{date} · {vakit} qaydi qurilmadan va bulutdan oʻchirildi.",
+    "deletedRecordLocalTpl": "{date} · {vakit} qaydi qurilmadan oʻchirildi. Internet ulanganda bulutdan ham oʻchiriladi.",
+    "errDeleteRecordException": "Qaydni oʻchirishda xatolik yuz berdi.",
+    "profileMetaTpl": "Tugʻilgan sana: {birth} · Kod: {code}",
+    "noRecordsYet": "Hozircha namoz qaydlari mavjud emas.",
+    "localPendingBadge": "⏳ Mahalliy",
+    "ptsShortTpl": "{score} b",
+    "pageAriaTpl": "Sahifa {n}",
+    "totalScoreLeftTpl": "Umumiy ball ({n} namoz)",
+    "totalScoreRightTpl": "{score} ball",
+    "errEnterFullCode": "Iltimos, 10 xonali shaxsiy raqamni toʻliq kiriting.",
+    "errUserNotFound": "Ushbu 10 xonali raqamga tegishli foydalanuvchi topilmadi.",
+    "errQueryException": "Tekshirish vaqtida xatolik yuz berdi.",
+    "tabAllTpl": "Barchasi ({n})",
+    "tabPageTpl": "Varaq {n}",
+    "noRecordsInTab": "Ushbu varaqda namoz qaydlari mavjud emas.",
+    "tabScoreLeftTpl": "Varaq: {tabScore} ball · Umumiy jami",
+    "pdfNotReady": "PDF yaratuvchi tayyor emas.",
+    "pdfPreparing": "PDF tayyorlanmoqda...",
+    "pdfCreated": "PDF hisoboti yaratildi.",
+    "errCloudUserNotFound": "Ushbu 10 xonali raqamga tegishli foydalanuvchi bulutda topilmadi.",
+    "errPdfCreate": "PDF yaratib boʻlmadi.",
+    "errPdfException": "PDF yaratishda xatolik yuz berdi."
+  }
+};
+</script>
+<script src="../vendor/firebase/firebase-app-compat.js"></script>
+<script src="../vendor/firebase/firebase-auth-compat.js"></script>
+<script src="../vendor/firebase/firebase-firestore-compat.js"></script>
+<script src="../locations_data.js"></script>
+<script src="../namaz-web-bridge.js"></script>
+<script src="app-engine.js"></script>
+</body>
+</html>
