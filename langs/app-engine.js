@@ -1059,6 +1059,9 @@
       const isActive = (dt === 'dark') === appState.darkMode;
       btn.classList.toggle('active', isActive);
     });
+    __lastWidgetPushSignature = '';
+    const snap = fetchNextVakitSnapshot(false);
+    if (snap) pushPrayerWidgetDataToIos(snap);
   }
 
   function applyGender(gender) {
@@ -1069,6 +1072,12 @@
     document.querySelectorAll('#genderRow .pill-btn').forEach(function (btn) {
       btn.classList.toggle('active', btn.getAttribute('data-gender') === appState.gender);
     });
+    if (window.NamazAndroid && typeof window.NamazAndroid.syncWidgetAppearance === 'function') {
+      try { window.NamazAndroid.syncWidgetAppearance(appState.gender); } catch (e) {}
+    }
+    __lastWidgetPushSignature = '';
+    const snap = fetchNextVakitSnapshot(false);
+    if (snap) pushPrayerWidgetDataToIos(snap);
     if (changed) {
       stopSpeech();
       if (appState.currentView === 'prayerView') {
@@ -1176,6 +1185,9 @@
     const main = el('mainContent');
     if (main) main.scrollTop = 0;
 
+    if (viewId !== 'settingsView') {
+      stopAlertSoundPreview();
+    }
     if (viewId === 'homeView') {
       updateTopbar(TB.homeEyebrow, TB.homeTitle, false);
       renderHomeState();
@@ -1200,6 +1212,8 @@
         initNamazKayitView();
       } else if (viewId === 'settingsView') {
         updateTopbar(TB.settingsEyebrow, TB.settingsTitle, true);
+        refreshPersistentNotifToggleUi();
+        refreshSettingsAlertSoundSelectionUi();
       }
     }
     persistNavState();
@@ -1505,11 +1519,12 @@
   }
 
   function applyPersistentNotifToggleUi(enabled) {
-    const toggleWrap = el('nvNotifToggleWrap');
-    if (!toggleWrap) return;
     const isOn = Boolean(enabled);
-    toggleWrap.classList.toggle('is-on', isOn);
-    toggleWrap.setAttribute('aria-checked', isOn ? 'true' : 'false');
+    const toggleWrap = el('nvNotifToggleWrap');
+    if (toggleWrap) {
+      toggleWrap.classList.toggle('is-on', isOn);
+      toggleWrap.setAttribute('aria-checked', isOn ? 'true' : 'false');
+    }
   }
 
   function refreshPersistentNotifToggleUi() {
@@ -1520,10 +1535,55 @@
   }
 
   window.__namazOnPersistentNotifChanged = function (enabled) {
+    __prayerSoundAlertsCache = null;
     applyPersistentNotifToggleUi(Boolean(enabled));
   };
 
+  const HOME_HADITH_I18N = {
+    tr: { text: 'Namaz dinin direğidir.', source: '(Hadis-i Şerif)' },
+    en: { text: 'Prayer is the pillar of religion.', source: '(Hadith)' },
+    ar: { text: 'الصلاة عماد الدين.', source: '(حديث شريف)' },
+    ru: { text: 'Намаз — опора религии.', source: '(Хадис)' },
+    de: { text: 'Das Gebet ist die Säule der Religion.', source: '(Hadith)' },
+    fr: { text: 'La prière est le pilier de la religion.', source: '(Hadith)' },
+    es: { text: 'La oración es el pilar de la religión.', source: '(Hadiz)' },
+    pt: { text: 'A oração é o pilar da religião.', source: '(Hadith)' },
+    zh: { text: '礼拜是宗教的支柱。', source: '（圣训）' },
+    ku: { text: 'Nimêj stûna dîn e.', source: '(Hedîsa Şerîf)' },
+    hi: { text: 'नमाज़ दीन का स्तंभ है।', source: '(हदीस शरीफ़)' },
+    ur: { text: 'نماز دین کا ستون ہے۔', source: '(حدیثِ شریف)' },
+    bn: { text: 'নামাজ দ্বীনের খুঁটি।', source: '(হাদিস শরিফ)' },
+    id: { text: 'Salat adalah tiang agama.', source: '(Hadis)' },
+    ko: { text: '예배는 종교의 기둥입니다.', source: '(하디스)' },
+    sq: { text: 'Namazi është shtylla e fesë.', source: '(Hadith)' },
+    az: { text: 'Namaz dinin dirəyidir.', source: '(Hədisi-Şərif)' },
+    bg: { text: 'Намазът е стълбът на религията.', source: '(Хадис)' },
+    fa: { text: 'نماز ستون دین است.', source: '(حدیث شریف)' },
+    fil: { text: 'Ang salah ang haligi ng relihiyon.', source: '(Hadith)' },
+    hr: { text: 'Namaz je stub vjere.', source: '(Hadis)' },
+    he: { text: 'התפילה היא עמוד התווך של הדת.', source: '(חדית׳)' },
+    it: { text: 'La preghiera è il pilastro della religione.', source: '(Hadith)' },
+    ja: { text: '礼拝は宗教の柱です。', source: '（ハディース）' },
+    ky: { text: 'Намаз — диндин тиреги.', source: '(Хадис)' },
+    ms: { text: 'Solat adalah tiang agama.', source: '(Hadis)' },
+    uz: { text: 'Namoz dinning ustunidir.', source: '(Hadisi Sharif)' },
+    ps: { text: 'لمونځ د دین ستن ده.', source: '(حدیث شریف)' },
+    sw: { text: 'Swala ni nguzo ya dini.', source: '(Hadithi)' },
+    el: { text: 'Η προσευχή είναι ο στύλος της θρησκείας.', source: '(Χαντίθ)' }
+  };
+
+  function ensureHomeHadithDom() {
+    const homeIntro = document.querySelector('#homeView .home-intro');
+    if (!homeIntro) return;
+    const H = HOME_HADITH_I18N[CURRENT_LANG] || HOME_HADITH_I18N.tr;
+    const hEl = homeIntro.querySelector('.home-heading');
+    const lEl = homeIntro.querySelector('.home-lede');
+    if (hEl) hEl.textContent = H.text;
+    if (lEl) lEl.textContent = H.source;
+  }
+
   function ensureHomeNotifToggleDom() {
+    ensureHomeHadithDom();
     if (!hasNativePersistentNotifSupport()) return;
     const homeIntro = document.querySelector('#homeView .home-intro');
     if (!homeIntro) return;
@@ -1623,7 +1683,78 @@
     if (forceRefresh || preloadedSnap) {
       refreshPersistentNotifToggleUi();
     }
+    pushPrayerWidgetDataToIos(snap);
     bannerEl.classList.remove('hidden');
+  }
+
+  let __lastWidgetPushSignature = '';
+
+  function pushPrayerWidgetDataToIos(snap) {
+    if (!snap || !snap.next || !snap.times || !snap.location) return;
+    if (!window.NamazAndroid || typeof window.NamazAndroid.updatePrayerWidgetData !== 'function') return;
+    try {
+      const city = String(snap.location.district || snap.location.province || 'İstanbul').trim();
+      const hijriDate = formatHijriDateForIso(snap.times.dateIso, snap.times.timeZoneId);
+      const nextPrayerName = stripParentheticalLabel(snap.next.label || '');
+      const nextPrayerTime = String(snap.next.time || '');
+      const nextPrayerTimestampMillis = Number(snap.next.millis) || 0;
+      const accentTheme = appState.gender === 'k' ? 'female' : 'male';
+      const completedVakits = Object.keys(VAKITLER).filter(function (k) { return isVakitCompleted(k); });
+      const sig = [city, hijriDate, nextPrayerName, nextPrayerTime, nextPrayerTimestampMillis, accentTheme, completedVakits.join(','), CURRENT_LANG].join('|');
+      if (sig === __lastWidgetPushSignature) return;
+      __lastWidgetPushSignature = sig;
+
+      const todayPrayers = (snap.rows || []).map(function (r) {
+        return {
+          key: String(r.key || ''),
+          name: stripParentheticalLabel(r.label || ''),
+          time: String(r.time || ''),
+          timestampMillis: Number(r.millis) || 0
+        };
+      });
+
+      const upcomingPrayers = todayPrayers.slice();
+      const tomorrowIso = shiftIsoDateDays(snap.times.dateIso, 1);
+      if (tomorrowIso && typeof window.NamazAndroid.getPrayerTimesForDate === 'function') {
+        try {
+          const tmrRes = JSON.parse(window.NamazAndroid.getPrayerTimesForDate(tomorrowIso));
+          if (tmrRes && tmrRes.ok && tmrRes.times) {
+            const TR = I18N.timeRows || {};
+            const tt = tmrRes.times;
+            const tmrRows = [
+              { key: 'imsak', label: TR.imsak || 'İmsak', time: tt.imsak, millis: Number(tt.imsakMillis) || 0 },
+              { key: 'gunes', label: TR.gunes || 'Güneş', time: tt.gunes, millis: Number(tt.gunesMillis) || 0 },
+              { key: 'ogle', label: TR.ogle || 'Öğle', time: tt.ogle, millis: Number(tt.ogleMillis) || 0 },
+              { key: 'ikindi', label: TR.ikindi || 'İkindi', time: tt.ikindi, millis: Number(tt.ikindiMillis) || 0 },
+              { key: 'aksam', label: TR.aksam || 'Akşam', time: tt.aksam, millis: Number(tt.aksamMillis) || 0 },
+              { key: 'yatsi', label: TR.yatsi || 'Yatsı', time: tt.yatsi, millis: Number(tt.yatsiMillis) || 0 }
+            ];
+            tmrRows.forEach(function (r) {
+              if (r.millis > 0) {
+                upcomingPrayers.push({
+                  key: r.key,
+                  name: stripParentheticalLabel(r.label || ''),
+                  time: String(r.time || ''),
+                  timestampMillis: r.millis
+                });
+              }
+            });
+          }
+        } catch (e) {}
+      }
+
+      window.NamazAndroid.updatePrayerWidgetData(JSON.stringify({
+        city: city,
+        hijriDate: hijriDate,
+        accentTheme: accentTheme,
+        completedVakits: completedVakits,
+        nextPrayerName: nextPrayerName,
+        nextPrayerTime: nextPrayerTime,
+        nextPrayerTimestampMillis: nextPrayerTimestampMillis,
+        todayPrayers: todayPrayers,
+        upcomingPrayers: upcomingPrayers
+      }));
+    } catch (e) {}
   }
 
   function isVakitCompleted(vakitKey) {
@@ -2359,6 +2490,16 @@
       hideKayitDeleteConfirm();
       return true;
     }
+    const dateConvModal = el('vakitDateConverterModal');
+    if (dateConvModal && !dateConvModal.classList.contains('hidden')) {
+      closeDateConverterModal();
+      return true;
+    }
+    const soundModal = el('vakitSoundPickerModal');
+    if (soundModal && !soundModal.classList.contains('hidden')) {
+      closePrayerSoundPickerModal();
+      return true;
+    }
     const kayitUserDelBox = el('kayitUserDeleteConfirmBox');
     if (kayitUserDelBox && !kayitUserDelBox.classList.contains('hidden')) {
       hideKayitUserDeleteConfirm();
@@ -2863,8 +3004,85 @@
       });
     }
 
+    initSettingsPrayerAlertsSection();
     initFeedbackSection();
     initPrivacyAndAccountSection();
+  }
+
+  const SETTINGS_ALERTS_I18N = {
+    tr: { cardTitle: 'Namaz Vakti Bildirimleri', calendarHint: 'Bildirim ve ses ayarları için Takvim sayfasına gidin' },
+    en: { cardTitle: 'Prayer Time Notifications', calendarHint: 'Go to the Calendar page for notification and sound settings' },
+    ru: { cardTitle: 'Уведомления о времени намаза', calendarHint: 'Перейдите в раздел «Календарь» для настройки уведомлений и звука' },
+    ar: { cardTitle: 'إشعارات أوقات الصلاة', calendarHint: 'انتقل إلى صفحة التقويم لإعدادات الإشعارات والصوت' },
+    de: { cardTitle: 'Gebetszeiten-Benachrichtigungen', calendarHint: 'Für Benachrichtigungs- und Toneinstellungen zur Kalenderseite gehen' },
+    fr: { cardTitle: 'Notifications des horaires de prière', calendarHint: 'Accédez à la page Calendrier pour les paramètres de notification et de son' },
+    es: { cardTitle: 'Notificaciones de horarios de oración', calendarHint: 'Ve a la página Calendario para configurar notificaciones y sonidos' },
+    pt: { cardTitle: 'Notificações de horários de oração', calendarHint: 'Vá para a página Calendário para configurações de notificação e som' },
+    zh: { cardTitle: '礼拜时间通知', calendarHint: '前往日历页面设置通知和提示音' },
+    ku: { cardTitle: 'Agahdariyên Demên Nimêjê', calendarHint: 'Ji bo mîhengên agahdarî û dengî herin rûpela Salnameyê' },
+    hi: { cardTitle: 'नमाज़ समय सूचनाएं', calendarHint: 'सूचना और ध्वनि सेटिंग्स के लिए कैलेंडर पृष्ठ पर जाएं' },
+    ur: { cardTitle: 'اوقاتِ نماز کی اطلاعات', calendarHint: 'اطلاعات اور آواز کی ترتیبات کے لیے کیلنڈر صفحے پر جائیں' },
+    bn: { cardTitle: 'নামাজের সময় বিজ্ঞপ্তি', calendarHint: 'বিজ্ঞপ্তি ও সাউন্ড সেটিংসের জন্য ক্যালেন্ডার পৃষ্ঠায় যান' },
+    id: { cardTitle: 'Notifikasi Waktu Salat', calendarHint: 'Buka halaman Kalender untuk pengaturan notifikasi dan suara' },
+    ko: { cardTitle: '예배 시간 알림', calendarHint: '알림 및 소리 설정은 달력 페이지에서 관리하세요' },
+    sq: { cardTitle: 'Njoftimet e Kohëve të Namazit', calendarHint: 'Shkoni te faqja Kalendari për cilësimet e njoftimeve dhe tingujve' },
+    az: { cardTitle: 'Namaz Vaxtı Bildirişləri', calendarHint: 'Bildiriş və səs tənzimləmələri üçün Təqvim səhifəsinə keçin' },
+    bg: { cardTitle: 'Известия за времена за намаз', calendarHint: 'Отидете на страницата Календар за настройки на известия и звук' },
+    fa: { cardTitle: 'اعلان‌های اوقات نماز', calendarHint: 'برای تنظیمات اعلان و صدا به صفحه تقویم بروید' },
+    fil: { cardTitle: 'Mga Abiso sa Oras ng Salah', calendarHint: 'Pumunta sa pahina ng Kalendaryo para sa mga setting ng abiso at tunog' },
+    hr: { cardTitle: 'Obavijesti o namaskim vremenima', calendarHint: 'Idite na stranicu Kalendar za postavke obavijesti i zvuka' },
+    he: { cardTitle: 'התראות זמני תפילה', calendarHint: 'עבור לדף לוח השנה להגדרות התראות וצלילים' },
+    it: { cardTitle: 'Notifiche Orari di Preghiera', calendarHint: 'Vai alla pagina Calendario per le impostazioni di notifica e suono' },
+    ja: { cardTitle: '礼拝時間の通知', calendarHint: '通知と音声の設定はカレンダーページで行えます' },
+    ky: { cardTitle: 'Намаз убактысы билдирүүлөрү', calendarHint: 'Билдирүү жана үн жөндөөлөрү үчүн Жылнаама бетине өтүңүз' },
+    ms: { cardTitle: 'Notifikasi Waktu Solat', calendarHint: 'Pergi ke halaman Kalendar untuk tetapan notifikasi dan bunyi' },
+    uz: { cardTitle: 'Namoz vaqti bildirishnomalari', calendarHint: 'Bildirishnoma va ovoz sozlamalari uchun Taqvim sahifasiga oʻting' },
+    ps: { cardTitle: 'د لمانځه وخت خبرتیاوې', calendarHint: 'د خبرتیاوو او غږ ترتیباتو لپاره د کليزې پاڼې ته لاړ شئ' },
+    sw: { cardTitle: 'Arifa za Nyakati za Swala', calendarHint: 'Nenda kwenye ukurasa wa Kalenda kwa mipangilio ya arifa na sauti' },
+    el: { cardTitle: 'Ειδοποιήσεις Ωρών Προσευχής', calendarHint: 'Μεταβείτε στη σελίδα Ημερολόγιο για ρυθμίσεις ειδοποιήσεων και ήχου' }
+  };
+
+  function initSettingsPrayerAlertsSection() {
+    const settingsView = el('settingsView');
+    if (!settingsView || el('settingsPrayerAlertsBox')) return;
+
+    const S = SETTINGS_ALERTS_I18N[CURRENT_LANG] || SETTINGS_ALERTS_I18N.tr;
+    const speedBox = el('speedSettingRow') ? el('speedSettingRow').closest('.info-box') : null;
+    const audioBox = el('audioModeRow') ? el('audioModeRow').closest('.info-box') : null;
+    const anchorBox = speedBox || audioBox;
+
+    const box = document.createElement('div');
+    box.id = 'settingsPrayerAlertsBox';
+    box.className = 'info-box settings-notif-link-box';
+    box.innerHTML =
+      '<button id="settingsNotifCalendarBtn" type="button" class="settings-notif-link-btn">' +
+        '<span class="settings-notif-link-icon" aria-hidden="true">' +
+          '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>' +
+            '<path d="M13.73 21a2 2 0 0 1-3.46 0"/>' +
+          '</svg>' +
+        '</span>' +
+        '<span class="settings-notif-link-body">' +
+          '<span class="settings-notif-link-title">' + escapeHtml(S.cardTitle) + '</span>' +
+          '<span class="settings-notif-link-sub">' + escapeHtml(S.calendarHint) + '</span>' +
+        '</span>' +
+        '<svg class="settings-notif-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<polyline points="9 6 15 12 9 18"></polyline>' +
+        '</svg>' +
+      '</button>';
+
+    if (anchorBox && anchorBox.parentNode) {
+      anchorBox.parentNode.insertBefore(box, anchorBox.nextSibling);
+    } else {
+      settingsView.appendChild(box);
+    }
+
+    const navBtn = el('settingsNotifCalendarBtn');
+    if (navBtn) {
+      navBtn.addEventListener('click', function () {
+        openVakitTabFromExternal('calendar');
+      });
+    }
   }
 
   const FEEDBACK_I18N = {
@@ -5444,6 +5662,638 @@
     el: ["Μουχαράμ", "Σαφάρ", "Ραμπί αλ-Αουάλ", "Ραμπί αλ-Θάνι", "Τζουμάντα αλ-Ούλα", "Τζουμάντα αλ-Θάνια", "Ρατζάμπ", "Σαμπάν", "Ραμαζάνι", "Σαουάλ", "Δουλ Κάαντα", "Δουλ Χίτζα"]
   };
 
+  const TAKVIM_ALERT_I18N = {
+    tr: { minShort: 'dk', convTitle: 'Tarih Dönüştürücü', convGregToHijri: 'Miladi → Hicri', convHijriToGreg: 'Hicri → Miladi', convDay: 'Gün', convMonth: 'Ay', convYear: 'Yıl', convResult: 'Karşılığı', convAria: 'Tarih Dönüştürücü', alertOnAria: 'Sesli uyarı açık', alertOffAria: 'Sesli uyarı kapalı', offsetAria: 'Uyarı süresi', soundPickerTitle: 'Bildirim Sesi', soundBtnAria: 'Bildirim sesi seç', soundNames: ['Bildirim Sesi 1', 'Bildirim Sesi 2', 'Bildirim Sesi 3', 'Bildirim Sesi 4', 'Bildirim Sesi 5'], previewPlay: 'Dinle', previewStop: 'Durdur' },
+    en: { minShort: 'min', convTitle: 'Date Converter', convGregToHijri: 'Gregorian → Hijri', convHijriToGreg: 'Hijri → Gregorian', convDay: 'Day', convMonth: 'Month', convYear: 'Year', convResult: 'Converted Date', convAria: 'Date Converter', alertOnAria: 'Sound alert on', alertOffAria: 'Sound alert off', offsetAria: 'Alert offset', soundPickerTitle: 'Alert Sound', soundBtnAria: 'Choose alert sound', soundNames: ['Notification Sound 1', 'Notification Sound 2', 'Notification Sound 3', 'Notification Sound 4', 'Notification Sound 5'], previewPlay: 'Play', previewStop: 'Stop' },
+    ru: { minShort: 'мин', convTitle: 'Конвертер дат', convGregToHijri: 'Григор. → Хиджра', convHijriToGreg: 'Хиджра → Григор.', convDay: 'День', convMonth: 'Месяц', convYear: 'Год', convResult: 'Результат', convAria: 'Конвертер дат', alertOnAria: 'Звуковой сигнал включён', alertOffAria: 'Звуковой сигнал выключен', offsetAria: 'Время сигнала', soundPickerTitle: 'Звук уведомления', soundBtnAria: 'Выбрать звук', soundNames: ['Звук уведомления 1', 'Звук уведомления 2', 'Звук уведомления 3', 'Звук уведомления 4', 'Звук уведомления 5'], previewPlay: 'Слушать', previewStop: 'Стоп' },
+    ar: { minShort: 'د', convTitle: 'محوّل التاريخ', convGregToHijri: 'ميلادي ← هجري', convHijriToGreg: 'هجري ← ميلادي', convDay: 'اليوم', convMonth: 'الشهر', convYear: 'السنة', convResult: 'التاريخ المقابل', convAria: 'محوّل التاريخ', alertOnAria: 'التنبيه الصوتي مفعّل', alertOffAria: 'التنبيه الصوتي متوقف', offsetAria: 'وقت التنبيه', soundPickerTitle: 'صوت التنبيه', soundBtnAria: 'اختر صوت التنبيه', soundNames: ['صوت التنبيه 1', 'صوت التنبيه 2', 'صوت التنبيه 3', 'صوت التنبيه 4', 'صوت التنبيه 5'], previewPlay: 'استماع', previewStop: 'إيقاف' },
+    de: { minShort: 'Min', convTitle: 'Datumsumrechner', convGregToHijri: 'Gregorian. → Hidschri', convHijriToGreg: 'Hidschri → Gregorian.', convDay: 'Tag', convMonth: 'Monat', convYear: 'Jahr', convResult: 'Ergebnis', convAria: 'Datumsumrechner', alertOnAria: 'Tonhinweis ein', alertOffAria: 'Tonhinweis aus', offsetAria: 'Vorlaufzeit', soundPickerTitle: 'Hinweiston', soundBtnAria: 'Ton wählen', soundNames: ['Hinweiston 1', 'Hinweiston 2', 'Hinweiston 3', 'Hinweiston 4', 'Hinweiston 5'], previewPlay: 'Anhören', previewStop: 'Stopp' },
+    fr: { minShort: 'min', convTitle: 'Convertisseur de date', convGregToHijri: 'Grégorien → Hégirien', convHijriToGreg: 'Hégirien → Grégorien', convDay: 'Jour', convMonth: 'Mois', convYear: 'Année', convResult: 'Équivalent', convAria: 'Convertisseur de date', alertOnAria: 'Alerte sonore activée', alertOffAria: 'Alerte sonore désactivée', offsetAria: 'Délai avant l’heure', soundPickerTitle: 'Son de notification', soundBtnAria: 'Choisir le son', soundNames: ['Son de notification 1', 'Son de notification 2', 'Son de notification 3', 'Son de notification 4', 'Son de notification 5'], previewPlay: 'Écouter', previewStop: 'Arrêter' },
+    es: { minShort: 'min', convTitle: 'Conversor de fechas', convGregToHijri: 'Gregoriano → Hégira', convHijriToGreg: 'Hégira → Gregoriano', convDay: 'Día', convMonth: 'Mes', convYear: 'Año', convResult: 'Equivalente', convAria: 'Conversor de fechas', alertOnAria: 'Aviso sonoro activado', alertOffAria: 'Aviso sonoro desactivado', offsetAria: 'Antelación', soundPickerTitle: 'Sonido de aviso', soundBtnAria: 'Elegir sonido', soundNames: ['Sonido de aviso 1', 'Sonido de aviso 2', 'Sonido de aviso 3', 'Sonido de aviso 4', 'Sonido de aviso 5'], previewPlay: 'Escuchar', previewStop: 'Detener' },
+    pt: { minShort: 'min', convTitle: 'Conversor de datas', convGregToHijri: 'Gregoriano → Islâmico', convHijriToGreg: 'Islâmico → Gregoriano', convDay: 'Dia', convMonth: 'Mês', convYear: 'Ano', convResult: 'Equivalente', convAria: 'Conversor de datas', alertOnAria: 'Alerta sonoro ativado', alertOffAria: 'Alerta sonoro desativado', offsetAria: 'Antecedência', soundPickerTitle: 'Som do alerta', soundBtnAria: 'Escolher som', soundNames: ['Som de alerta 1', 'Som de alerta 2', 'Som de alerta 3', 'Som de alerta 4', 'Som de alerta 5'], previewPlay: 'Ouvir', previewStop: 'Parar' },
+    zh: { minShort: '分', convTitle: '日期转换器', convGregToHijri: '公历 → 伊历', convHijriToGreg: '伊历 → 公历', convDay: '日', convMonth: '月', convYear: '年', convResult: '转换结果', convAria: '日期转换器', alertOnAria: '声音提醒已开启', alertOffAria: '声音提醒已关闭', offsetAria: '提前时间', soundPickerTitle: '提示音', soundBtnAria: '选择提示音', soundNames: ['提示音 1', '提示音 2', '提示音 3', '提示音 4', '提示音 5'], previewPlay: '试听', previewStop: '停止' },
+    ku: { minShort: 'dq', convTitle: 'Veguherînera Dîrokê', convGregToHijri: 'Mîladî → Hicrî', convHijriToGreg: 'Hicrî → Mîladî', convDay: 'Roj', convMonth: 'Meh', convYear: 'Sal', convResult: 'Hemberî', convAria: 'Veguherînera Dîrokê', alertOnAria: 'Hişyariya deng vekirî ye', alertOffAria: 'Hişyariya deng girtî ye', offsetAria: 'Dema hişyariyê', soundPickerTitle: 'Dengê Hişyariyê', soundBtnAria: 'Deng hilbijêre', soundNames: ['Dengê Hişyariyê 1', 'Dengê Hişyariyê 2', 'Dengê Hişyariyê 3', 'Dengê Hişyariyê 4', 'Dengê Hişyariyê 5'], previewPlay: 'Guhdarî bike', previewStop: 'Raweste' },
+    hi: { minShort: 'मि', convTitle: 'तिथि परिवर्तक', convGregToHijri: 'ग्रेगोरियन → हिजरी', convHijriToGreg: 'हिजरी → ग्रेगोरियन', convDay: 'दिन', convMonth: 'महीना', convYear: 'वर्ष', convResult: 'परिवर्तित तिथि', convAria: 'तिथि परिवर्तक', alertOnAria: 'ध्वनि अलर्ट चालू', alertOffAria: 'ध्वनि अलर्ट बंद', offsetAria: 'अलर्ट समय', soundPickerTitle: 'अलर्ट ध्वनि', soundBtnAria: 'ध्वनि चुनें', soundNames: ['अलर्ट ध्वनि 1', 'अलर्ट ध्वनि 2', 'अलर्ट ध्वनि 3', 'अलर्ट ध्वनि 4', 'अलर्ट ध्वनि 5'], previewPlay: 'सुनें', previewStop: 'रोकें' },
+    ur: { minShort: 'من', convTitle: 'تاریخ کنورٹر', convGregToHijri: 'عیسوی ← ہجری', convHijriToGreg: 'ہجری ← عیسوی', convDay: 'دن', convMonth: 'مہینہ', convYear: 'سال', convResult: 'متبادل تاریخ', convAria: 'تاریخ کنورٹر', alertOnAria: 'آواز الرٹ آن ہے', alertOffAria: 'آواز الرٹ بند ہے', offsetAria: 'الرٹ وقت', soundPickerTitle: 'اطلاع کی آواز', soundBtnAria: 'آواز منتخب کریں', soundNames: ['اطلاع کی آواز 1', 'اطلاع کی آواز 2', 'اطلاع کی آواز 3', 'اطلاع کی آواز 4', 'اطلاع کی آواز 5'], previewPlay: 'سنیں', previewStop: 'روکیں' },
+    bn: { minShort: 'মি', convTitle: 'তারিখ রূপান্তরকারী', convGregToHijri: 'গ্রেগরিয়ান → হিজরি', convHijriToGreg: 'হিজরি → গ্রেগরিয়ান', convDay: 'দিন', convMonth: 'মাস', convYear: 'বছর', convResult: 'রূপান্তরিত তারিখ', convAria: 'তারিখ রূপান্তরকারী', alertOnAria: 'সাউন্ড অ্যালার্ট চালু', alertOffAria: 'সাউন্ড অ্যালার্ট বন্ধ', offsetAria: 'অ্যালার্ট সময়', soundPickerTitle: 'নোটিফিকেশন সাউন্ড', soundBtnAria: 'সাউন্ড বেছে নিন', soundNames: ['নোটিফিকেশন সাউন্ড ১', 'নোটিফিকেশন সাউন্ড ২', 'নোটিফিকেশন সাউন্ড ৩', 'নোটিফিকেশন সাউন্ড ৪', 'নোটিফিকেশন সাউন্ড ৫'], previewPlay: 'শুনুন', previewStop: 'থামান' },
+    id: { minShort: 'mnt', convTitle: 'Konverter Tanggal', convGregToHijri: 'Masehi → Hijriah', convHijriToGreg: 'Hijriah → Masehi', convDay: 'Hari', convMonth: 'Bulan', convYear: 'Tahun', convResult: 'Hasil', convAria: 'Konverter Tanggal', alertOnAria: 'Peringatan suara aktif', alertOffAria: 'Peringatan suara nonaktif', offsetAria: 'Waktu pengingat', soundPickerTitle: 'Suara Peringatan', soundBtnAria: 'Pilih suara', soundNames: ['Suara Notifikasi 1', 'Suara Notifikasi 2', 'Suara Notifikasi 3', 'Suara Notifikasi 4', 'Suara Notifikasi 5'], previewPlay: 'Putar', previewStop: 'Hentikan' },
+    ko: { minShort: '분', convTitle: '날짜 변환기', convGregToHijri: '양력 → 히즈라력', convHijriToGreg: '히즈라력 → 양력', convDay: '일', convMonth: '월', convYear: '년', convResult: '변환 결과', convAria: '날짜 변환기', alertOnAria: '소리 알림 켜짐', alertOffAria: '소리 알림 꺼짐', offsetAria: '알림 시간', soundPickerTitle: '알림음', soundBtnAria: '알림음 선택', soundNames: ['알림음 1', '알림음 2', '알림음 3', '알림음 4', '알림음 5'], previewPlay: '듣기', previewStop: '정지' },
+    sq: { minShort: 'min', convTitle: 'Konvertuesi i Datave', convGregToHijri: 'Gregorian → Hixhri', convHijriToGreg: 'Hixhri → Gregorian', convDay: 'Dita', convMonth: 'Muaji', convYear: 'Viti', convResult: 'Rezultati', convAria: 'Konvertuesi i Datave', alertOnAria: 'Sinjali zanor aktiv', alertOffAria: 'Sinjali zanor joaktiv', offsetAria: 'Koha e sinjalit', soundPickerTitle: 'Tingulli i Njoftimit', soundBtnAria: 'Zgjidh tingullin', soundNames: ['Tingulli i Njoftimit 1', 'Tingulli i Njoftimit 2', 'Tingulli i Njoftimit 3', 'Tingulli i Njoftimit 4', 'Tingulli i Njoftimit 5'], previewPlay: 'Dëgjo', previewStop: 'Ndalo' },
+    az: { minShort: 'dəq', convTitle: 'Tarix Çevirici', convGregToHijri: 'Miladi → Hicri', convHijriToGreg: 'Hicri → Miladi', convDay: 'Gün', convMonth: 'Ay', convYear: 'İl', convResult: 'Qarşılığı', convAria: 'Tarix Çevirici', alertOnAria: 'Səsli xəbərdarlıq açıqdır', alertOffAria: 'Səsli xəbərdarlıq bağlıdır', offsetAria: 'Xəbərdarlıq vaxtı', soundPickerTitle: 'Bildiriş Səsi', soundBtnAria: 'Bildiriş səsi seç', soundNames: ['Bildiriş Səsi 1', 'Bildiriş Səsi 2', 'Bildiriş Səsi 3', 'Bildiriş Səsi 4', 'Bildiriş Səsi 5'], previewPlay: 'Dinlə', previewStop: 'Dayandır' },
+    bg: { minShort: 'мин', convTitle: 'Конвертор на дати', convGregToHijri: 'Григор. → Хиджра', convHijriToGreg: 'Хиджра → Григор.', convDay: 'Ден', convMonth: 'Месец', convYear: 'Година', convResult: 'Резултат', convAria: 'Конвертор на дати', alertOnAria: 'Звуков сигнал включен', alertOffAria: 'Звуков сигнал изключен', offsetAria: 'Време преди часа', soundPickerTitle: 'Звук за известие', soundBtnAria: 'Избери звук', soundNames: ['Звук за известие 1', 'Звук за известие 2', 'Звук за известие 3', 'Звук за известие 4', 'Звук за известие 5'], previewPlay: 'Слушай', previewStop: 'Стоп' },
+    fa: { minShort: 'دق', convTitle: 'تبدیل تاریخ', convGregToHijri: 'میلادی ← قمری', convHijriToGreg: 'قمری ← میلادی', convDay: 'روز', convMonth: 'ماه', convYear: 'سال', convResult: 'تاریخ معادل', convAria: 'تبدیل تاریخ', alertOnAria: 'هشدار صوتی روشن است', alertOffAria: 'هشدار صوتی خاموش است', offsetAria: 'زمان هشدار', soundPickerTitle: 'صدای اعلان', soundBtnAria: 'انتخاب صدای اعلان', soundNames: ['صدای اعلان 1', 'صدای اعلان 2', 'صدای اعلان 3', 'صدای اعلان 4', 'صدای اعلان 5'], previewPlay: 'پخش', previewStop: 'توقف' },
+    fil: { minShort: 'min', convTitle: 'Tagapagpalit ng Petsa', convGregToHijri: 'Gregorian → Hijri', convHijriToGreg: 'Hijri → Gregorian', convDay: 'Araw', convMonth: 'Buwan', convYear: 'Taon', convResult: 'Katumbas', convAria: 'Tagapagpalit ng Petsa', alertOnAria: 'Bukas ang tunog ng alerto', alertOffAria: 'Sarado ang tunog ng alerto', offsetAria: 'Oras ng alerto', soundPickerTitle: 'Tunog ng Alerto', soundBtnAria: 'Pumili ng tunog', soundNames: ['Tunog ng Abiso 1', 'Tunog ng Abiso 2', 'Tunog ng Abiso 3', 'Tunog ng Abiso 4', 'Tunog ng Abiso 5'], previewPlay: 'Pakinggan', previewStop: 'Ihinto' },
+    hr: { minShort: 'min', convTitle: 'Pretvarač datuma', convGregToHijri: 'Gregorijanski → Hidžretski', convHijriToGreg: 'Hidžretski → Gregorijanski', convDay: 'Dan', convMonth: 'Mjesec', convYear: 'Godina', convResult: 'Rezultat', convAria: 'Pretvarač datuma', alertOnAria: 'Zvučno upozorenje uključeno', alertOffAria: 'Zvučno upozorenje isključeno', offsetAria: 'Vrijeme upozorenja', soundPickerTitle: 'Zvuk obavijesti', soundBtnAria: 'Odaberi zvuk', soundNames: ['Zvuk obavijesti 1', 'Zvuk obavijesti 2', 'Zvuk obavijesti 3', 'Zvuk obavijesti 4', 'Zvuk obavijesti 5'], previewPlay: 'Poslušaj', previewStop: 'Zaustavi' },
+    he: { minShort: 'דק׳', convTitle: 'ממיר תאריכים', convGregToHijri: 'לועזי ← היג׳רי', convHijriToGreg: 'היג׳רי ← לועזי', convDay: 'יום', convMonth: 'חודש', convYear: 'שנה', convResult: 'תאריך מקביל', convAria: 'ממיר תאריכים', alertOnAria: 'התראה קולית פעילה', alertOffAria: 'התראה קולית כבויה', offsetAria: 'זמן התראה', soundPickerTitle: 'צליל התראה', soundBtnAria: 'בחר צליל התראה', soundNames: ['צליל התראה 1', 'צליל התראה 2', 'צליל התראה 3', 'צליל התראה 4', 'צליל התראה 5'], previewPlay: 'השמע', previewStop: 'עצור' },
+    it: { minShort: 'min', convTitle: 'Convertitore di date', convGregToHijri: 'Gregoriano → Egira', convHijriToGreg: 'Egira → Gregoriano', convDay: 'Giorno', convMonth: 'Mese', convYear: 'Anno', convResult: 'Equivalente', convAria: 'Convertitore di date', alertOnAria: 'Avviso sonoro attivo', alertOffAria: 'Avviso sonoro disattivo', offsetAria: 'Anticipo avviso', soundPickerTitle: 'Suono di avviso', soundBtnAria: 'Scegli suono', soundNames: ['Suono di notifica 1', 'Suono di notifica 2', 'Suono di notifica 3', 'Suono di notifica 4', 'Suono di notifica 5'], previewPlay: 'Ascolta', previewStop: 'Ferma' },
+    ja: { minShort: '分', convTitle: '日付変換', convGregToHijri: '西暦 → ヒジュラ暦', convHijriToGreg: 'ヒジュラ暦 → 西暦', convDay: '日', convMonth: '月', convYear: '年', convResult: '変換結果', convAria: '日付変換', alertOnAria: '音声通知オン', alertOffAria: '音声通知オフ', offsetAria: '通知タイミング', soundPickerTitle: '通知音', soundBtnAria: '通知音を選択', soundNames: ['通知音 1', '通知音 2', '通知音 3', '通知音 4', '通知音 5'], previewPlay: '試聴', previewStop: '停止' },
+    ky: { minShort: 'мүн', convTitle: 'Дата алмаштыргыч', convGregToHijri: 'Миладий → Хижрий', convHijriToGreg: 'Хижрий → Миладий', convDay: 'Күн', convMonth: 'Ай', convYear: 'Жыл', convResult: 'Натыйжа', convAria: 'Дата алмаштыргыч', alertOnAria: 'Үн эскертүү күйүк', alertOffAria: 'Үн эскертүү өчүк', offsetAria: 'Эскертүү убактысы', soundPickerTitle: 'Билдирме үнү', soundBtnAria: 'Үн тандоо', soundNames: ['Билдирме үнү 1', 'Билдирме үнү 2', 'Билдирме үнү 3', 'Билдирме үнү 4', 'Билдирме үнү 5'], previewPlay: 'Угуу', previewStop: 'Токтотуу' },
+    ms: { minShort: 'min', convTitle: 'Penukar Tarikh', convGregToHijri: 'Masihi → Hijrah', convHijriToGreg: 'Hijrah → Masihi', convDay: 'Hari', convMonth: 'Bulan', convYear: 'Tahun', convResult: 'Padanan Tarikh', convAria: 'Penukar Tarikh', alertOnAria: 'Amaran bunyi aktif', alertOffAria: 'Amaran bunyi tidak aktif', offsetAria: 'Masa amaran', soundPickerTitle: 'Bunyi Notifikasi', soundBtnAria: 'Pilih bunyi', soundNames: ['Bunyi Notifikasi 1', 'Bunyi Notifikasi 2', 'Bunyi Notifikasi 3', 'Bunyi Notifikasi 4', 'Bunyi Notifikasi 5'], previewPlay: 'Dengar', previewStop: 'Henti' },
+    uz: { minShort: 'daq', convTitle: 'Sana aylantirgich', convGregToHijri: 'Milodiy → Hijriy', convHijriToGreg: 'Hijriy → Milodiy', convDay: 'Kun', convMonth: 'Oy', convYear: 'Yil', convResult: 'Natija', convAria: 'Sana aylantirgich', alertOnAria: 'Ovozli ogohlantirish yoqilgan', alertOffAria: 'Ovozli ogohlantirish oʻchirilgan', offsetAria: 'Ogohlantirish vaqti', soundPickerTitle: 'Bildirishnoma ovozi', soundBtnAria: 'Ovoz tanlash', soundNames: ['Bildirishnoma ovozi 1', 'Bildirishnoma ovozi 2', 'Bildirishnoma ovozi 3', 'Bildirishnoma ovozi 4', 'Bildirishnoma ovozi 5'], previewPlay: 'Tinglash', previewStop: 'Toʻxtatish' },
+    ps: { minShort: 'دق', convTitle: 'د نېټې اړوونکی', convGregToHijri: 'میلادي ← هجري', convHijriToGreg: 'هجري ← میلادي', convDay: 'ورځ', convMonth: 'میاشت', convYear: 'کال', convResult: 'معادله نېټه', convAria: 'د نېټې اړوونکی', alertOnAria: 'غږیز خبرتیا فعاله ده', alertOffAria: 'غږیز خبرتیا بنده ده', offsetAria: 'د خبرتیا وخت', soundPickerTitle: 'د خبرتیا غږ', soundBtnAria: 'د خبرتیا غږ وټاکئ', soundNames: ['د خبرتیا غږ 1', 'د خبرتیا غږ 2', 'د خبرتیا غږ 3', 'د خبرتیا غږ 4', 'د خبرتیا غږ 5'], previewPlay: 'واورئ', previewStop: 'ودروئ' },
+    sw: { minShort: 'dak', convTitle: 'Kibadilishaji Tarehe', convGregToHijri: 'Miladi → Hijri', convHijriToGreg: 'Hijri → Miladi', convDay: 'Siku', convMonth: 'Mwezi', convYear: 'Mwaka', convResult: 'Matokeo', convAria: 'Kibadilishaji Tarehe', alertOnAria: 'Tahadhari ya sauti imewashwa', alertOffAria: 'Tahadhari ya sauti imezimwa', offsetAria: 'Muda wa tahadhari', soundPickerTitle: 'Sauti ya Arifa', soundBtnAria: 'Chagua sauti', soundNames: ['Sauti ya Arifa 1', 'Sauti ya Arifa 2', 'Sauti ya Arifa 3', 'Sauti ya Arifa 4', 'Sauti ya Arifa 5'], previewPlay: 'Sikiliza', previewStop: 'Simamisha' },
+    el: { minShort: 'λ', convTitle: 'Μετατροπέας Ημερομηνίας', convGregToHijri: 'Γρηγοριανό → Χίτζρι', convHijriToGreg: 'Χίτζρι → Γρηγοριανό', convDay: 'Ημέρα', convMonth: 'Μήνας', convYear: 'Έτος', convResult: 'Αντίστοιχη ημερομηνία', convAria: 'Μετατροπέας Ημερομηνίας', alertOnAria: 'Ηχητική ειδοποίηση ενεργή', alertOffAria: 'Ηχητική ειδοποίηση ανενεργή', offsetAria: 'Χρόνος ειδοποίησης', soundPickerTitle: 'Ήχος Ειδοποίησης', soundBtnAria: 'Επιλογή ήχου', soundNames: ['Ήχος Ειδοποίησης 1', 'Ήχος Ειδοποίησης 2', 'Ήχος Ειδοποίησης 3', 'Ήχος Ειδοποίησης 4', 'Ήχος Ειδοποίησης 5'], previewPlay: 'Ακρόαση', previewStop: 'Διακοπή' }
+  };
+
+  const PRAYER_ALERT_STORAGE_KEY = 'namaz_vakit_sound_alerts_v1';
+  const PRAYER_ALERT_VAKIT_KEYS = ['imsak', 'gunes', 'ogle', 'ikindi', 'aksam', 'yatsi'];
+  const PRAYER_ALERT_OFFSETS = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45];
+  const PRAYER_ALERT_SOUNDS = ['Bildirimsesi1.mp3', 'Bildirimsesi2.mp3', 'Bildirimsesi3.mp3', 'Bildirimsesi4.mp3', 'Bildirimsesi5.mp3'];
+
+  let __prayerSoundAlertsCache = null;
+  let __alertPreviewAudio = null;
+  let __alertPreviewFile = '';
+  let __soundPickerActiveVakit = '';
+  let __dateConvMode = 'g2h';
+
+  function createDefaultPrayerAlerts() {
+    const out = {};
+    PRAYER_ALERT_VAKIT_KEYS.forEach(function (k) {
+      out[k] = { enabled: false, offsetMinutes: 0, soundFile: PRAYER_ALERT_SOUNDS[0] };
+    });
+    return out;
+  }
+
+  function normalizeAlertEntry(raw) {
+    const enabled = Boolean(raw && raw.enabled);
+    const parsedMin = parseInt(raw && raw.offsetMinutes, 10);
+    const offsetMinutes = PRAYER_ALERT_OFFSETS.indexOf(parsedMin) !== -1 ? parsedMin : 0;
+    const rawSound = String((raw && raw.soundFile) || '');
+    const soundFile = PRAYER_ALERT_SOUNDS.indexOf(rawSound) !== -1 ? rawSound : PRAYER_ALERT_SOUNDS[0];
+    return { enabled: enabled, offsetMinutes: offsetMinutes, soundFile: soundFile };
+  }
+
+  function loadPrayerSoundAlerts(forceReload) {
+    if (__prayerSoundAlertsCache && !forceReload) return __prayerSoundAlertsCache;
+    const merged = createDefaultPrayerAlerts();
+    try {
+      const savedStr = localStorage.getItem(PRAYER_ALERT_STORAGE_KEY);
+      if (savedStr) {
+        const parsed = JSON.parse(savedStr);
+        if (parsed && typeof parsed === 'object') {
+          PRAYER_ALERT_VAKIT_KEYS.forEach(function (k) {
+            if (parsed[k]) merged[k] = normalizeAlertEntry(parsed[k]);
+          });
+        }
+      }
+    } catch (e) {}
+    if (window.NamazAndroid && typeof window.NamazAndroid.getPrayerSoundAlertsJson === 'function') {
+      try {
+        const nativeRes = JSON.parse(window.NamazAndroid.getPrayerSoundAlertsJson());
+        if (nativeRes && nativeRes.ok && nativeRes.alerts) {
+          PRAYER_ALERT_VAKIT_KEYS.forEach(function (k) {
+            if (nativeRes.alerts[k]) merged[k] = normalizeAlertEntry(nativeRes.alerts[k]);
+          });
+          try { localStorage.setItem(PRAYER_ALERT_STORAGE_KEY, JSON.stringify(merged)); } catch (e) {}
+        }
+      } catch (e) {}
+    }
+    __prayerSoundAlertsCache = merged;
+    return merged;
+  }
+
+  function savePrayerSoundAlert(vakitKey, enabled, offsetMinutes, soundFile) {
+    if (PRAYER_ALERT_VAKIT_KEYS.indexOf(vakitKey) === -1) return;
+    const alerts = loadPrayerSoundAlerts(false);
+    const entry = normalizeAlertEntry({ enabled: enabled, offsetMinutes: offsetMinutes, soundFile: soundFile });
+    alerts[vakitKey] = entry;
+    __prayerSoundAlertsCache = alerts;
+    try { localStorage.setItem(PRAYER_ALERT_STORAGE_KEY, JSON.stringify(alerts)); } catch (e) {}
+    if (window.NamazAndroid && typeof window.NamazAndroid.setPrayerSoundAlert === 'function') {
+      try {
+        window.NamazAndroid.setPrayerSoundAlert(vakitKey, entry.enabled, entry.offsetMinutes, entry.soundFile);
+      } catch (e) {}
+    }
+  }
+
+  function getHijriPartsForGregorian(year, month, day, timeZoneId) {
+    try {
+      const noonUtc = new Date(Date.UTC(year, month - 1, day, 12, 0, 0));
+      const fmtParts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
+        day: 'numeric',
+        month: 'numeric',
+        year: 'numeric',
+        timeZone: timeZoneId || 'UTC'
+      }).formatToParts(noonUtc);
+      let d = 0, m = 0, y = 0;
+      fmtParts.forEach(function (p) {
+        if (p.type === 'day') d = parseInt(p.value, 10) || 0;
+        else if (p.type === 'month') m = parseInt(p.value, 10) || 0;
+        else if (p.type === 'year') y = parseInt(p.value, 10) || 0;
+      });
+      if (y > 1200 && m >= 1 && m <= 12 && d >= 1 && d <= 30) {
+        return { day: d, month: m, year: y };
+      }
+    } catch (e) {}
+    return gregorianToHijriTabularJs(year, month, day);
+  }
+
+  function hijriToJulianDayJs(hy, hm, hd) {
+    return Math.floor((11 * hy + 3) / 30) + 354 * hy + 30 * hm - Math.floor((hm - 1) / 2) + hd + 1948440 - 385;
+  }
+
+  function julianDayToGregorianJs(jd) {
+    let l = jd + 68569;
+    const n = Math.floor((4 * l) / 146097);
+    l = l - Math.floor((146097 * n + 3) / 4);
+    const i = Math.floor((4000 * (l + 1)) / 1461001);
+    l = l - Math.floor((1461 * i) / 4) + 31;
+    const j = Math.floor((80 * l) / 2447);
+    const day = l - Math.floor((2447 * j) / 80);
+    l = Math.floor(j / 11);
+    const month = j + 2 - 12 * l;
+    const year = 100 * (n - 49) + i + l;
+    return { year: year, month: month, day: day };
+  }
+
+  function hijriToGregorianExactJs(hy, hm, hd) {
+    const baseJd = hijriToJulianDayJs(hy, hm, hd);
+    const offsets = [0, -1, 1, -2, 2, -3, 3];
+    let bestFallback = null;
+    for (let idx = 0; idx < offsets.length; idx += 1) {
+      const g = julianDayToGregorianJs(baseJd + offsets[idx]);
+      const h = getHijriPartsForGregorian(g.year, g.month, g.day, 'UTC');
+      if (h.year === hy && h.month === hm && h.day === hd) {
+        return g;
+      }
+      if (!bestFallback && h.year === hy && h.month === hm && hd === 30 && h.day === 29) {
+        bestFallback = g;
+      }
+    }
+    return bestFallback || julianDayToGregorianJs(baseJd);
+  }
+
+  function getLocalizedGregorianMonths() {
+    const out = [];
+    for (let m = 0; m < 12; m += 1) {
+      let label = String(m + 1);
+      try {
+        const dt = new Date(Date.UTC(2026, m, 15, 12, 0, 0));
+        const raw = new Intl.DateTimeFormat(LOCALE, { month: 'long', timeZone: 'UTC' }).format(dt);
+        if (raw) label = raw.charAt(0).toLocaleUpperCase(LOCALE) + raw.slice(1);
+      } catch (e) {}
+      out.push(label);
+    }
+    return out;
+  }
+
+  function daysInGregorianMonth(year, month) {
+    return new Date(Date.UTC(year, month, 0)).getUTCDate();
+  }
+
+  function closeDateConverterModal() {
+    const modal = el('vakitDateConverterModal');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  function updateDateConverterResult() {
+    const daySel = el('convDaySelect');
+    const monthSel = el('convMonthSelect');
+    const yearSel = el('convYearSelect');
+    const resVal = el('convResultValue');
+    const resSub = el('convResultSub');
+    if (!daySel || !monthSel || !yearSel || !resVal) return;
+
+    const d = parseInt(daySel.value, 10) || 1;
+    const m = parseInt(monthSel.value, 10) || 1;
+    const y = parseInt(yearSel.value, 10) || 2026;
+    const hijriMonths = HIJRI_MONTHS_15[CURRENT_LANG] || HIJRI_MONTHS_15.tr;
+
+    if (__dateConvMode === 'g2h') {
+      const maxD = daysInGregorianMonth(y, m);
+      const safeD = Math.min(d, maxD);
+      const hijri = getHijriPartsForGregorian(y, m, safeD, 'UTC');
+      const hMonthName = hijriMonths[hijri.month - 1] || hijriMonths[0];
+      resVal.textContent = hijri.day + ' ' + hMonthName + ' ' + hijri.year;
+      let wd = '';
+      try {
+        const rawWd = new Intl.DateTimeFormat(LOCALE, { weekday: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, safeD, 12, 0, 0)));
+        if (rawWd) wd = rawWd.charAt(0).toLocaleUpperCase(LOCALE) + rawWd.slice(1);
+      } catch (e) {}
+      if (resSub) resSub.textContent = wd;
+    } else {
+      const greg = hijriToGregorianExactJs(y, m, d);
+      const noonUtc = new Date(Date.UTC(greg.year, greg.month - 1, greg.day, 12, 0, 0));
+      let gregStr = greg.day + '.' + greg.month + '.' + greg.year;
+      let wd = '';
+      try {
+        gregStr = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(noonUtc);
+        const rawWd = new Intl.DateTimeFormat(LOCALE, { weekday: 'long', timeZone: 'UTC' }).format(noonUtc);
+        if (rawWd) wd = rawWd.charAt(0).toLocaleUpperCase(LOCALE) + rawWd.slice(1);
+      } catch (e) {}
+      resVal.textContent = gregStr;
+      if (resSub) resSub.textContent = wd;
+    }
+  }
+
+  function populateDateConverterSelects(initDay, initMonth, initYear) {
+    const daySel = el('convDaySelect');
+    const monthSel = el('convMonthSelect');
+    const yearSel = el('convYearSelect');
+    if (!daySel || !monthSel || !yearSel) return;
+
+    const isG2H = __dateConvMode === 'g2h';
+    const minY = isG2H ? 1900 : 1318;
+    const maxY = isG2H ? 2100 : 1524;
+    const selYear = Math.max(minY, Math.min(maxY, initYear));
+    const selMonth = Math.max(1, Math.min(12, initMonth));
+    const maxDay = isG2H ? daysInGregorianMonth(selYear, selMonth) : 30;
+    const selDay = Math.max(1, Math.min(maxDay, initDay));
+
+    yearSel.innerHTML = '';
+    for (let y = minY; y <= maxY; y += 1) {
+      const opt = document.createElement('option');
+      opt.value = String(y);
+      opt.textContent = String(y);
+      if (y === selYear) opt.selected = true;
+      yearSel.appendChild(opt);
+    }
+
+    const months = isG2H ? getLocalizedGregorianMonths() : (HIJRI_MONTHS_15[CURRENT_LANG] || HIJRI_MONTHS_15.tr);
+    monthSel.innerHTML = '';
+    for (let m = 1; m <= 12; m += 1) {
+      const opt = document.createElement('option');
+      opt.value = String(m);
+      opt.textContent = months[m - 1] || String(m);
+      if (m === selMonth) opt.selected = true;
+      monthSel.appendChild(opt);
+    }
+
+    daySel.innerHTML = '';
+    for (let d = 1; d <= maxDay; d += 1) {
+      const opt = document.createElement('option');
+      opt.value = String(d);
+      opt.textContent = String(d);
+      if (d === selDay) opt.selected = true;
+      daySel.appendChild(opt);
+    }
+
+    updateDateConverterResult();
+  }
+
+  function refreshDateConverterDayCountIfNeeded() {
+    if (__dateConvMode !== 'g2h') return;
+    const daySel = el('convDaySelect');
+    const monthSel = el('convMonthSelect');
+    const yearSel = el('convYearSelect');
+    if (!daySel || !monthSel || !yearSel) return;
+    const y = parseInt(yearSel.value, 10) || 2026;
+    const m = parseInt(monthSel.value, 10) || 1;
+    const curD = parseInt(daySel.value, 10) || 1;
+    const maxD = daysInGregorianMonth(y, m);
+    if (daySel.options.length !== maxD) {
+      daySel.innerHTML = '';
+      const clamped = Math.min(curD, maxD);
+      for (let d = 1; d <= maxD; d += 1) {
+        const opt = document.createElement('option');
+        opt.value = String(d);
+        opt.textContent = String(d);
+        if (d === clamped) opt.selected = true;
+        daySel.appendChild(opt);
+      }
+    }
+  }
+
+  function openDateConverterModal() {
+    const T = TAKVIM_ALERT_I18N[CURRENT_LANG] || TAKVIM_ALERT_I18N.tr;
+    const M = HOME_VAKIT_MODAL_I18N[CURRENT_LANG] || HOME_VAKIT_MODAL_I18N.tr;
+
+    let modal = el('vakitDateConverterModal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'vakitDateConverterModal';
+      modal.className = 'home-vakit-modal-backdrop hidden';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-labelledby', 'vakitDateConvTitle');
+      modal.innerHTML =
+        '<div class="home-vakit-modal-card">' +
+          '<div class="home-vakit-modal-header">' +
+            '<div class="home-vakit-modal-title-wrap">' +
+              '<h3 id="vakitDateConvTitle" class="home-vakit-modal-title"></h3>' +
+            '</div>' +
+            '<button id="vakitDateConvCloseX" class="home-vakit-modal-close-x" type="button" aria-label="' + escapeHtml(M.closeBtn) + '">' +
+              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                '<line x1="18" y1="6" x2="6" y2="18"></line>' +
+                '<line x1="6" y1="6" x2="18" y2="18"></line>' +
+              '</svg>' +
+            '</button>' +
+          '</div>' +
+          '<div class="conv-mode-bar" role="tablist">' +
+            '<button id="convModeG2HBtn" class="conv-mode-btn active" type="button" role="tab" aria-selected="true"></button>' +
+            '<button id="convModeH2GBtn" class="conv-mode-btn" type="button" role="tab" aria-selected="false"></button>' +
+          '</div>' +
+          '<div class="conv-fields-grid">' +
+            '<label class="conv-field"><span id="convDayLbl" class="conv-field-label"></span><select id="convDaySelect" class="conv-select"></select></label>' +
+            '<label class="conv-field"><span id="convMonthLbl" class="conv-field-label"></span><select id="convMonthSelect" class="conv-select"></select></label>' +
+            '<label class="conv-field"><span id="convYearLbl" class="conv-field-label"></span><select id="convYearSelect" class="conv-select"></select></label>' +
+          '</div>' +
+          '<div class="conv-result-box">' +
+            '<span id="convResultLbl" class="conv-result-label"></span>' +
+            '<div id="convResultValue" class="conv-result-value">-</div>' +
+            '<div id="convResultSub" class="conv-result-sub"></div>' +
+          '</div>' +
+          '<div class="home-vakit-modal-footer">' +
+            '<button id="vakitDateConvCloseBtn" class="btn-secondary" type="button"></button>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(modal);
+
+      modal.addEventListener('click', function (ev) {
+        if (ev.target === modal) closeDateConverterModal();
+      });
+      const closeX = el('vakitDateConvCloseX');
+      const closeBtn = el('vakitDateConvCloseBtn');
+      if (closeX) closeX.addEventListener('click', closeDateConverterModal);
+      if (closeBtn) closeBtn.addEventListener('click', closeDateConverterModal);
+
+      const g2hBtn = el('convModeG2HBtn');
+      const h2gBtn = el('convModeH2GBtn');
+      const setMode = function (mode) {
+        __dateConvMode = mode;
+        if (g2hBtn) {
+          g2hBtn.classList.toggle('active', mode === 'g2h');
+          g2hBtn.setAttribute('aria-selected', mode === 'g2h' ? 'true' : 'false');
+        }
+        if (h2gBtn) {
+          h2gBtn.classList.toggle('active', mode === 'h2g');
+          h2gBtn.setAttribute('aria-selected', mode === 'h2g' ? 'true' : 'false');
+        }
+        const parts = String(__vakitCalTodayIso || '').split('-').map(Number);
+        const now = new Date();
+        const gy = (parts.length === 3 && !isNaN(parts[0])) ? parts[0] : now.getFullYear();
+        const gm = (parts.length === 3 && !isNaN(parts[1])) ? parts[1] : (now.getMonth() + 1);
+        const gd = (parts.length === 3 && !isNaN(parts[2])) ? parts[2] : now.getDate();
+        if (mode === 'g2h') {
+          populateDateConverterSelects(gd, gm, gy);
+        } else {
+          const h = getHijriPartsForGregorian(gy, gm, gd, 'UTC');
+          populateDateConverterSelects(h.day, h.month, h.year);
+        }
+      };
+      if (g2hBtn) g2hBtn.addEventListener('click', function () { setMode('g2h'); });
+      if (h2gBtn) h2gBtn.addEventListener('click', function () { setMode('h2g'); });
+
+      const daySel = el('convDaySelect');
+      const monthSel = el('convMonthSelect');
+      const yearSel = el('convYearSelect');
+      if (daySel) daySel.addEventListener('change', updateDateConverterResult);
+      if (monthSel) monthSel.addEventListener('change', function () {
+        refreshDateConverterDayCountIfNeeded();
+        updateDateConverterResult();
+      });
+      if (yearSel) yearSel.addEventListener('change', function () {
+        refreshDateConverterDayCountIfNeeded();
+        updateDateConverterResult();
+      });
+    }
+
+    const titleEl = el('vakitDateConvTitle');
+    const g2hBtn = el('convModeG2HBtn');
+    const h2gBtn = el('convModeH2GBtn');
+    const dayLbl = el('convDayLbl');
+    const monthLbl = el('convMonthLbl');
+    const yearLbl = el('convYearLbl');
+    const resLbl = el('convResultLbl');
+    const closeBtn = el('vakitDateConvCloseBtn');
+    if (titleEl) titleEl.textContent = T.convTitle;
+    if (g2hBtn) g2hBtn.textContent = T.convGregToHijri;
+    if (h2gBtn) h2gBtn.textContent = T.convHijriToGreg;
+    if (dayLbl) dayLbl.textContent = T.convDay;
+    if (monthLbl) monthLbl.textContent = T.convMonth;
+    if (yearLbl) yearLbl.textContent = T.convYear;
+    if (resLbl) resLbl.textContent = T.convResult;
+    if (closeBtn) closeBtn.textContent = M.closeBtn;
+
+    __dateConvMode = 'g2h';
+    if (g2hBtn) { g2hBtn.classList.add('active'); g2hBtn.setAttribute('aria-selected', 'true'); }
+    if (h2gBtn) { h2gBtn.classList.remove('active'); h2gBtn.setAttribute('aria-selected', 'false'); }
+
+    const parts = String(__vakitCalTodayIso || '').split('-').map(Number);
+    const now = new Date();
+    const gy = (parts.length === 3 && !isNaN(parts[0])) ? parts[0] : now.getFullYear();
+    const gm = (parts.length === 3 && !isNaN(parts[1])) ? parts[1] : (now.getMonth() + 1);
+    const gd = (parts.length === 3 && !isNaN(parts[2])) ? parts[2] : now.getDate();
+    populateDateConverterSelects(gd, gm, gy);
+
+    modal.classList.remove('hidden');
+  }
+
+  function updateSoundPreviewButtonsUi() {
+    const T = TAKVIM_ALERT_I18N[CURRENT_LANG] || TAKVIM_ALERT_I18N.tr;
+    document.querySelectorAll('#vakitSoundPickerList .sound-preview-btn').forEach(function (btn) {
+      const file = btn.getAttribute('data-sound-file') || '';
+      const isPlaying = Boolean(__alertPreviewFile && __alertPreviewFile === file);
+      btn.classList.toggle('is-playing', isPlaying);
+      btn.innerHTML = isPlaying
+        ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg><span>' + escapeHtml(T.previewStop) + '</span>'
+        : '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>' + escapeHtml(T.previewPlay) + '</span>';
+    });
+  }
+
+  window.__namazOnPreviewSoundFinished = function () {
+    __alertPreviewFile = '';
+    updateSoundPreviewButtonsUi();
+  };
+
+  function stopAlertSoundPreview() {
+    if (__alertPreviewAudio) {
+      try {
+        __alertPreviewAudio.pause();
+        __alertPreviewAudio.currentTime = 0;
+      } catch (e) {}
+      __alertPreviewAudio = null;
+    }
+    if (window.NamazAndroid && typeof window.NamazAndroid.stopPrayerAlertSoundPreview === 'function') {
+      try { window.NamazAndroid.stopPrayerAlertSoundPreview(); } catch (e) {}
+    }
+    __alertPreviewFile = '';
+    updateSoundPreviewButtonsUi();
+  }
+
+  function playAlertSoundPreview(soundFile) {
+    if (__alertPreviewFile && __alertPreviewFile === soundFile) {
+      stopAlertSoundPreview();
+      return;
+    }
+    stopAlertSoundPreview();
+    __alertPreviewFile = soundFile;
+    updateSoundPreviewButtonsUi();
+
+    // On native iOS WKWebView, prefer Swift AVAudioPlayer via namazNative bridge
+    if (window.NamazAndroid &&
+        typeof window.NamazAndroid.isNativeIosApp === 'function' &&
+        window.NamazAndroid.isNativeIosApp() === true &&
+        typeof window.NamazAndroid.previewPrayerAlertSound === 'function') {
+      try {
+        if (window.NamazAndroid.previewPrayerAlertSound(soundFile)) {
+          return;
+        }
+      } catch (e) {}
+    }
+
+    try {
+      const audio = new Audio(ASSET_BASE + 'ses/bildirim/' + soundFile);
+      __alertPreviewAudio = audio;
+      audio.onended = function () {
+        if (__alertPreviewAudio === audio) {
+          __alertPreviewAudio = null;
+          __alertPreviewFile = '';
+          updateSoundPreviewButtonsUi();
+        }
+      };
+      audio.onerror = function () {
+        if (__alertPreviewAudio === audio) {
+          __alertPreviewAudio = null;
+          if (window.NamazAndroid && typeof window.NamazAndroid.previewPrayerAlertSound === 'function') {
+            try { window.NamazAndroid.previewPrayerAlertSound(soundFile); } catch (e) {}
+          }
+          __alertPreviewFile = '';
+          updateSoundPreviewButtonsUi();
+        }
+      };
+      const playProm = audio.play();
+      if (playProm && typeof playProm.catch === 'function') {
+        playProm.catch(function () {
+          if (window.NamazAndroid && typeof window.NamazAndroid.previewPrayerAlertSound === 'function') {
+            try { window.NamazAndroid.previewPrayerAlertSound(soundFile); } catch (e) {}
+          }
+          __alertPreviewAudio = null;
+          __alertPreviewFile = '';
+          updateSoundPreviewButtonsUi();
+        });
+      }
+    } catch (e) {
+      if (window.NamazAndroid && typeof window.NamazAndroid.previewPrayerAlertSound === 'function') {
+        try { window.NamazAndroid.previewPrayerAlertSound(soundFile); } catch (err) {}
+      }
+      __alertPreviewFile = '';
+      updateSoundPreviewButtonsUi();
+    }
+  }
+
+  function closePrayerSoundPickerModal() {
+    stopAlertSoundPreview();
+    const modal = el('vakitSoundPickerModal');
+    if (modal) modal.classList.add('hidden');
+    __soundPickerActiveVakit = '';
+  }
+
+  function openPrayerSoundPickerModal(vakitKey, vakitLabel) {
+    const T = TAKVIM_ALERT_I18N[CURRENT_LANG] || TAKVIM_ALERT_I18N.tr;
+    const M = HOME_VAKIT_MODAL_I18N[CURRENT_LANG] || HOME_VAKIT_MODAL_I18N.tr;
+    __soundPickerActiveVakit = vakitKey;
+    stopAlertSoundPreview();
+
+    let modal = el('vakitSoundPickerModal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'vakitSoundPickerModal';
+      modal.className = 'home-vakit-modal-backdrop hidden';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-labelledby', 'vakitSoundPickerTitle');
+      modal.innerHTML =
+        '<div class="home-vakit-modal-card">' +
+          '<div class="home-vakit-modal-header">' +
+            '<div class="home-vakit-modal-title-wrap">' +
+              '<h3 id="vakitSoundPickerTitle" class="home-vakit-modal-title"></h3>' +
+              '<p id="vakitSoundPickerSub" class="home-vakit-modal-sub"></p>' +
+            '</div>' +
+            '<button id="vakitSoundPickerCloseX" class="home-vakit-modal-close-x" type="button" aria-label="' + escapeHtml(M.closeBtn) + '">' +
+              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                '<line x1="18" y1="6" x2="6" y2="18"></line>' +
+                '<line x1="6" y1="6" x2="18" y2="18"></line>' +
+              '</svg>' +
+            '</button>' +
+          '</div>' +
+          '<div id="vakitSoundPickerList" class="sound-picker-list"></div>' +
+          '<div class="home-vakit-modal-footer">' +
+            '<button id="vakitSoundPickerCloseBtn" class="btn-secondary" type="button"></button>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(modal);
+
+      modal.addEventListener('click', function (ev) {
+        if (ev.target === modal) closePrayerSoundPickerModal();
+      });
+      const closeX = el('vakitSoundPickerCloseX');
+      const closeBtn = el('vakitSoundPickerCloseBtn');
+      if (closeX) closeX.addEventListener('click', closePrayerSoundPickerModal);
+      if (closeBtn) closeBtn.addEventListener('click', closePrayerSoundPickerModal);
+    }
+
+    const titleEl = el('vakitSoundPickerTitle');
+    const subEl = el('vakitSoundPickerSub');
+    const listEl = el('vakitSoundPickerList');
+    const closeBtn = el('vakitSoundPickerCloseBtn');
+    if (titleEl) titleEl.textContent = T.soundPickerTitle;
+    if (subEl) subEl.textContent = vakitLabel || '';
+    if (closeBtn) closeBtn.textContent = M.closeBtn;
+
+    const alerts = loadPrayerSoundAlerts(false);
+    const curCfg = alerts[vakitKey] || { enabled: false, offsetMinutes: 0, soundFile: PRAYER_ALERT_SOUNDS[0] };
+
+    if (listEl) {
+      listEl.innerHTML = '';
+      PRAYER_ALERT_SOUNDS.forEach(function (file, idx) {
+        const isSel = curCfg.soundFile === file;
+        const soundLabel = (T.soundNames && T.soundNames[idx]) || ('Bildirim Sesi ' + (idx + 1));
+        const row = document.createElement('div');
+        row.className = isSel ? 'sound-picker-row is-selected' : 'sound-picker-row';
+        row.setAttribute('role', 'radio');
+        row.setAttribute('aria-checked', isSel ? 'true' : 'false');
+        row.innerHTML =
+          '<div class="sound-picker-main">' +
+            '<span class="sound-picker-radio" aria-hidden="true"></span>' +
+            '<span class="sound-picker-name">' + escapeHtml(soundLabel) + '</span>' +
+          '</div>' +
+          '<button type="button" class="sound-preview-btn" data-sound-file="' + escapeHtml(file) + '"></button>';
+
+        row.addEventListener('click', function (ev) {
+          if (ev && ev.target && ev.target.closest && ev.target.closest('.sound-preview-btn')) return;
+          const latest = loadPrayerSoundAlerts(false)[vakitKey] || curCfg;
+          savePrayerSoundAlert(vakitKey, latest.enabled, latest.offsetMinutes, file);
+          listEl.querySelectorAll('.sound-picker-row').forEach(function (r, rIdx) {
+            const active = rIdx === idx;
+            r.classList.toggle('is-selected', active);
+            r.setAttribute('aria-checked', active ? 'true' : 'false');
+          });
+        });
+
+        const prevBtn = row.querySelector('.sound-preview-btn');
+        if (prevBtn) {
+          prevBtn.addEventListener('click', function (ev) {
+            if (ev) ev.stopPropagation();
+            playAlertSoundPreview(file);
+          });
+        }
+        listEl.appendChild(row);
+      });
+      updateSoundPreviewButtonsUi();
+    }
+
+    modal.classList.remove('hidden');
+  }
+
+  function buildAlertBellSvg(isOn) {
+    if (isOn) {
+      return '<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+        '<path d="M12 22a2.2 2.2 0 0 0 2.15-1.75h-4.3A2.2 2.2 0 0 0 12 22zm6.4-6v-4.6c0-3.05-1.63-5.6-4.5-6.28V4.4a1.9 1.9 0 0 0-3.8 0v.72C7.22 5.8 5.6 8.34 5.6 11.4V16l-1.5 1.5a.8.8 0 0 0 .56 1.37h14.68a.8.8 0 0 0 .56-1.37L18.4 16z"/>' +
+        '<path d="M4.2 7.2a.85.85 0 0 1 1.15.32 6.8 6.8 0 0 0-.65 2.18.85.85 0 1 1-1.68-.26 8.4 8.4 0 0 1 .86-2.74.85.85 0 0 1 .32-.5zm15.6 0a.85.85 0 0 1 .32.5 8.4 8.4 0 0 1 .86 2.74.85.85 0 1 1-1.68.26 6.8 6.8 0 0 0-.65-2.18.85.85 0 0 1 1.15-.32z" opacity="0.85"/>' +
+      '</svg>';
+    }
+    return '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+      '<path d="M12 22a2.2 2.2 0 0 0 2.15-1.75h-4.3A2.2 2.2 0 0 0 12 22zm6.4-6v-4.6c0-3.05-1.63-5.6-4.5-6.28V4.4a1.9 1.9 0 0 0-3.8 0v.72C7.22 5.8 5.6 8.34 5.6 11.4V16l-1.5 1.5a.8.8 0 0 0 .56 1.37h14.68a.8.8 0 0 0 .56-1.37L18.4 16z"/>' +
+    '</svg>';
+  }
+
+  function buildAlertSpeakerSvg() {
+    return '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+      '<path d="M3 9v6h4l5 4.5V4.5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.49 4.49 0 0 0 16.5 12zm-2.5-8.77v2.06A7 7 0 0 1 14 18.7v2.06a9 9 0 0 0 0-17.53z"/>' +
+    '</svg>';
+  }
+
   const VAKIT_CAL_MAX_OFFSET = 90;
   let __vakitActiveTab = 'location';
   let __vakitCalOffsetDays = 0;
@@ -5464,6 +6314,7 @@
       clearInterval(__vakitCalTimer);
       __vakitCalTimer = null;
     }
+    stopAlertSoundPreview();
   }
 
   function gregorianToHijriTabularJs(year, month, day) {
@@ -5687,6 +6538,8 @@
         if (__vakitCalOffsetDays !== 0) {
           __vakitCalOffsetDays = 0;
           renderVakitCalendar();
+        } else {
+          openDateConverterModal();
         }
       });
     }
@@ -5867,10 +6720,13 @@
     const todayBtn = el('vakitCalTodayBtn');
     const leftIconWrap = el('vakitCalLeftIconWrap');
     const isToday = __vakitCalOffsetDays === 0;
+    const ALERT_T = TAKVIM_ALERT_I18N[CURRENT_LANG] || TAKVIM_ALERT_I18N.tr;
     if (todayBtn) {
       todayBtn.classList.toggle('is-back-today', !isToday);
-      todayBtn.disabled = isToday;
-      todayBtn.setAttribute('aria-label', isToday ? TABS.tabCalendar : TABS.backToday);
+      todayBtn.disabled = false;
+      const tip = isToday ? ALERT_T.convAria : TABS.backToday;
+      todayBtn.setAttribute('aria-label', tip);
+      todayBtn.setAttribute('title', tip);
     }
     if (leftIconWrap) {
       leftIconWrap.innerHTML = isToday
@@ -5884,7 +6740,7 @@
     if (nextBtn) nextBtn.disabled = __vakitCalOffsetDays >= VAKIT_CAL_MAX_OFFSET;
 
     const rows = [
-      { key: 'imsak', label: (VAKITLER.sabah && VAKITLER.sabah.name) || TR.imsak || 'Sabah', time: times.imsak, millis: Number(times.imsakMillis) || 0 },
+      { key: 'imsak', label: stripParentheticalLabel(TR.imsak || 'İmsak'), time: times.imsak, millis: Number(times.imsakMillis) || 0 },
       { key: 'gunes', label: TR.gunes || 'Güneş', time: times.gunes, millis: Number(times.gunesMillis) || 0 },
       { key: 'ogle', label: (VAKITLER.ogle && VAKITLER.ogle.name) || TR.ogle || 'Öğle', time: times.ogle, millis: Number(times.ogleMillis) || 0 },
       { key: 'ikindi', label: (VAKITLER.ikindi && VAKITLER.ikindi.name) || TR.ikindi || 'İkindi', time: times.ikindi, millis: Number(times.ikindiMillis) || 0 },
@@ -5905,22 +6761,74 @@
       }
     }
 
+    const alertsMap = loadPrayerSoundAlerts(true);
     const listEl = el('vakitCalList');
     if (listEl) {
       listEl.innerHTML = '';
       rows.forEach(function (row) {
         const isNext = isToday && row.key === nextKey;
+        const cfg = alertsMap[row.key] || { enabled: false, offsetMinutes: 0, soundFile: PRAYER_ALERT_SOUNDS[0] };
         const div = document.createElement('div');
         div.className = isNext ? 'vakit-cal-row is-next-vakit' : 'vakit-cal-row';
+
+        let optionsHtml = '';
+        PRAYER_ALERT_OFFSETS.forEach(function (mins) {
+          const twoDigit = (mins < 10 ? '0' : '') + mins;
+          const selAttr = mins === cfg.offsetMinutes ? ' selected' : '';
+          optionsHtml += '<option value="' + mins + '"' + selAttr + '>' + twoDigit + ' ' + escapeHtml(ALERT_T.minShort) + '</option>';
+        });
+
         const countdownHtml = isNext
           ? '<span id="vakitCalActiveCountdown" class="vakit-cal-countdown" dir="ltr" data-vakit-key="' + escapeHtml(row.key) + '">' + escapeHtml(formatCountdownDiff(nextMillis - nowMs)) + '</span>'
           : '';
+
         div.innerHTML =
-          '<div class="vakit-cal-pair">' +
+          '<div class="vakit-cal-main">' +
             '<span class="vakit-cal-time" dir="ltr">' + escapeHtml(row.time) + '</span>' +
             '<span class="vakit-cal-name">' + escapeHtml(row.label) + '</span>' +
+            '<div class="vakit-cal-controls">' +
+              '<button type="button" class="vakit-alert-bell-btn' + (cfg.enabled ? ' is-on' : '') + '" aria-pressed="' + (cfg.enabled ? 'true' : 'false') + '" aria-label="' + escapeHtml(cfg.enabled ? ALERT_T.alertOnAria : ALERT_T.alertOffAria) + '">' +
+                buildAlertBellSvg(cfg.enabled) +
+              '</button>' +
+              '<select class="vakit-alert-min-select" aria-label="' + escapeHtml(ALERT_T.offsetAria) + '">' +
+                optionsHtml +
+              '</select>' +
+              '<button type="button" class="vakit-alert-sound-btn' + (cfg.enabled ? ' is-alert-on' : '') + '" aria-label="' + escapeHtml(ALERT_T.soundBtnAria) + '">' +
+                buildAlertSpeakerSvg() +
+              '</button>' +
+            '</div>' +
           '</div>' +
           countdownHtml;
+
+        const bellBtn = div.querySelector('.vakit-alert-bell-btn');
+        const minSel = div.querySelector('.vakit-alert-min-select');
+        const soundBtn = div.querySelector('.vakit-alert-sound-btn');
+
+        if (bellBtn) {
+          bellBtn.addEventListener('click', function () {
+            const cur = loadPrayerSoundAlerts(false)[row.key] || cfg;
+            const nextEnabled = !cur.enabled;
+            savePrayerSoundAlert(row.key, nextEnabled, cur.offsetMinutes, cur.soundFile);
+            bellBtn.classList.toggle('is-on', nextEnabled);
+            bellBtn.setAttribute('aria-pressed', nextEnabled ? 'true' : 'false');
+            bellBtn.setAttribute('aria-label', nextEnabled ? ALERT_T.alertOnAria : ALERT_T.alertOffAria);
+            bellBtn.innerHTML = buildAlertBellSvg(nextEnabled);
+            if (soundBtn) soundBtn.classList.toggle('is-alert-on', nextEnabled);
+          });
+        }
+        if (minSel) {
+          minSel.addEventListener('change', function () {
+            const cur = loadPrayerSoundAlerts(false)[row.key] || cfg;
+            const chosenMin = parseInt(minSel.value, 10) || 0;
+            savePrayerSoundAlert(row.key, cur.enabled, chosenMin, cur.soundFile);
+          });
+        }
+        if (soundBtn) {
+          soundBtn.addEventListener('click', function () {
+            openPrayerSoundPickerModal(row.key, row.label);
+          });
+        }
+
         listEl.appendChild(div);
       });
     }
@@ -9559,7 +10467,8 @@
       window.NamazAndroid &&
       window.NamazAndroid.__isWebBridge === true &&
       typeof window.NamazAndroid.checkAppUpdateAsync === 'function' &&
-      detectClientPlatform() === 'ios'
+      typeof window.NamazAndroid.isNativeIosApp === 'function' &&
+      window.NamazAndroid.isNativeIosApp() === true
     );
   }
 
