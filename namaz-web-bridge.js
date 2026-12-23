@@ -501,15 +501,47 @@
     return ms >= times.imsakMillis ? todayIso : shiftDateIso(todayIso, -1);
   }
 
+  function getNativeIosHandler() {
+    try {
+      if (typeof window !== 'undefined' &&
+          window.webkit &&
+          window.webkit.messageHandlers &&
+          window.webkit.messageHandlers.namazNative &&
+          typeof window.webkit.messageHandlers.namazNative.postMessage === 'function') {
+        return window.webkit.messageHandlers.namazNative;
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function postToIosNative(payload) {
+    var handler = getNativeIosHandler();
+    if (!handler) return false;
+    try {
+      handler.postMessage(payload);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function isNativeIosApp() {
+    if (getNativeIosHandler()) return true;
+    try {
+      if (typeof window !== 'undefined' && typeof window.__NAMAZ_IOS_BUILD === 'number' && window.__NAMAZ_IOS_BUILD > 0) {
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
   function isIosPlatform() {
+    if (isNativeIosApp()) return true;
     try {
       if (typeof navigator !== 'undefined') {
         var ua = String(navigator.userAgent || '');
         if (/iPad|iPhone|iPod/i.test(ua)) return true;
         if (navigator.platform === 'MacIntel' && Number(navigator.maxTouchPoints || 0) > 1) return true;
-      }
-      if (typeof window !== 'undefined' && window.webkit && window.webkit.messageHandlers) {
-        return true;
       }
     } catch (e) {}
     return false;
@@ -2122,7 +2154,7 @@
 
   var CURRENT_APP_VERSION_CODE = (typeof window.__NAMAZ_APP_VERSION_CODE === 'number' && window.__NAMAZ_APP_VERSION_CODE > 0)
     ? Math.floor(window.__NAMAZ_APP_VERSION_CODE)
-    : 6;
+    : 11;
 
   function getCurrentIosBuild() {
     if (typeof window !== 'undefined' && typeof window.__NAMAZ_IOS_BUILD === 'number' && window.__NAMAZ_IOS_BUILD > 0) {
@@ -2131,15 +2163,207 @@
     return CURRENT_APP_VERSION_CODE;
   }
 
+  var PRAYER_ALERT_STORAGE_KEY = 'namaz_vakit_sound_alerts_v1';
+  var IOS_ALERTS_ENABLED_KEY = 'namaz_alerts_enabled';
+  var IOS_ALERT_SOUND_KEY = 'namaz_alert_sound';
+  var PRAYER_ALERT_VAKIT_KEYS = ['imsak', 'gunes', 'ogle', 'ikindi', 'aksam', 'yatsi'];
+  var PRAYER_FARD_ALERT_KEYS = ['imsak', 'ogle', 'ikindi', 'aksam', 'yatsi'];
+  var PRAYER_ALERT_OFFSETS = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45];
+  var PRAYER_ALERT_SOUNDS = ['Bildirimsesi1.mp3', 'Bildirimsesi2.mp3', 'Bildirimsesi3.mp3', 'Bildirimsesi4.mp3', 'Bildirimsesi5.mp3'];
+  var __iosLocationPending = {};
+  var __iosLocationSeq = 1;
+
+  function isIosMasterAlertsEnabled() {
+    try {
+      return localStorage.getItem(IOS_ALERTS_ENABLED_KEY) === 'true';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function getIosMasterAlertSound() {
+    try {
+      return normalizeAlertSoundFile(localStorage.getItem(IOS_ALERT_SOUND_KEY));
+    } catch (e) {
+      return PRAYER_ALERT_SOUNDS[0];
+    }
+  }
+
+  function setIosMasterAlertsEnabledStorage(enabled) {
+    try {
+      localStorage.setItem(IOS_ALERTS_ENABLED_KEY, enabled ? 'true' : 'false');
+    } catch (e) {}
+  }
+
+  function setIosMasterAlertSoundStorage(soundFile) {
+    var safe = normalizeAlertSoundFile(soundFile);
+    try {
+      localStorage.setItem(IOS_ALERT_SOUND_KEY, safe);
+    } catch (e) {}
+    return safe;
+  }
+
+  function normalizeAlertVakitKey(raw) {
+    var k = String(raw || '').trim().toLowerCase();
+    return PRAYER_ALERT_VAKIT_KEYS.indexOf(k) !== -1 ? k : null;
+  }
+
+  function normalizeAlertOffset(minutes) {
+    var n = parseInt(minutes, 10);
+    return PRAYER_ALERT_OFFSETS.indexOf(n) !== -1 ? n : 0;
+  }
+
+  function normalizeAlertSoundFile(raw) {
+    var s = String(raw || '').trim();
+    return PRAYER_ALERT_SOUNDS.indexOf(s) !== -1 ? s : PRAYER_ALERT_SOUNDS[0];
+  }
+
+  function loadPrayerSoundAlertsMap() {
+    var out = {};
+    for (var i = 0; i < PRAYER_ALERT_VAKIT_KEYS.length; i += 1) {
+      out[PRAYER_ALERT_VAKIT_KEYS[i]] = { enabled: false, offsetMinutes: 0, soundFile: PRAYER_ALERT_SOUNDS[0] };
+    }
+    try {
+      var raw = localStorage.getItem(PRAYER_ALERT_STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          for (var j = 0; j < PRAYER_ALERT_VAKIT_KEYS.length; j += 1) {
+            var k = PRAYER_ALERT_VAKIT_KEYS[j];
+            if (parsed[k] && typeof parsed[k] === 'object') {
+              out[k] = {
+                enabled: Boolean(parsed[k].enabled),
+                offsetMinutes: normalizeAlertOffset(parsed[k].offsetMinutes),
+                soundFile: normalizeAlertSoundFile(parsed[k].soundFile)
+              };
+            }
+          }
+        }
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function savePrayerSoundAlertsMap(map) {
+    try {
+      localStorage.setItem(PRAYER_ALERT_STORAGE_KEY, JSON.stringify(map));
+    } catch (e) {}
+  }
+
+  function resolveLocalizedVakitLabelForIos(vakitKey) {
+    try {
+      var i18n = (typeof window !== 'undefined' && window.NAMAZ_I18N) ? window.NAMAZ_I18N : null;
+      var tr = (i18n && i18n.timeRows) ? i18n.timeRows : null;
+      var raw = tr && tr[vakitKey] ? String(tr[vakitKey]) : '';
+      if (raw) {
+        return raw.replace(/\s*(?:\([^)]*\)|（[^）]*）)/g, '').trim() || raw;
+      }
+    } catch (e) {}
+    var fallbacks = { imsak: 'İmsak', gunes: 'Güneş', ogle: 'Öğle', ikindi: 'İkindi', aksam: 'Akşam', yatsi: 'Yatsı' };
+    return fallbacks[vakitKey] || vakitKey;
+  }
+
+  function syncIosPrayerSoundAlerts() {
+    if (!getNativeIosHandler()) return;
+    try {
+      var masterEnabled = isIosMasterAlertsEnabled();
+      var masterSound = getIosMasterAlertSound();
+      var alerts = loadPrayerSoundAlertsMap();
+      var anyVakitEnabled = false;
+      for (var checkIdx = 0; checkIdx < PRAYER_ALERT_VAKIT_KEYS.length; checkIdx += 1) {
+        if (alerts[PRAYER_ALERT_VAKIT_KEYS[checkIdx]] && alerts[PRAYER_ALERT_VAKIT_KEYS[checkIdx]].enabled) {
+          anyVakitEnabled = true;
+          break;
+        }
+      }
+      if (!masterEnabled && !anyVakitEnabled) {
+        postToIosNative({
+          action: 'schedulePrayerSoundAlerts',
+          items: []
+        });
+        return;
+      }
+
+      var store = loadStore();
+      var loc = store.selectedLocation || DEFAULT_LOCATION;
+      var effective = getEffectiveCalcMethod(store);
+      var tz = loc.tz || 'Europe/Istanbul';
+      var nowMs = Date.now();
+      var todayIso = todayIsoInTimeZone(tz, nowMs);
+      var locLabel = String(loc.district || loc.province || '').trim();
+      var items = [];
+      // Schedule up to 10 days (max 60 notifications, safely within iOS 64 pending notification limit)
+      for (var dayOffset = 0; dayOffset < 10 && items.length < 60; dayOffset += 1) {
+        var dateIso = dayOffset === 0 ? todayIso : shiftDateIso(todayIso, dayOffset);
+        var times = calculateForDate(dateIso, Number(loc.lat), Number(loc.lng), tz, effective);
+        var dayEntries = [
+          { key: 'imsak', hm: times.imsak, ms: Number(times.imsakMillis) || 0 },
+          { key: 'gunes', hm: times.gunes, ms: Number(times.gunesMillis) || 0 },
+          { key: 'ogle', hm: times.ogle, ms: Number(times.ogleMillis) || 0 },
+          { key: 'ikindi', hm: times.ikindi, ms: Number(times.ikindiMillis) || 0 },
+          { key: 'aksam', hm: times.aksam, ms: Number(times.aksamMillis) || 0 },
+          { key: 'yatsi', hm: times.yatsi, ms: Number(times.yatsiMillis) || 0 }
+        ];
+        for (var i = 0; i < dayEntries.length && items.length < 60; i += 1) {
+          var entry = dayEntries[i];
+          var cfg = alerts[entry.key];
+          var shouldSchedule = anyVakitEnabled
+            ? Boolean(cfg && cfg.enabled)
+            : (masterEnabled && PRAYER_FARD_ALERT_KEYS.indexOf(entry.key) !== -1);
+          if (!shouldSchedule) continue;
+          var offsetMin = (cfg && typeof cfg.offsetMinutes === 'number') ? normalizeAlertOffset(cfg.offsetMinutes) : 0;
+          var soundFile = (cfg && cfg.soundFile) ? normalizeAlertSoundFile(cfg.soundFile) : masterSound;
+          var triggerMs = entry.ms - (offsetMin * 60000);
+          if (triggerMs <= nowMs + 5000) continue;
+          var vLabel = resolveLocalizedVakitLabelForIos(entry.key);
+          var title = locLabel ? (vLabel + ' • ' + entry.hm + ' (' + locLabel + ')') : (vLabel + ' • ' + entry.hm);
+          var body = offsetMin > 0
+            ? (vLabel + ' · ' + entry.hm + ' (-' + offsetMin + ' min)')
+            : (vLabel + ' · ' + entry.hm);
+          items.push({
+            id: 'namaz_alert_' + dateIso + '_' + entry.key,
+            vakitKey: entry.key,
+            dateIso: dateIso,
+            vakitTime: entry.hm,
+            offsetMinutes: offsetMin,
+            triggerAtMillis: triggerMs,
+            soundFile: soundFile,
+            title: title,
+            body: body
+          });
+        }
+      }
+      postToIosNative({
+        action: 'schedulePrayerSoundAlerts',
+        items: items
+      });
+    } catch (e) {}
+  }
+
+  window.__namazOnIosLocationResult = function (requestId, ok, lat, lng, errorCode) {
+    var key = String(requestId || '');
+    var entry = __iosLocationPending[key];
+    if (!entry) return;
+    delete __iosLocationPending[key];
+    if (entry.timer) clearTimeout(entry.timer);
+    entry.resolve({
+      ok: Boolean(ok),
+      lat: Number(lat),
+      lng: Number(lng),
+      error: String(errorCode || 'LOCATION_UNAVAILABLE')
+    });
+  };
+
   window.NamazAndroid = {
     __isWebBridge: true,
+    isNativeIosApp: isNativeIosApp,
     getAppVersionCode: function () {
-      return isIosPlatform() ? getCurrentIosBuild() : CURRENT_APP_VERSION_CODE;
+      return isNativeIosApp() ? getCurrentIosBuild() : CURRENT_APP_VERSION_CODE;
     },
     checkAppUpdateAsync: function (callbackId) {
-      // Only run Firestore app_config/update check on iOS (iPhone / iPad).
-      // Desktop / non-iOS web browsers skip completely without reading Firestore.
-      if (!isIosPlatform()) {
+      // Only run Firestore app_config/update check inside the native iOS WKWebView app.
+      // Normal Safari / desktop web browsers skip completely without reading Firestore.
+      if (!isNativeIosApp()) {
         resolveWebCallback(callbackId, {
           ok: true,
           platform: 'web',
@@ -2215,6 +2439,9 @@
       if (!allowedScheme) {
         return false;
       }
+      if (postToIosNative({ action: 'openExternalUrl', url: url })) {
+        return true;
+      }
       try {
         var opened = window.open(url, '_blank', 'noopener,noreferrer');
         if (!opened) window.location.href = url;
@@ -2223,8 +2450,67 @@
         try { window.location.href = url; return true; } catch (_) { return false; }
       }
     },
+    getPrayerSoundAlertsJson: function () {
+      try {
+        return JSON.stringify({
+          ok: true,
+          alerts: loadPrayerSoundAlertsMap()
+        });
+      } catch (e) {
+        return JSON.stringify({ ok: false, error: 'ALERTS_READ_ERROR' });
+      }
+    },
+    setPrayerSoundAlert: function (vakitKey, enabled, offsetMinutes, soundFile) {
+      var key = normalizeAlertVakitKey(vakitKey);
+      if (!key) return JSON.stringify({ ok: false, error: 'INVALID_VAKIT' });
+      var map = loadPrayerSoundAlertsMap();
+      var cfg = {
+        enabled: Boolean(enabled),
+        offsetMinutes: normalizeAlertOffset(offsetMinutes),
+        soundFile: normalizeAlertSoundFile(soundFile)
+      };
+      map[key] = cfg;
+      savePrayerSoundAlertsMap(map);
+      if (getNativeIosHandler()) {
+        var anyOn = false;
+        for (var idx = 0; idx < PRAYER_ALERT_VAKIT_KEYS.length; idx += 1) {
+          if (map[PRAYER_ALERT_VAKIT_KEYS[idx]] && map[PRAYER_ALERT_VAKIT_KEYS[idx]].enabled) {
+            anyOn = true;
+            break;
+          }
+        }
+        setIosMasterAlertsEnabledStorage(anyOn);
+        if (typeof window !== 'undefined' && typeof window.__namazOnPersistentNotifChanged === 'function') {
+          try { window.__namazOnPersistentNotifChanged(anyOn); } catch (e) {}
+        }
+        syncIosPrayerSoundAlerts();
+      }
+      return JSON.stringify({ ok: true, vakitKey: key, config: cfg });
+    },
+    setMasterAlertSound: function (soundFile) {
+      var safeSound = setIosMasterAlertSoundStorage(soundFile);
+      var map = loadPrayerSoundAlertsMap();
+      for (var idx = 0; idx < PRAYER_ALERT_VAKIT_KEYS.length; idx += 1) {
+        var k = PRAYER_ALERT_VAKIT_KEYS[idx];
+        if (map[k]) map[k].soundFile = safeSound;
+      }
+      savePrayerSoundAlertsMap(map);
+      if (getNativeIosHandler() && isIosMasterAlertsEnabled()) {
+        syncIosPrayerSoundAlerts();
+      }
+      return safeSound;
+    },
+    previewPrayerAlertSound: function (soundFile) {
+      var safeFile = normalizeAlertSoundFile(soundFile);
+      return postToIosNative({ action: 'previewPrayerAlertSound', soundFile: safeFile });
+    },
+    stopPrayerAlertSoundPreview: function () {
+      postToIosNative({ action: 'stopPrayerAlertSoundPreview' });
+      return true;
+    },
     setPlaybackActive: function (active) {
       webPlaybackActive = Boolean(active);
+      postToIosNative({ action: 'setPlaybackActive', active: webPlaybackActive });
       if (webPlaybackActive) {
         acquireScreenWakeLock();
       } else {
@@ -2275,6 +2561,7 @@
       var effective = getEffectiveCalcMethod(store);
       var todayIso = todayIsoInTimeZone(loc.tz);
       var times = calculateForDate(todayIso, loc.lat, loc.lng, loc.tz, effective);
+      syncIosPrayerSoundAlerts();
       return JSON.stringify({
         ok: true,
         calcMethodMode: store.calcMethodMode,
@@ -2337,6 +2624,7 @@
               var effective = getEffectiveCalcMethod(store);
               var todayIso = todayIsoInTimeZone(tz);
               var times = calculateForDate(todayIso, lat, lng, tz, effective);
+              syncIosPrayerSoundAlerts();
               return JSON.stringify({
                 ok: true,
                 calcMethodMode: store.calcMethodMode,
@@ -2375,6 +2663,7 @@
       var effective = getEffectiveCalcMethod(store);
       var todayIso = todayIsoInTimeZone(resolvedTz);
       var times = calculateForDate(todayIso, Number(lat), Number(lng), resolvedTz, effective);
+      syncIosPrayerSoundAlerts();
       return JSON.stringify({
         ok: true,
         calcMethodMode: store.calcMethodMode,
@@ -2387,9 +2676,6 @@
       function finish(payload) {
         if (callbackId) resolveWebCallback(callbackId, payload);
         return payload;
-      }
-      if (typeof navigator === 'undefined' || !navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== 'function') {
-        return Promise.resolve(finish({ ok: false, error: 'LOCATION_UNAVAILABLE' }));
       }
       function haversineKm(lat1, lng1, lat2, lng2) {
         var toRad = function (deg) { return (deg * Math.PI) / 180; };
@@ -2456,6 +2742,62 @@
         }
         return best;
       }
+      function applyDetectedCoordinates(lat, lng) {
+        var best = (!isNaN(lat) && !isNaN(lng)) ? findNearestInCatalog(lat, lng) : null;
+        if (!best) return { ok: false, error: 'LOCATION_UNAVAILABLE' };
+        var store = loadStore();
+        store.selectedLocation = best;
+        store.locationConfigured = true;
+        saveStore(store);
+        var effective = getEffectiveCalcMethod(store);
+        var todayIso = todayIsoInTimeZone(best.tz);
+        var times = calculateForDate(todayIso, best.lat, best.lng, best.tz, effective);
+        syncIosPrayerSoundAlerts();
+        return {
+          ok: true,
+          calcMethodMode: store.calcMethodMode,
+          effectiveMethod: effective,
+          location: store.selectedLocation,
+          times: timesSummaryObj(times)
+        };
+      }
+
+      // Native iOS CoreLocation first (avoids WKWebView file:// double prompt / secure context errors)
+      if (getNativeIosHandler()) {
+        return new Promise(function (resolve) {
+          var reqId = 'ios_loc_' + (__iosLocationSeq++);
+          var timer = setTimeout(function () {
+            if (__iosLocationPending[reqId]) {
+              delete __iosLocationPending[reqId];
+              resolve(finish({ ok: false, error: 'LOCATION_UNAVAILABLE' }));
+            }
+          }, 15000);
+          __iosLocationPending[reqId] = {
+            timer: timer,
+            resolve: function (nativeRes) {
+              if (!nativeRes || !nativeRes.ok) {
+                resolve(finish({ ok: false, error: (nativeRes && nativeRes.error) || 'LOCATION_UNAVAILABLE' }));
+                return;
+              }
+              try {
+                resolve(finish(applyDetectedCoordinates(nativeRes.lat, nativeRes.lng)));
+              } catch (e) {
+                resolve(finish({ ok: false, error: 'LOCATION_UNAVAILABLE' }));
+              }
+            }
+          };
+          if (!postToIosNative({ action: 'detectCurrentLocation', requestId: reqId })) {
+            clearTimeout(timer);
+            delete __iosLocationPending[reqId];
+            resolve(finish({ ok: false, error: 'LOCATION_UNAVAILABLE' }));
+          }
+        });
+      }
+
+      // Web Geolocation fallback
+      if (typeof navigator === 'undefined' || !navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== 'function') {
+        return Promise.resolve(finish({ ok: false, error: 'LOCATION_UNAVAILABLE' }));
+      }
       return new Promise(function (resolve) {
         try {
           navigator.geolocation.getCurrentPosition(
@@ -2463,25 +2805,7 @@
               try {
                 var lat = pos && pos.coords ? Number(pos.coords.latitude) : NaN;
                 var lng = pos && pos.coords ? Number(pos.coords.longitude) : NaN;
-                var best = (!isNaN(lat) && !isNaN(lng)) ? findNearestInCatalog(lat, lng) : null;
-                if (!best) {
-                  resolve(finish({ ok: false, error: 'LOCATION_UNAVAILABLE' }));
-                  return;
-                }
-                var store = loadStore();
-                store.selectedLocation = best;
-                store.locationConfigured = true;
-                saveStore(store);
-                var effective = getEffectiveCalcMethod(store);
-                var todayIso = todayIsoInTimeZone(best.tz);
-                var times = calculateForDate(todayIso, best.lat, best.lng, best.tz, effective);
-                resolve(finish({
-                  ok: true,
-                  calcMethodMode: store.calcMethodMode,
-                  effectiveMethod: effective,
-                  location: store.selectedLocation,
-                  times: timesSummaryObj(times)
-                }));
+                resolve(finish(applyDetectedCoordinates(lat, lng)));
               } catch (e) {
                 resolve(finish({ ok: false, error: 'LOCATION_UNAVAILABLE' }));
               }
@@ -4362,6 +4686,77 @@
     }
   };
 
+  if (getNativeIosHandler()) {
+    // Expose native iOS WKWebView capabilities ONLY inside the iOS app so Desktop/Safari web stays clean
+    window.NamazAndroid.setCompassActive = function (active) {
+      postToIosNative({ action: 'setCompassActive', active: Boolean(active) });
+    };
+    window.NamazAndroid.isPersistentNotificationEnabled = function () {
+      return isIosMasterAlertsEnabled();
+    };
+    window.NamazAndroid.setPersistentNotificationEnabled = function (enabled) {
+      var isOn = Boolean(enabled);
+      setIosMasterAlertsEnabledStorage(isOn);
+      var map = loadPrayerSoundAlertsMap();
+      var masterSound = getIosMasterAlertSound();
+      if (isOn) {
+        var anyOn = false;
+        for (var i = 0; i < PRAYER_ALERT_VAKIT_KEYS.length; i += 1) {
+          if (map[PRAYER_ALERT_VAKIT_KEYS[i]] && map[PRAYER_ALERT_VAKIT_KEYS[i]].enabled) {
+            anyOn = true;
+            break;
+          }
+        }
+        if (!anyOn) {
+          for (var j = 0; j < PRAYER_FARD_ALERT_KEYS.length; j += 1) {
+            var fk = PRAYER_FARD_ALERT_KEYS[j];
+            if (map[fk]) {
+              map[fk].enabled = true;
+              map[fk].soundFile = masterSound;
+            }
+          }
+          savePrayerSoundAlertsMap(map);
+        }
+        syncIosPrayerSoundAlerts();
+      } else {
+        for (var k = 0; k < PRAYER_ALERT_VAKIT_KEYS.length; k += 1) {
+          var vk = PRAYER_ALERT_VAKIT_KEYS[k];
+          if (map[vk]) map[vk].enabled = false;
+        }
+        savePrayerSoundAlertsMap(map);
+        postToIosNative({ action: 'schedulePrayerSoundAlerts', items: [] });
+      }
+      if (typeof window !== 'undefined' && typeof window.__namazOnPersistentNotifChanged === 'function') {
+        try { window.__namazOnPersistentNotifChanged(isOn); } catch (e) {}
+      }
+    };
+    window.NamazAndroid.updatePrayerWidgetData = function (payloadOrJson) {
+      try {
+        var obj = typeof payloadOrJson === 'string' ? JSON.parse(payloadOrJson) : payloadOrJson;
+        if (!obj || typeof obj !== 'object') return false;
+        return postToIosNative({
+          action: 'updatePrayerWidgetData',
+          city: String(obj.city || ''),
+          hijriDate: String(obj.hijriDate || ''),
+          accentTheme: obj.accentTheme === 'female' ? 'female' : 'male',
+          completedVakits: Array.isArray(obj.completedVakits) ? obj.completedVakits : [],
+          nextPrayerName: String(obj.nextPrayerName || ''),
+          nextPrayerTime: String(obj.nextPrayerTime || ''),
+          nextPrayerTimestampMillis: Number(obj.nextPrayerTimestampMillis) || 0,
+          todayPrayers: Array.isArray(obj.todayPrayers) ? obj.todayPrayers : [],
+          upcomingPrayers: Array.isArray(obj.upcomingPrayers) ? obj.upcomingPrayers : []
+        });
+      } catch (e) {
+        return false;
+      }
+    };
+    setTimeout(function () {
+      if (isIosMasterAlertsEnabled()) {
+        syncIosPrayerSoundAlerts();
+      }
+    }, 800);
+  }
+
   if (typeof window !== 'undefined' && window.addEventListener) {
     window.addEventListener('online', function () {
       Promise.resolve(runSyncPending(loadStore().preferredLanguage)).catch(function () {});
@@ -4381,6 +4776,7 @@
         if (webPlaybackActive) {
           acquireScreenWakeLock();
         }
+        syncIosPrayerSoundAlerts();
         if (isBrowserOnline()) {
           Promise.resolve(runSyncPending(loadStore().preferredLanguage)).catch(function () {});
         }
