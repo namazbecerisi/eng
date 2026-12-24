@@ -1068,7 +1068,13 @@
     const nextGender = gender === 'k' ? 'k' : 'e';
     const changed = appState.gender !== nextGender;
     appState.gender = nextGender;
-    document.documentElement.classList.toggle('theme-female', appState.gender === 'k');
+    const isFemaleTheme = appState.gender === 'k';
+    document.documentElement.classList.toggle('theme-female', isFemaleTheme);
+    const infoCard = el('resumeBanner');
+    if (infoCard) {
+      infoCard.classList.add('prayer-info-card');
+      infoCard.classList.toggle('female-theme', isFemaleTheme);
+    }
     document.querySelectorAll('#genderRow .pill-btn').forEach(function (btn) {
       btn.classList.toggle('active', btn.getAttribute('data-gender') === appState.gender);
     });
@@ -1575,6 +1581,19 @@
   function ensureHomeHadithDom() {
     const homeIntro = document.querySelector('#homeView .home-intro');
     if (!homeIntro) return;
+    homeIntro.classList.add('hadith-card');
+    if (!homeIntro.querySelector('.hadith-card-star')) {
+      const star = document.createElement('span');
+      star.className = 'hadith-card-star';
+      star.setAttribute('aria-hidden', 'true');
+      star.innerHTML =
+        '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round">' +
+          '<rect x="5" y="5" width="14" height="14" rx="0.5"/>' +
+          '<rect x="5" y="5" width="14" height="14" rx="0.5" transform="rotate(45 12 12)"/>' +
+          '<circle cx="12" cy="12" r="2.2"/>' +
+        '</svg>';
+      homeIntro.insertBefore(star, homeIntro.firstChild);
+    }
     const H = HOME_HADITH_I18N[CURRENT_LANG] || HOME_HADITH_I18N.tr;
     const hEl = homeIntro.querySelector('.home-heading');
     const lEl = homeIntro.querySelector('.home-lede');
@@ -1622,9 +1641,10 @@
 
   function ensureNextVakitBannerStructure(bannerEl) {
     if (!bannerEl) return;
+    bannerEl.classList.add('next-vakit-banner', 'prayer-info-card');
+    bannerEl.classList.toggle('female-theme', appState.gender === 'k');
     if (bannerEl.dataset && bannerEl.dataset.nvReady === '1') return;
     const M = HOME_VAKIT_MODAL_I18N[CURRENT_LANG] || HOME_VAKIT_MODAL_I18N.tr;
-    bannerEl.classList.add('next-vakit-banner');
     bannerEl.setAttribute('aria-label', M.stripAria);
     bannerEl.innerHTML =
       '<div class="nv-left">' +
@@ -2488,6 +2508,11 @@
     const kayitDelBox = el('kayitDeleteConfirmBox');
     if (kayitDelBox && !kayitDelBox.classList.contains('hidden')) {
       hideKayitDeleteConfirm();
+      return true;
+    }
+    const convTimesModal = el('vakitConvTimesModal');
+    if (convTimesModal && !convTimesModal.classList.contains('hidden')) {
+      closeConvertedDatePrayerTimesModal();
       return true;
     }
     const dateConvModal = el('vakitDateConverterModal');
@@ -5695,6 +5720,39 @@
     el: { minShort: 'λ', convTitle: 'Μετατροπέας Ημερομηνίας', convGregToHijri: 'Γρηγοριανό → Χίτζρι', convHijriToGreg: 'Χίτζρι → Γρηγοριανό', convDay: 'Ημέρα', convMonth: 'Μήνας', convYear: 'Έτος', convResult: 'Αντίστοιχη ημερομηνία', convAria: 'Μετατροπέας Ημερομηνίας', alertOnAria: 'Ηχητική ειδοποίηση ενεργή', alertOffAria: 'Ηχητική ειδοποίηση ανενεργή', offsetAria: 'Χρόνος ειδοποίησης', soundPickerTitle: 'Ήχος Ειδοποίησης', soundBtnAria: 'Επιλογή ήχου', soundNames: ['Ήχος Ειδοποίησης 1', 'Ήχος Ειδοποίησης 2', 'Ήχος Ειδοποίησης 3', 'Ήχος Ειδοποίησης 4', 'Ήχος Ειδοποίησης 5'], previewPlay: 'Ακρόαση', previewStop: 'Διακοπή' }
   };
 
+  const TAKVIM_EXTRA_I18N = {
+    tr: { vibrateOnAria: 'Titreşim açık', vibrateOffAria: 'Titreşim kapalı', convGoBtn: 'Git', convTimesTitle: 'Namaz Vakitleri' },
+    en: { vibrateOnAria: 'Vibration on', vibrateOffAria: 'Vibration off', convGoBtn: 'Go', convTimesTitle: 'Prayer Times' },
+    ru: { vibrateOnAria: 'Вибрация включена', vibrateOffAria: 'Вибрация выключена', convGoBtn: 'Перейти', convTimesTitle: 'Время намаза' },
+    ar: { vibrateOnAria: 'الاهتزاز مفعل', vibrateOffAria: 'الاهتزاز متوقف', convGoBtn: 'انتقال', convTimesTitle: 'أوقات الصلاة' },
+    de: { vibrateOnAria: 'Vibration ein', vibrateOffAria: 'Vibration aus', convGoBtn: 'Anzeigen', convTimesTitle: 'Gebetszeiten' },
+    fr: { vibrateOnAria: 'Vibration activée', vibrateOffAria: 'Vibration désactivée', convGoBtn: 'Aller', convTimesTitle: 'Horaires de prière' },
+    es: { vibrateOnAria: 'Vibración activada', vibrateOffAria: 'Vibración desactivada', convGoBtn: 'Ir', convTimesTitle: 'Horarios de oración' },
+    pt: { vibrateOnAria: 'Vibração ativada', vibrateOffAria: 'Vibração desativada', convGoBtn: 'Ir', convTimesTitle: 'Horários de oração' },
+    zh: { vibrateOnAria: '振动已开启', vibrateOffAria: '振动已关闭', convGoBtn: '前往', convTimesTitle: '礼拜时间' },
+    ku: { vibrateOnAria: 'Lerizîn vekirî ye', vibrateOffAria: 'Lerizîn girtî ye', convGoBtn: 'Biçe', convTimesTitle: 'Demên Nimêjê' },
+    hi: { vibrateOnAria: 'कंपन चालू', vibrateOffAria: 'कंपन बंद', convGoBtn: 'जाएं', convTimesTitle: 'नमाज़ के समय' },
+    ur: { vibrateOnAria: 'وائبریشن آن ہے', vibrateOffAria: 'وائبریشن بند ہے', convGoBtn: 'جائیں', convTimesTitle: 'اوقاتِ نماز' },
+    bn: { vibrateOnAria: 'ভাইব্রেশন চালু', vibrateOffAria: 'ভাইব্রেশন বন্ধ', convGoBtn: 'যান', convTimesTitle: 'নামাজের সময়সূচি' },
+    id: { vibrateOnAria: 'Getaran aktif', vibrateOffAria: 'Getaran nonaktif', convGoBtn: 'Buka', convTimesTitle: 'Waktu Salat' },
+    ko: { vibrateOnAria: '진동 켜짐', vibrateOffAria: '진동 꺼짐', convGoBtn: '이동', convTimesTitle: '예배 시간' },
+    sq: { vibrateOnAria: 'Dridhja aktive', vibrateOffAria: 'Dridhja joaktive', convGoBtn: 'Shko', convTimesTitle: 'Kohët e Namazit' },
+    az: { vibrateOnAria: 'Vibrasiya açıqdır', vibrateOffAria: 'Vibrasiya bağlıdır', convGoBtn: 'Keç', convTimesTitle: 'Namaz Vaxtları' },
+    bg: { vibrateOnAria: 'Вибрацията е включена', vibrateOffAria: 'Вибрацията е изключена', convGoBtn: 'Отиди', convTimesTitle: 'Времена за намаз' },
+    fa: { vibrateOnAria: 'لرزش فعال است', vibrateOffAria: 'لرزش غیرفعال است', convGoBtn: 'برو', convTimesTitle: 'اوقات نماز' },
+    fil: { vibrateOnAria: 'Naka-on ang vibration', vibrateOffAria: 'Naka-off ang vibration', convGoBtn: 'Pumunta', convTimesTitle: 'Mga Oras ng Salah' },
+    hr: { vibrateOnAria: 'Vibracija uključena', vibrateOffAria: 'Vibracija isključena', convGoBtn: 'Idi', convTimesTitle: 'Namaska vremena' },
+    he: { vibrateOnAria: 'רטט פעיל', vibrateOffAria: 'רטט כבוי', convGoBtn: 'עבור', convTimesTitle: 'זמני תפילה' },
+    it: { vibrateOnAria: 'Vibrazione attiva', vibrateOffAria: 'Vibrazione disattiva', convGoBtn: 'Vai', convTimesTitle: 'Orari di preghiera' },
+    ja: { vibrateOnAria: 'バイブレーションオン', vibrateOffAria: 'バイブレーションオフ', convGoBtn: '移動', convTimesTitle: '礼拝時間' },
+    ky: { vibrateOnAria: 'Титирөө күйүк', vibrateOffAria: 'Титирөө өчүк', convGoBtn: 'Өтүү', convTimesTitle: 'Намаз убактылары' },
+    ms: { vibrateOnAria: 'Getaran aktif', vibrateOffAria: 'Getaran tidak aktif', convGoBtn: 'Pergi', convTimesTitle: 'Waktu Solat' },
+    uz: { vibrateOnAria: 'Tebranish yoqilgan', vibrateOffAria: 'Tebranish oʻchirilgan', convGoBtn: 'Oʻtish', convTimesTitle: 'Namoz vaqtlari' },
+    ps: { vibrateOnAria: 'لړزه فعاله ده', vibrateOffAria: 'لړزه بنده ده', convGoBtn: 'لاړ شه', convTimesTitle: 'د لمانځه وختونه' },
+    sw: { vibrateOnAria: 'Mtetemo umewashwa', vibrateOffAria: 'Mtetemo umezimwa', convGoBtn: 'Nenda', convTimesTitle: 'Nyakati za Swala' },
+    el: { vibrateOnAria: 'Δόνηση ενεργή', vibrateOffAria: 'Δόνηση ανενεργή', convGoBtn: 'Μετάβαση', convTimesTitle: 'Ώρες Προσευχής' }
+  };
+
   const PRAYER_ALERT_STORAGE_KEY = 'namaz_vakit_sound_alerts_v1';
   const PRAYER_ALERT_VAKIT_KEYS = ['imsak', 'gunes', 'ogle', 'ikindi', 'aksam', 'yatsi'];
   const PRAYER_ALERT_OFFSETS = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45];
@@ -5709,7 +5767,7 @@
   function createDefaultPrayerAlerts() {
     const out = {};
     PRAYER_ALERT_VAKIT_KEYS.forEach(function (k) {
-      out[k] = { enabled: false, offsetMinutes: 0, soundFile: PRAYER_ALERT_SOUNDS[0] };
+      out[k] = { enabled: false, offsetMinutes: 0, soundFile: PRAYER_ALERT_SOUNDS[0], vibrate: false };
     });
     return out;
   }
@@ -5720,7 +5778,8 @@
     const offsetMinutes = PRAYER_ALERT_OFFSETS.indexOf(parsedMin) !== -1 ? parsedMin : 0;
     const rawSound = String((raw && raw.soundFile) || '');
     const soundFile = PRAYER_ALERT_SOUNDS.indexOf(rawSound) !== -1 ? rawSound : PRAYER_ALERT_SOUNDS[0];
-    return { enabled: enabled, offsetMinutes: offsetMinutes, soundFile: soundFile };
+    const vibrate = Boolean(raw && raw.vibrate);
+    return { enabled: enabled, offsetMinutes: offsetMinutes, soundFile: soundFile, vibrate: vibrate };
   }
 
   function loadPrayerSoundAlerts(forceReload) {
@@ -5755,13 +5814,34 @@
   function savePrayerSoundAlert(vakitKey, enabled, offsetMinutes, soundFile) {
     if (PRAYER_ALERT_VAKIT_KEYS.indexOf(vakitKey) === -1) return;
     const alerts = loadPrayerSoundAlerts(false);
-    const entry = normalizeAlertEntry({ enabled: enabled, offsetMinutes: offsetMinutes, soundFile: soundFile });
+    const prevVibrate = Boolean(alerts[vakitKey] && alerts[vakitKey].vibrate);
+    const entry = normalizeAlertEntry({ enabled: enabled, offsetMinutes: offsetMinutes, soundFile: soundFile, vibrate: prevVibrate });
     alerts[vakitKey] = entry;
     __prayerSoundAlertsCache = alerts;
     try { localStorage.setItem(PRAYER_ALERT_STORAGE_KEY, JSON.stringify(alerts)); } catch (e) {}
     if (window.NamazAndroid && typeof window.NamazAndroid.setPrayerSoundAlert === 'function') {
       try {
         window.NamazAndroid.setPrayerSoundAlert(vakitKey, entry.enabled, entry.offsetMinutes, entry.soundFile);
+      } catch (e) {}
+    }
+  }
+
+  function savePrayerAlertVibrate(vakitKey, vibrate) {
+    if (PRAYER_ALERT_VAKIT_KEYS.indexOf(vakitKey) === -1) return;
+    const alerts = loadPrayerSoundAlerts(false);
+    const cur = alerts[vakitKey] || { enabled: false, offsetMinutes: 0, soundFile: PRAYER_ALERT_SOUNDS[0], vibrate: false };
+    const entry = normalizeAlertEntry({
+      enabled: cur.enabled,
+      offsetMinutes: cur.offsetMinutes,
+      soundFile: cur.soundFile,
+      vibrate: Boolean(vibrate)
+    });
+    alerts[vakitKey] = entry;
+    __prayerSoundAlertsCache = alerts;
+    try { localStorage.setItem(PRAYER_ALERT_STORAGE_KEY, JSON.stringify(alerts)); } catch (e) {}
+    if (window.NamazAndroid && typeof window.NamazAndroid.setPrayerAlertVibrate === 'function') {
+      try {
+        window.NamazAndroid.setPrayerAlertVibrate(vakitKey, entry.vibrate);
       } catch (e) {}
     }
   }
@@ -5846,44 +5926,170 @@
     if (modal) modal.classList.add('hidden');
   }
 
-  function updateDateConverterResult() {
+  function closeConvertedDatePrayerTimesModal() {
+    const modal = el('vakitConvTimesModal');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  function getDateConverterSelection() {
     const daySel = el('convDaySelect');
     const monthSel = el('convMonthSelect');
     const yearSel = el('convYearSelect');
-    const resVal = el('convResultValue');
-    const resSub = el('convResultSub');
-    if (!daySel || !monthSel || !yearSel || !resVal) return;
+    if (!daySel || !monthSel || !yearSel) return null;
 
     const d = parseInt(daySel.value, 10) || 1;
     const m = parseInt(monthSel.value, 10) || 1;
     const y = parseInt(yearSel.value, 10) || 2026;
     const hijriMonths = HIJRI_MONTHS_15[CURRENT_LANG] || HIJRI_MONTHS_15.tr;
 
+    let gy = y;
+    let gm = m;
+    let gd = d;
+    let hijriStr = '';
+
     if (__dateConvMode === 'g2h') {
       const maxD = daysInGregorianMonth(y, m);
-      const safeD = Math.min(d, maxD);
-      const hijri = getHijriPartsForGregorian(y, m, safeD, 'UTC');
+      gd = Math.min(d, maxD);
+      const hijri = getHijriPartsForGregorian(gy, gm, gd, 'UTC');
       const hMonthName = hijriMonths[hijri.month - 1] || hijriMonths[0];
-      resVal.textContent = hijri.day + ' ' + hMonthName + ' ' + hijri.year;
-      let wd = '';
-      try {
-        const rawWd = new Intl.DateTimeFormat(LOCALE, { weekday: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, safeD, 12, 0, 0)));
-        if (rawWd) wd = rawWd.charAt(0).toLocaleUpperCase(LOCALE) + rawWd.slice(1);
-      } catch (e) {}
-      if (resSub) resSub.textContent = wd;
+      hijriStr = hijri.day + ' ' + hMonthName + ' ' + hijri.year;
     } else {
       const greg = hijriToGregorianExactJs(y, m, d);
-      const noonUtc = new Date(Date.UTC(greg.year, greg.month - 1, greg.day, 12, 0, 0));
-      let gregStr = greg.day + '.' + greg.month + '.' + greg.year;
-      let wd = '';
-      try {
-        gregStr = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(noonUtc);
-        const rawWd = new Intl.DateTimeFormat(LOCALE, { weekday: 'long', timeZone: 'UTC' }).format(noonUtc);
-        if (rawWd) wd = rawWd.charAt(0).toLocaleUpperCase(LOCALE) + rawWd.slice(1);
-      } catch (e) {}
-      resVal.textContent = gregStr;
-      if (resSub) resSub.textContent = wd;
+      gy = greg.year;
+      gm = greg.month;
+      gd = greg.day;
+      const hMonthName = hijriMonths[Math.max(0, Math.min(11, m - 1))] || hijriMonths[0];
+      hijriStr = d + ' ' + hMonthName + ' ' + y;
     }
+
+    const pad2 = function (n) { return (n < 10 ? '0' : '') + n; };
+    const dateIso = gy + '-' + pad2(gm) + '-' + pad2(gd);
+    const noonUtc = new Date(Date.UTC(gy, gm - 1, gd, 12, 0, 0));
+    let gregStr = gd + '.' + gm + '.' + gy;
+    let weekday = '';
+    try {
+      gregStr = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(noonUtc);
+      const rawWd = new Intl.DateTimeFormat(LOCALE, { weekday: 'long', timeZone: 'UTC' }).format(noonUtc);
+      if (rawWd) weekday = rawWd.charAt(0).toLocaleUpperCase(LOCALE) + rawWd.slice(1);
+    } catch (e) {}
+
+    return {
+      dateIso: dateIso,
+      gregStr: gregStr,
+      hijriStr: hijriStr,
+      weekday: weekday
+    };
+  }
+
+  function openConvertedDatePrayerTimesModal(info) {
+    if (!info || !info.dateIso) return;
+    if (!window.NamazAndroid || typeof window.NamazAndroid.getPrayerTimesForDate !== 'function') return;
+
+    let parsed = null;
+    try {
+      parsed = JSON.parse(window.NamazAndroid.getPrayerTimesForDate(info.dateIso));
+    } catch (e) {}
+    if (!parsed || !parsed.ok || !parsed.times) return;
+
+    const E = TAKVIM_EXTRA_I18N[CURRENT_LANG] || TAKVIM_EXTRA_I18N.tr;
+    const M = HOME_VAKIT_MODAL_I18N[CURRENT_LANG] || HOME_VAKIT_MODAL_I18N.tr;
+    const TR = I18N.timeRows || {};
+    const t = parsed.times;
+    const loc = parsed.location || getSelectedLocationSafe() || {};
+    const locMain = String(loc.district || loc.province || '').trim();
+    const locProv = String(loc.province || '').trim();
+    const locHeader = (locMain && locProv && locMain !== locProv)
+      ? (locMain + ' · ' + locProv)
+      : (locMain || locProv);
+
+    let modal = el('vakitConvTimesModal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'vakitConvTimesModal';
+      modal.className = 'home-vakit-modal-backdrop hidden';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-labelledby', 'vakitConvTimesTitle');
+      modal.innerHTML =
+        '<div class="home-vakit-modal-card">' +
+          '<div class="home-vakit-modal-header">' +
+            '<div class="home-vakit-modal-title-wrap">' +
+              '<h3 id="vakitConvTimesTitle" class="home-vakit-modal-title"></h3>' +
+              '<p id="vakitConvTimesLoc" class="conv-times-meta-loc"></p>' +
+              '<p id="vakitConvTimesGreg" class="conv-times-meta-date"></p>' +
+              '<p id="vakitConvTimesHijri" class="conv-times-meta-hijri"></p>' +
+            '</div>' +
+            '<button id="vakitConvTimesCloseX" class="home-vakit-modal-close-x" type="button" aria-label="Close">×</button>' +
+          '</div>' +
+          '<div id="vakitConvTimesList" class="conv-times-list"></div>' +
+          '<div class="home-vakit-modal-footer">' +
+            '<button id="vakitConvTimesCloseBtn" class="btn-secondary" type="button"></button>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(modal);
+
+      modal.addEventListener('click', function (ev) {
+        if (ev.target === modal) closeConvertedDatePrayerTimesModal();
+      });
+      const closeX = el('vakitConvTimesCloseX');
+      const closeBtn = el('vakitConvTimesCloseBtn');
+      if (closeX) closeX.addEventListener('click', closeConvertedDatePrayerTimesModal);
+      if (closeBtn) closeBtn.addEventListener('click', closeConvertedDatePrayerTimesModal);
+    }
+
+    const titleEl = el('vakitConvTimesTitle');
+    const locEl = el('vakitConvTimesLoc');
+    const gregEl = el('vakitConvTimesGreg');
+    const hijriEl = el('vakitConvTimesHijri');
+    const listEl = el('vakitConvTimesList');
+    const closeBtn = el('vakitConvTimesCloseBtn');
+
+    if (titleEl) titleEl.textContent = E.convTimesTitle;
+    if (locEl) {
+      locEl.textContent = locHeader;
+      locEl.style.display = locHeader ? '' : 'none';
+    }
+    if (gregEl) gregEl.textContent = info.weekday ? (info.gregStr + ' · ' + info.weekday) : info.gregStr;
+    if (hijriEl) hijriEl.textContent = info.hijriStr;
+    if (closeBtn) closeBtn.textContent = M.closeBtn;
+
+    const rows = [
+      { label: stripParentheticalLabel(TR.imsak || 'İmsak'), time: t.imsak || '--:--' },
+      { label: stripParentheticalLabel(TR.gunes || 'Güneş'), time: t.gunes || '--:--' },
+      { label: stripParentheticalLabel(TR.ogle || 'Öğle'), time: t.ogle || '--:--' },
+      { label: stripParentheticalLabel(TR.ikindi || 'İkindi'), time: t.ikindi || '--:--' },
+      { label: stripParentheticalLabel(TR.aksam || 'Akşam'), time: t.aksam || '--:--' },
+      { label: stripParentheticalLabel(TR.yatsi || 'Yatsı'), time: t.yatsi || '--:--' }
+    ];
+
+    if (listEl) {
+      listEl.innerHTML = '';
+      rows.forEach(function (r) {
+        const rowEl = document.createElement('div');
+        rowEl.className = 'conv-times-row';
+        rowEl.innerHTML =
+          '<span class="conv-times-name">' + escapeHtml(r.label) + '</span>' +
+          '<span class="conv-times-val" dir="ltr">' + escapeHtml(r.time) + '</span>';
+        listEl.appendChild(rowEl);
+      });
+    }
+
+    modal.classList.remove('hidden');
+  }
+
+  function updateDateConverterResult() {
+    const resVal = el('convResultValue');
+    const resSub = el('convResultSub');
+    if (!resVal) return;
+    const info = getDateConverterSelection();
+    if (!info) return;
+
+    if (__dateConvMode === 'g2h') {
+      resVal.textContent = info.hijriStr;
+    } else {
+      resVal.textContent = info.gregStr;
+    }
+    if (resSub) resSub.textContent = info.weekday;
   }
 
   function populateDateConverterSelects(initDay, initMonth, initYear) {
@@ -5993,7 +6199,8 @@
             '<div id="convResultValue" class="conv-result-value">-</div>' +
             '<div id="convResultSub" class="conv-result-sub"></div>' +
           '</div>' +
-          '<div class="home-vakit-modal-footer">' +
+          '<div class="home-vakit-modal-footer conv-modal-footer">' +
+            '<button id="vakitDateConvGoBtn" class="btn-primary" type="button"></button>' +
             '<button id="vakitDateConvCloseBtn" class="btn-secondary" type="button"></button>' +
           '</div>' +
         '</div>';
@@ -6003,8 +6210,15 @@
         if (ev.target === modal) closeDateConverterModal();
       });
       const closeX = el('vakitDateConvCloseX');
+      const goBtn = el('vakitDateConvGoBtn');
       const closeBtn = el('vakitDateConvCloseBtn');
       if (closeX) closeX.addEventListener('click', closeDateConverterModal);
+      if (goBtn) {
+        goBtn.addEventListener('click', function () {
+          const info = getDateConverterSelection();
+          if (info) openConvertedDatePrayerTimesModal(info);
+        });
+      }
       if (closeBtn) closeBtn.addEventListener('click', closeDateConverterModal);
 
       const g2hBtn = el('convModeG2HBtn');
@@ -6048,6 +6262,7 @@
       });
     }
 
+    const E = TAKVIM_EXTRA_I18N[CURRENT_LANG] || TAKVIM_EXTRA_I18N.tr;
     const titleEl = el('vakitDateConvTitle');
     const g2hBtn = el('convModeG2HBtn');
     const h2gBtn = el('convModeH2GBtn');
@@ -6055,6 +6270,7 @@
     const monthLbl = el('convMonthLbl');
     const yearLbl = el('convYearLbl');
     const resLbl = el('convResultLbl');
+    const goBtn = el('vakitDateConvGoBtn');
     const closeBtn = el('vakitDateConvCloseBtn');
     if (titleEl) titleEl.textContent = T.convTitle;
     if (g2hBtn) g2hBtn.textContent = T.convGregToHijri;
@@ -6063,6 +6279,7 @@
     if (monthLbl) monthLbl.textContent = T.convMonth;
     if (yearLbl) yearLbl.textContent = T.convYear;
     if (resLbl) resLbl.textContent = T.convResult;
+    if (goBtn) goBtn.textContent = E.convGoBtn;
     if (closeBtn) closeBtn.textContent = M.closeBtn;
 
     __dateConvMode = 'g2h';
@@ -6291,6 +6508,12 @@
   function buildAlertSpeakerSvg() {
     return '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
       '<path d="M3 9v6h4l5 4.5V4.5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4.03v8.05A4.49 4.49 0 0 0 16.5 12zm-2.5-8.77v2.06A7 7 0 0 1 14 18.7v2.06a9 9 0 0 0 0-17.53z"/>' +
+    '</svg>';
+  }
+
+  function buildAlertVibrateSvg() {
+    return '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+      '<path d="M0 15h2V9H0v6zm3 2h2V7H3v10zm19-8v6h2V9h-2zm-3 8h2V7h-2v10zM16.5 3h-9C6.67 3 6 3.67 6 4.5v15c0 .83.67 1.5 1.5 1.5h9c.83 0 1.5-.67 1.5-1.5v-15c0-.83-.67-1.5-1.5-1.5zM16 19H8V5h8v14z"/>' +
     '</svg>';
   }
 
@@ -6762,12 +6985,13 @@
     }
 
     const alertsMap = loadPrayerSoundAlerts(true);
+    const EXTRA_T = TAKVIM_EXTRA_I18N[CURRENT_LANG] || TAKVIM_EXTRA_I18N.tr;
     const listEl = el('vakitCalList');
     if (listEl) {
       listEl.innerHTML = '';
       rows.forEach(function (row) {
         const isNext = isToday && row.key === nextKey;
-        const cfg = alertsMap[row.key] || { enabled: false, offsetMinutes: 0, soundFile: PRAYER_ALERT_SOUNDS[0] };
+        const cfg = alertsMap[row.key] || { enabled: false, offsetMinutes: 0, soundFile: PRAYER_ALERT_SOUNDS[0], vibrate: false };
         const div = document.createElement('div');
         div.className = isNext ? 'vakit-cal-row is-next-vakit' : 'vakit-cal-row';
 
@@ -6796,6 +7020,9 @@
               '<button type="button" class="vakit-alert-sound-btn' + (cfg.enabled ? ' is-alert-on' : '') + '" aria-label="' + escapeHtml(ALERT_T.soundBtnAria) + '">' +
                 buildAlertSpeakerSvg() +
               '</button>' +
+              '<button type="button" class="vakit-alert-vibrate-btn' + (cfg.vibrate ? ' is-on' : '') + '" aria-pressed="' + (cfg.vibrate ? 'true' : 'false') + '" aria-label="' + escapeHtml(cfg.vibrate ? EXTRA_T.vibrateOnAria : EXTRA_T.vibrateOffAria) + '">' +
+                buildAlertVibrateSvg() +
+              '</button>' +
             '</div>' +
           '</div>' +
           countdownHtml;
@@ -6803,6 +7030,7 @@
         const bellBtn = div.querySelector('.vakit-alert-bell-btn');
         const minSel = div.querySelector('.vakit-alert-min-select');
         const soundBtn = div.querySelector('.vakit-alert-sound-btn');
+        const vibBtn = div.querySelector('.vakit-alert-vibrate-btn');
 
         if (bellBtn) {
           bellBtn.addEventListener('click', function () {
@@ -6826,6 +7054,16 @@
         if (soundBtn) {
           soundBtn.addEventListener('click', function () {
             openPrayerSoundPickerModal(row.key, row.label);
+          });
+        }
+        if (vibBtn) {
+          vibBtn.addEventListener('click', function () {
+            const cur = loadPrayerSoundAlerts(false)[row.key] || cfg;
+            const nextVibrate = !cur.vibrate;
+            savePrayerAlertVibrate(row.key, nextVibrate);
+            vibBtn.classList.toggle('is-on', nextVibrate);
+            vibBtn.setAttribute('aria-pressed', nextVibrate ? 'true' : 'false');
+            vibBtn.setAttribute('aria-label', nextVibrate ? EXTRA_T.vibrateOnAria : EXTRA_T.vibrateOffAria);
           });
         }
 

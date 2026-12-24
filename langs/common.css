@@ -314,14 +314,41 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 /* HOME VIEW */
-.home-intro {
+.home-intro,
+.hadith-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding-top: var(--space-xs);
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 16px;
+  background-color: #E8F5F0;
+  border: 2px solid #00875A;
+  box-shadow: 0 3px 12px rgba(0, 135, 90, 0.14), 0 0 0 1px rgba(0, 135, 90, 0.06);
 }
 
+:root.theme-dark .home-intro,
+:root.theme-dark .hadith-card {
+  background-color: rgba(0, 135, 90, 0.16);
+  border-color: #22B573;
+  box-shadow: 0 3px 14px rgba(0, 135, 90, 0.24);
+}
+
+.hadith-card-star {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #00875A;
+  flex-shrink: 0;
+}
+
+:root.theme-dark .hadith-card-star {
+  color: #34D399;
+}
+
+.home-intro > .home-hadith,
 .home-intro > div {
   min-width: 0;
   flex: 1 1 auto;
@@ -330,32 +357,32 @@ button, input, select, textarea { font-family: inherit; }
 
 .home-heading {
   font-family: var(--font-headline);
-  font-size: clamp(0.94rem, 0.9rem + 0.2vw, 1rem);
+  font-size: clamp(1rem, 0.94rem + 0.3vw, 1.15rem);
   font-weight: 700;
   font-style: normal;
-  letter-spacing: -0.01em;
-  line-height: 1.3;
-  color: #1A1A1A;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: #004D34;
   margin: 0;
   text-align: center;
 }
 
 .home-lede {
-  font-size: clamp(0.75rem, 0.72rem + 0.14vw, 0.8125rem);
+  font-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
   font-weight: 400;
   font-style: normal;
-  color: #555555;
+  color: #3D735D;
   line-height: 1.3;
-  margin: 3px 0 0;
+  margin: 2px 0 0;
   text-align: center;
 }
 
 :root.theme-dark .home-heading {
-  color: var(--on-surface);
+  color: #D9F7EA;
 }
 
 :root.theme-dark .home-lede {
-  color: var(--on-surface-variant);
+  color: #8CCBB1;
 }
 
 .progress-pill {
@@ -372,20 +399,52 @@ button, input, select, textarea { font-family: inherit; }
   flex-shrink: 0;
 }
 
-.resume-banner {
-  background-color: var(--primary-container);
-  border-radius: var(--rounded-lg);
-  padding: 11px var(--space-md);
+/* Prayer Info Card — Male/Default Theme (Balanced Medium-Dark Blue, matching Hadith & Female Card) */
+.resume-banner,
+.prayer-info-card {
+  background-color: #E8F2FC;
+  border: 2px solid #1976D2;
+  border-radius: 16px;
+  box-shadow: 0 3px 12px rgba(25, 118, 210, 0.14), 0 0 0 1px rgba(25, 118, 210, 0.06);
+  padding: 11px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  border: 0;
   cursor: pointer;
   text-align: start;
   width: 100%;
-  min-height: 58px;
-  --nv-main-size: clamp(0.92rem, 0.88rem + 0.25vw, 1.02rem);
+  min-height: 60px;
+  color: #0D47A1;
+  --nv-main-size: clamp(0.94rem, 0.89rem + 0.25vw, 1.04rem);
+  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+:root.theme-dark .resume-banner,
+:root.theme-dark .prayer-info-card {
+  background-color: rgba(25, 118, 210, 0.18);
+  border-color: #2196F3;
+  box-shadow: 0 3px 14px rgba(33, 150, 243, 0.24);
+  color: #E3F2FD;
+}
+
+/* Prayer Info Card — Female Theme (Rich Rose Crimson, matching Hadith Card border & glow) */
+.prayer-info-card.female-theme,
+:root.theme-female .resume-banner,
+:root.theme-female .prayer-info-card {
+  background-color: #FDF0F1;
+  border: 2px solid #AD1457;
+  box-shadow: 0 3px 12px rgba(173, 20, 87, 0.14), 0 0 0 1px rgba(173, 20, 87, 0.06);
+  color: #880E4F;
+}
+
+:root.theme-dark .prayer-info-card.female-theme,
+:root.theme-dark.theme-female .resume-banner,
+:root.theme-dark.theme-female .prayer-info-card {
+  background-color: rgba(173, 20, 87, 0.2);
+  border-color: #EC407A;
+  box-shadow: 0 3px 14px rgba(236, 64, 122, 0.24);
+  color: #FCE4EC;
 }
 
 .nv-left {
@@ -404,8 +463,32 @@ button, input, select, textarea { font-family: inherit; }
   font-family: var(--font-headline);
   font-size: var(--nv-main-size);
   font-weight: 700;
-  color: var(--on-surface);
+  color: #0D47A1;
   line-height: 1.22;
+}
+
+:root.theme-dark .nv-prayer-name,
+:root.theme-dark .nv-location-name,
+:root.theme-dark .nv-countdown {
+  color: #E3F2FD;
+}
+
+.prayer-info-card.female-theme .nv-prayer-name,
+.prayer-info-card.female-theme .nv-location-name,
+.prayer-info-card.female-theme .nv-countdown,
+:root.theme-female .nv-prayer-name,
+:root.theme-female .nv-location-name,
+:root.theme-female .nv-countdown {
+  color: #880E4F;
+}
+
+:root.theme-dark .prayer-info-card.female-theme .nv-prayer-name,
+:root.theme-dark .prayer-info-card.female-theme .nv-location-name,
+:root.theme-dark .prayer-info-card.female-theme .nv-countdown,
+:root.theme-dark.theme-female .nv-prayer-name,
+:root.theme-dark.theme-female .nv-location-name,
+:root.theme-dark.theme-female .nv-countdown {
+  color: #FCE4EC;
 }
 
 .nv-prayer-name {
@@ -417,12 +500,26 @@ button, input, select, textarea { font-family: inherit; }
 
 .nv-prayer-time {
   font-family: var(--font-body);
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--on-surface-variant);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #5A6F85;
   font-variant-numeric: tabular-nums;
   line-height: 1.25;
   white-space: nowrap;
+}
+
+:root.theme-dark .nv-prayer-time {
+  color: #90CAF9;
+}
+
+.prayer-info-card.female-theme .nv-prayer-time,
+:root.theme-female .nv-prayer-time {
+  color: #8E4A64;
+}
+
+:root.theme-dark .prayer-info-card.female-theme .nv-prayer-time,
+:root.theme-dark.theme-female .nv-prayer-time {
+  color: #F48FB1;
 }
 
 .nv-right-group {
@@ -452,8 +549,22 @@ button, input, select, textarea { font-family: inherit; }
 .nv-pin-icon {
   width: 15px;
   height: 15px;
-  color: var(--primary);
+  color: #1976D2;
   flex-shrink: 0;
+}
+
+:root.theme-dark .nv-pin-icon {
+  color: #42A5F5;
+}
+
+.prayer-info-card.female-theme .nv-pin-icon,
+:root.theme-female .nv-pin-icon {
+  color: #AD1457;
+}
+
+:root.theme-dark .prayer-info-card.female-theme .nv-pin-icon,
+:root.theme-dark.theme-female .nv-pin-icon {
+  color: #F06292;
 }
 
 .nv-location-name {
@@ -471,8 +582,22 @@ button, input, select, textarea { font-family: inherit; }
 .nv-chevron {
   width: 16px;
   height: 16px;
-  color: var(--primary);
+  color: #1976D2;
   flex-shrink: 0;
+}
+
+:root.theme-dark .nv-chevron {
+  color: #42A5F5;
+}
+
+.prayer-info-card.female-theme .nv-chevron,
+:root.theme-female .nv-chevron {
+  color: #AD1457;
+}
+
+:root.theme-dark .prayer-info-card.female-theme .nv-chevron,
+:root.theme-dark.theme-female .nv-chevron {
+  color: #F06292;
 }
 
 .nv-notif-toggle {
@@ -515,7 +640,11 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 .nv-notif-toggle.is-on .nv-notif-track {
-  background-color: var(--primary);
+  background-color: #42A5F5;
+}
+
+:root.theme-female .nv-notif-toggle.is-on .nv-notif-track {
+  background-color: #F06292;
 }
 
 .nv-notif-thumb {
@@ -541,10 +670,20 @@ html[dir="rtl"] .nv-chevron {
 }
 
 @media (max-width: 460px) {
-  .resume-banner {
+  .home-intro,
+  .hadith-card {
     padding: 10px 12px;
     gap: 8px;
-    --nv-main-size: clamp(0.84rem, 0.78rem + 0.3vw, 0.94rem);
+  }
+  .hadith-card-star {
+    width: 24px;
+    height: 24px;
+  }
+  .resume-banner,
+  .prayer-info-card {
+    padding: 10px 12px;
+    gap: 8px;
+    --nv-main-size: clamp(0.86rem, 0.8rem + 0.3vw, 0.96rem);
   }
   .nv-notif-toggle {
     gap: 8px;
@@ -555,13 +694,20 @@ html[dir="rtl"] .nv-chevron {
 }
 
 @media (max-width: 360px) {
-  .home-intro {
-    gap: 8px;
-  }
-  .resume-banner {
+  .home-intro,
+  .hadith-card {
     padding: 9px 10px;
     gap: 6px;
-    --nv-main-size: 0.82rem;
+  }
+  .hadith-card-star {
+    width: 22px;
+    height: 22px;
+  }
+  .resume-banner,
+  .prayer-info-card {
+    padding: 9px 10px;
+    gap: 6px;
+    --nv-main-size: 0.84rem;
   }
   .nv-right-group {
     gap: 4px;
@@ -1349,7 +1495,6 @@ html[dir="rtl"] .nv-chevron {
 .prayer-context-chip,
 .step-banner,
 .progress-pill,
-.resume-banner,
 .chip-action-btn.is-on,
 .step-jump-item.is-current,
 .kayit-score-info-pill {
@@ -2479,14 +2624,15 @@ html[dir="rtl"] .vakit-cal-time {
   display: inline-flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
+  gap: 5px;
   flex-shrink: 0;
 }
 
 .vakit-alert-bell-btn,
-.vakit-alert-sound-btn {
-  width: 30px;
-  height: 30px;
+.vakit-alert-sound-btn,
+.vakit-alert-vibrate-btn {
+  width: 28px;
+  height: 28px;
   padding: 0;
   border: 0;
   border-radius: var(--rounded-full);
@@ -2500,24 +2646,29 @@ html[dir="rtl"] .vakit-cal-time {
 }
 
 .vakit-alert-bell-btn:active,
-.vakit-alert-sound-btn:active {
+.vakit-alert-sound-btn:active,
+.vakit-alert-vibrate-btn:active {
   transform: scale(0.9);
   background-color: var(--surface-container);
 }
 
-.vakit-alert-bell-btn {
+.vakit-alert-bell-btn,
+.vakit-alert-vibrate-btn {
   color: #b0b7c3;
 }
 
-:root.theme-dark .vakit-alert-bell-btn {
+:root.theme-dark .vakit-alert-bell-btn,
+:root.theme-dark .vakit-alert-vibrate-btn {
   color: rgba(255, 255, 255, 0.36);
 }
 
-.vakit-alert-bell-btn.is-on {
+.vakit-alert-bell-btn.is-on,
+.vakit-alert-vibrate-btn.is-on {
   color: #F5A623;
 }
 
-:root.theme-dark .vakit-alert-bell-btn.is-on {
+:root.theme-dark .vakit-alert-bell-btn.is-on,
+:root.theme-dark .vakit-alert-vibrate-btn.is-on {
   color: #F5A623;
 }
 
@@ -2544,9 +2695,9 @@ html[dir="rtl"] .vakit-cal-time {
 .vakit-alert-min-select {
   appearance: none;
   -webkit-appearance: none;
-  width: 74px;
-  min-width: 74px;
-  max-width: 74px;
+  width: 68px;
+  min-width: 68px;
+  max-width: 68px;
   height: 30px;
   padding: 0 22px 0 8px;
   border-radius: 9px;
@@ -2676,6 +2827,71 @@ html[dir="rtl"] .vakit-alert-min-select {
   align-items: center;
   text-align: center;
   gap: 4px;
+}
+
+.conv-modal-footer {
+  flex-direction: column;
+  gap: 8px;
+}
+
+.conv-modal-footer .btn-primary,
+.conv-modal-footer .btn-secondary {
+  width: 100%;
+  min-height: 42px;
+}
+
+.conv-times-meta-loc {
+  margin: 3px 0 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.conv-times-meta-date {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--on-surface);
+}
+
+.conv-times-meta-hijri {
+  margin: 1px 0 0;
+  font-size: 0.8rem;
+  color: var(--on-surface-variant);
+}
+
+.conv-times-list {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--rounded-md);
+  border: 1px solid var(--outline-variant);
+  background-color: var(--surface-container-low);
+  overflow: hidden;
+}
+
+.conv-times-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.conv-times-row:last-child {
+  border-bottom: none;
+}
+
+.conv-times-name {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--on-surface);
+}
+
+.conv-times-val {
+  font-size: 0.98rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary);
 }
 
 .conv-result-label {
@@ -2874,19 +3090,20 @@ html[dir="rtl"] .settings-notif-chevron {
     font-size: 0.96rem;
   }
   .vakit-cal-controls {
-    gap: 5px;
+    gap: 3px;
   }
   .vakit-alert-bell-btn,
-  .vakit-alert-sound-btn {
-    width: 28px;
-    height: 28px;
+  .vakit-alert-sound-btn,
+  .vakit-alert-vibrate-btn {
+    width: 26px;
+    height: 26px;
   }
   .vakit-alert-min-select {
-    width: 68px;
-    min-width: 68px;
-    max-width: 68px;
-    font-size: 0.74rem;
-    padding: 0 18px 0 6px;
+    width: 62px;
+    min-width: 62px;
+    max-width: 62px;
+    font-size: 0.72rem;
+    padding: 0 16px 0 5px;
     background-position: right 4px center;
   }
   html[dir="rtl"] .vakit-alert-min-select {
