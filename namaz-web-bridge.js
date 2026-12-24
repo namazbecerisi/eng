@@ -2221,7 +2221,7 @@
   function loadPrayerSoundAlertsMap() {
     var out = {};
     for (var i = 0; i < PRAYER_ALERT_VAKIT_KEYS.length; i += 1) {
-      out[PRAYER_ALERT_VAKIT_KEYS[i]] = { enabled: false, offsetMinutes: 0, soundFile: PRAYER_ALERT_SOUNDS[0] };
+      out[PRAYER_ALERT_VAKIT_KEYS[i]] = { enabled: false, offsetMinutes: 0, soundFile: PRAYER_ALERT_SOUNDS[0], vibrate: false };
     }
     try {
       var raw = localStorage.getItem(PRAYER_ALERT_STORAGE_KEY);
@@ -2234,7 +2234,8 @@
               out[k] = {
                 enabled: Boolean(parsed[k].enabled),
                 offsetMinutes: normalizeAlertOffset(parsed[k].offsetMinutes),
-                soundFile: normalizeAlertSoundFile(parsed[k].soundFile)
+                soundFile: normalizeAlertSoundFile(parsed[k].soundFile),
+                vibrate: Boolean(parsed[k].vibrate)
               };
             }
           }
@@ -2464,10 +2465,12 @@
       var key = normalizeAlertVakitKey(vakitKey);
       if (!key) return JSON.stringify({ ok: false, error: 'INVALID_VAKIT' });
       var map = loadPrayerSoundAlertsMap();
+      var prevVibrate = Boolean(map[key] && map[key].vibrate);
       var cfg = {
         enabled: Boolean(enabled),
         offsetMinutes: normalizeAlertOffset(offsetMinutes),
-        soundFile: normalizeAlertSoundFile(soundFile)
+        soundFile: normalizeAlertSoundFile(soundFile),
+        vibrate: prevVibrate
       };
       map[key] = cfg;
       savePrayerSoundAlertsMap(map);
@@ -2486,6 +2489,16 @@
         syncIosPrayerSoundAlerts();
       }
       return JSON.stringify({ ok: true, vakitKey: key, config: cfg });
+    },
+    setPrayerAlertVibrate: function (vakitKey, vibrate) {
+      var key = normalizeAlertVakitKey(vakitKey);
+      if (!key) return JSON.stringify({ ok: false, error: 'INVALID_VAKIT' });
+      var map = loadPrayerSoundAlertsMap();
+      var cur = map[key] || { enabled: false, offsetMinutes: 0, soundFile: PRAYER_ALERT_SOUNDS[0], vibrate: false };
+      cur.vibrate = Boolean(vibrate);
+      map[key] = cur;
+      savePrayerSoundAlertsMap(map);
+      return JSON.stringify({ ok: true, vakitKey: key, config: cur });
     },
     setMasterAlertSound: function (soundFile) {
       var safeSound = setIosMasterAlertSoundStorage(soundFile);
