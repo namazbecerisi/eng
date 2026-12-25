@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es" dir="ltr">
 <head>
   <meta charset="UTF-8">
@@ -443,8 +443,8 @@
           </div>
 
           <div class="info-box">
-            <span class="setting-label">Consulta con número de 10 dígitos</span>
-            <p>Introduce el número personal de 10 dígitos de la persona a la que deseas hacer seguimiento.</p>
+            <span class="setting-label">10 Haneli Numara ile Sorgulama</span>
+            <p>Takip etmek istediğiniz kişinin 10 rakamlı kişisel numarasını giriniz.</p>
             <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="eduCodeInput">Número personal de 10 dígitos</label>
@@ -567,15 +567,16 @@
                 </div>
               </div>
               <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">Guardar y puntuar oración</button>
+              <button id="regAccordionToggleBtn" class="btn-secondary" type="button" style="width:100%;margin-top:10px;">+ Crear nuevo perfil</button>
             </div>
             <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
             <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
           </div>
 
-          <div class="info-box">
-            <span class="setting-label">¿No tienes un número de 10 dígitos? (Nuevo perfil)</span>
-            <p>Introduce tu nombre de usuario y fecha de nacimiento para obtener un número único de 10 dígitos exclusivo para registrar y consultar tus datos.</p>
-            <div class="form-grid">
+          <div id="regAccordionPanel" class="info-box hidden" style="margin-top:12px;display:none;">
+            <span class="setting-label">Consulta con número de 10 dígitos</span>
+            <p>Introduce el número personal de 10 dígitos de la persona a la que deseas hacer seguimiento.</p>
+              <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="regFullNameInput">Nombre de usuario</label>
                 <input id="regFullNameInput" class="form-input" type="text" placeholder="Ej.: yusuf_01">
@@ -635,7 +636,7 @@
                   <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="Año" aria-label="Año de nacimiento">
                 </div>
               </div>
-              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">Crear número personal de 10 dígitos</button>
+              <button id="regCreateBtn" class="btn-primary" type="button" style="width:100%;">Crear número personal de 10 dígitos</button>
             </div>
             <div id="regError" class="error-toast" aria-live="polite"></div>
             <div id="regResultBox" class="generated-code-box hidden">
@@ -1130,3 +1131,7 @@ window.NAMAZ_I18N = {
 <script src="app-engine.js"></script>
 </body>
 </html>
+
+
+
+

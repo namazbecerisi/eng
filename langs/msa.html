@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ms" dir="ltr">
 <head>
   <meta charset="UTF-8">
@@ -443,8 +443,8 @@
           </div>
 
           <div class="info-box">
-            <span class="setting-label">Semakan Menggunakan Nombor 10 Digit</span>
-            <p>Masukkan nombor peribadi 10 digit bagi individu yang ingin anda pantau.</p>
+            <span class="setting-label">10 Haneli Numara ile Sorgulama</span>
+            <p>Takip etmek istediğiniz kişinin 10 rakamlı kişisel numarasını giriniz.</p>
             <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="eduCodeInput">Nombor Peribadi 10 Digit</label>
@@ -575,15 +575,16 @@
                 </div>
               </div>
               <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">Simpan &amp; Kira Markah Solat</button>
+              <button id="regAccordionToggleBtn" class="btn-secondary" type="button" style="width:100%;margin-top:10px;">+ Cipta Profil Baharu</button>
             </div>
             <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
             <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
           </div>
 
-          <div class="info-box">
-            <span class="setting-label">Belum Ada Nombor 10 Digit? (Profil Baharu)</span>
-            <p>Masukkan Nama Pengguna dan Tarikh Lahir untuk mendapatkan nombor peribadi 10 digit unik bagi merekod dan menyemak solat anda.</p>
-            <div class="form-grid">
+          <div id="regAccordionPanel" class="info-box hidden" style="margin-top:12px;display:none;">
+            <span class="setting-label">Semakan Menggunakan Nombor 10 Digit</span>
+            <p>Masukkan nombor peribadi 10 digit bagi individu yang ingin anda pantau.</p>
+              <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="regFullNameInput">Nama Pengguna</label>
                 <input id="regFullNameInput" class="form-input" type="text" placeholder="Cth: ahmad_faiz">
@@ -643,7 +644,7 @@
                   <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="Tahun" aria-label="Tahun lahir">
                 </div>
               </div>
-              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">Jana Nombor Peribadi 10 Digit</button>
+              <button id="regCreateBtn" class="btn-primary" type="button" style="width:100%;">Jana Nombor Peribadi 10 Digit</button>
             </div>
             <div id="regError" class="error-toast" aria-live="polite"></div>
             <div id="regResultBox" class="generated-code-box hidden">
@@ -801,6 +802,7 @@ window.NAMAZ_I18N = {
   "assetBase": "../",
   "langSelectAria": "Bahasa Aplikasi / Language",
   "choosePlaceholder": "Sila pilih",
+    "createProfileOpt": "+ Cipta Profil Baharu",
   "topbar": {
     "homeEyebrow": "Panduan langkah demi langkah",
     "homeTitle": "Kemahiran Solat",
@@ -1376,3 +1378,6 @@ window.NAMAZ_I18N = {
 <script src="app-engine.js"></script>
 </body>
 </html>
+
+
+

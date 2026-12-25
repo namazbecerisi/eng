@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="it" dir="ltr">
 <head>
   <meta charset="UTF-8">
@@ -443,8 +443,8 @@
           </div>
 
           <div class="info-box">
-            <span class="setting-label">Consultazione con Codice a 10 Cifre</span>
-            <p>Inserisci il codice personale a 10 cifre della persona che desideri monitorare.</p>
+            <span class="setting-label">10 Haneli Numara ile Sorgulama</span>
+            <p>Takip etmek istediğiniz kişinin 10 rakamlı kişisel numarasını giriniz.</p>
             <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="eduCodeInput">Codice Personale a 10 Cifre</label>
@@ -575,15 +575,16 @@
                 </div>
               </div>
               <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">Registra Preghiera e Calcola Punti</button>
+              <button id="regAccordionToggleBtn" class="btn-secondary" type="button" style="width:100%;margin-top:10px;">+ Crea nuovo profilo</button>
             </div>
             <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
             <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
           </div>
 
-          <div class="info-box">
-            <span class="setting-label">Non hai ancora un codice a 10 cifre? (Nuovo Profilo)</span>
-            <p>Inserisci Nome utente e Data di nascita per ottenere il tuo codice personale univoco a 10 cifre per la registrazione e la consultazione.</p>
-            <div class="form-grid">
+          <div id="regAccordionPanel" class="info-box hidden" style="margin-top:12px;display:none;">
+            <span class="setting-label">Consultazione con Codice a 10 Cifre</span>
+            <p>Inserisci il codice personale a 10 cifre della persona che desideri monitorare.</p>
+              <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="regFullNameInput">Nome Utente</label>
                 <input id="regFullNameInput" class="form-input" type="text" placeholder="Es: karim_rossi">
@@ -643,7 +644,7 @@
                   <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="Anno" aria-label="Anno di nascita">
                 </div>
               </div>
-              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">Crea Codice Personale a 10 Cifre</button>
+              <button id="regCreateBtn" class="btn-primary" type="button" style="width:100%;">Crea Codice Personale a 10 Cifre</button>
             </div>
             <div id="regError" class="error-toast" aria-live="polite"></div>
             <div id="regResultBox" class="generated-code-box hidden">
@@ -801,6 +802,7 @@ window.NAMAZ_I18N = {
   "assetBase": "../",
   "langSelectAria": "Lingua dell'App / Language",
   "choosePlaceholder": "Seleziona",
+    "createProfileOpt": "+ Crea nuovo profilo",
   "topbar": {
     "homeEyebrow": "Guida passo dopo passo",
     "homeTitle": "Pratica della Preghiera",
@@ -1376,3 +1378,7 @@ window.NAMAZ_I18N = {
 <script src="app-engine.js"></script>
 </body>
 </html>
+
+
+
+

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
@@ -443,8 +443,8 @@
           </div>
 
           <div class="info-box">
-            <span class="setting-label">Поиск по 10-значному номеру</span>
-            <p>Введите 10-значный личный номер человека, за успехами которого вы хотите следить.</p>
+            <span class="setting-label">10 Haneli Numara ile Sorgulama</span>
+            <p>Takip etmek istediğiniz kişinin 10 rakamlı kişisel numarasını giriniz.</p>
             <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="eduCodeInput">10-значный личный номер</label>
@@ -575,15 +575,16 @@
                 </div>
               </div>
               <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">Сохранить намаз и начислить баллы</button>
+              <button id="regAccordionToggleBtn" class="btn-secondary" type="button" style="width:100%;margin-top:10px;">+ Создать новый профиль</button>
             </div>
             <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
             <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
           </div>
 
-          <div class="info-box">
-            <span class="setting-label">Нет 10-значного номера? (Новый профиль)</span>
-            <p>Введите имя пользователя и дату рождения, чтобы получить уникальный 10-значный номер для ввода и проверки данных.</p>
-            <div class="form-grid">
+          <div id="regAccordionPanel" class="info-box hidden" style="margin-top:12px;display:none;">
+            <span class="setting-label">Поиск по 10-значному номеру</span>
+            <p>Введите 10-значный личный номер человека, за успехами которого вы хотите следить.</p>
+              <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="regFullNameInput">Имя пользователя</label>
                 <input id="regFullNameInput" class="form-input" type="text" placeholder="Напр.: ahmed_01">
@@ -643,7 +644,7 @@
                   <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="Год" aria-label="Год рождения">
                 </div>
               </div>
-              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">Создать 10-значный личный номер</button>
+              <button id="regCreateBtn" class="btn-primary" type="button" style="width:100%;">Создать 10-значный личный номер</button>
             </div>
             <div id="regError" class="error-toast" aria-live="polite"></div>
             <div id="regResultBox" class="generated-code-box hidden">
@@ -799,6 +800,7 @@ window.NAMAZ_I18N = {
   "speechLang": "ru-RU",
   "langSelectAria": "Язык приложения / Language",
   "choosePlaceholder": "Выберите",
+    "createProfileOpt": "+ Создать новый профиль",
   "topbar": {
     "homeEyebrow": "Пошаговое руководство",
     "homeTitle": "Навык Намаза",
@@ -1374,3 +1376,7 @@ window.NAMAZ_I18N = {
 <script src="app-engine.js"></script>
 </body>
 </html>
+
+
+
+

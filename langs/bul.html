@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="bg" dir="ltr">
 <head>
   <meta charset="UTF-8">
@@ -443,8 +443,8 @@
           </div>
 
           <div class="info-box">
-            <span class="setting-label">Справка по 10-цифрен номер</span>
-            <p>Въведете 10-цифрения личен номер на лицето, което желаете да проследите.</p>
+            <span class="setting-label">10 Haneli Numara ile Sorgulama</span>
+            <p>Takip etmek istediğiniz kişinin 10 rakamlı kişisel numarasını giriniz.</p>
             <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="eduCodeInput">10-цифрен личен номер</label>
@@ -575,15 +575,16 @@
                 </div>
               </div>
               <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">Запиши намаза и оцени</button>
+              <button id="regAccordionToggleBtn" class="btn-secondary" type="button" style="width:100%;margin-top:10px;">+ Създаване на нов профил</button>
             </div>
             <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
             <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
           </div>
 
-          <div class="info-box">
-            <span class="setting-label">Нямате 10-цифрен номер? (Нов профил)</span>
-            <p>Въведете потребителско име и дата на раждане, за да получите уникален 10-цифрен личен номер за запис и справки.</p>
-            <div class="form-grid">
+          <div id="regAccordionPanel" class="info-box hidden" style="margin-top:12px;display:none;">
+            <span class="setting-label">Справка по 10-цифрен номер</span>
+            <p>Въведете 10-цифрения личен номер на лицето, което желаете да проследите.</p>
+              <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="regFullNameInput">Потребителско име</label>
                 <input id="regFullNameInput" class="form-input" type="text" placeholder="Напр.: ahmed_hasan">
@@ -643,7 +644,7 @@
                   <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="Година" aria-label="Година на раждане">
                 </div>
               </div>
-              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">Създай 10-цифрен личен номер</button>
+              <button id="regCreateBtn" class="btn-primary" type="button" style="width:100%;">Създай 10-цифрен личен номер</button>
             </div>
             <div id="regError" class="error-toast" aria-live="polite"></div>
             <div id="regResultBox" class="generated-code-box hidden">
@@ -801,6 +802,7 @@ window.NAMAZ_I18N = {
   "assetBase": "../",
   "langSelectAria": "Език на приложението / Language",
   "choosePlaceholder": "Изберете",
+    "createProfileOpt": "+ Създаване на нов профил",
   "topbar": {
     "homeEyebrow": "Ръководство стъпка по стъпка",
     "homeTitle": "Умение за намаз",
@@ -1376,3 +1378,7 @@ window.NAMAZ_I18N = {
 <script src="app-engine.js"></script>
 </body>
 </html>
+
+
+
+

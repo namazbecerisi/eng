@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ko" dir="ltr">
 <head>
   <meta charset="UTF-8">
@@ -443,8 +443,8 @@
           </div>
 
           <div class="info-box">
-            <span class="setting-label">10자리 번호로 조회하기</span>
-            <p>확인하려는 사용자의 10자리 개인 번호를 입력해 주세요.</p>
+            <span class="setting-label">10 Haneli Numara ile Sorgulama</span>
+            <p>Takip etmek istediğiniz kişinin 10 rakamlı kişisel numarasını giriniz.</p>
             <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="eduCodeInput">10자리 개인 번호</label>
@@ -567,15 +567,16 @@
                 </div>
               </div>
               <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">예배 기록 및 점수 계산</button>
+              <button id="regAccordionToggleBtn" class="btn-secondary" type="button" style="width:100%;margin-top:10px;">+ 새 프로필 만들기</button>
             </div>
             <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
             <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
           </div>
 
-          <div class="info-box">
-            <span class="setting-label">10자리 번호가 없으신가요? (새 프로필)</span>
-            <p>사용자 이름과 생년월일을 입력하면 본인만의 고유한 10자리 기록·조회용 번호를 발급받을 수 있습니다.</p>
-            <div class="form-grid">
+          <div id="regAccordionPanel" class="info-box hidden" style="margin-top:12px;display:none;">
+            <span class="setting-label">10자리 번호로 조회하기</span>
+            <p>확인하려는 사용자의 10자리 개인 번호를 입력해 주세요.</p>
+              <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="regFullNameInput">사용자 이름</label>
                 <input id="regFullNameInput" class="form-input" type="text" placeholder="예: minsu_01">
@@ -635,7 +636,7 @@
                   <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="연" aria-label="출생연도">
                 </div>
               </div>
-              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">10자리 개인 번호 생성</button>
+              <button id="regCreateBtn" class="btn-primary" type="button" style="width:100%;">10자리 개인 번호 생성</button>
             </div>
             <div id="regError" class="error-toast" aria-live="polite"></div>
             <div id="regResultBox" class="generated-code-box hidden">
@@ -1130,3 +1131,7 @@ window.NAMAZ_I18N = {
 <script src="app-engine.js"></script>
 </body>
 </html>
+
+
+
+

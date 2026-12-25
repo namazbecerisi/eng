@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8">
@@ -443,8 +443,8 @@
           </div>
 
           <div class="info-box">
-            <span class="setting-label">בירור באמצעות מספר בן 10 ספרות</span>
-            <p>הזינו את המספר האישי בן 10 הספרות של האדם שברצונכם לעקוב אחריו.</p>
+            <span class="setting-label">10 Haneli Numara ile Sorgulama</span>
+            <p>Takip etmek istediğiniz kişinin 10 rakamlı kişisel numarasını giriniz.</p>
             <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="eduCodeInput">מספר אישי בן 10 ספרות</label>
@@ -575,15 +575,16 @@
                 </div>
               </div>
               <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">שמור תפילה וחשב ניקוד</button>
+              <button id="regAccordionToggleBtn" class="btn-secondary" type="button" style="width:100%;margin-top:10px;">+ יצירת פרופיל חדש</button>
             </div>
             <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
             <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
           </div>
 
-          <div class="info-box">
-            <span class="setting-label">אין לכם מספר בן 10 ספרות? (פרופיל חדש)</span>
-            <p>הזינו שם משתמש ותאריך לידה כדי לקבל מספר אישי ייחודי בן 10 ספרות לתיעוד ולבירור נתונים.</p>
-            <div class="form-grid">
+          <div id="regAccordionPanel" class="info-box hidden" style="margin-top:12px;display:none;">
+            <span class="setting-label">בירור באמצעות מספר בן 10 ספרות</span>
+            <p>הזינו את המספר האישי בן 10 הספרות של האדם שברצונכם לעקוב אחריו.</p>
+              <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="regFullNameInput">שם משתמש</label>
                 <input id="regFullNameInput" class="form-input" type="text" placeholder="לדוגמה: yusuf_ali">
@@ -643,7 +644,7 @@
                   <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="שנה" aria-label="שנת לידה">
                 </div>
               </div>
-              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">צור מספר אישי בן 10 ספרות</button>
+              <button id="regCreateBtn" class="btn-primary" type="button" style="width:100%;">צור מספר אישי בן 10 ספרות</button>
             </div>
             <div id="regError" class="error-toast" aria-live="polite"></div>
             <div id="regResultBox" class="generated-code-box hidden">
@@ -801,6 +802,7 @@ window.NAMAZ_I18N = {
   "assetBase": "../",
   "langSelectAria": "שפת האפליקציה / Language",
   "choosePlaceholder": "בחרו",
+    "createProfileOpt": "+ יצירת פרופיל חדש",
   "topbar": {
     "homeEyebrow": "מדריך שלב אחר שלב",
     "homeTitle": "מיומנות התפילה",
@@ -1376,3 +1378,7 @@ window.NAMAZ_I18N = {
 <script src="app-engine.js"></script>
 </body>
 </html>
+
+
+
+

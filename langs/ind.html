@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id" dir="ltr">
 <head>
   <meta charset="UTF-8">
@@ -443,8 +443,8 @@
           </div>
 
           <div class="info-box">
-            <span class="setting-label">Pencarian dengan Nomor 10 Digit</span>
-            <p>Masukkan nomor pribadi 10 digit milik orang yang ingin Anda pantau.</p>
+            <span class="setting-label">10 Haneli Numara ile Sorgulama</span>
+            <p>Takip etmek istediğiniz kişinin 10 rakamlı kişisel numarasını giriniz.</p>
             <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="eduCodeInput">Nomor Pribadi 10 Digit</label>
@@ -567,15 +567,16 @@
                 </div>
               </div>
               <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">Simpan Salat dan Hitung Poin</button>
+              <button id="regAccordionToggleBtn" class="btn-secondary" type="button" style="width:100%;margin-top:10px;">+ Buat Profil Baru</button>
             </div>
             <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
             <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
           </div>
 
-          <div class="info-box">
-            <span class="setting-label">Belum Punya Nomor 10 Digit? (Profil Baru)</span>
-            <p>Dengan memasukkan Nama Pengguna dan Tanggal Lahir, Anda dapat memperoleh nomor 10 digit unik khusus untuk pencatatan dan pemantauan data Anda.</p>
-            <div class="form-grid">
+          <div id="regAccordionPanel" class="info-box hidden" style="margin-top:12px;display:none;">
+            <span class="setting-label">Pencarian dengan Nomor 10 Digit</span>
+            <p>Masukkan nomor pribadi 10 digit milik orang yang ingin Anda pantau.</p>
+              <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="regFullNameInput">Nama Pengguna</label>
                 <input id="regFullNameInput" class="form-input" type="text" placeholder="Contoh: ahmad_01">
@@ -635,7 +636,7 @@
                   <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="Tahun" aria-label="Tahun lahir">
                 </div>
               </div>
-              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">Buat Nomor Pribadi 10 Digit</button>
+              <button id="regCreateBtn" class="btn-primary" type="button" style="width:100%;">Buat Nomor Pribadi 10 Digit</button>
             </div>
             <div id="regError" class="error-toast" aria-live="polite"></div>
             <div id="regResultBox" class="generated-code-box hidden">
@@ -1130,3 +1131,7 @@ window.NAMAZ_I18N = {
 <script src="app-engine.js"></script>
 </body>
 </html>
+
+
+
+

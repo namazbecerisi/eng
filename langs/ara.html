@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
@@ -443,8 +443,8 @@
           </div>
 
           <div class="info-box">
-            <span class="setting-label">الاستعلام بالرقم المكون من 10 أرقام</span>
-            <p>أدخل الرقم الشخصي المكون من 10 أرقام للشخص الذي ترغب في متابعته.</p>
+            <span class="setting-label">10 Haneli Numara ile Sorgulama</span>
+            <p>Takip etmek istediğiniz kişinin 10 rakamlı kişisel numarasını giriniz.</p>
             <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="eduCodeInput">الرقم الشخصي المكون من 10 أرقام</label>
@@ -567,15 +567,16 @@
                 </div>
               </div>
               <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">حفظ الصلاة واحتساب النقاط</button>
+              <button id="regAccordionToggleBtn" class="btn-secondary" type="button" style="width:100%;margin-top:10px;">+ إنشاء ملف شخصي جديد</button>
             </div>
             <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
             <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
           </div>
 
-          <div class="info-box">
-            <span class="setting-label">ليس لديك رقم مكون من 10 أرقام؟ (ملف جديد)</span>
-            <p>بإدخال اسم المستخدم وتاريخ الميلاد يمكنك الحصول على رقم فريد خاص بك مكون من 10 أرقام لإدخال البيانات والاستعلام.</p>
-            <div class="form-grid">
+          <div id="regAccordionPanel" class="info-box hidden" style="margin-top:12px;display:none;">
+            <span class="setting-label">الاستعلام بالرقم المكون من 10 أرقام</span>
+            <p>أدخل الرقم الشخصي المكون من 10 أرقام للشخص الذي ترغب في متابعته.</p>
+              <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="regFullNameInput">اسم المستخدم</label>
                 <input id="regFullNameInput" class="form-input" type="text" placeholder="مثال: ahmad_01">
@@ -635,7 +636,7 @@
                   <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="السنة" aria-label="سنة الميلاد">
                 </div>
               </div>
-              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">إنشاء رقم شخصي من 10 أرقام</button>
+              <button id="regCreateBtn" class="btn-primary" type="button" style="width:100%;">إنشاء رقم شخصي من 10 أرقام</button>
             </div>
             <div id="regError" class="error-toast" aria-live="polite"></div>
             <div id="regResultBox" class="generated-code-box hidden">
@@ -774,6 +775,7 @@ window.NAMAZ_I18N = {
   "speechLang": "ar-SA",
   "langSelectAria": "لغة التطبيق / Language",
   "choosePlaceholder": "اختر",
+    "createProfileOpt": "+ إنشاء ملف شخصي جديد",
 
   "topbar": {
     "homeEyebrow": "دليل خطوة بخطوة",
@@ -1242,3 +1244,7 @@ window.NAMAZ_I18N = {
 <script src="app-engine.js"></script>
 </body>
 </html>
+
+
+
+

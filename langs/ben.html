@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="bn" dir="ltr">
 <head>
   <meta charset="UTF-8">
@@ -443,8 +443,8 @@
           </div>
 
           <div class="info-box">
-            <span class="setting-label">১০ অঙ্কের নম্বর দিয়ে অনুসন্ধান</span>
-            <p>আপনি যাকে পর্যবেক্ষণ করতে চান তার ১০ অঙ্কের ব্যক্তিগত নম্বরটি লিখুন।</p>
+            <span class="setting-label">10 Haneli Numara ile Sorgulama</span>
+            <p>Takip etmek istediğiniz kişinin 10 rakamlı kişisel numarasını giriniz.</p>
             <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="eduCodeInput">১০ অঙ্কের ব্যক্তিগত নম্বর</label>
@@ -567,15 +567,16 @@
                 </div>
               </div>
               <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">নামাজ সংরক্ষণ ও পয়েন্ট যোগ করুন</button>
+              <button id="regAccordionToggleBtn" class="btn-secondary" type="button" style="width:100%;margin-top:10px;">+ নতুন প্রোফাইল তৈরি করুন</button>
             </div>
             <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
             <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
           </div>
 
-          <div class="info-box">
-            <span class="setting-label">আপনার কি ১০ অঙ্কের নম্বর নেই? (নতুন প্রোফাইল)</span>
-            <p>ব্যবহারকারীর নাম এবং জন্ম তারিখ লিখে আপনার নিজের জন্য একটি স্বতন্ত্র ১০ অঙ্কের তথ্য সংরক্ষণ ও অনুসন্ধান নম্বর পেতে পারেন।</p>
-            <div class="form-grid">
+          <div id="regAccordionPanel" class="info-box hidden" style="margin-top:12px;display:none;">
+            <span class="setting-label">১০ অঙ্কের নম্বর দিয়ে অনুসন্ধান</span>
+            <p>আপনি যাকে পর্যবেক্ষণ করতে চান তার ১০ অঙ্কের ব্যক্তিগত নম্বরটি লিখুন।</p>
+              <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="regFullNameInput">ব্যবহারকারীর নাম</label>
                 <input id="regFullNameInput" class="form-input" type="text" placeholder="যেমন: ahmed_01">
@@ -635,7 +636,7 @@
                   <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="বছর" aria-label="জন্মবছর">
                 </div>
               </div>
-              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">১০ অঙ্কের ব্যক্তিগত নম্বর তৈরি করুন</button>
+              <button id="regCreateBtn" class="btn-primary" type="button" style="width:100%;">১০ অঙ্কের ব্যক্তিগত নম্বর তৈরি করুন</button>
             </div>
             <div id="regError" class="error-toast" aria-live="polite"></div>
             <div id="regResultBox" class="generated-code-box hidden">
@@ -1130,3 +1131,7 @@ window.NAMAZ_I18N = {
 <script src="app-engine.js"></script>
 </body>
 </html>
+
+
+
+

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="el" dir="ltr">
 <head>
   <meta charset="UTF-8">
@@ -443,8 +443,8 @@
           </div>
 
           <div class="info-box">
-            <span class="setting-label">Αναζήτηση με 10ψήφιο Κωδικό</span>
-            <p>Εισαγάγετε τον 10ψήφιο προσωπικό κωδικό του ατόμου που θέλετε να παρακολουθήσετε.</p>
+            <span class="setting-label">10 Haneli Numara ile Sorgulama</span>
+            <p>Takip etmek istediğiniz kişinin 10 rakamlı kişisel numarasını giriniz.</p>
             <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="eduCodeInput">10ψήφιος Προσωπικός Κωδικός</label>
@@ -575,15 +575,16 @@
                 </div>
               </div>
               <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">Αποθήκευση &amp; Βαθμολόγηση</button>
+              <button id="regAccordionToggleBtn" class="btn-secondary" type="button" style="width:100%;margin-top:10px;">+ Δημιουργία νέου προφίλ</button>
             </div>
             <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
             <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
           </div>
 
-          <div class="info-box">
-            <span class="setting-label">Δεν έχετε 10ψήφιο Κωδικό; (Νέο Προφίλ)</span>
-            <p>Εισαγάγετε Όνομα Χρήστη και Ημερομηνία Γέννησης για να λάβετε έναν μοναδικό 10ψήφιο κωδικό καταγραφής και αναζήτησης.</p>
-            <div class="form-grid">
+          <div id="regAccordionPanel" class="info-box hidden" style="margin-top:12px;display:none;">
+            <span class="setting-label">Αναζήτηση με 10ψήφιο Κωδικό</span>
+            <p>Εισαγάγετε τον 10ψήφιο προσωπικό κωδικό του ατόμου που θέλετε να παρακολουθήσετε.</p>
+              <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="regFullNameInput">Όνομα Χρήστη</label>
                 <input id="regFullNameInput" class="form-input" type="text" placeholder="Π.χ.: ahmad_k">
@@ -643,7 +644,7 @@
                   <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="Έτος" aria-label="Έτος γέννησης">
                 </div>
               </div>
-              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">Δημιουργία 10ψήφιου Κωδικού</button>
+              <button id="regCreateBtn" class="btn-primary" type="button" style="width:100%;">Δημιουργία 10ψήφιου Κωδικού</button>
             </div>
             <div id="regError" class="error-toast" aria-live="polite"></div>
             <div id="regResultBox" class="generated-code-box hidden">
@@ -801,6 +802,7 @@ window.NAMAZ_I18N = {
   "assetBase": "../",
   "langSelectAria": "Γλώσσα Εφαρμογής / Language",
   "choosePlaceholder": "Επιλέξτε",
+    "createProfileOpt": "+ Δημιουργία νέου προφίλ",
   "topbar": {
     "homeEyebrow": "Οδηγός βήμα-βήμα",
     "homeTitle": "Οδηγός Προσευχής",
@@ -1376,3 +1378,7 @@ window.NAMAZ_I18N = {
 <script src="app-engine.js"></script>
 </body>
 </html>
+
+
+
+

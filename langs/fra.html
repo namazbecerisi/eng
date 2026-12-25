@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8">
@@ -443,8 +443,8 @@
           </div>
 
           <div class="info-box">
-            <span class="setting-label">Recherche par numéro à 10 chiffres</span>
-            <p>Saisissez le numéro personnel à 10 chiffres de la personne que vous souhaitez suivre.</p>
+            <span class="setting-label">10 Haneli Numara ile Sorgulama</span>
+            <p>Takip etmek istediğiniz kişinin 10 rakamlı kişisel numarasını giriniz.</p>
             <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="eduCodeInput">Numéro personnel à 10 chiffres</label>
@@ -567,15 +567,16 @@
                 </div>
               </div>
               <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">Enregistrer la prière et noter</button>
+              <button id="regAccordionToggleBtn" class="btn-secondary" type="button" style="width:100%;margin-top:10px;">+ Créer un nouveau profil</button>
             </div>
             <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
             <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
           </div>
 
-          <div class="info-box">
-            <span class="setting-label">Pas encore de numéro à 10 chiffres ? (Nouveau profil)</span>
-            <p>Saisissez votre nom d'utilisateur et votre date de naissance pour obtenir un numéro unique à 10 chiffres permettant d'enregistrer et de consulter vos prières.</p>
-            <div class="form-grid">
+          <div id="regAccordionPanel" class="info-box hidden" style="margin-top:12px;display:none;">
+            <span class="setting-label">Recherche par numéro à 10 chiffres</span>
+            <p>Saisissez le numéro personnel à 10 chiffres de la personne que vous souhaitez suivre.</p>
+              <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="regFullNameInput">Nom d'utilisateur</label>
                 <input id="regFullNameInput" class="form-input" type="text" placeholder="Ex. : karim_01">
@@ -635,7 +636,7 @@
                   <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="Année" aria-label="Année de naissance">
                 </div>
               </div>
-              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">Créer un numéro personnel à 10 chiffres</button>
+              <button id="regCreateBtn" class="btn-primary" type="button" style="width:100%;">Créer un numéro personnel à 10 chiffres</button>
             </div>
             <div id="regError" class="error-toast" aria-live="polite"></div>
             <div id="regResultBox" class="generated-code-box hidden">
@@ -1131,3 +1132,7 @@ window.NAMAZ_I18N = {
 <script src="app-engine.js"></script>
 </body>
 </html>
+
+
+
+

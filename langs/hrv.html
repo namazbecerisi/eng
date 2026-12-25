@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="hr" dir="ltr">
 <head>
   <meta charset="UTF-8">
@@ -443,8 +443,8 @@
           </div>
 
           <div class="info-box">
-            <span class="setting-label">Pretraživanje po 10-znamenkastom broju</span>
-            <p>Unesite 10-znamenkasti osobni broj osobe koju želite pratiti.</p>
+            <span class="setting-label">10 Haneli Numara ile Sorgulama</span>
+            <p>Takip etmek istediğiniz kişinin 10 rakamlı kişisel numarasını giriniz.</p>
             <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="eduCodeInput">10-znamenkasti osobni broj</label>
@@ -575,15 +575,16 @@
                 </div>
               </div>
               <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">Spremi namaz i dodijeli bodove</button>
+              <button id="regAccordionToggleBtn" class="btn-secondary" type="button" style="width:100%;margin-top:10px;">+ Stvori novi profil</button>
             </div>
             <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
             <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
           </div>
 
-          <div class="info-box">
-            <span class="setting-label">Nemate 10-znamenkasti broj? (Novi profil)</span>
-            <p>Unesite korisničko ime i datum rođenja kako biste dobili svoj jedinstveni 10-znamenkasti broj za unos i provjeru podataka.</p>
-            <div class="form-grid">
+          <div id="regAccordionPanel" class="info-box hidden" style="margin-top:12px;display:none;">
+            <span class="setting-label">Pretraživanje po 10-znamenkastom broju</span>
+            <p>Unesite 10-znamenkasti osobni broj osobe koju želite pratiti.</p>
+              <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="regFullNameInput">Korisničko ime</label>
                 <input id="regFullNameInput" class="form-input" type="text" placeholder="Npr.: tarik_kovac">
@@ -643,7 +644,7 @@
                   <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="Godina" aria-label="Godina rođenja">
                 </div>
               </div>
-              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">Izradi 10-znamenkasti osobni broj</button>
+              <button id="regCreateBtn" class="btn-primary" type="button" style="width:100%;">Izradi 10-znamenkasti osobni broj</button>
             </div>
             <div id="regError" class="error-toast" aria-live="polite"></div>
             <div id="regResultBox" class="generated-code-box hidden">
@@ -801,6 +802,7 @@ window.NAMAZ_I18N = {
   "assetBase": "../",
   "langSelectAria": "Jezik aplikacije / Language",
   "choosePlaceholder": "Odaberite",
+    "createProfileOpt": "+ Stvori novi profil",
   "topbar": {
     "homeEyebrow": "Vodič korak po korak",
     "homeTitle": "Vještina namaza",
@@ -1376,3 +1378,7 @@ window.NAMAZ_I18N = {
 <script src="app-engine.js"></script>
 </body>
 </html>
+
+
+
+

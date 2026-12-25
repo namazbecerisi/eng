@@ -2867,6 +2867,13 @@
       });
     }
 
+    const regAccordionToggleBtn = el('regAccordionToggleBtn');
+    if (regAccordionToggleBtn) {
+      regAccordionToggleBtn.addEventListener('click', function () {
+        toggleRegAccordionPanel();
+      });
+    }
+
     enhanceKayitScreenUx();
 
     const kayitSaveBtn = el('kayitSaveBtn');
@@ -3072,9 +3079,6 @@
     if (!settingsView || el('settingsPrayerAlertsBox')) return;
 
     const S = SETTINGS_ALERTS_I18N[CURRENT_LANG] || SETTINGS_ALERTS_I18N.tr;
-    const speedBox = el('speedSettingRow') ? el('speedSettingRow').closest('.info-box') : null;
-    const audioBox = el('audioModeRow') ? el('audioModeRow').closest('.info-box') : null;
-    const anchorBox = speedBox || audioBox;
 
     const box = document.createElement('div');
     box.id = 'settingsPrayerAlertsBox';
@@ -3096,11 +3100,7 @@
         '</svg>' +
       '</button>';
 
-    if (anchorBox && anchorBox.parentNode) {
-      anchorBox.parentNode.insertBefore(box, anchorBox.nextSibling);
-    } else {
-      settingsView.appendChild(box);
-    }
+    settingsView.insertBefore(box, settingsView.firstChild);
 
     const navBtn = el('settingsNotifCalendarBtn');
     if (navBtn) {
@@ -7886,6 +7886,24 @@
     }
   }
 
+  function toggleRegAccordionPanel(forceOpen) {
+    const panel = el('regAccordionPanel');
+    if (!panel) return;
+    const shouldOpen = (typeof forceOpen === 'boolean') ? forceOpen : panel.classList.contains('hidden');
+    if (shouldOpen) {
+      panel.classList.remove('hidden');
+      panel.style.display = 'block';
+      setTimeout(function () {
+        try {
+          panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } catch (_) {}
+      }, 60);
+    } else {
+      panel.classList.add('hidden');
+      panel.style.display = 'none';
+    }
+  }
+
   function handleRegCreateBtnClick() {
     if (hasSavedRegisteredUsers() && !__regRepeatWarnDismissed) {
       showRegRepeatWarningModal();
@@ -8773,6 +8791,20 @@
       refreshKayitProfilesDropdown();
       updatePendingSyncBadge(res.pendingSyncCount);
       refreshKayitEligibility();
+
+      const codeSel = el('kayitCodeSelect');
+      if (codeSel && code) {
+        codeSel.value = code;
+        if (codeSel.value === code) {
+          const selOpt = codeSel.options[codeSel.selectedIndex];
+          kayitState.activeUserCode = code;
+          kayitState.activeUserLabel = selOpt ? selOpt.textContent : code;
+          updateKayitUserDeleteButtonState();
+          updateKayitActiveTargetUi();
+          loadKayitProfileAndRecords(false);
+        }
+      }
+      toggleRegAccordionPanel(false);
     } catch (e) {
       if (errEl) errEl.textContent = UI.errRegisterGeneric;
     } finally {

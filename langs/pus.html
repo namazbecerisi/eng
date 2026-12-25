@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ps" dir="rtl">
 <head>
   <meta charset="UTF-8">
@@ -443,8 +443,8 @@
           </div>
 
           <div class="info-box">
-            <span class="setting-label">د 10 عددي شمېرې له مخې پلټنه</span>
-            <p>د هغه کس 10 عددي شخصي شمېره ولیکئ چې غواړئ تعقیب یې کړئ.</p>
+            <span class="setting-label">10 Haneli Numara ile Sorgulama</span>
+            <p>Takip etmek istediğiniz kişinin 10 rakamlı kişisel numarasını giriniz.</p>
             <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="eduCodeInput">10 عددي شخصي شمېره</label>
@@ -575,15 +575,16 @@
                 </div>
               </div>
               <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">لمونځ ثبت او نمرې محاسبه کړئ</button>
+              <button id="regAccordionToggleBtn" class="btn-secondary" type="button" style="width:100%;margin-top:10px;">+ نوی پروفایل جوړ کړئ</button>
             </div>
             <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
             <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
           </div>
 
-          <div class="info-box">
-            <span class="setting-label">10 عددي شمېره نه لرئ؟ (نوی پروفایل)</span>
-            <p>د کارن نوم او د زېږېدنې نېټې په لیکلو سره کولی شئ د خپل ځان لپاره ځانګړې 10 عددي د ثبت او پلټنې شمېره ترلاسه کړئ.</p>
-            <div class="form-grid">
+          <div id="regAccordionPanel" class="info-box hidden" style="margin-top:12px;display:none;">
+            <span class="setting-label">د 10 عددي شمېرې له مخې پلټنه</span>
+            <p>د هغه کس 10 عددي شخصي شمېره ولیکئ چې غواړئ تعقیب یې کړئ.</p>
+              <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="regFullNameInput">کارن نوم</label>
                 <input id="regFullNameInput" class="form-input" type="text" placeholder="لکه: ahmad_khan">
@@ -643,7 +644,7 @@
                   <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="کال" aria-label="د زېږېدنې کال">
                 </div>
               </div>
-              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">10 عددي شخصي شمېره جوړه کړئ</button>
+              <button id="regCreateBtn" class="btn-primary" type="button" style="width:100%;">10 عددي شخصي شمېره جوړه کړئ</button>
             </div>
             <div id="regError" class="error-toast" aria-live="polite"></div>
             <div id="regResultBox" class="generated-code-box hidden">
@@ -801,6 +802,7 @@ window.NAMAZ_I18N = {
   "assetBase": "../",
   "langSelectAria": "د اپلیکیشن ژبه / Language",
   "choosePlaceholder": "وټاکئ",
+    "createProfileOpt": "+ نوی پروفایل جوړ کړئ",
   "topbar": {
     "homeEyebrow": "ګام په ګام لارښود",
     "homeTitle": "د لمانځه مهارت",
@@ -1376,3 +1378,7 @@ window.NAMAZ_I18N = {
 <script src="app-engine.js"></script>
 </body>
 </html>
+
+
+
+

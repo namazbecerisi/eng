@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ky" dir="ltr">
 <head>
   <meta charset="UTF-8">
@@ -443,8 +443,8 @@
           </div>
 
           <div class="info-box">
-            <span class="setting-label">10 орундуу номер аркылуу издөө</span>
-            <p>Көзөмөлдөгүңүз келген адамдын 10 цифралуу жеке номерин киргизиңиз.</p>
+            <span class="setting-label">10 Haneli Numara ile Sorgulama</span>
+            <p>Takip etmek istediğiniz kişinin 10 rakamlı kişisel numarasını giriniz.</p>
             <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="eduCodeInput">10 орундуу жеке номер</label>
@@ -575,15 +575,16 @@
                 </div>
               </div>
               <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">Намазды сактоо жана упайлоо</button>
+              <button id="regAccordionToggleBtn" class="btn-secondary" type="button" style="width:100%;margin-top:10px;">+ Жаңы профиль түзүү</button>
             </div>
             <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
             <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
           </div>
 
-          <div class="info-box">
-            <span class="setting-label">10 орундуу номериңиз жокпу? (Жаңы профиль)</span>
-            <p>Колдонуучу атын жана туулган күнүн киргизүү менен өзүңүзгө гана тиешелүү, уникалдуу 10 цифралуу каттоо/издөө номерин ала аласыз.</p>
-            <div class="form-grid">
+          <div id="regAccordionPanel" class="info-box hidden" style="margin-top:12px;display:none;">
+            <span class="setting-label">10 орундуу номер аркылуу издөө</span>
+            <p>Көзөмөлдөгүңүз келген адамдын 10 цифралуу жеке номерин киргизиңиз.</p>
+              <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="regFullNameInput">Колдонуучу аты</label>
                 <input id="regFullNameInput" class="form-input" type="text" placeholder="Мисалы: azamat_aliev">
@@ -643,7 +644,7 @@
                   <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="Жыл" aria-label="Туулган жыл">
                 </div>
               </div>
-              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">10 орундуу жеке номер түзүү</button>
+              <button id="regCreateBtn" class="btn-primary" type="button" style="width:100%;">10 орундуу жеке номер түзүү</button>
             </div>
             <div id="regError" class="error-toast" aria-live="polite"></div>
             <div id="regResultBox" class="generated-code-box hidden">
@@ -801,6 +802,7 @@ window.NAMAZ_I18N = {
   "assetBase": "../",
   "langSelectAria": "Колдонмонун тили / Language",
   "choosePlaceholder": "Тандаңыз",
+    "createProfileOpt": "+ Жаңы профиль түзүү",
   "topbar": {
     "homeEyebrow": "Кадам-кадам колдонмо",
     "homeTitle": "Намаз жөндөмү",
@@ -1376,3 +1378,7 @@ window.NAMAZ_I18N = {
 <script src="app-engine.js"></script>
 </body>
 </html>
+
+
+
+

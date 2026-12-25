@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="sq" dir="ltr">
 <head>
   <meta charset="UTF-8">
@@ -443,8 +443,8 @@
           </div>
 
           <div class="info-box">
-            <span class="setting-label">Kërkim me Numrin 10-Shifror</span>
-            <p>Shkruani numrin personal 10-shifror të personit që dëshironi të ndiqni.</p>
+            <span class="setting-label">10 Haneli Numara ile Sorgulama</span>
+            <p>Takip etmek istediğiniz kişinin 10 rakamlı kişisel numarasını giriniz.</p>
             <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="eduCodeInput">Numri Personal 10-Shifror</label>
@@ -575,15 +575,16 @@
                 </div>
               </div>
               <button id="kayitSaveBtn" class="btn-primary" type="button" style="width:100%;">Regjistro dhe Pikëzo Namazin</button>
+              <button id="regAccordionToggleBtn" class="btn-secondary" type="button" style="width:100%;margin-top:10px;">+ Krijo Profil të Ri</button>
             </div>
             <div id="kayitSaveStatus" class="status-toast" aria-live="polite"></div>
             <div id="kayitSaveError" class="error-toast" aria-live="polite"></div>
           </div>
 
-          <div class="info-box">
-            <span class="setting-label">Nuk keni Numër 10-Shifror? (Profil i Ri)</span>
-            <p>Duke futur Emrin e Përdoruesit dhe Datëlindjen, mund të merrni një numër unik 10-shifror vetëm për ju për regjistrim dhe kërkim të dhënash.</p>
-            <div class="form-grid">
+          <div id="regAccordionPanel" class="info-box hidden" style="margin-top:12px;display:none;">
+            <span class="setting-label">Kërkim me Numrin 10-Shifror</span>
+            <p>Shkruani numrin personal 10-shifror të personit që dëshironi të ndiqni.</p>
+              <div class="form-grid">
               <div class="form-field">
                 <label class="form-label" for="regFullNameInput">Emri i Përdoruesit</label>
                 <input id="regFullNameInput" class="form-input" type="text" placeholder="P.sh.: arben_krasniqi">
@@ -643,7 +644,7 @@
                   <input id="regBirthYear" class="form-input" type="text" inputmode="numeric" maxlength="4" placeholder="Vit" aria-label="Viti i lindjes">
                 </div>
               </div>
-              <button id="regCreateBtn" class="btn-secondary" type="button" style="width:100%;">Krijo Numër Personal 10-Shifror</button>
+              <button id="regCreateBtn" class="btn-primary" type="button" style="width:100%;">Krijo Numër Personal 10-Shifror</button>
             </div>
             <div id="regError" class="error-toast" aria-live="polite"></div>
             <div id="regResultBox" class="generated-code-box hidden">
@@ -801,6 +802,7 @@ window.NAMAZ_I18N = {
   "assetBase": "../",
   "langSelectAria": "Gjuha e Aplikacionit / Language",
   "choosePlaceholder": "Zgjidhni",
+    "createProfileOpt": "+ Krijo Profil të Ri",
   "topbar": {
     "homeEyebrow": "Udhëzues hap pas hapi",
     "homeTitle": "Shkathtësia e Namazit",
@@ -1376,3 +1378,6 @@ window.NAMAZ_I18N = {
 <script src="app-engine.js"></script>
 </body>
 </html>
+
+
+
