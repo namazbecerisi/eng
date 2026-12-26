@@ -421,25 +421,43 @@
         </section>
 
         <section id="egitimciView" class="view hidden" aria-label="Educators & Parents Guide">
-          <div class="abdest-header-card">
-            <div>
-              <div class="abdest-header-kicker">EDUCATORS &amp; PARENTS TRACKING SYSTEM</div>
-              <h2 class="abdest-header-title">Educator &amp; Parent Page</h2>
-              <p class="abdest-header-desc">No separate page password is required. The 10-digit personal code belongs exclusively to the user and is shared only with their teacher or parent. Enter the 10-digit code below to view prayer records, times, scores, total points, and export a PDF report.</p>
-            </div>
-            <div class="egitimci-avatar-badge" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
+          <div class="info-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduIntroAccBody">
+              <div class="edu-accordion-head-text">
+                <div class="abdest-header-kicker">EDUCATORS &amp; PARENTS TRACKING SYSTEM</div>
+                <h2 class="abdest-header-title">Please Read</h2>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduIntroAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p class="abdest-header-desc" style="margin:0;">No separate page password is required. The 10-digit personal code belongs exclusively to the user and is shared only with their teacher or parent. Enter the 10-digit code below to view prayer records, times, scores, total points, and export a PDF report.</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="info-box attention-box">
-            <span class="setting-label" style="color:var(--primary);">Attention</span>
-            <p style="margin:0;">Users who pray without following the app can also collect points by opening the <strong>Steps</strong> tab on any prayer page, jumping directly to the final step, and filling out the prayer log form. Therefore, submitting the form does not necessarily mean the prayer was performed step by step with the app.</p>
+          <div class="info-box attention-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduAttentionAccBody">
+              <span class="setting-label edu-accordion-title-accent">Attention</span>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduAttentionAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p style="margin:0;">Users who pray without following the app can also collect points by opening the <strong>Steps</strong> tab on any prayer page, jumping directly to the final step, and filling out the prayer log form. Therefore, submitting the form does not necessarily mean the prayer was performed step by step with the app.</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="info-box">
@@ -489,7 +507,6 @@
         <section id="vakitlerView" class="view hidden" aria-label="Prayer Times">
           <div class="info-box">
             <span class="setting-label">Location Selection (Country / Province / District / Worldwide)</span>
-            <p>Choose from all countries, provinces, and districts worldwide (including all 81 Turkish provinces & 973 districts) or search any town directly below.</p>
             <div class="vakit-search-wrap">
               <label class="form-label" for="vakitSearchInput">Quick Global Location Search (City / District / Town)</label>
               <div class="vakit-search-row">
@@ -520,14 +537,25 @@
             <div id="vakitTzPill" class="tz-meta-pill">Time Zone: Europe/Istanbul</div>
           </div>
 
-          <div class="info-box">
-            <div class="vakit-times-header">
-              <div>
-                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">Daily Prayer Times</span>
-                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+          <div class="info-box edu-accordion-card vakit-daily-accordion" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="vakitDailyAccBody">
+              <div class="edu-accordion-head-text">
+                <span class="abdest-header-kicker vakit-daily-acc-kicker">Daily Prayer Times</span>
+                <span class="setting-label vakit-daily-acc-title" id="vakitLocationHeading">Daily Prayer Times</span>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="vakitDailyAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <div id="vakitTimesList" class="vakit-times-list"></div>
+                </div>
               </div>
             </div>
-            <div id="vakitTimesList" class="vakit-times-list"></div>
           </div>
         </section>
 
@@ -681,13 +709,11 @@
         <section id="settingsView" class="view hidden" aria-label="Settings">
           <div class="info-box">
             <span class="setting-label">Application Language / Dil Seçimi</span>
-            <p>Select the application language. You stay on your current page when switching.</p>
             <div class="pill-row" id="langRow"></div>
           </div>
 
           <div class="info-box">
             <span class="setting-label">Theme (Appearance)</span>
-            <p>Choose between Light Mode or Dark (Night) Mode.</p>
             <div class="pill-row" id="themeRow">
               <button class="pill-btn active" type="button" data-theme="light">Light Mode</button>
               <button class="pill-btn" type="button" data-theme="dark">Dark Mode</button>
@@ -696,7 +722,6 @@
 
           <div class="info-box">
             <span class="setting-label">Select Gender</span>
-            <p>Prayer posture illustrations are displayed according to your selected gender.</p>
             <div class="pill-row" id="genderRow">
               <button class="pill-btn active" type="button" data-gender="e">Male</button>
               <button class="pill-btn" type="button" data-gender="k">Female</button>
@@ -705,7 +730,6 @@
 
           <div class="info-box">
             <span class="setting-label">Font Size</span>
-            <p>Adjust the text size of English transliteration and meaning lines.</p>
             <div class="pill-row" id="fontScaleRow">
               <button class="pill-btn" type="button" data-scale="0.9">Small</button>
               <button class="pill-btn active" type="button" data-scale="1">Normal</button>
@@ -715,7 +739,6 @@
 
           <div class="info-box">
             <span class="setting-label">Audio Guide</span>
-            <p>Choose between voice recitation, gentle transition chime, or silent mode between steps.</p>
             <div class="pill-row" id="audioModeRow">
               <button class="pill-btn active" type="button" data-audio="voice">Voice Recitation</button>
               <button class="pill-btn" type="button" data-audio="chime">Transition Chime</button>
@@ -725,7 +748,6 @@
 
           <div class="info-box">
             <span class="setting-label">Auto-Play Speed</span>
-            <p>Set the transition speed to the next step while Play (▶) is active.</p>
             <div class="pill-row" id="speedSettingRow">
               <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
               <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
@@ -736,7 +758,6 @@
 
           <div class="info-box">
             <span class="setting-label">Display Layers</span>
-            <p>Select which text layers to display on the prayer step screen.</p>
             <div class="toggle-list">
               <div class="toggle-row">
                 <span class="toggle-text">Arabic Script</span>
@@ -817,8 +838,8 @@ window.NAMAZ_I18N = {
     "vakitlerTitle": "Prayer Times",
     "kayitEyebrow": "Scored Tracking",
     "kayitTitle": "Prayer Log",
-    "settingsEyebrow": "Preferences",
-    "settingsTitle": "Display & Audio Settings"
+    "settingsEyebrow": "Settings",
+    "settingsTitle": "Notifications, Alarms & Display"
   },
   "texts": {
     "tekbir": {
