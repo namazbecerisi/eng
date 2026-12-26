@@ -421,25 +421,43 @@
         </section>
 
         <section id="egitimciView" class="view hidden" aria-label="Guia do Educador e dos Pais">
-          <div class="abdest-header-card">
-            <div>
-              <div class="abdest-header-kicker">SISTEMA DE ACOMPANHAMENTO PARA EDUCADORES E PAIS</div>
-              <h2 class="abdest-header-title">Página do Educador e dos Pais</h2>
-              <p class="abdest-header-desc">Este sistema não possui uma senha separada para a página. O número pessoal de 10 dígitos fornecido ao usuário pertence somente ao próprio usuário e ao professor ou responsável com quem ele o compartilhar. Inserindo o número de 10 dígitos abaixo, você pode visualizar as orações realizadas pelo seu aluno/filho, os horários, as pontuações e a pontuação total, além de gerar um relatório em PDF.</p>
-            </div>
-            <div class="egitimci-avatar-badge" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
+          <div class="info-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduIntroAccBody">
+              <div class="edu-accordion-head-text">
+                <div class="abdest-header-kicker">SISTEMA DE ACOMPANHAMENTO PARA EDUCADORES E PAIS</div>
+                <h2 class="abdest-header-title">Leia isto</h2>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduIntroAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p class="abdest-header-desc" style="margin:0;">Este sistema não possui uma senha separada para a página. O número pessoal de 10 dígitos fornecido ao usuário pertence somente ao próprio usuário e ao professor ou responsável com quem ele o compartilhar. Inserindo o número de 10 dígitos abaixo, você pode visualizar as orações realizadas pelo seu aluno/filho, os horários, as pontuações e a pontuação total, além de gerar um relatório em PDF.</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="info-box attention-box">
-            <span class="setting-label" style="color:var(--primary);">Atenção</span>
-            <p style="margin:0;">Quem realiza a oração sem usar o aplicativo também pode acumular pontos acessando diretamente o último passo pela aba <strong>Passos</strong> em qualquer página de oração e preenchendo o formulário de registro. Portanto, o preenchimento do formulário não significa necessariamente que a oração foi realizada passo a passo com o aplicativo.</p>
+          <div class="info-box attention-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduAttentionAccBody">
+              <span class="setting-label edu-accordion-title-accent">Atenção</span>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduAttentionAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p style="margin:0;">Quem realiza a oração sem usar o aplicativo também pode acumular pontos acessando diretamente o último passo pela aba <strong>Passos</strong> em qualquer página de oração e preenchendo o formulário de registro. Portanto, o preenchimento do formulário não significa necessariamente que a oração foi realizada passo a passo com o aplicativo.</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="info-box">
@@ -481,7 +499,6 @@
         <section id="vakitlerView" class="view hidden" aria-label="Horários de Oração">
           <div class="info-box">
             <span class="setting-label">Seleção de Localização (País / Estado / Cidade / Mundial)</span>
-            <p>Você pode escolher entre todos os 81 estados e 973 distritos da Turquia, bem como todos os países e cidades do mundo, ou encontrar instantaneamente qualquer localidade usando a caixa de busca.</p>
             <div class="vakit-search-wrap">
               <label class="form-label" for="vakitSearchInput">Busca Rápida Mundial de Localização (Estado / Distrito / Cidade)</label>
               <div class="vakit-search-row">
@@ -512,14 +529,25 @@
             <div id="vakitTzPill" class="tz-meta-pill">Fuso Horário: Europe/Istanbul</div>
           </div>
 
-          <div class="info-box">
-            <div class="vakit-times-header">
-              <div>
-                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">Horários Diários de Oração</span>
-                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+          <div class="info-box edu-accordion-card vakit-daily-accordion" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="vakitDailyAccBody">
+              <div class="edu-accordion-head-text">
+                <span class="abdest-header-kicker vakit-daily-acc-kicker">Horários Diários de Oração</span>
+                <span class="setting-label vakit-daily-acc-title" id="vakitLocationHeading">Horários Diários de Oração</span>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="vakitDailyAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <div id="vakitTimesList" class="vakit-times-list"></div>
+                </div>
               </div>
             </div>
-            <div id="vakitTimesList" class="vakit-times-list"></div>
           </div>
         </section>
 
@@ -673,13 +701,11 @@
         <section id="settingsView" class="view hidden" aria-label="Configurações">
           <div class="info-box">
             <span class="setting-label">Idioma do Aplicativo / Language</span>
-            <p>Escolha o idioma do aplicativo. Ao mudar o idioma, você continuará na página em que está.</p>
             <div class="pill-row" id="langRow"></div>
           </div>
 
           <div class="info-box">
             <span class="setting-label">Tema (Aparência)</span>
-            <p>Escolha entre o tema claro ou o modo escuro (noturno).</p>
             <div class="pill-row" id="themeRow">
               <button class="pill-btn active" type="button" data-theme="light">Modo Claro</button>
               <button class="pill-btn" type="button" data-theme="dark">Modo Noturno</button>
@@ -688,7 +714,6 @@
 
           <div class="info-box">
             <span class="setting-label">Selecionar Gênero</span>
-            <p>As ilustrações das posturas de oração são exibidas de acordo com o gênero escolhido.</p>
             <div class="pill-row" id="genderRow">
               <button class="pill-btn active" type="button" data-gender="e">Masculino</button>
               <button class="pill-btn" type="button" data-gender="k">Feminino</button>
@@ -697,7 +722,6 @@
 
           <div class="info-box">
             <span class="setting-label">Tamanho da Fonte</span>
-            <p>Ajuste o tamanho das linhas de pronúncia e tradução.</p>
             <div class="pill-row" id="fontScaleRow">
               <button class="pill-btn" type="button" data-scale="0.9">Pequeno</button>
               <button class="pill-btn active" type="button" data-scale="1">Normal</button>
@@ -707,7 +731,6 @@
 
           <div class="info-box">
             <span class="setting-label">Guia de Áudio</span>
-            <p>Escolha entre leitura em áudio ou som suave de aviso nas transições de passos.</p>
             <div class="pill-row" id="audioModeRow">
               <button class="pill-btn active" type="button" data-audio="voice">Leitura em Áudio</button>
               <button class="pill-btn" type="button" data-audio="chime">Som de Transição</button>
@@ -717,7 +740,6 @@
 
           <div class="info-box">
             <span class="setting-label">Velocidade do Fluxo Automático</span>
-            <p>Defina a velocidade de passagem para o próximo passo quando o botão Reproduzir (▶) estiver ativo.</p>
             <div class="pill-row" id="speedSettingRow">
               <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
               <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
@@ -728,7 +750,6 @@
 
           <div class="info-box">
             <span class="setting-label">Camadas de Exibição</span>
-            <p>Escolha quais textos serão exibidos na tela de passos da oração.</p>
             <div class="toggle-list">
               <div class="toggle-row">
                 <span class="toggle-text">Texto em Árabe</span>
@@ -789,8 +810,8 @@ window.NAMAZ_I18N = {
     vakitlerTitle: "Horários de Oração",
     kayitEyebrow: "Acompanhamento por Pontos",
     kayitTitle: "Tela de Registro de Oração",
-    settingsEyebrow: "Preferências",
-    settingsTitle: "Configurações de Exibição e Áudio"
+    settingsEyebrow: "Configurações",
+    settingsTitle: "Alertas, Alarme e Exibição"
   },
 
   texts: {

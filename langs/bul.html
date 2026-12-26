@@ -421,25 +421,43 @@
         </section>
 
         <section id="egitimciView" class="view hidden" aria-label="Ръководство за преподаватели и родители">
-          <div class="abdest-header-card">
-            <div>
-              <div class="abdest-header-kicker">СИСТЕМА ЗА ПРОСЛЕДЯВАНЕ ОТ ПРЕПОДАВАТЕЛИ И РОДИТЕЛИ</div>
-              <h2 class="abdest-header-title">Страница за преподаватели и родители</h2>
-              <p class="abdest-header-desc">В тази система няма отделна парола за страницата. Издаденият 10-цифрен личен номер се намира само при потребителя и преподавателя или родителя, с когото той го сподели. Като въведете 10-цифрения номер по-долу, можете да видите отслужените намази на ученика/детето, часовете, точките и общия резултат, както и да създадете PDF отчет.</p>
-            </div>
-            <div class="egitimci-avatar-badge" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
+          <div class="info-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduIntroAccBody">
+              <div class="edu-accordion-head-text">
+                <div class="abdest-header-kicker">СИСТЕМА ЗА ПРОСЛЕДЯВАНЕ ОТ ПРЕПОДАВАТЕЛИ И РОДИТЕЛИ</div>
+                <h2 class="abdest-header-title">Прочетете</h2>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduIntroAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p class="abdest-header-desc" style="margin:0;">В тази система няма отделна парола за страницата. Издаденият 10-цифрен личен номер се намира само при потребителя и преподавателя или родителя, с когото той го сподели. Като въведете 10-цифрения номер по-долу, можете да видите отслужените намази на ученика/детето, часовете, точките и общия резултат, както и да създадете PDF отчет.</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="info-box attention-box">
-            <span class="setting-label" style="color:var(--primary);">Внимание</span>
-            <p style="margin:0;">Хората, които отслужват намаза без да ползват приложението, също могат да събират точки, като отворят раздела <strong>Стъпки</strong> на който и да е намаз и преминат директно към последната стъпка, за да попълнят формата за запис. Поради това попълването на формата не означава, че намазът е отслужен стъпка по стъпка с приложението.</p>
+          <div class="info-box attention-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduAttentionAccBody">
+              <span class="setting-label edu-accordion-title-accent">Внимание</span>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduAttentionAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p style="margin:0;">Хората, които отслужват намаза без да ползват приложението, също могат да събират точки, като отворят раздела <strong>Стъпки</strong> на който и да е намаз и преминат директно към последната стъпка, за да попълнят формата за запис. Поради това попълването на формата не означава, че намазът е отслужен стъпка по стъпка с приложението.</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="info-box">
@@ -489,7 +507,6 @@
         <section id="vakitlerView" class="view hidden" aria-label="Времена за намаз">
           <div class="info-box">
             <span class="setting-label">Избор на местоположение (Държава / Област / Град / Цял свят)</span>
-            <p>Можете да изберете от всички държави и градове по света или да намерите желаното населено място мигновено чрез полето за търсене.</p>
             <div class="vakit-search-wrap">
               <label class="form-label" for="vakitSearchInput">Бързо световно търсене на местоположение (Област / Град)</label>
               <div class="vakit-search-row">
@@ -520,14 +537,25 @@
             <div id="vakitTzPill" class="tz-meta-pill">Часова зона: Europe/Sofia</div>
           </div>
 
-          <div class="info-box">
-            <div class="vakit-times-header">
-              <div>
-                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">Дневни времена за намаз</span>
-                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+          <div class="info-box edu-accordion-card vakit-daily-accordion" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="vakitDailyAccBody">
+              <div class="edu-accordion-head-text">
+                <span class="abdest-header-kicker vakit-daily-acc-kicker">Дневни времена за намаз</span>
+                <span class="setting-label vakit-daily-acc-title" id="vakitLocationHeading">Дневни времена за намаз</span>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="vakitDailyAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <div id="vakitTimesList" class="vakit-times-list"></div>
+                </div>
               </div>
             </div>
-            <div id="vakitTimesList" class="vakit-times-list"></div>
           </div>
         </section>
 
@@ -681,13 +709,11 @@
         <section id="settingsView" class="view hidden" aria-label="Настройки">
           <div class="info-box">
             <span class="setting-label">Език на приложението / Language</span>
-            <p>Изберете език на приложението. При смяна на езика продължавате от текущата страница.</p>
             <div class="pill-row" id="langRow"></div>
           </div>
 
           <div class="info-box">
             <span class="setting-label">Тема (Изглед)</span>
-            <p>Изберете светла тема или тъмен (нощен) режим.</p>
             <div class="pill-row" id="themeRow">
               <button class="pill-btn active" type="button" data-theme="light">Светъл режим</button>
               <button class="pill-btn" type="button" data-theme="dark">Нощен режим</button>
@@ -696,7 +722,6 @@
 
           <div class="info-box">
             <span class="setting-label">Избор на пол</span>
-            <p>Илюстрациите за позициите в намаза се показват според избрания пол.</p>
             <div class="pill-row" id="genderRow">
               <button class="pill-btn active" type="button" data-gender="e">Мъж</button>
               <button class="pill-btn" type="button" data-gender="k">Жена</button>
@@ -705,7 +730,6 @@
 
           <div class="info-box">
             <span class="setting-label">Размер на шрифта</span>
-            <p>Настройте размера на текста за произношението и превода на български.</p>
             <div class="pill-row" id="fontScaleRow">
               <button class="pill-btn" type="button" data-scale="0.9">Малък</button>
               <button class="pill-btn active" type="button" data-scale="1">Нормален</button>
@@ -715,7 +739,6 @@
 
           <div class="info-box">
             <span class="setting-label">Гласов водач</span>
-            <p>Изберете гласово четене или мек звуков сигнал при преминаване към следваща стъпка.</p>
             <div class="pill-row" id="audioModeRow">
               <button class="pill-btn active" type="button" data-audio="voice">Гласово четене</button>
               <button class="pill-btn" type="button" data-audio="chime">Сигнал</button>
@@ -725,7 +748,6 @@
 
           <div class="info-box">
             <span class="setting-label">Скорост на автоматично преминаване</span>
-            <p>Задайте скоростта на преминаване към следващата стъпка, когато е активен бутонът Пусни (▶).</p>
             <div class="pill-row" id="speedSettingRow">
               <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
               <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
@@ -736,7 +758,6 @@
 
           <div class="info-box">
             <span class="setting-label">Показвани текстове</span>
-            <p>Изберете кои текстове да се показват на екрана със стъпките на намаза.</p>
             <div class="toggle-list">
               <div class="toggle-row">
                 <span class="toggle-text">Арабски текст</span>
@@ -817,8 +838,8 @@ window.NAMAZ_I18N = {
     "vakitlerTitle": "Времена за намаз",
     "kayitEyebrow": "Проследяване с точки",
     "kayitTitle": "Запис на намаз",
-    "settingsEyebrow": "Предпочитания",
-    "settingsTitle": "Настройки на изглед и звук"
+    "settingsEyebrow": "Настройки",
+    "settingsTitle": "Известия, аларма и изглед"
   },
   "texts": {
     "tekbir": {

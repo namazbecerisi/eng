@@ -421,25 +421,43 @@
         </section>
 
         <section id="egitimciView" class="view hidden" aria-label="د ښوونکي او ولي لارښود">
-          <div class="abdest-header-card">
-            <div>
-              <div class="abdest-header-kicker">د ښوونکي او ولي د تعقیب سیسټم</div>
-              <h2 class="abdest-header-title">د ښوونکي او ولي پاڼه</h2>
-              <p class="abdest-header-desc">په دې سیسټم کې د پاڼې جلا پټنوم نشته. کاروونکي ته ورکړل شوی 10 عددي شخصي شمېره یوازې له کاروونکي او هغه ښوونکي یا مور او پلار سره وي چې ده ورسره شریکه کړې وي. لاندې د 10 عددي شمېرې په داخلولو سره کولی شئ د خپل زده‌کوونکي/ماشوم ادا کړي لمونځونه، وختونه، نمرې او ټولیزې نمرې وګورئ او PDF راپور جوړ کړئ.</p>
-            </div>
-            <div class="egitimci-avatar-badge" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
+          <div class="info-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduIntroAccBody">
+              <div class="edu-accordion-head-text">
+                <div class="abdest-header-kicker">د ښوونکي او ولي د تعقیب سیسټم</div>
+                <h2 class="abdest-header-title">مهرباني وکړئ ولولئ</h2>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduIntroAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p class="abdest-header-desc" style="margin:0;">په دې سیسټم کې د پاڼې جلا پټنوم نشته. کاروونکي ته ورکړل شوی 10 عددي شخصي شمېره یوازې له کاروونکي او هغه ښوونکي یا مور او پلار سره وي چې ده ورسره شریکه کړې وي. لاندې د 10 عددي شمېرې په داخلولو سره کولی شئ د خپل زده‌کوونکي/ماشوم ادا کړي لمونځونه، وختونه، نمرې او ټولیزې نمرې وګورئ او PDF راپور جوړ کړئ.</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="info-box attention-box">
-            <span class="setting-label" style="color:var(--primary);">پاملرنه</span>
-            <p style="margin:0;">هغه کسان چې له اپلیکیشن پرته لمونځ کوي هم کولی شي د نمرو ترلاسه کولو لپاره د هر لمانځه په پاڼه کې د <strong>ګامونه</strong> له برخې مستقیم وروستي ګام ته لاړ شي او د ثبت فورمه ډکه کړي. نو د فورمې ډکول په دې معنا نه دي چې لمونځ خامخا د اپلیکیشن په مرسته ګام په ګام ادا شوی دی.</p>
+          <div class="info-box attention-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduAttentionAccBody">
+              <span class="setting-label edu-accordion-title-accent">پاملرنه</span>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduAttentionAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p style="margin:0;">هغه کسان چې له اپلیکیشن پرته لمونځ کوي هم کولی شي د نمرو ترلاسه کولو لپاره د هر لمانځه په پاڼه کې د <strong>ګامونه</strong> له برخې مستقیم وروستي ګام ته لاړ شي او د ثبت فورمه ډکه کړي. نو د فورمې ډکول په دې معنا نه دي چې لمونځ خامخا د اپلیکیشن په مرسته ګام په ګام ادا شوی دی.</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="info-box">
@@ -489,7 +507,6 @@
         <section id="vakitlerView" class="view hidden" aria-label="د لمانځه وختونه">
           <div class="info-box">
             <span class="setting-label">د موقعیت ټاکل (هېواد / ولایت / ولسوالي / ټوله نړۍ)</span>
-            <p>تاسو کولی شئ د نړۍ له ټولو هېوادونو او ښارونو او همدارنګه د ترکیې له ټولو 81 ولایتونو او 973 ولسوالیو څخه خپل ځای وټاکئ، یا د لټون بکس له لارې هره سیمه سمدلاسه ومومئ.</p>
             <div class="vakit-search-wrap">
               <label class="form-label" for="vakitSearchInput">په ټوله نړۍ کې د موقعیت چټک لټون (ولایت / ولسوالي / ښار)</label>
               <div class="vakit-search-row">
@@ -520,14 +537,25 @@
             <div id="vakitTzPill" class="tz-meta-pill">د وخت سیمه: Asia/Kabul</div>
           </div>
 
-          <div class="info-box">
-            <div class="vakit-times-header">
-              <div>
-                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">د ورځې د لمانځه وختونه</span>
-                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+          <div class="info-box edu-accordion-card vakit-daily-accordion" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="vakitDailyAccBody">
+              <div class="edu-accordion-head-text">
+                <span class="abdest-header-kicker vakit-daily-acc-kicker">د ورځې د لمانځه وختونه</span>
+                <span class="setting-label vakit-daily-acc-title" id="vakitLocationHeading">د ورځې د لمانځه وختونه</span>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="vakitDailyAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <div id="vakitTimesList" class="vakit-times-list"></div>
+                </div>
               </div>
             </div>
-            <div id="vakitTimesList" class="vakit-times-list"></div>
           </div>
         </section>
 
@@ -681,13 +709,11 @@
         <section id="settingsView" class="view hidden" aria-label="تنظیمات">
           <div class="info-box">
             <span class="setting-label">د اپلیکیشن ژبه / Language</span>
-            <p>د اپلیکیشن ژبه وټاکئ. د ژبې له بدلولو وروسته به په همدې پاڼه کې پاتې شئ.</p>
             <div class="pill-row" id="langRow"></div>
           </div>
 
           <div class="info-box">
             <span class="setting-label">بڼه (تیم)</span>
-            <p>روښانه بڼه یا تیاره (د شپې) حالت وټاکئ.</p>
             <div class="pill-row" id="themeRow">
               <button class="pill-btn active" type="button" data-theme="light">روښانه حالت</button>
               <button class="pill-btn" type="button" data-theme="dark">د شپې حالت</button>
@@ -696,7 +722,6 @@
 
           <div class="info-box">
             <span class="setting-label">جنسیت وټاکئ</span>
-            <p>د لمانځه د حرکاتو انځورونه ستاسو د ټاکلي جنسیت له مخې ښودل کېږي.</p>
             <div class="pill-row" id="genderRow">
               <button class="pill-btn active" type="button" data-gender="e">نارینه</button>
               <button class="pill-btn" type="button" data-gender="k">ښځینه</button>
@@ -705,7 +730,6 @@
 
           <div class="info-box">
             <span class="setting-label">د لیک اندازه</span>
-            <p>د لوستلو بڼې او پښتو ژباړې د لیک اندازه تنظیم کړئ.</p>
             <div class="pill-row" id="fontScaleRow">
               <button class="pill-btn" type="button" data-scale="0.9">کوچنی</button>
               <button class="pill-btn active" type="button" data-scale="1">منځنی</button>
@@ -715,7 +739,6 @@
 
           <div class="info-box">
             <span class="setting-label">غږیز لارښود</span>
-            <p>د ګامونو د بدلېدو پر مهال غږیز لوستل یا نرم خبرتیا غږ وټاکئ.</p>
             <div class="pill-row" id="audioModeRow">
               <button class="pill-btn active" type="button" data-audio="voice">غږیز لوستل</button>
               <button class="pill-btn" type="button" data-audio="chime">د بدلون غږ</button>
@@ -725,7 +748,6 @@
 
           <div class="info-box">
             <span class="setting-label">د اتومات جریان چټکتیا</span>
-            <p>کله چې د چلولو (▶) تڼۍ فعاله وي، بل ګام ته د تلو چټکتیا وټاکئ.</p>
             <div class="pill-row" id="speedSettingRow">
               <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
               <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
@@ -736,7 +758,6 @@
 
           <div class="info-box">
             <span class="setting-label">د ښودلو برخې</span>
-            <p>وټاکئ چې د لمانځه د ګامونو پر پرده کوم متنونه وښودل شي.</p>
             <div class="toggle-list">
               <div class="toggle-row">
                 <span class="toggle-text">عربي متن</span>
@@ -817,8 +838,8 @@ window.NAMAZ_I18N = {
     "vakitlerTitle": "د لمانځه وختونه",
     "kayitEyebrow": "د نمرو تعقیب",
     "kayitTitle": "د لمانځه ثبت پاڼه",
-    "settingsEyebrow": "غوره توبونه",
-    "settingsTitle": "د بڼې او غږ تنظیمات"
+    "settingsEyebrow": "تنظیمات",
+    "settingsTitle": "خبرتیا، الارم او بڼه"
   },
   "texts": {
     "tekbir": {

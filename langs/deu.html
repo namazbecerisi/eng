@@ -421,25 +421,43 @@
         </section>
 
         <section id="egitimciView" class="view hidden" aria-label="Leitfaden für Lehrkräfte und Eltern">
-          <div class="abdest-header-card">
-            <div>
-              <div class="abdest-header-kicker">BEGLEITSYSTEM FÜR LEHRKRÄFTE &amp; ELTERN</div>
-              <h2 class="abdest-header-title">Lehrkräfte- und Elternseite</h2>
-              <p class="abdest-header-desc">In diesem System gibt es kein separates Seitenpasswort. Die dem Nutzer zugewiesene 10-stellige persönliche Nummer ist nur dem Nutzer selbst sowie der Lehrkraft oder den Eltern bekannt, mit denen er sie teilt. Durch Eingabe dieser 10-stelligen Nummer unten können Sie die verrichteten Gebete, Uhrzeiten, Punkte und die Gesamtpunktzahl Ihres Schülers bzw. Kindes einsehen und einen PDF-Bericht erstellen.</p>
-            </div>
-            <div class="egitimci-avatar-badge" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
+          <div class="info-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduIntroAccBody">
+              <div class="edu-accordion-head-text">
+                <div class="abdest-header-kicker">BEGLEITSYSTEM FÜR LEHRKRÄFTE &amp; ELTERN</div>
+                <h2 class="abdest-header-title">Bitte lesen</h2>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduIntroAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p class="abdest-header-desc" style="margin:0;">In diesem System gibt es kein separates Seitenpasswort. Die dem Nutzer zugewiesene 10-stellige persönliche Nummer ist nur dem Nutzer selbst sowie der Lehrkraft oder den Eltern bekannt, mit denen er sie teilt. Durch Eingabe dieser 10-stelligen Nummer unten können Sie die verrichteten Gebete, Uhrzeiten, Punkte und die Gesamtpunktzahl Ihres Schülers bzw. Kindes einsehen und einen PDF-Bericht erstellen.</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="info-box attention-box">
-            <span class="setting-label" style="color:var(--primary);">Achtung</span>
-            <p style="margin:0;">Auch Personen, die ihr Gebet ohne die App verrichten, können auf einer beliebigen Gebetsseite über den Tab <strong>Schritte</strong> direkt zum letzten Schritt springen und das Speicherformular ausfüllen, um Punkte zu sammeln. Das Ausfüllen des Formulars bedeutet daher nicht automatisch, dass das Gebet Schritt für Schritt mit der App verrichtet wurde.</p>
+          <div class="info-box attention-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduAttentionAccBody">
+              <span class="setting-label edu-accordion-title-accent">Achtung</span>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduAttentionAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p style="margin:0;">Auch Personen, die ihr Gebet ohne die App verrichten, können auf einer beliebigen Gebetsseite über den Tab <strong>Schritte</strong> direkt zum letzten Schritt springen und das Speicherformular ausfüllen, um Punkte zu sammeln. Das Ausfüllen des Formulars bedeutet daher nicht automatisch, dass das Gebet Schritt für Schritt mit der App verrichtet wurde.</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="info-box">
@@ -481,7 +499,6 @@
         <section id="vakitlerView" class="view hidden" aria-label="Gebetszeiten">
           <div class="info-box">
             <span class="setting-label">Standortauswahl (Land / Region / Stadt / Weltweit)</span>
-            <p>Sie können aus allen 81 Provinzen und 973 Bezirken der Türkei sowie allen Ländern und Städten weltweit wählen oder über das Suchfeld jeden gewünschten Ort sofort finden.</p>
             <div class="vakit-search-wrap">
               <label class="form-label" for="vakitSearchInput">Weltweite Schnellsuche nach Standort (Provinz / Bezirk / Stadt)</label>
               <div class="vakit-search-row">
@@ -512,14 +529,25 @@
             <div id="vakitTzPill" class="tz-meta-pill">Zeitzone: Europe/Berlin</div>
           </div>
 
-          <div class="info-box">
-            <div class="vakit-times-header">
-              <div>
-                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">Tägliche Gebetszeiten</span>
-                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+          <div class="info-box edu-accordion-card vakit-daily-accordion" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="vakitDailyAccBody">
+              <div class="edu-accordion-head-text">
+                <span class="abdest-header-kicker vakit-daily-acc-kicker">Tägliche Gebetszeiten</span>
+                <span class="setting-label vakit-daily-acc-title" id="vakitLocationHeading">Tägliche Gebetszeiten</span>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="vakitDailyAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <div id="vakitTimesList" class="vakit-times-list"></div>
+                </div>
               </div>
             </div>
-            <div id="vakitTimesList" class="vakit-times-list"></div>
           </div>
         </section>
 
@@ -673,13 +701,11 @@
         <section id="settingsView" class="view hidden" aria-label="Einstellungen">
           <div class="info-box">
             <span class="setting-label">App-Sprache / Language</span>
-            <p>Wählen Sie die Sprache der App. Nach dem Sprachwechsel bleiben Sie auf Ihrer aktuellen Seite.</p>
             <div class="pill-row" id="langRow"></div>
           </div>
 
           <div class="info-box">
             <span class="setting-label">Design (Darstellung)</span>
-            <p>Wählen Sie zwischen dem hellen Design und dem Dunkelmodus (Nachtmodus).</p>
             <div class="pill-row" id="themeRow">
               <button class="pill-btn active" type="button" data-theme="light">Heller Modus</button>
               <button class="pill-btn" type="button" data-theme="dark">Nachtmodus</button>
@@ -688,7 +714,6 @@
 
           <div class="info-box">
             <span class="setting-label">Geschlecht wählen</span>
-            <p>Die Abbildungen der Gebetshaltungen werden entsprechend Ihrer Auswahl angezeigt.</p>
             <div class="pill-row" id="genderRow">
               <button class="pill-btn active" type="button" data-gender="e">Männlich</button>
               <button class="pill-btn" type="button" data-gender="k">Weiblich</button>
@@ -697,7 +722,6 @@
 
           <div class="info-box">
             <span class="setting-label">Schriftgröße</span>
-            <p>Passen Sie die Schriftgröße der Aussprache- und Bedeutungszeilen an.</p>
             <div class="pill-row" id="fontScaleRow">
               <button class="pill-btn" type="button" data-scale="0.9">Klein</button>
               <button class="pill-btn active" type="button" data-scale="1">Normal</button>
@@ -707,7 +731,6 @@
 
           <div class="info-box">
             <span class="setting-label">Audio-Begleitung</span>
-            <p>Wählen Sie zwischen Sprachausgabe oder einem sanften Signalton bei Schrittwechseln.</p>
             <div class="pill-row" id="audioModeRow">
               <button class="pill-btn active" type="button" data-audio="voice">Sprachausgabe</button>
               <button class="pill-btn" type="button" data-audio="chime">Signalton</button>
@@ -717,7 +740,6 @@
 
           <div class="info-box">
             <span class="setting-label">Automatische Wiedergabegeschwindigkeit</span>
-            <p>Legen Sie fest, wie schnell bei aktivierter Wiedergabe (▶) zum nächsten Schritt gewechselt wird.</p>
             <div class="pill-row" id="speedSettingRow">
               <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
               <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
@@ -728,7 +750,6 @@
 
           <div class="info-box">
             <span class="setting-label">Anzeige-Ebenen</span>
-            <p>Wählen Sie aus, welche Textzeilen in der Gebetsansicht angezeigt werden sollen.</p>
             <div class="toggle-list">
               <div class="toggle-row">
                 <span class="toggle-text">Arabische Schrift</span>
@@ -790,7 +811,7 @@ window.NAMAZ_I18N = {
     kayitEyebrow: "Fortschritt mit Punkten",
     kayitTitle: "Gebetserfassung",
     settingsEyebrow: "Einstellungen",
-    settingsTitle: "Darstellung und Audio"
+    settingsTitle: "Hinweise, Wecker & Ansicht"
   },
 
   texts: {

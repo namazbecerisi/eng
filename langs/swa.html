@@ -421,25 +421,43 @@
         </section>
 
         <section id="egitimciView" class="view hidden" aria-label="Mwongozo wa Mwalimu na Mzazi">
-          <div class="abdest-header-card">
-            <div>
-              <div class="abdest-header-kicker">MFUMO WA UFUATILIAJI WA WALIMU NA WAZAZI</div>
-              <h2 class="abdest-header-title">Ukurasa wa Mwalimu na Mzazi</h2>
-              <p class="abdest-header-desc">Mfumo huu hauna nenosiri tofauti la ukurasa. Nambari binafsi ya tarakimu 10 anayopewa mtumiaji huwa nayo yeye pekee pamoja na mwalimu au mzazi aliyemshirikisha. Kwa kuingiza nambari hiyo hapa chini, unaweza kuona swala alizoswali mwanafunzi au mtoto wako, saa zake, alama zake na jumla ya alama, pamoja na kuunda ripoti ya PDF.</p>
-            </div>
-            <div class="egitimci-avatar-badge" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
+          <div class="info-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduIntroAccBody">
+              <div class="edu-accordion-head-text">
+                <div class="abdest-header-kicker">MFUMO WA UFUATILIAJI WA WALIMU NA WAZAZI</div>
+                <h2 class="abdest-header-title">Tafadhali Soma</h2>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduIntroAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p class="abdest-header-desc" style="margin:0;">Mfumo huu hauna nenosiri tofauti la ukurasa. Nambari binafsi ya tarakimu 10 anayopewa mtumiaji huwa nayo yeye pekee pamoja na mwalimu au mzazi aliyemshirikisha. Kwa kuingiza nambari hiyo hapa chini, unaweza kuona swala alizoswali mwanafunzi au mtoto wako, saa zake, alama zake na jumla ya alama, pamoja na kuunda ripoti ya PDF.</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="info-box attention-box">
-            <span class="setting-label" style="color:var(--primary);">Zingatia</span>
-            <p style="margin:0;">Hata wale wanaoswali bila kutumia programu wanaweza kukusanya alama kwa kwenda moja kwa moja kwenye hatua ya mwisho kupitia kichupo cha <strong>Hatua</strong> katika ukurasa wowote wa swala na kujaza fomu ya kuhifadhi. Kwa hiyo, kujazwa kwa fomu hakumaanishi kuwa swala iliswaliwa hatua kwa hatua kwa kufuata programu.</p>
+          <div class="info-box attention-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduAttentionAccBody">
+              <span class="setting-label edu-accordion-title-accent">Zingatia</span>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduAttentionAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p style="margin:0;">Hata wale wanaoswali bila kutumia programu wanaweza kukusanya alama kwa kwenda moja kwa moja kwenye hatua ya mwisho kupitia kichupo cha <strong>Hatua</strong> katika ukurasa wowote wa swala na kujaza fomu ya kuhifadhi. Kwa hiyo, kujazwa kwa fomu hakumaanishi kuwa swala iliswaliwa hatua kwa hatua kwa kufuata programu.</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="info-box">
@@ -489,7 +507,6 @@
         <section id="vakitlerView" class="view hidden" aria-label="Nyakati za Swala">
           <div class="info-box">
             <span class="setting-label">Uchaguzi wa Eneo (Nchi / Mkoa / Wilaya / Duniani Kote)</span>
-            <p>Unaweza kuchagua kutoka mikoa na wilaya zote pamoja na nchi na miji yote duniani kote, au utumie kisanduku cha utafutaji kupata eneo unalotaka papo hapo.</p>
             <div class="vakit-search-wrap">
               <label class="form-label" for="vakitSearchInput">Utafutaji wa Haraka wa Eneo Duniani (Mkoa / Wilaya / Mji)</label>
               <div class="vakit-search-row">
@@ -520,14 +537,25 @@
             <div id="vakitTzPill" class="tz-meta-pill">Saa za Eneo: Africa/Nairobi</div>
           </div>
 
-          <div class="info-box">
-            <div class="vakit-times-header">
-              <div>
-                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">Nyakati za Swala za Kila Siku</span>
-                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+          <div class="info-box edu-accordion-card vakit-daily-accordion" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="vakitDailyAccBody">
+              <div class="edu-accordion-head-text">
+                <span class="abdest-header-kicker vakit-daily-acc-kicker">Nyakati za Swala za Kila Siku</span>
+                <span class="setting-label vakit-daily-acc-title" id="vakitLocationHeading">Nyakati za Swala za Kila Siku</span>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="vakitDailyAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <div id="vakitTimesList" class="vakit-times-list"></div>
+                </div>
               </div>
             </div>
-            <div id="vakitTimesList" class="vakit-times-list"></div>
           </div>
         </section>
 
@@ -681,13 +709,11 @@
         <section id="settingsView" class="view hidden" aria-label="Mipangilio">
           <div class="info-box">
             <span class="setting-label">Lugha ya Programu / Language</span>
-            <p>Chagua lugha ya programu. Lugha inapobadilishwa, utaendelea kwenye ukurasa uliopo.</p>
             <div class="pill-row" id="langRow"></div>
           </div>
 
           <div class="info-box">
             <span class="setting-label">Mandhari (Mwonekano)</span>
-            <p>Chagua mwonekano wa mwanga au hali ya giza (usiku).</p>
             <div class="pill-row" id="themeRow">
               <button class="pill-btn active" type="button" data-theme="light">Hali ya Mwanga</button>
               <button class="pill-btn" type="button" data-theme="dark">Hali ya Usiku</button>
@@ -696,7 +722,6 @@
 
           <div class="info-box">
             <span class="setting-label">Chagua Jinsia</span>
-            <p>Picha za mienendo ya swala huonyeshwa kulingana na jinsia uliyochagua.</p>
             <div class="pill-row" id="genderRow">
               <button class="pill-btn active" type="button" data-gender="e">Mwanaume</button>
               <button class="pill-btn" type="button" data-gender="k">Mwanamke</button>
@@ -705,7 +730,6 @@
 
           <div class="info-box">
             <span class="setting-label">Ukubwa wa Maandishi</span>
-            <p>Rekebisha ukubwa wa mistari ya matamshi na maana kwa Kiswahili.</p>
             <div class="pill-row" id="fontScaleRow">
               <button class="pill-btn" type="button" data-scale="0.9">Ndogo</button>
               <button class="pill-btn active" type="button" data-scale="1">Kawaida</button>
@@ -715,7 +739,6 @@
 
           <div class="info-box">
             <span class="setting-label">Mwongozo wa Sauti</span>
-            <p>Chagua usomaji wa sauti au mlio laini wa tahadhari unapohama kutoka hatua moja kwenda nyingine.</p>
             <div class="pill-row" id="audioModeRow">
               <button class="pill-btn active" type="button" data-audio="voice">Usomaji wa Sauti</button>
               <button class="pill-btn" type="button" data-audio="chime">Mlio wa Mpito</button>
@@ -725,7 +748,6 @@
 
           <div class="info-box">
             <span class="setting-label">Kasi ya Mtiririko wa Kiotomatiki</span>
-            <p>Weka kasi ya kuhamia hatua inayofuata kitufe cha Cheza (▶) kikiwa kimewashwa.</p>
             <div class="pill-row" id="speedSettingRow">
               <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
               <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
@@ -736,7 +758,6 @@
 
           <div class="info-box">
             <span class="setting-label">Tabaka za Mwonekano</span>
-            <p>Chagua maandishi yatakayoonyeshwa kwenye skrini ya hatua za swala.</p>
             <div class="toggle-list">
               <div class="toggle-row">
                 <span class="toggle-text">Maandishi ya Kiarabu</span>
@@ -817,8 +838,8 @@ window.NAMAZ_I18N = {
     "vakitlerTitle": "Nyakati za Swala",
     "kayitEyebrow": "Ufuatiliaji wa Alama",
     "kayitTitle": "Skrini ya Kuhifadhi Swala",
-    "settingsEyebrow": "Mapendeleo",
-    "settingsTitle": "Mipangilio ya Mwonekano na Sauti"
+    "settingsEyebrow": "Mipangilio",
+    "settingsTitle": "Arifa, Kengele na Mwonekano"
   },
   "texts": {
     "tekbir": {

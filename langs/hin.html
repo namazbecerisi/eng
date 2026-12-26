@@ -421,25 +421,43 @@
         </section>
 
         <section id="egitimciView" class="view hidden" aria-label="शिक्षक और अभिभावक मार्गदर्शिका">
-          <div class="abdest-header-card">
-            <div>
-              <div class="abdest-header-kicker">शिक्षक एवं अभिभावक ट्रैकिंग प्रणाली</div>
-              <h2 class="abdest-header-title">शिक्षक और अभिभावक पृष्ठ</h2>
-              <p class="abdest-header-desc">इस प्रणाली में कोई अलग पृष्ठ पासवर्ड नहीं है। उपयोगकर्ता को दिया गया 10 अंकों का व्यक्तिगत नंबर केवल उपयोगकर्ता तथा उस शिक्षक या अभिभावक के पास होता है जिसके साथ उसने इसे साझा किया है। नीचे 10 अंकों का नंबर दर्ज करके आप अपने छात्र/बच्चे की अदा की गई नमाज़ें, उनके समय, अंक और कुल अंक देख सकते हैं तथा PDF रिपोर्ट बना सकते हैं।</p>
-            </div>
-            <div class="egitimci-avatar-badge" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
+          <div class="info-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduIntroAccBody">
+              <div class="edu-accordion-head-text">
+                <div class="abdest-header-kicker">शिक्षक एवं अभिभावक ट्रैकिंग प्रणाली</div>
+                <h2 class="abdest-header-title">कृपया पढ़ें</h2>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduIntroAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p class="abdest-header-desc" style="margin:0;">इस प्रणाली में कोई अलग पृष्ठ पासवर्ड नहीं है। उपयोगकर्ता को दिया गया 10 अंकों का व्यक्तिगत नंबर केवल उपयोगकर्ता तथा उस शिक्षक या अभिभावक के पास होता है जिसके साथ उसने इसे साझा किया है। नीचे 10 अंकों का नंबर दर्ज करके आप अपने छात्र/बच्चे की अदा की गई नमाज़ें, उनके समय, अंक और कुल अंक देख सकते हैं तथा PDF रिपोर्ट बना सकते हैं।</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="info-box attention-box">
-            <span class="setting-label" style="color:var(--primary);">ध्यान दें</span>
-            <p style="margin:0;">जो लोग ऐप का उपयोग किए बिना नमाज़ अदा करते हैं, वे भी अंक एकत्र करने के लिए किसी भी नमाज़ पृष्ठ के <strong>चरण</strong> टैब से सीधे अंतिम चरण पर जाकर रिकॉर्ड फ़ॉर्म भर सकते हैं। इसलिए फ़ॉर्म भरने का अर्थ यह नहीं है कि नमाज़ ऐप के साथ चरण-दर-चरण अदा की गई है।</p>
+          <div class="info-box attention-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduAttentionAccBody">
+              <span class="setting-label edu-accordion-title-accent">ध्यान दें</span>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduAttentionAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p style="margin:0;">जो लोग ऐप का उपयोग किए बिना नमाज़ अदा करते हैं, वे भी अंक एकत्र करने के लिए किसी भी नमाज़ पृष्ठ के <strong>चरण</strong> टैब से सीधे अंतिम चरण पर जाकर रिकॉर्ड फ़ॉर्म भर सकते हैं। इसलिए फ़ॉर्म भरने का अर्थ यह नहीं है कि नमाज़ ऐप के साथ चरण-दर-चरण अदा की गई है।</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="info-box">
@@ -481,7 +499,6 @@
         <section id="vakitlerView" class="view hidden" aria-label="नमाज़ के समय">
           <div class="info-box">
             <span class="setting-label">स्थान चयन (देश / राज्य / शहर / विश्वव्यापी)</span>
-            <p>आप तुर्की के सभी 81 प्रांतों और 973 जिलों तथा दुनिया भर के सभी देशों और शहरों में से चुन सकते हैं, या खोज बॉक्स से किसी भी स्थान को तुरंत खोज सकते हैं।</p>
             <div class="vakit-search-wrap">
               <label class="form-label" for="vakitSearchInput">विश्वव्यापी त्वरित स्थान खोज (राज्य / जिला / शहर)</label>
               <div class="vakit-search-row">
@@ -512,14 +529,25 @@
             <div id="vakitTzPill" class="tz-meta-pill">समय क्षेत्र: Europe/Istanbul</div>
           </div>
 
-          <div class="info-box">
-            <div class="vakit-times-header">
-              <div>
-                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">दैनिक नमाज़ के समय</span>
-                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+          <div class="info-box edu-accordion-card vakit-daily-accordion" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="vakitDailyAccBody">
+              <div class="edu-accordion-head-text">
+                <span class="abdest-header-kicker vakit-daily-acc-kicker">दैनिक नमाज़ के समय</span>
+                <span class="setting-label vakit-daily-acc-title" id="vakitLocationHeading">दैनिक नमाज़ के समय</span>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="vakitDailyAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <div id="vakitTimesList" class="vakit-times-list"></div>
+                </div>
               </div>
             </div>
-            <div id="vakitTimesList" class="vakit-times-list"></div>
           </div>
         </section>
 
@@ -673,13 +701,11 @@
         <section id="settingsView" class="view hidden" aria-label="सेटिंग्स">
           <div class="info-box">
             <span class="setting-label">ऐप की भाषा / Language</span>
-            <p>ऐप की भाषा चुनें। भाषा बदलने पर आप उसी पृष्ठ पर बने रहेंगे।</p>
             <div class="pill-row" id="langRow"></div>
           </div>
 
           <div class="info-box">
             <span class="setting-label">थीम (दिखावट)</span>
-            <p>लाइट मोड या डार्क (रात्रि) मोड चुनें।</p>
             <div class="pill-row" id="themeRow">
               <button class="pill-btn active" type="button" data-theme="light">लाइट मोड</button>
               <button class="pill-btn" type="button" data-theme="dark">डार्क मोड</button>
@@ -688,7 +714,6 @@
 
           <div class="info-box">
             <span class="setting-label">लिंग चुनें</span>
-            <p>नमाज़ की मुद्राओं के चित्र आपके चुने गए लिंग के अनुसार दिखाए जाते हैं।</p>
             <div class="pill-row" id="genderRow">
               <button class="pill-btn active" type="button" data-gender="e">पुरुष</button>
               <button class="pill-btn" type="button" data-gender="k">महिला</button>
@@ -697,7 +722,6 @@
 
           <div class="info-box">
             <span class="setting-label">फ़ॉन्ट आकार</span>
-            <p>उच्चारण और अर्थ की पंक्तियों का फ़ॉन्ट आकार समायोजित करें।</p>
             <div class="pill-row" id="fontScaleRow">
               <button class="pill-btn" type="button" data-scale="0.9">छोटा</button>
               <button class="pill-btn active" type="button" data-scale="1">सामान्य</button>
@@ -707,7 +731,6 @@
 
           <div class="info-box">
             <span class="setting-label">ऑडियो गाइड</span>
-            <p>चरण बदलने पर सस्वर पाठ या कोमल संकेत ध्वनि का विकल्प चुनें।</p>
             <div class="pill-row" id="audioModeRow">
               <button class="pill-btn active" type="button" data-audio="voice">सस्वर पाठ</button>
               <button class="pill-btn" type="button" data-audio="chime">संकेत ध्वनि</button>
@@ -717,7 +740,6 @@
 
           <div class="info-box">
             <span class="setting-label">ऑटो-प्ले गति</span>
-            <p>प्ले (▶) बटन सक्रिय होने पर अगले चरण पर जाने की गति निर्धारित करें।</p>
             <div class="pill-row" id="speedSettingRow">
               <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
               <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
@@ -728,7 +750,6 @@
 
           <div class="info-box">
             <span class="setting-label">प्रदर्शन परतें</span>
-            <p>चुनें कि नमाज़ चरण स्क्रीन पर कौन से पाठ दिखाए जाएँ।</p>
             <div class="toggle-list">
               <div class="toggle-row">
                 <span class="toggle-text">अरबी पाठ</span>
@@ -790,8 +811,8 @@ window.NAMAZ_I18N = {
     "vakitlerTitle": "नमाज़ के समय",
     "kayitEyebrow": "अंक आधारित ट्रैकिंग",
     "kayitTitle": "नमाज़ रिकॉर्ड स्क्रीन",
-    "settingsEyebrow": "प्राथमिकताएँ",
-    "settingsTitle": "दिखावट और ऑडियो सेटिंग्स"
+    "settingsEyebrow": "सेटिंग्स",
+    "settingsTitle": "सूचना, अलार्म और दिखावट"
   },
 
   "texts": {

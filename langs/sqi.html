@@ -421,25 +421,43 @@
         </section>
 
         <section id="egitimciView" class="view hidden" aria-label="Udhëzuesi për Mësuesin dhe Prindin">
-          <div class="abdest-header-card">
-            <div>
-              <div class="abdest-header-kicker">SISTEMI I NDJEKJES PËR MËSUES DHE PRINDËR</div>
-              <h2 class="abdest-header-title">Faqja e Mësuesit dhe Prindit</h2>
-              <p class="abdest-header-desc">Ky sistem nuk ka fjalëkalim të veçantë për faqen. Numri personal 10-shifror që i jepet përdoruesit gjendet vetëm te përdoruesi dhe te mësuesi apo prindi me të cilin ai e ndan atë. Duke shkruar më poshtë numrin 10-shifror, mund të shihni namazet e falura nga nxënësi/fëmija juaj, oraret, pikët dhe pikët totale, si dhe të krijoni raport PDF.</p>
-            </div>
-            <div class="egitimci-avatar-badge" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
+          <div class="info-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduIntroAccBody">
+              <div class="edu-accordion-head-text">
+                <div class="abdest-header-kicker">SISTEMI I NDJEKJES PËR MËSUES DHE PRINDËR</div>
+                <h2 class="abdest-header-title">Ju lutemi lexoni</h2>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduIntroAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p class="abdest-header-desc" style="margin:0;">Ky sistem nuk ka fjalëkalim të veçantë për faqen. Numri personal 10-shifror që i jepet përdoruesit gjendet vetëm te përdoruesi dhe te mësuesi apo prindi me të cilin ai e ndan atë. Duke shkruar më poshtë numrin 10-shifror, mund të shihni namazet e falura nga nxënësi/fëmija juaj, oraret, pikët dhe pikët totale, si dhe të krijoni raport PDF.</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="info-box attention-box">
-            <span class="setting-label" style="color:var(--primary);">Kujdes</span>
-            <p style="margin:0;">Edhe ata që e falin namazin pa përdorur aplikacionin mund të kalojnë drejtpërdrejt në hapin e fundit nga skeda <strong>Hapat</strong> e çdo faqeje namazi për të plotësuar formularin e regjistrimit dhe për të mbledhur pikë. Prandaj, plotësimi i formularit nuk do të thotë se namazi është falur hap pas hapi me aplikacionin.</p>
+          <div class="info-box attention-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduAttentionAccBody">
+              <span class="setting-label edu-accordion-title-accent">Kujdes</span>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduAttentionAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p style="margin:0;">Edhe ata që e falin namazin pa përdorur aplikacionin mund të kalojnë drejtpërdrejt në hapin e fundit nga skeda <strong>Hapat</strong> e çdo faqeje namazi për të plotësuar formularin e regjistrimit dhe për të mbledhur pikë. Prandaj, plotësimi i formularit nuk do të thotë se namazi është falur hap pas hapi me aplikacionin.</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="info-box">
@@ -489,7 +507,6 @@
         <section id="vakitlerView" class="view hidden" aria-label="Kohët e Namazit">
           <div class="info-box">
             <span class="setting-label">Zgjedhja e Vendndodhjes (Shtet / Qark / Qytet / Bota)</span>
-            <p>Mund të zgjidhni nga të gjitha 81 provincat dhe 973 rrethet e Turqisë si dhe nga të gjitha shtetet e qytetet në mbarë botën, ose të gjeni menjëherë vendbanimin që dëshironi me kutinë e kërkimit.</p>
             <div class="vakit-search-wrap">
               <label class="form-label" for="vakitSearchInput">Kërkim i Shpejtë Global i Vendndodhjes (Qark / Rreth / Qytet)</label>
               <div class="vakit-search-row">
@@ -520,14 +537,25 @@
             <div id="vakitTzPill" class="tz-meta-pill">Zona kohore: Europe/Tirane</div>
           </div>
 
-          <div class="info-box">
-            <div class="vakit-times-header">
-              <div>
-                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">Kohët Ditore të Namazit</span>
-                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+          <div class="info-box edu-accordion-card vakit-daily-accordion" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="vakitDailyAccBody">
+              <div class="edu-accordion-head-text">
+                <span class="abdest-header-kicker vakit-daily-acc-kicker">Kohët Ditore të Namazit</span>
+                <span class="setting-label vakit-daily-acc-title" id="vakitLocationHeading">Kohët Ditore të Namazit</span>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="vakitDailyAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <div id="vakitTimesList" class="vakit-times-list"></div>
+                </div>
               </div>
             </div>
-            <div id="vakitTimesList" class="vakit-times-list"></div>
           </div>
         </section>
 
@@ -681,13 +709,11 @@
         <section id="settingsView" class="view hidden" aria-label="Cilësimet">
           <div class="info-box">
             <span class="setting-label">Gjuha e Aplikacionit / Language</span>
-            <p>Zgjidhni gjuhën e aplikacionit. Kur ndryshoni gjuhën, do të vazhdoni në faqen ku ndodheni.</p>
             <div class="pill-row" id="langRow"></div>
           </div>
 
           <div class="info-box">
             <span class="setting-label">Tema (Pamja)</span>
-            <p>Zgjidhni temën e çelët ose modalitetin e errët (të natës).</p>
             <div class="pill-row" id="themeRow">
               <button class="pill-btn active" type="button" data-theme="light">Modaliteti i Çelët</button>
               <button class="pill-btn" type="button" data-theme="dark">Modaliteti i Natës</button>
@@ -696,7 +722,6 @@
 
           <div class="info-box">
             <span class="setting-label">Zgjidhni Gjininë</span>
-            <p>Ilustrimet e pozicioneve të namazit shfaqen sipas gjinisë që zgjidhni.</p>
             <div class="pill-row" id="genderRow">
               <button class="pill-btn active" type="button" data-gender="e">Mashkull</button>
               <button class="pill-btn" type="button" data-gender="k">Femër</button>
@@ -705,7 +730,6 @@
 
           <div class="info-box">
             <span class="setting-label">Madhësia e Shkrimit</span>
-            <p>Rregulloni madhësinë e rreshtave të leximit dhe kuptimit në shqip.</p>
             <div class="pill-row" id="fontScaleRow">
               <button class="pill-btn" type="button" data-scale="0.9">I vogël</button>
               <button class="pill-btn active" type="button" data-scale="1">Normal</button>
@@ -715,7 +739,6 @@
 
           <div class="info-box">
             <span class="setting-label">Udhëzuesi me Zë</span>
-            <p>Zgjidhni leximin me zë ose tingullin e butë sinjalizues gjatë kalimit nga një hap në tjetrin.</p>
             <div class="pill-row" id="audioModeRow">
               <button class="pill-btn active" type="button" data-audio="voice">Lexim me Zë</button>
               <button class="pill-btn" type="button" data-audio="chime">Tingull Kalimi</button>
@@ -725,7 +748,6 @@
 
           <div class="info-box">
             <span class="setting-label">Shpejtësia e Rrjedhës Automatike</span>
-            <p>Caktoni shpejtësinë e kalimit në hapin tjetër kur butoni Luaj (▶) është aktiv.</p>
             <div class="pill-row" id="speedSettingRow">
               <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
               <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
@@ -736,7 +758,6 @@
 
           <div class="info-box">
             <span class="setting-label">Shtresat e Pamjes</span>
-            <p>Zgjidhni cilat tekste të shfaqen në ekranin e hapave të namazit.</p>
             <div class="toggle-list">
               <div class="toggle-row">
                 <span class="toggle-text">Leximi në Arabisht</span>
@@ -817,8 +838,8 @@ window.NAMAZ_I18N = {
     "vakitlerTitle": "Kohët e Namazit",
     "kayitEyebrow": "Ndjekje me Pikë",
     "kayitTitle": "Ekrani i Regjistrimit të Namazit",
-    "settingsEyebrow": "Preferencat",
-    "settingsTitle": "Cilësimet e Pamjes dhe Zërit"
+    "settingsEyebrow": "Cilësimet",
+    "settingsTitle": "Njoftime, Alarm dhe Pamje"
   },
   "texts": {
     "tekbir": {

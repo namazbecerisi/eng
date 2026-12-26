@@ -421,25 +421,43 @@
         </section>
 
         <section id="egitimciView" class="view hidden" aria-label="Руководство для наставника и родителя">
-          <div class="abdest-header-card">
-            <div>
-              <div class="abdest-header-kicker">СИСТЕМА КОНТРОЛЯ ДЛЯ НАСТАВНИКОВ И РОДИТЕЛЕЙ</div>
-              <h2 class="abdest-header-title">Страница наставника и родителя</h2>
-              <p class="abdest-header-desc">В этой системе нет отдельного пароля для страницы. Выданный пользователю 10-значный личный номер есть только у самого пользователя и у учителя или родителя, с которым он им поделился. Введите ниже 10-значный номер, чтобы просмотреть совершённые намазы, время, баллы и общую сумму баллов вашего ученика/ребёнка, а также создать PDF-отчёт.</p>
-            </div>
-            <div class="egitimci-avatar-badge" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
+          <div class="info-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduIntroAccBody">
+              <div class="edu-accordion-head-text">
+                <div class="abdest-header-kicker">СИСТЕМА КОНТРОЛЯ ДЛЯ НАСТАВНИКОВ И РОДИТЕЛЕЙ</div>
+                <h2 class="abdest-header-title">Прочтите</h2>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduIntroAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p class="abdest-header-desc" style="margin:0;">В этой системе нет отдельного пароля для страницы. Выданный пользователю 10-значный личный номер есть только у самого пользователя и у учителя или родителя, с которым он им поделился. Введите ниже 10-значный номер, чтобы просмотреть совершённые намазы, время, баллы и общую сумму баллов вашего ученика/ребёнка, а также создать PDF-отчёт.</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="info-box attention-box">
-            <span class="setting-label" style="color:var(--primary);">Внимание</span>
-            <p style="margin:0;">Те, кто совершает намаз без использования приложения, также могут набирать баллы, перейдя на странице любого намаза через вкладку <strong>Шаги</strong> напрямую к последнему шагу и заполнив форму записи. Поэтому заполнение формы не означает, что намаз совершался пошагово в сопровождении приложения.</p>
+          <div class="info-box attention-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduAttentionAccBody">
+              <span class="setting-label edu-accordion-title-accent">Внимание</span>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduAttentionAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p style="margin:0;">Те, кто совершает намаз без использования приложения, также могут набирать баллы, перейдя на странице любого намаза через вкладку <strong>Шаги</strong> напрямую к последнему шагу и заполнив форму записи. Поэтому заполнение формы не означает, что намаз совершался пошагово в сопровождении приложения.</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="info-box">
@@ -489,7 +507,6 @@
         <section id="vakitlerView" class="view hidden" aria-label="Время намазов">
           <div class="info-box">
             <span class="setting-label">Выбор местоположения (Страна / Область / Район / Весь мир)</span>
-            <p>Вы можете выбрать любой из 81 ила и 973 районов Турции, любую страну и город мира или мгновенно найти нужный населённый пункт через строку поиска.</p>
             <div class="vakit-search-wrap">
               <label class="form-label" for="vakitSearchInput">Быстрый поиск по всему миру (Регион / Район / Город)</label>
               <div class="vakit-search-row">
@@ -520,14 +537,25 @@
             <div id="vakitTzPill" class="tz-meta-pill">Часовой пояс: Europe/Istanbul</div>
           </div>
 
-          <div class="info-box">
-            <div class="vakit-times-header">
-              <div>
-                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">Ежедневное время намазов</span>
-                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+          <div class="info-box edu-accordion-card vakit-daily-accordion" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="vakitDailyAccBody">
+              <div class="edu-accordion-head-text">
+                <span class="abdest-header-kicker vakit-daily-acc-kicker">Ежедневное время намазов</span>
+                <span class="setting-label vakit-daily-acc-title" id="vakitLocationHeading">Ежедневное время намазов</span>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="vakitDailyAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <div id="vakitTimesList" class="vakit-times-list"></div>
+                </div>
               </div>
             </div>
-            <div id="vakitTimesList" class="vakit-times-list"></div>
           </div>
         </section>
 
@@ -681,13 +709,11 @@
         <section id="settingsView" class="view hidden" aria-label="Настройки">
           <div class="info-box">
             <span class="setting-label">Язык приложения / Language</span>
-            <p>Выберите язык приложения. При смене языка вы останетесь на текущей странице.</p>
             <div class="pill-row" id="langRow"></div>
           </div>
 
           <div class="info-box">
             <span class="setting-label">Тема (Оформление)</span>
-            <p>Выберите светлую тему или тёмный (ночной) режим.</p>
             <div class="pill-row" id="themeRow">
               <button class="pill-btn active" type="button" data-theme="light">Светлый режим</button>
               <button class="pill-btn" type="button" data-theme="dark">Ночной режим</button>
@@ -696,7 +722,6 @@
 
           <div class="info-box">
             <span class="setting-label">Выбор пола</span>
-            <p>Иллюстрации положений намаза отображаются в соответствии с выбранным полом.</p>
             <div class="pill-row" id="genderRow">
               <button class="pill-btn active" type="button" data-gender="e">Мужской</button>
               <button class="pill-btn" type="button" data-gender="k">Женский</button>
@@ -705,7 +730,6 @@
 
           <div class="info-box">
             <span class="setting-label">Размер шрифта</span>
-            <p>Настройте размер строк с произношением и переводом смысла на русский язык.</p>
             <div class="pill-row" id="fontScaleRow">
               <button class="pill-btn" type="button" data-scale="0.9">Мелкий</button>
               <button class="pill-btn active" type="button" data-scale="1">Обычный</button>
@@ -715,7 +739,6 @@
 
           <div class="info-box">
             <span class="setting-label">Звуковое сопровождение</span>
-            <p>Выберите голосовое чтение, мягкий звуковой сигнал при переходе шагов или беззвучный режим.</p>
             <div class="pill-row" id="audioModeRow">
               <button class="pill-btn active" type="button" data-audio="voice">Голосовое чтение</button>
               <button class="pill-btn" type="button" data-audio="chime">Звук перехода</button>
@@ -725,7 +748,6 @@
 
           <div class="info-box">
             <span class="setting-label">Скорость автовоспроизведения</span>
-            <p>Задайте скорость перехода к следующему шагу, когда активна кнопка воспроизведения (▶).</p>
             <div class="pill-row" id="speedSettingRow">
               <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
               <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
@@ -736,7 +758,6 @@
 
           <div class="info-box">
             <span class="setting-label">Слои отображения</span>
-            <p>Выберите, какие текстовые строки будут отображаться на экране шага намаза.</p>
             <div class="toggle-list">
               <div class="toggle-row">
                 <span class="toggle-text">Арабский текст</span>
@@ -816,7 +837,7 @@ window.NAMAZ_I18N = {
     "kayitEyebrow": "Учёт с баллами",
     "kayitTitle": "Экран записи намаза",
     "settingsEyebrow": "Настройки",
-    "settingsTitle": "Настройки вида и звука"
+    "settingsTitle": "Уведомления, будильник и вид"
   },
   "texts": {
     "tekbir": {

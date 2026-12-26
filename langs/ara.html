@@ -421,25 +421,43 @@
         </section>
 
         <section id="egitimciView" class="view hidden" aria-label="دليل المربي وولي الأمر">
-          <div class="abdest-header-card">
-            <div>
-              <div class="abdest-header-kicker">نظام متابعة المربي وولي الأمر</div>
-              <h2 class="abdest-header-title">صفحة المربي وولي الأمر</h2>
-              <p class="abdest-header-desc">لا توجد كلمة مرور منفصلة لهذه الصفحة في هذا النظام. الرقم الشخصي المكون من 10 أرقام الممنوح للمستخدم لا يكون إلا لدى المستخدم ومن يشاركه إياه من معلم أو ولي أمر. بإدخال الرقم المكون من 10 أرقام أدناه يمكنك عرض الصلوات التي أداها الطالب أو الطفل وأوقاتها ونقاطها ومجموع النقاط، وإنشاء تقرير PDF.</p>
-            </div>
-            <div class="egitimci-avatar-badge" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
+          <div class="info-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduIntroAccBody">
+              <div class="edu-accordion-head-text">
+                <div class="abdest-header-kicker">نظام متابعة المربي وولي الأمر</div>
+                <h2 class="abdest-header-title">يُرجى القراءة</h2>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduIntroAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p class="abdest-header-desc" style="margin:0;">لا توجد كلمة مرور منفصلة لهذه الصفحة في هذا النظام. الرقم الشخصي المكون من 10 أرقام الممنوح للمستخدم لا يكون إلا لدى المستخدم ومن يشاركه إياه من معلم أو ولي أمر. بإدخال الرقم المكون من 10 أرقام أدناه يمكنك عرض الصلوات التي أداها الطالب أو الطفل وأوقاتها ونقاطها ومجموع النقاط، وإنشاء تقرير PDF.</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="info-box attention-box">
-            <span class="setting-label" style="color:var(--primary);">تنبيه</span>
-            <p style="margin:0;">يمكن لمن يؤدون الصلاة دون استخدام التطبيق أيضًا الانتقال مباشرةً إلى الخطوة الأخيرة من تبويب <strong>الخطوات</strong> في أي صفحة صلاة وتعبئة نموذج التسجيل لجمع النقاط. لذلك فإن تعبئة النموذج لا تعني بالضرورة أن الصلاة أُديت خطوة بخطوة بمساعدة التطبيق.</p>
+          <div class="info-box attention-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduAttentionAccBody">
+              <span class="setting-label edu-accordion-title-accent">تنبيه</span>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduAttentionAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p style="margin:0;">يمكن لمن يؤدون الصلاة دون استخدام التطبيق أيضًا الانتقال مباشرةً إلى الخطوة الأخيرة من تبويب <strong>الخطوات</strong> في أي صفحة صلاة وتعبئة نموذج التسجيل لجمع النقاط. لذلك فإن تعبئة النموذج لا تعني بالضرورة أن الصلاة أُديت خطوة بخطوة بمساعدة التطبيق.</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="info-box">
@@ -481,7 +499,6 @@
         <section id="vakitlerView" class="view hidden" aria-label="مواقيت الصلاة">
           <div class="info-box">
             <span class="setting-label">اختيار الموقع (الدولة / الولاية / المدينة / حول العالم)</span>
-            <p>يمكنك الاختيار من بين جميع الولايات الـ 81 والمناطق الـ 973 في تركيا، وكذلك جميع الدول والمدن حول العالم، أو العثور على أي منطقة فورًا عبر مربع البحث.</p>
             <div class="vakit-search-wrap">
               <label class="form-label" for="vakitSearchInput">بحث سريع عن الموقع حول العالم (الولاية / المنطقة / المدينة)</label>
               <div class="vakit-search-row">
@@ -512,14 +529,25 @@
             <div id="vakitTzPill" class="tz-meta-pill">المنطقة الزمنية: Europe/Istanbul</div>
           </div>
 
-          <div class="info-box">
-            <div class="vakit-times-header">
-              <div>
-                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">مواقيت الصلاة اليومية</span>
-                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+          <div class="info-box edu-accordion-card vakit-daily-accordion" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="vakitDailyAccBody">
+              <div class="edu-accordion-head-text">
+                <span class="abdest-header-kicker vakit-daily-acc-kicker">مواقيت الصلاة اليومية</span>
+                <span class="setting-label vakit-daily-acc-title" id="vakitLocationHeading">مواقيت الصلاة اليومية</span>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="vakitDailyAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <div id="vakitTimesList" class="vakit-times-list"></div>
+                </div>
               </div>
             </div>
-            <div id="vakitTimesList" class="vakit-times-list"></div>
           </div>
         </section>
 
@@ -673,13 +701,11 @@
         <section id="settingsView" class="view hidden" aria-label="الإعدادات">
           <div class="info-box">
             <span class="setting-label">لغة التطبيق / Language</span>
-            <p>اختر لغة التطبيق. عند تغيير اللغة ستواصل من الصفحة التي تتواجد فيها.</p>
             <div class="pill-row" id="langRow"></div>
           </div>
 
           <div class="info-box">
             <span class="setting-label">المظهر (السمة)</span>
-            <p>اختر الوضع الفاتح أو الوضع الداكن (الليلي).</p>
             <div class="pill-row" id="themeRow">
               <button class="pill-btn active" type="button" data-theme="light">الوضع الفاتح</button>
               <button class="pill-btn" type="button" data-theme="dark">الوضع الليلي</button>
@@ -688,7 +714,6 @@
 
           <div class="info-box">
             <span class="setting-label">اختيار الجنس</span>
-            <p>تُعرض رسومات هيئات الصلاة وفقًا للجنس الذي تختاره.</p>
             <div class="pill-row" id="genderRow">
               <button class="pill-btn active" type="button" data-gender="e">ذكر</button>
               <button class="pill-btn" type="button" data-gender="k">أنثى</button>
@@ -697,7 +722,6 @@
 
           <div class="info-box">
             <span class="setting-label">حجم الخط</span>
-            <p>اضبط حجم خطوط القراءة والمعنى والشرح.</p>
             <div class="pill-row" id="fontScaleRow">
               <button class="pill-btn" type="button" data-scale="0.9">صغير</button>
               <button class="pill-btn active" type="button" data-scale="1">عادي</button>
@@ -707,7 +731,6 @@
 
           <div class="info-box">
             <span class="setting-label">الدليل الصوتي</span>
-            <p>اختر القراءة الصوتية أو نغمة تنبيه هادئة عند الانتقال بين الخطوات.</p>
             <div class="pill-row" id="audioModeRow">
               <button class="pill-btn active" type="button" data-audio="voice">قراءة صوتية</button>
               <button class="pill-btn" type="button" data-audio="chime">نغمة انتقال</button>
@@ -717,7 +740,6 @@
 
           <div class="info-box">
             <span class="setting-label">سرعة الانتقال التلقائي</span>
-            <p>حدد سرعة الانتقال إلى الخطوة التالية أثناء تفعيل زر التشغيل (▶).</p>
             <div class="pill-row" id="speedSettingRow">
               <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
               <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
@@ -728,7 +750,6 @@
 
           <div class="info-box">
             <span class="setting-label">طبقات العرض</span>
-            <p>اختر النصوص التي ترغب في عرضها على شاشة خطوات الصلاة.</p>
             <div class="toggle-list">
               <div class="toggle-row">
                 <span class="toggle-text">النص العربي</span>
@@ -791,8 +812,8 @@ window.NAMAZ_I18N = {
     "vakitlerTitle": "مواقيت الصلاة",
     "kayitEyebrow": "المتابعة بالنقاط",
     "kayitTitle": "شاشة تسجيل الصلاة",
-    "settingsEyebrow": "التفضيلات",
-    "settingsTitle": "إعدادات المظهر والصوت"
+    "settingsEyebrow": "الإعدادات",
+    "settingsTitle": "الإشعارات والمنبه والمظهر"
   },
 
   "texts": {

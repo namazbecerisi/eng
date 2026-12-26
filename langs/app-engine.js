@@ -1165,6 +1165,7 @@
   }
 
   function showView(viewId) {
+    if (typeof isTrAlarmRingLocked === 'function' && isTrAlarmRingLocked()) return;
     const TB = I18N.topbar || {};
     if (appState.currentView !== 'settingsView' && viewId === 'settingsView') {
       appState.prevView = appState.currentView;
@@ -1177,6 +1178,9 @@
     if (appState.currentView === 'vakitlerView' && viewId !== 'vakitlerView') {
       stopVakitCalendarTimer();
       stopQiblaCompass();
+      closeAlarmEditorPage();
+      if (typeof closeAlarmQuickActionModal === 'function') closeAlarmQuickActionModal();
+      if (typeof closeAlarmInfoModal === 'function') closeAlarmInfoModal();
     }
     appState.currentView = viewId;
 
@@ -1219,13 +1223,39 @@
       } else if (viewId === 'settingsView') {
         updateTopbar(TB.settingsEyebrow, TB.settingsTitle, true);
         refreshPersistentNotifToggleUi();
-        refreshSettingsAlertSoundSelectionUi();
       }
+    }
+    if (typeof syncAlarmFabVisibility === 'function') {
+      syncAlarmFabVisibility();
     }
     persistNavState();
   }
 
+  function ensureUnifiedSartlarTabBar() {
+    const container = document.querySelector('#sartlarView .sartlar-tab-container');
+    if (!container || container.dataset.unifiedTabs === '1') return;
+    container.dataset.unifiedTabs = '1';
+    container.classList.add('vakit-tabs-bar');
+    container.setAttribute('role', 'tablist');
+
+    const tabAbdest = el('sartlarMainTabAbdest');
+    const tabSartlar = el('sartlarMainTabSartlar');
+    const tabBilgiler = el('sartlarMainTabBilgiler');
+    const ordered = [tabAbdest, tabSartlar, tabBilgiler].filter(Boolean);
+    ordered.forEach(function (btn) {
+      btn.classList.add('vakit-tab-btn');
+      btn.setAttribute('role', 'tab');
+      container.appendChild(btn);
+    });
+    container.querySelectorAll('.sartlar-sub-tab-bar, .sartlar-main-tab-bar').forEach(function (wrap) {
+      if (wrap && wrap.parentNode === container && wrap.children.length === 0) {
+        wrap.parentNode.removeChild(wrap);
+      }
+    });
+  }
+
   function renderSartlarCombined() {
+    ensureUnifiedSartlarTabBar();
     const tab = appState.sartlarMainTab || 'abdest';
     const tabAbdest = el('sartlarMainTabAbdest');
     const tabSartlar = el('sartlarMainTabSartlar');
@@ -1235,9 +1265,18 @@
     const contentNamaz = el('sartlarNamazContent');
     const contentBilgiler = el('sartlarBilgilerContent');
 
-    if (tabAbdest) tabAbdest.classList.toggle('active', tab === 'abdest');
-    if (tabSartlar) tabSartlar.classList.toggle('active', tab === 'sartlar');
-    if (tabBilgiler) tabBilgiler.classList.toggle('active', tab === 'bilgiler');
+    if (tabAbdest) {
+      tabAbdest.classList.toggle('active', tab === 'abdest');
+      tabAbdest.setAttribute('aria-selected', tab === 'abdest' ? 'true' : 'false');
+    }
+    if (tabSartlar) {
+      tabSartlar.classList.toggle('active', tab === 'sartlar');
+      tabSartlar.setAttribute('aria-selected', tab === 'sartlar' ? 'true' : 'false');
+    }
+    if (tabBilgiler) {
+      tabBilgiler.classList.toggle('active', tab === 'bilgiler');
+      tabBilgiler.setAttribute('aria-selected', tab === 'bilgiler' ? 'true' : 'false');
+    }
 
     if (contentAbdest) contentAbdest.classList.toggle('hidden', tab !== 'abdest');
     if (contentNamaz) contentNamaz.classList.toggle('hidden', tab !== 'sartlar');
@@ -2474,6 +2513,9 @@
   }
 
   function handleBackNavigation() {
+    if (typeof isTrAlarmRingLocked === 'function' && isTrAlarmRingLocked()) {
+      return true;
+    }
     const updateModal = el('appUpdateModal');
     if (updateModal && !updateModal.classList.contains('hidden')) {
       if (updateModal.dataset.forceUpdate === '1') {
@@ -2508,6 +2550,33 @@
     const kayitDelBox = el('kayitDeleteConfirmBox');
     if (kayitDelBox && !kayitDelBox.classList.contains('hidden')) {
       hideKayitDeleteConfirm();
+      return true;
+    }
+    const alarmRinging = el('alarmRingingOverlay');
+    if (alarmRinging && !alarmRinging.classList.contains('hidden')) {
+      const hadithStage = el('alarmRingHadithStage');
+      const mathStage = el('alarmRingMathStage');
+      if (
+        (hadithStage && !hadithStage.classList.contains('hidden')) ||
+        (mathStage && !mathStage.classList.contains('hidden'))
+      ) {
+        showAlarmRingMainStage();
+      }
+      return true;
+    }
+    const alarmEditor = el('alarmEditorPage');
+    if (alarmEditor && !alarmEditor.classList.contains('hidden')) {
+      closeAlarmEditorPage();
+      return true;
+    }
+    const alarmQuickModal = el('alarmQuickActionModal');
+    if (alarmQuickModal && !alarmQuickModal.classList.contains('hidden')) {
+      closeAlarmQuickActionModal();
+      return true;
+    }
+    const alarmInfoModal = el('alarmInfoModal');
+    if (alarmInfoModal && !alarmInfoModal.classList.contains('hidden')) {
+      closeAlarmInfoModal();
       return true;
     }
     const convTimesModal = el('vakitConvTimesModal');
@@ -2970,6 +3039,19 @@
 
     ensureBatchEducatorSection();
 
+    document.querySelectorAll('[data-edu-accordion]').forEach(function (card) {
+      const trigger = card.querySelector('.edu-accordion-trigger');
+      const panel = card.querySelector('.edu-accordion-panel');
+      if (!trigger || !panel || trigger.dataset.accBound === '1') return;
+      trigger.dataset.accBound = '1';
+      trigger.addEventListener('click', function () {
+        const nextOpen = !card.classList.contains('is-open');
+        card.classList.toggle('is-open', nextOpen);
+        trigger.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+        panel.setAttribute('aria-hidden', nextOpen ? 'false' : 'true');
+      });
+    });
+
     renderLanguageSelector();
 
     document.querySelectorAll('#themeRow .pill-btn').forEach(function (btn) {
@@ -3093,7 +3175,6 @@
         '</span>' +
         '<span class="settings-notif-link-body">' +
           '<span class="settings-notif-link-title">' + escapeHtml(S.cardTitle) + '</span>' +
-          '<span class="settings-notif-link-sub">' + escapeHtml(S.calendarHint) + '</span>' +
         '</span>' +
         '<svg class="settings-notif-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
           '<polyline points="9 6 15 12 9 18"></polyline>' +
@@ -3107,6 +3188,38 @@
       navBtn.addEventListener('click', function () {
         openVakitTabFromExternal('calendar');
       });
+    }
+
+    if (!el('settingsAlarmLinkBox')) {
+      const A = getAlarmI18n();
+      const alarmBox = document.createElement('div');
+      alarmBox.id = 'settingsAlarmLinkBox';
+      alarmBox.className = 'info-box settings-alarm-link-box';
+      alarmBox.innerHTML =
+        '<button id="settingsAlarmLinkBtn" type="button" class="settings-notif-link-btn">' +
+          '<span class="settings-notif-link-icon" aria-hidden="true">' +
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+              '<circle cx="12" cy="13" r="8"/>' +
+              '<polyline points="12 9 12 13 15 15"/>' +
+              '<path d="M5 3 2 6"/>' +
+              '<path d="m22 6-3-3"/>' +
+            '</svg>' +
+          '</span>' +
+          '<span class="settings-notif-link-body">' +
+            '<span class="settings-notif-link-title">' + escapeHtml(A.settingsTitle) + '</span>' +
+          '</span>' +
+          '<svg class="settings-notif-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<polyline points="9 6 15 12 9 18"></polyline>' +
+          '</svg>' +
+        '</button>';
+      box.insertAdjacentElement('afterend', alarmBox);
+
+      const alarmNavBtn = el('settingsAlarmLinkBtn');
+      if (alarmNavBtn) {
+        alarmNavBtn.addEventListener('click', function () {
+          openVakitTabFromExternal('alarm');
+        });
+      }
     }
   }
 
@@ -5113,9 +5226,10 @@
 
   const VAKIT_TABS_I18N = {
     tr: {
-      tabLocation: 'Konum Seçimi',
-      tabCalendar: 'Takvim',
-      tabCompass: 'Pusula',
+      tabLocation: 'Konum\nSeçimi',
+      tabCalendar: 'Vakit\nBildirimi',
+      tabCompass: 'Kıble\nPusulası',
+      tabAlarm: 'Namaz\nAlarmı',
       backToday: 'Bugüne Dön',
       prevDay: 'Önceki gün',
       nextDay: 'Sonraki gün',
@@ -5131,9 +5245,10 @@
       north: 'K', east: 'D', south: 'G', west: 'B'
     },
     en: {
-      tabLocation: 'Location',
-      tabCalendar: 'Calendar',
-      tabCompass: 'Compass',
+      tabLocation: 'Location\nSelection',
+      tabCalendar: 'Prayer\nAlerts',
+      tabCompass: 'Qibla\nCompass',
+      tabAlarm: 'Prayer\nAlarm',
       backToday: 'Back to Today',
       prevDay: 'Previous day',
       nextDay: 'Next day',
@@ -5149,9 +5264,10 @@
       north: 'N', east: 'E', south: 'S', west: 'W'
     },
     ru: {
-      tabLocation: 'Локация',
-      tabCalendar: 'Календарь',
-      tabCompass: 'Компас',
+      tabLocation: 'Выбор\nместа',
+      tabCalendar: 'Сигнал\nвремён',
+      tabCompass: 'Компас\nКиблы',
+      tabAlarm: 'Будильник\nнамаза',
       backToday: 'К сегодняшнему дню',
       prevDay: 'Предыдущий день',
       nextDay: 'Следующий день',
@@ -5167,9 +5283,10 @@
       north: 'С', east: 'В', south: 'Ю', west: 'З'
     },
     ar: {
-      tabLocation: 'اختيار الموقع',
-      tabCalendar: 'التقويم',
-      tabCompass: 'البوصلة',
+      tabLocation: 'اختيار\nالموقع',
+      tabCalendar: 'تنبيهات\nالأوقات',
+      tabCompass: 'بوصلة\nالقبلة',
+      tabAlarm: 'منبه\nالصلاة',
       backToday: 'العودة لليوم',
       prevDay: 'اليوم السابق',
       nextDay: 'اليوم التالي',
@@ -5185,9 +5302,10 @@
       north: 'ش', east: 'ق', south: 'ج', west: 'غ'
     },
     de: {
-      tabLocation: 'Standort',
-      tabCalendar: 'Kalender',
-      tabCompass: 'Kompass',
+      tabLocation: 'Standort\nAuswahl',
+      tabCalendar: 'Zeit-\nHinweise',
+      tabCompass: 'Qibla\nKompass',
+      tabAlarm: 'Gebets-\nwecker',
       backToday: 'Zurück zu heute',
       prevDay: 'Vorheriger Tag',
       nextDay: 'Nächster Tag',
@@ -5203,9 +5321,10 @@
       north: 'N', east: 'O', south: 'S', west: 'W'
     },
     fr: {
-      tabLocation: 'Position',
-      tabCalendar: 'Calendrier',
-      tabCompass: 'Boussole',
+      tabLocation: 'Choix du\nLieu',
+      tabCalendar: 'Alertes\nHoraires',
+      tabCompass: 'Boussole\nQibla',
+      tabAlarm: 'Alarme\nPrière',
       backToday: 'Revenir à aujourd\'hui',
       prevDay: 'Jour précédent',
       nextDay: 'Jour suivant',
@@ -5221,9 +5340,10 @@
       north: 'N', east: 'E', south: 'S', west: 'O'
     },
     es: {
-      tabLocation: 'Ubicación',
-      tabCalendar: 'Calendario',
-      tabCompass: 'Brújula',
+      tabLocation: 'Elegir\nLugar',
+      tabCalendar: 'Avisos de\nHorario',
+      tabCompass: 'Brújula\nQibla',
+      tabAlarm: 'Alarma\nOración',
       backToday: 'Volver a hoy',
       prevDay: 'Día anterior',
       nextDay: 'Día siguiente',
@@ -5239,9 +5359,10 @@
       north: 'N', east: 'E', south: 'S', west: 'O'
     },
     pt: {
-      tabLocation: 'Localização',
-      tabCalendar: 'Calendário',
-      tabCompass: 'Bússola',
+      tabLocation: 'Escolher\nLocal',
+      tabCalendar: 'Alertas de\nHorário',
+      tabCompass: 'Bússola\nQibla',
+      tabAlarm: 'Alarme\nOração',
       backToday: 'Voltar para hoje',
       prevDay: 'Dia anterior',
       nextDay: 'Próximo dia',
@@ -5257,9 +5378,10 @@
       north: 'N', east: 'L', south: 'S', west: 'O'
     },
     zh: {
-      tabLocation: '位置选择',
-      tabCalendar: '日历',
-      tabCompass: '指南针',
+      tabLocation: '位置\n选择',
+      tabCalendar: '礼拜\n提醒',
+      tabCompass: '朝向\n指南针',
+      tabAlarm: '礼拜\n闹钟',
       backToday: '返回今天',
       prevDay: '前一天',
       nextDay: '后一天',
@@ -5275,9 +5397,10 @@
       north: '北', east: '东', south: '南', west: '西'
     },
     ku: {
-      tabLocation: 'Hilbijartina Cih',
-      tabCalendar: 'Salname',
-      tabCompass: 'Qiblename',
+      tabLocation: 'Cih\nHilbijêre',
+      tabCalendar: 'Agahiya\nDeman',
+      tabCompass: 'Pûsulaya\nQibleyê',
+      tabAlarm: 'Alarma\nNimêjê',
       backToday: 'Vegere Îro',
       prevDay: 'Roja berê',
       nextDay: 'Roja din',
@@ -5293,9 +5416,10 @@
       north: 'B', east: 'R', south: 'Baş', west: 'Ro'
     },
     hi: {
-      tabLocation: 'स्थान चयन',
-      tabCalendar: 'कैलेंडर',
-      tabCompass: 'कंपास',
+      tabLocation: 'स्थान\nचयन',
+      tabCalendar: 'समय\nसूचना',
+      tabCompass: 'क़िबला\nकंपास',
+      tabAlarm: 'नमाज़\nअलार्म',
       backToday: 'आज पर लौटें',
       prevDay: 'पिछला दिन',
       nextDay: 'अगला दिन',
@@ -5311,9 +5435,10 @@
       north: 'उ', east: 'पू', south: 'द', west: 'प'
     },
     ur: {
-      tabLocation: 'مقام کا انتخاب',
-      tabCalendar: 'کیلنڈر',
-      tabCompass: 'قبلہ نما',
+      tabLocation: 'مقام کا\nانتخاب',
+      tabCalendar: 'اوقات کی\nاطلاع',
+      tabCompass: 'قبلہ\nنما',
+      tabAlarm: 'نماز\nالارم',
       backToday: 'آج پر واپس جائیں',
       prevDay: 'پچھلا دن',
       nextDay: 'اگلا دن',
@@ -5329,9 +5454,10 @@
       north: 'ش', east: 'م', south: 'ج', west: 'غ'
     },
     bn: {
-      tabLocation: 'অবস্থান নির্বাচন',
-      tabCalendar: 'ক্যালেন্ডার',
-      tabCompass: 'কম্পাস',
+      tabLocation: 'অবস্থান\nনির্বাচন',
+      tabCalendar: 'ওয়াক্ত\nসতর্কতা',
+      tabCompass: 'কিবলা\nকম্পাস',
+      tabAlarm: 'নামাজ\nঅ্যালার্ম',
       backToday: 'আজে ফিরে যান',
       prevDay: 'আগের দিন',
       nextDay: 'পরের দিন',
@@ -5347,9 +5473,10 @@
       north: 'উ', east: 'পূ', south: 'দ', west: 'প'
     },
     id: {
-      tabLocation: 'Pilih Lokasi',
-      tabCalendar: 'Kalender',
-      tabCompass: 'Kompas',
+      tabLocation: 'Pilih\nLokasi',
+      tabCalendar: 'Notifikasi\nWaktu',
+      tabCompass: 'Kompas\nKiblat',
+      tabAlarm: 'Alarm\nSalat',
       backToday: 'Kembali ke Hari Ini',
       prevDay: 'Hari sebelumnya',
       nextDay: 'Hari berikutnya',
@@ -5365,9 +5492,10 @@
       north: 'U', east: 'T', south: 'S', west: 'B'
     },
     ko: {
-      tabLocation: '위치 선택',
-      tabCalendar: '달력',
-      tabCompass: '나침반',
+      tabLocation: '위치\n선택',
+      tabCalendar: '예배시간\n알림',
+      tabCompass: '키블라\n나침반',
+      tabAlarm: '예배\n알람',
       backToday: '오늘로 돌아가기',
       prevDay: '이전 날',
       nextDay: '다음 날',
@@ -5383,9 +5511,10 @@
       north: '북', east: '동', south: '남', west: '서'
     },
     sq: {
-      tabLocation: "Vendndodhja",
-      tabCalendar: "Kalendari",
-      tabCompass: "Busulla",
+      tabLocation: "Zgjedhja e\nVendit",
+      tabCalendar: "Njoftimi i\nKohëve",
+      tabCompass: "Busulla e\nKibles",
+      tabAlarm: "Alarmi i\nNamazit",
       backToday: "Kthehu te Sot",
       prevDay: "Dita e mëparshme",
       nextDay: "Dita tjetër",
@@ -5401,9 +5530,10 @@
       north: "V", east: "L", south: "J", west: "P"
     },
     az: {
-      tabLocation: "Məkan Seçimi",
-      tabCalendar: "Təqvim",
-      tabCompass: "Kompas",
+      tabLocation: "Məkan\nSeçimi",
+      tabCalendar: "Vaxt\nBildirişi",
+      tabCompass: "Qiblə\nKompası",
+      tabAlarm: "Namaz\nZəngi",
       backToday: "Bu Günə Qayıt",
       prevDay: "Əvvəlki gün",
       nextDay: "Növbəti gün",
@@ -5419,9 +5549,10 @@
       north: "Ş", east: "Şq", south: "C", west: "Q"
     },
     bg: {
-      tabLocation: "Местоположение",
-      tabCalendar: "Календар",
-      tabCompass: "Компас",
+      tabLocation: "Избор на\nмясто",
+      tabCalendar: "Сигнал за\nвреме",
+      tabCompass: "Компас за\nКибла",
+      tabAlarm: "Аларма за\nнамаз",
       backToday: "Към днес",
       prevDay: "Предишен ден",
       nextDay: "Следващ ден",
@@ -5437,9 +5568,10 @@
       north: "С", east: "И", south: "Ю", west: "З"
     },
     fa: {
-      tabLocation: "انتخاب موقعیت",
-      tabCalendar: "تقویم",
-      tabCompass: "قبله‌نما",
+      tabLocation: "انتخاب\nموقعیت",
+      tabCalendar: "اعلان\nاوقات",
+      tabCompass: "قطب‌نمای\nقبله",
+      tabAlarm: "زنگ\nنماز",
       backToday: "بازگشت به امروز",
       prevDay: "روز قبل",
       nextDay: "روز بعد",
@@ -5455,9 +5587,10 @@
       north: "ش", east: "خ", south: "ج", west: "غ"
     },
     fil: {
-      tabLocation: "Lokasyon",
-      tabCalendar: "Kalendaryo",
-      tabCompass: "Kumpas",
+      tabLocation: "Piliin ang\nLokasyon",
+      tabCalendar: "Abiso sa\nOras",
+      tabCompass: "Kumpas ng\nQibla",
+      tabAlarm: "Alarm sa\nSalah",
       backToday: "Bumalik sa Ngayon",
       prevDay: "Nakaraang araw",
       nextDay: "Susunod na araw",
@@ -5473,9 +5606,10 @@
       north: "H", east: "S", south: "T", west: "K"
     },
     hr: {
-      tabLocation: "Lokacija",
-      tabCalendar: "Kalendar",
-      tabCompass: "Kompas",
+      tabLocation: "Odabir\nlokacije",
+      tabCalendar: "Obavijest\nvremena",
+      tabCompass: "Kompas\nKible",
+      tabAlarm: "Alarm za\nnamaz",
       backToday: "Natrag na danas",
       prevDay: "Prethodni dan",
       nextDay: "Sljedeći dan",
@@ -5491,9 +5625,10 @@
       north: "S", east: "I", south: "J", west: "Z"
     },
     he: {
-      tabLocation: "בחירת מיקום",
-      tabCalendar: "לוח שנה",
-      tabCompass: "מצפן",
+      tabLocation: "בחירת\nמיקום",
+      tabCalendar: "התראות\nזמנים",
+      tabCompass: "מצפן\nקיבלה",
+      tabAlarm: "שעון\nתפילה",
       backToday: "חזרה להיום",
       prevDay: "היום הקודם",
       nextDay: "היום הבא",
@@ -5509,9 +5644,10 @@
       north: "צ", east: "מז", south: "ד", west: "מע"
     },
     it: {
-      tabLocation: "Posizione",
-      tabCalendar: "Calendario",
-      tabCompass: "Bussola",
+      tabLocation: "Scelta\nLuogo",
+      tabCalendar: "Avvisi\nOrari",
+      tabCompass: "Bussola\nQibla",
+      tabAlarm: "Sveglia\nPreghiera",
       backToday: "Torna a Oggi",
       prevDay: "Giorno precedente",
       nextDay: "Giorno successivo",
@@ -5527,9 +5663,10 @@
       north: "N", east: "E", south: "S", west: "O"
     },
     ja: {
-      tabLocation: "地域選択",
-      tabCalendar: "カレンダー",
-      tabCompass: "コンパス",
+      tabLocation: "地域\n選択",
+      tabCalendar: "礼拝時間\n通知",
+      tabCompass: "キブラ\nコンパス",
+      tabAlarm: "礼拝\nアラーム",
       backToday: "今日に戻る",
       prevDay: "前日",
       nextDay: "翌日",
@@ -5545,9 +5682,10 @@
       north: "北", east: "東", south: "南", west: "西"
     },
     ky: {
-      tabLocation: "Жайгашкан жер",
-      tabCalendar: "Календарь",
-      tabCompass: "Компас",
+      tabLocation: "Жайгашуу\nтандоо",
+      tabCalendar: "Убакыт\nэскертүү",
+      tabCompass: "Кыбыла\nкомпасы",
+      tabAlarm: "Намаз\nойготкуч",
       backToday: "Бүгүнгө кайтуу",
       prevDay: "Мурунку күн",
       nextDay: "Кийинки күн",
@@ -5563,9 +5701,10 @@
       north: "Тн", east: "Ч", south: "Тш", west: "Б"
     },
     ms: {
-      tabLocation: "Pilihan Lokasi",
-      tabCalendar: "Takwim",
-      tabCompass: "Kompas",
+      tabLocation: "Pilihan\nLokasi",
+      tabCalendar: "Notifikasi\nWaktu",
+      tabCompass: "Kompas\nKiblat",
+      tabAlarm: "Penggera\nSolat",
       backToday: "Kembali ke Hari Ini",
       prevDay: "Hari sebelumnya",
       nextDay: "Hari berikutnya",
@@ -5581,9 +5720,10 @@
       north: "U", east: "T", south: "S", west: "B"
     },
     uz: {
-      tabLocation: "Joylashuv",
-      tabCalendar: "Taqvim",
-      tabCompass: "Kompas",
+      tabLocation: "Joylashuv\ntanlash",
+      tabCalendar: "Vaqt\nbildirish",
+      tabCompass: "Qibla\nkompasi",
+      tabAlarm: "Namoz\nbudilnigi",
       backToday: "Bugunga qaytish",
       prevDay: "Oldingi kun",
       nextDay: "Keyingi kun",
@@ -5599,9 +5739,10 @@
       north: "Shm", east: "Shq", south: "J", west: "Gʻ"
     },
     ps: {
-      tabLocation: "موقعیت ټاکل",
-      tabCalendar: "جنتري",
-      tabCompass: "قبله‌نما",
+      tabLocation: "موقعیت\nټاکل",
+      tabCalendar: "د وختونو\nخبرتیا",
+      tabCompass: "د قبلې\nقطب‌نما",
+      tabAlarm: "د لمانځه\nالارم",
       backToday: "نن ته ستنېدل",
       prevDay: "تېره ورځ",
       nextDay: "سبا ورځ",
@@ -5617,9 +5758,10 @@
       north: "ش", east: "خ", south: "س", west: "ل"
     },
     sw: {
-      tabLocation: "Chagua Eneo",
-      tabCalendar: "Kalenda",
-      tabCompass: "Dira",
+      tabLocation: "Chagua\nEneo",
+      tabCalendar: "Taarifa\nNyakati",
+      tabCompass: "Dira ya\nKibla",
+      tabAlarm: "Kengele\nSwala",
       backToday: "Rudi Leo",
       prevDay: "Siku iliyotangulia",
       nextDay: "Siku inayofuata",
@@ -5635,9 +5777,10 @@
       north: "Ks", east: "Ms", south: "Ku", west: "Mg"
     },
     el: {
-      tabLocation: "Τοποθεσία",
-      tabCalendar: "Ημερολόγιο",
-      tabCompass: "Πυξίδα",
+      tabLocation: "Επιλογή\nΘέσης",
+      tabCalendar: "Ειδοποίηση\nΩρών",
+      tabCompass: "Πυξίδα\nΚίμπλα",
+      tabAlarm: "Ξυπνητήρι\nΠροσευχής",
       backToday: "Επιστροφή στο Σήμερα",
       prevDay: "Προηγούμενη ημέρα",
       nextDay: "Επόμενη ημέρα",
@@ -6524,9 +6667,51 @@
   let __vakitCalCurrentTimes = null;
   let __vakitCalTodayIso = '';
 
+  const QIBLA_MODERN_I18N = {
+    tr: { modeUpright: 'Dik Görünüm', modeClassic: 'Klasik Pusula', locPrefix: 'Seçili Konum', srcHighAcc: 'Yüksek Hassasiyet', srcOnlineCity: 'Seçili Şehir', srcOfflineCity: 'Çevrimdışı • Seçili Şehir', uprightHint: 'Telefonu karşınızda dik tutarak yavaşça dönün', calibWarn: 'Telefonu 8 şeklinde çevirerek kalibre edin', staticNorthTpl: 'Pusula sensörü yok. Kuzeyden {deg}° saat yönünde' },
+    en: { modeUpright: 'Upright View', modeClassic: 'Classic Compass', locPrefix: 'Selected Location', srcHighAcc: 'High Accuracy', srcOnlineCity: 'Selected City', srcOfflineCity: 'Offline • Selected City', uprightHint: 'Hold your phone upright in front of you and turn slowly', calibWarn: 'Move phone in a figure-8 motion to calibrate', staticNorthTpl: 'Compass sensor unavailable. {deg}° clockwise from North' },
+    ru: { modeUpright: 'Вертикально', modeClassic: 'Классический', locPrefix: 'Выбранный город', srcHighAcc: 'Высокая точность', srcOnlineCity: 'Выбранный город', srcOfflineCity: 'Офлайн • Выбранный город', uprightHint: 'Держите телефон вертикально перед собой и плавно поворачивайтесь', calibWarn: 'Опишите телефоном восьмёрку для калибровки', staticNorthTpl: 'Датчик компаса недоступен. {deg}° по часовой от Севера' },
+    ar: { modeUpright: 'الوضع العمودي', modeClassic: 'البوصلة الكلاسيكية', locPrefix: 'الموقع المحدد', srcHighAcc: 'دقة عالية', srcOnlineCity: 'المدينة المحددة', srcOfflineCity: 'دون إنترنت • المدينة المحددة', uprightHint: 'أمسك الهاتف عمودياً أمامك واستدر ببطء نحو القبلة', calibWarn: 'حرّك الهاتف بشكل الرقم 8 للمعايرة', staticNorthTpl: 'مستشعر البوصلة غير متوفر. {deg}° باتجاه عقارب الساعة من الشمال' },
+    de: { modeUpright: 'Aufrecht', modeClassic: 'Klassisch', locPrefix: 'Ausgewählter Ort', srcHighAcc: 'Hohe Genauigkeit', srcOnlineCity: 'Ausgewählte Stadt', srcOfflineCity: 'Offline • Ausgewählte Stadt', uprightHint: 'Halten Sie das Telefon aufrecht vor sich und drehen Sie sich langsam', calibWarn: 'Telefon zur Kalibrierung in einer 8 bewegen', staticNorthTpl: 'Kein Kompasssensor. {deg}° im Uhrzeigersinn von Norden' },
+    fr: { modeUpright: 'Vue verticale', modeClassic: 'Boussole classique', locPrefix: 'Lieu sélectionné', srcHighAcc: 'Haute précision', srcOnlineCity: 'Ville sélectionnée', srcOfflineCity: 'Hors ligne • Ville sélectionnée', uprightHint: 'Tenez le téléphone droit devant vous et tournez lentement', calibWarn: 'Faites un mouvement en 8 pour calibrer', staticNorthTpl: 'Capteur indisponible. {deg}° dans le sens horaire depuis le Nord' },
+    es: { modeUpright: 'Vista vertical', modeClassic: 'Brújula clásica', locPrefix: 'Ubicación seleccionada', srcHighAcc: 'Alta precisión', srcOnlineCity: 'Ciudad seleccionada', srcOfflineCity: 'Sin conexión • Ciudad seleccionada', uprightHint: 'Sostenga el teléfono vertical frente a usted y gire suavemente', calibWarn: 'Mueva el teléfono en forma de 8 para calibrar', staticNorthTpl: 'Sin sensor de brújula. {deg}° en sentido horario desde el Norte' },
+    pt: { modeUpright: 'Modo Vertical', modeClassic: 'Bússola Clássica', locPrefix: 'Local selecionado', srcHighAcc: 'Alta precisão', srcOnlineCity: 'Cidade selecionada', srcOfflineCity: 'Offline • Cidade selecionada', uprightHint: 'Segure o telefone na vertical à sua frente e gire devagar', calibWarn: 'Mova o telefone em formato de 8 para calibrar', staticNorthTpl: 'Sensor indisponível. {deg}° no sentido horário a partir do Norte' },
+    zh: { modeUpright: '竖直视图', modeClassic: '经典指南针', locPrefix: '已选位置', srcHighAcc: '高精度', srcOnlineCity: '已选城市', srcOfflineCity: '离线 • 已选城市', uprightHint: '请将手机竖直举在身前并缓慢转身', calibWarn: '请将手机画“8”字进行校准', staticNorthTpl: '无指南针传感器。从正北顺时针 {deg}°' },
+    ku: { modeUpright: 'Dîtina Tîk', modeClassic: 'Pûsulaya Klasîk', locPrefix: 'Cihê Hilbijartî', srcHighAcc: 'Hestiyariya Bilind', srcOnlineCity: 'Bajarê Hilbijartî', srcOfflineCity: 'Bê înternet • Bajarê Hilbijartî', uprightHint: 'Telefonê li ber xwe tîk bigirin û hêdî bizivirin', calibWarn: 'Ji bo kalîbrasyonê telefonê bi şiklê 8 bizivirînin', staticNorthTpl: 'Sensora pûsulayê tune. Ji Bakur {deg}° bi aliyê saetê ve' },
+    hi: { modeUpright: 'सीधा दृश्य', modeClassic: 'क्लासिक कंपास', locPrefix: 'चयनित स्थान', srcHighAcc: 'उच्च सटीकता', srcOnlineCity: 'चयनित शहर', srcOfflineCity: 'ऑफ़लाइन • चयनित शहर', uprightHint: 'फ़ोन को अपने सामने सीधा पकड़ें और धीरे-धीरे घूमें', calibWarn: 'कैलिब्रेट करने के लिए फ़ोन को 8 के आकार में घुमाएँ', staticNorthTpl: 'कंपास सेंसर उपलब्ध नहीं। उत्तर से दक्षिणावर्त {deg}°' },
+    ur: { modeUpright: 'عمودی منظر', modeClassic: 'کلاسک قبلہ نما', locPrefix: 'منتخب مقام', srcHighAcc: 'اعلیٰ درستگی', srcOnlineCity: 'منتخب شہر', srcOfflineCity: 'آف لائن • منتخب شہر', uprightHint: 'فون کو اپنے سامنے سیدھا پکڑیں اور آہستہ گھومیں', calibWarn: 'کیلیبریشن کے لیے فون کو 8 کی شکل میں گھمائیں', staticNorthTpl: 'کمپاس سینسر دستیاب نہیں۔ شمال سے گھڑی کی سمت {deg}°' },
+    bn: { modeUpright: 'সোজা ভিউ', modeClassic: 'ক্লাসিক কম্পাস', locPrefix: 'নির্বাচিত অবস্থান', srcHighAcc: 'উচ্চ নির্ভুলতা', srcOnlineCity: 'নির্বাচিত শহর', srcOfflineCity: 'অফলাইন • নির্বাচিত শহর', uprightHint: 'ফোনটি আপনার সামনে সোজা ধরে ধীরে ধীরে ঘুরুন', calibWarn: 'ক্যালিব্রেট করতে ফোনটি ৮-এর মতো ঘোরান', staticNorthTpl: 'কম্পাস সেন্সর নেই। উত্তর থেকে ঘড়ির কাঁটার দিকে {deg}°' },
+    id: { modeUpright: 'Mode Tegak', modeClassic: 'Kompas Klasik', locPrefix: 'Lokasi Terpilih', srcHighAcc: 'Akurasi Tinggi', srcOnlineCity: 'Kota Terpilih', srcOfflineCity: 'Offline • Kota Terpilih', uprightHint: 'Pegang ponsel tegak di depan Anda lalu putar perlahan', calibWarn: 'Gerakkan ponsel membentuk angka 8 untuk kalibrasi', staticNorthTpl: 'Sensor kompas tidak tersedia. {deg}° searah jarum jam dari Utara' },
+    ko: { modeUpright: '세로 보기', modeClassic: '클래식 나침반', locPrefix: '선택된 위치', srcHighAcc: '높은 정확도', srcOnlineCity: '선택된 도시', srcOfflineCity: '오프라인 • 선택된 도시', uprightHint: '휴대폰을 눈높이로 세워 들고 천천히 회전하세요', calibWarn: '휴대폰을 8자 모양으로 흔들어 보정하세요', staticNorthTpl: '나침반 센서 없음. 북쪽에서 시계 방향 {deg}°' },
+    sq: { modeUpright: 'Pamje vertikale', modeClassic: 'Busull klasike', locPrefix: 'Vendndodhja', srcHighAcc: 'Saktësi e lartë', srcOnlineCity: 'Qyteti i zgjedhur', srcOfflineCity: 'Offline • Qyteti i zgjedhur', uprightHint: 'Mbajeni telefonin drejt para vetes dhe rrotullohuni ngadalë', calibWarn: 'Lëvizeni telefonin në formë 8 për kalibrim', staticNorthTpl: 'Pa sensor busulle. {deg}° në drejtim orar nga Veriu' },
+    az: { modeUpright: 'Dik Görünüş', modeClassic: 'Klassik Kompas', locPrefix: 'Seçilmiş Məkan', srcHighAcc: 'Yüksək Dəqiqlik', srcOnlineCity: 'Seçilmiş Şəhər', srcOfflineCity: 'Oflayn • Seçilmiş Şəhər', uprightHint: 'Telefonu qarşınızda dik tutaraq yavaşca dönün', calibWarn: 'Kalibrasiya üçün telefonu 8 şəklində çevirin', staticNorthTpl: 'Kompas sensoru yoxdur. Şimaldan saat əqrəbi yönündə {deg}°' },
+    bg: { modeUpright: 'Изправен изглед', modeClassic: 'Класически', locPrefix: 'Избрано място', srcHighAcc: 'Висока точност', srcOnlineCity: 'Избран град', srcOfflineCity: 'Офлайн • Избран град', uprightHint: 'Дръжте телефона изправен пред себе си и се завъртете бавно', calibWarn: 'Движете телефона във форма на 8 за калибриране', staticNorthTpl: 'Няма компасен сензор. {deg}° по часовника от Север' },
+    fa: { modeUpright: 'نمای عمودی', modeClassic: 'قطب‌نمای کلاسیک', locPrefix: 'مکان انتخاب‌شده', srcHighAcc: 'دقت بالا', srcOnlineCity: 'شهر انتخاب‌شده', srcOfflineCity: 'آفلاین • شهر انتخاب‌شده', uprightHint: 'گوشی را به‌صورت عمودی مقابل خود بگیرید و آرام بچرخید', calibWarn: 'برای کالیبراسیون گوشی را به شکل ۸ حرکت دهید', staticNorthTpl: 'حسگر قطب‌نما موجود نیست. {deg}° ساعت‌گرد از شمال' },
+    fil: { modeUpright: 'Patayong View', modeClassic: 'Klasikong Kumpas', locPrefix: 'Napiling Lokasyon', srcHighAcc: 'Mataas na Katumpakan', srcOnlineCity: 'Napiling Lungsod', srcOfflineCity: 'Offline • Napiling Lungsod', uprightHint: 'Hawakan nang patayo ang telepono sa harap mo at umikot nang dahan-dahan', calibWarn: 'Igalaw ang telepono nang hugis-8 para ma-calibrate', staticNorthTpl: 'Walang sensor ng kumpas. {deg}° pakanan mula sa Hilaga' },
+    hr: { modeUpright: 'Uspravni prikaz', modeClassic: 'Klasični kompas', locPrefix: 'Odabrana lokacija', srcHighAcc: 'Visoka preciznost', srcOnlineCity: 'Odabrani grad', srcOfflineCity: 'Offline • Odabrani grad', uprightHint: 'Držite telefon uspravno ispred sebe i polako se okrećite', calibWarn: 'Pomičite telefon u obliku broja 8 za kalibraciju', staticNorthTpl: 'Nema senzora kompasa. {deg}° u smjeru kazaljke od Sjevera' },
+    he: { modeUpright: 'תצוגה אנכית', modeClassic: 'מצפן קלאסי', locPrefix: 'מיקום נבחר', srcHighAcc: 'דיוק גבוה', srcOnlineCity: 'עיר נבחרת', srcOfflineCity: 'ללא אינטרנט • עיר נבחרת', uprightHint: 'החזק את הטלפון זקוף מולך והסתובב לאט', calibWarn: 'הזז את הטלפון בתנועת הספרה 8 לכיול', staticNorthTpl: 'חיישן מצפן אינו זמין. {deg}° בכיוון השעון מהצפון' },
+    it: { modeUpright: 'Vista Verticale', modeClassic: 'Bussola Classica', locPrefix: 'Posizione scelta', srcHighAcc: 'Alta precisione', srcOnlineCity: 'Città scelta', srcOfflineCity: 'Offline • Città scelta', uprightHint: 'Tieni il telefono in verticale davanti a te e ruota lentamente', calibWarn: 'Muovi il telefono a forma di 8 per calibrare', staticNorthTpl: 'Sensore bussola assente. {deg}° in senso orario da Nord' },
+    ja: { modeUpright: '縦持ちビュー', modeClassic: 'クラシック', locPrefix: '選択中の場所', srcHighAcc: '高精度', srcOnlineCity: '選択した都市', srcOfflineCity: 'オフライン • 選択都市', uprightHint: 'スマホを目の前に縦に構えてゆっくり回ってください', calibWarn: 'スマホを8の字に動かして調整してください', staticNorthTpl: 'コンパスセンサーなし。北から時計回りに {deg}°' },
+    ky: { modeUpright: 'Тик көрүнүш', modeClassic: 'Классикалык', locPrefix: 'Тандалган жай', srcHighAcc: 'Жогорку тактык', srcOnlineCity: 'Тандалган шаар', srcOfflineCity: 'Офлайн • Тандалган шаар', uprightHint: 'Телефонду алдыңызда тик кармап акырын бурулуңуз', calibWarn: 'Калибрлөө үчүн телефонду 8 түрүндө айлантыңыз', staticNorthTpl: 'Компас сенсору жок. Түндүктөн саат жебеси боюнча {deg}°' },
+    ms: { modeUpright: 'Mod Tegak', modeClassic: 'Kompas Klasik', locPrefix: 'Lokasi Dipilih', srcHighAcc: 'Ketepatan Tinggi', srcOnlineCity: 'Bandar Dipilih', srcOfflineCity: 'Luar Talian • Bandar Dipilih', uprightHint: 'Pegang telefon secara tegak di hadapan anda dan pusing perlahan', calibWarn: 'Gerakkan telefon dalam bentuk angka 8 untuk kalibrasi', staticNorthTpl: 'Tiada penderia kompas. {deg}° ikut arah jam dari Utara' },
+    uz: { modeUpright: 'Tik koʻrinish', modeClassic: 'Klassik kompas', locPrefix: 'Tanlangan joy', srcHighAcc: 'Yuqori aniqlik', srcOnlineCity: 'Tanlangan shahar', srcOfflineCity: 'Oflayn • Tanlangan shahar', uprightHint: 'Telefonni oldingizda tik ushlab asta buriling', calibWarn: 'Kalibrlash uchun telefonni 8 shaklida harakatlantiring', staticNorthTpl: 'Kompas datchigi yoʻq. Shimoldan soat strelkasi boʻyicha {deg}°' },
+    ps: { modeUpright: 'عمودي بڼه', modeClassic: 'کلاسیکه قبله‌نما', locPrefix: 'ټاکل شوی ځای', srcHighAcc: 'لوړ دقت', srcOnlineCity: 'ټاکل شوی ښار', srcOfflineCity: 'آفلاین • ټاکل شوی ښار', uprightHint: 'ټیلیفون خپل مخې ته مستقیم ونیسئ او ورو وګرځئ', calibWarn: 'د تنظیم لپاره ټیلیفون د ۸ په بڼه وګرځوئ', staticNorthTpl: 'د قطب‌نما سینسر نشته. له شمال څخه {deg}° د ساعت په لور' },
+    sw: { modeUpright: 'Mwonekano Wima', modeClassic: 'Dira ya Kawaida', locPrefix: 'Eneo Lililochaguliwa', srcHighAcc: 'Usahihi wa Juu', srcOnlineCity: 'Mji Uliochaguliwa', srcOfflineCity: 'Nje ya Mtandao • Mji Uliochaguliwa', uprightHint: 'Shika simu wima mbele yako na ugeuke polepole', calibWarn: 'Sogeza simu kwa umbo la 8 ili kurekebisha', staticNorthTpl: 'Hakuna sensa ya dira. {deg}° kwenda kulia kutoka Kaskazini' },
+    el: { modeUpright: 'Όρθια προβολή', modeClassic: 'Κλασική πυξίδα', locPrefix: 'Επιλεγμένη πόλη', srcHighAcc: 'Υψηλή ακρίβεια', srcOnlineCity: 'Επιλεγμένη πόλη', srcOfflineCity: 'Εκτός σύνδεσης • Πόλη', uprightHint: 'Κρατήστε το τηλέφωνο όρθιο μπροστά σας και περιστραφείτε αργά', calibWarn: 'Κινήστε το τηλέφωνο σε σχήμα 8 για βαθμονόμηση', staticNorthTpl: 'Χωρίς αισθητήρα πυξίδας. {deg}° δεξιόστροφα από τον Βορρά' }
+  };
+
+  function getQiblaModernI18n() {
+    return QIBLA_MODERN_I18N[CURRENT_LANG] || QIBLA_MODERN_I18N.en || QIBLA_MODERN_I18N.tr;
+  }
+
   let __qiblaCompassActive = false;
   let __qiblaTargetDeg = 0;
   let __qiblaSmoothedHeading = null;
+  let __qiblaSmoothedUpright = null;
+  let __qiblaViewMode = 'upright';
+  let __qiblaWasAligned = false;
+  let __qiblaSensorUnavailable = false;
+  let __qiblaContextMeta = null;
   let __qiblaHasReading = false;
   let __qiblaNativeMode = false;
   let __qiblaWebListener = null;
@@ -6617,16 +6802,25 @@
     tabBar.id = 'vakitTabsBar';
     tabBar.className = 'vakit-tabs-bar';
     tabBar.setAttribute('role', 'tablist');
+    const formatTabLabelHtml = function (text) {
+      return escapeHtml(String(text || '')).replace(/\n/g, '<br>');
+    };
+    const alarmTabHtml = isAlarmTabEnabled()
+      ? '<button id="vakitTabBtnAlarm" class="vakit-tab-btn" type="button" role="tab" aria-selected="false" data-vakit-tab="alarm">' +
+          '<span>' + formatTabLabelHtml(TABS.tabAlarm || getAlarmI18n().tab) + '</span>' +
+        '</button>'
+      : '';
     tabBar.innerHTML =
       '<button id="vakitTabBtnLocation" class="vakit-tab-btn active" type="button" role="tab" aria-selected="true" data-vakit-tab="location">' +
-        '<span>' + escapeHtml(TABS.tabLocation) + '</span>' +
+        '<span>' + formatTabLabelHtml(TABS.tabLocation) + '</span>' +
       '</button>' +
       '<button id="vakitTabBtnCalendar" class="vakit-tab-btn" type="button" role="tab" aria-selected="false" data-vakit-tab="calendar">' +
-        '<span>' + escapeHtml(TABS.tabCalendar) + '</span>' +
+        '<span>' + formatTabLabelHtml(TABS.tabCalendar) + '</span>' +
       '</button>' +
       '<button id="vakitTabBtnCompass" class="vakit-tab-btn" type="button" role="tab" aria-selected="false" data-vakit-tab="compass">' +
-        '<span>' + escapeHtml(TABS.tabCompass) + '</span>' +
-      '</button>';
+        '<span>' + formatTabLabelHtml(TABS.tabCompass) + '</span>' +
+      '</button>' +
+      alarmTabHtml;
 
     const calPanel = document.createElement('div');
     calPanel.id = 'vakitTabPanelCalendar';
@@ -6679,22 +6873,60 @@
       tickMarks.push('<line class="' + cls + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>');
     }
 
+    const QM = getQiblaModernI18n();
+    const rulerTicks = [];
+    for (let deg = -45; deg <= 45; deg += 5) {
+      const isCenter = deg === 0;
+      const isMajor = deg % 15 === 0;
+      rulerTicks.push(
+        '<span class="qibla-ruler-tick' + (isCenter ? ' is-center' : (isMajor ? ' is-major' : '')) + '"></span>'
+      );
+    }
+
     const compassPanel = document.createElement('div');
     compassPanel.id = 'vakitTabPanelCompass';
     compassPanel.className = 'vakit-tab-panel hidden';
     compassPanel.innerHTML =
       '<div class="info-box qibla-card">' +
-        '<div class="qibla-header-row">' +
+        '<div class="qibla-meta-bar">' +
           '<div class="qibla-loc-badge">' +
             '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>' +
             '<span id="qiblaLocLabel">-</span>' +
           '</div>' +
-          '<div class="qibla-deg-pill">' +
-            '<span>' + escapeHtml(TABS.qiblaAngle) + ':</span> ' +
-            '<strong id="qiblaDegVal" dir="ltr">--°</strong>' +
+          '<div id="qiblaSourcePill" class="qibla-source-pill">' +
+            '<span class="qibla-source-dot" aria-hidden="true"></span>' +
+            '<span id="qiblaSourceText">' + escapeHtml(QM.srcOfflineCity) + '</span>' +
           '</div>' +
         '</div>' +
-        '<div id="qiblaStage" class="qibla-stage">' +
+
+        '<div id="qiblaModeSwitch" class="qibla-mode-switch" role="tablist">' +
+          '<button id="qiblaModeUprightBtn" type="button" class="qibla-mode-btn is-active" role="tab" aria-selected="true">' + escapeHtml(QM.modeUpright) + '</button>' +
+          '<button id="qiblaModeClassicBtn" type="button" class="qibla-mode-btn" role="tab" aria-selected="false">' + escapeHtml(QM.modeClassic) + '</button>' +
+        '</div>' +
+
+        '<div id="qiblaUprightStage" class="qibla-upright-stage" dir="ltr">' +
+          '<div class="qibla-upright-ruler" aria-hidden="true">' + rulerTicks.join('') + '</div>' +
+          '<div class="qibla-upright-crosshair" aria-hidden="true">' +
+            '<div class="qibla-target-reticle"></div>' +
+          '</div>' +
+          '<div id="qiblaArrowLeft" class="qibla-side-arrow is-left hidden" aria-hidden="true">&#9668;</div>' +
+          '<div id="qiblaArrowRight" class="qibla-side-arrow is-right hidden" aria-hidden="true">&#9658;</div>' +
+          '<div id="qiblaUprightKaaba" class="qibla-upright-kaaba" aria-hidden="true">' +
+            '<svg width="62" height="62" viewBox="0 0 64 64" fill="none">' +
+              '<rect x="10" y="14" width="44" height="42" rx="6" fill="#18181b" stroke="#f59e0b" stroke-width="2.4"/>' +
+              '<rect x="11.2" y="23" width="41.6" height="5.4" fill="#f59e0b"/>' +
+              '<path d="M16 25.7h6M26 25.7h12M42 25.7h6" stroke="#18181b" stroke-width="1.3" stroke-linecap="round"/>' +
+              '<rect x="35" y="34" width="9.5" height="16.5" rx="1.6" fill="#fbbf24" stroke="#92400e" stroke-width="1"/>' +
+              '<rect x="16" y="35" width="12" height="10" rx="1.4" fill="#27272a" stroke="#f59e0b" stroke-width="1" stroke-opacity="0.55"/>' +
+              '<path d="M10 20c0-3.3 2.7-6 6-6h32c3.3 0 6 2.7 6 6v2H10v-2z" fill="#27272a" fill-opacity="0.65"/>' +
+            '</svg>' +
+          '</div>' +
+          '<div class="qibla-upright-footer">' +
+            '<span id="qiblaUprightBearingVal">--°</span>' +
+          '</div>' +
+        '</div>' +
+
+        '<div id="qiblaStage" class="qibla-stage hidden">' +
           '<div class="qibla-top-pointer" aria-hidden="true">' +
             '<svg width="20" height="14" viewBox="0 0 20 14" fill="currentColor"><path d="M10 0L19 13H1L10 0Z"/></svg>' +
           '</div>' +
@@ -6720,15 +6952,57 @@
             '<circle class="qibla-center-hub" cx="120" cy="120" r="6"/>' +
           '</svg>' +
         '</div>' +
+
         '<div id="qiblaStatusPill" class="qibla-status-pill" aria-live="polite">' + escapeHtml(TABS.waitingSensor) + '</div>' +
+        '<div id="qiblaCalibWarn" class="qibla-calib-warn hidden" role="status">' +
+          '<span aria-hidden="true">&#8734;</span>' +
+          '<span>' + escapeHtml(QM.calibWarn) + '</span>' +
+        '</div>' +
         '<button id="qiblaEnableBtn" class="btn-primary qibla-enable-btn hidden" type="button">' + escapeHtml(TABS.enableCompass) + '</button>' +
-        '<p id="qiblaFlatHint" class="qibla-flat-hint">' + escapeHtml(TABS.holdFlat) + '</p>' +
+        '<p id="qiblaFlatHint" class="qibla-flat-hint">' + escapeHtml(QM.uprightHint) + '</p>' +
       '</div>';
 
     view.appendChild(tabBar);
     view.appendChild(locPanel);
     view.appendChild(calPanel);
     view.appendChild(compassPanel);
+
+    if (isAlarmTabEnabled()) {
+      const A = getAlarmI18n();
+      const E = getAlarmExtI18n();
+      const alarmPanel = document.createElement('div');
+      alarmPanel.id = 'vakitTabPanelAlarm';
+      alarmPanel.className = 'vakit-tab-panel alarm-tab-panel hidden';
+      alarmPanel.innerHTML =
+        '<div class="alarm-list-top-row">' +
+          '<button id="alarmInfoModalOpenBtn" type="button" class="alarm-info-icon-btn" aria-label="' + escapeHtml(E.infoBtnAria) + '">' +
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<circle cx="12" cy="12" r="10"/>' +
+              '<line x1="12" y1="16" x2="12" y2="12"/>' +
+              '<line x1="12" y1="8" x2="12.01" y2="8"/>' +
+            '</svg>' +
+          '</button>' +
+          '<button id="alarmAddTopBtn" type="button" class="alarm-add-icon-btn" aria-label="' + escapeHtml(A.addAria) + '">' +
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<line x1="12" y1="5" x2="12" y2="19"/>' +
+              '<line x1="5" y1="12" x2="19" y2="12"/>' +
+            '</svg>' +
+          '</button>' +
+        '</div>' +
+        '<div id="alarmListContainer" class="alarm-list"></div>';
+      view.appendChild(alarmPanel);
+      const infoOpenBtn = el('alarmInfoModalOpenBtn');
+      if (infoOpenBtn) {
+        infoOpenBtn.addEventListener('click', openAlarmInfoModal);
+      }
+      const addTopBtn = el('alarmAddTopBtn');
+      if (addTopBtn) {
+        addTopBtn.addEventListener('click', function () {
+          openAlarmEditorPage(null);
+        });
+      }
+      ensureAlarmFabAndEditorDom();
+    }
 
     tabBar.querySelectorAll('.vakit-tab-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -6771,24 +7045,4585 @@
     if (enableBtn) {
       enableBtn.addEventListener('click', requestWebCompassPermission);
     }
+    const modeUprightBtn = el('qiblaModeUprightBtn');
+    const modeClassicBtn = el('qiblaModeClassicBtn');
+    if (modeUprightBtn) {
+      modeUprightBtn.addEventListener('click', function () {
+        setQiblaViewMode('upright');
+      });
+    }
+    if (modeClassicBtn) {
+      modeClassicBtn.addEventListener('click', function () {
+        setQiblaViewMode('classic');
+      });
+    }
+  }
+
+  const CUSTOM_ALARMS_STORAGE_KEY = 'namaz_custom_alarms_v2';
+  const ALARM_I18N = {
+    tr: {
+      tab: 'Alarm', settingsTitle: 'Alarmlar', settingsSub: 'Özel alarmlar, zil sesleri ve kapatma yöntemleri',
+      addAria: 'Yeni alarm ekle', empty: 'Henüz kurulu alarm yok. + butonuna dokunarak yeni alarm ekleyin.',
+      defaultLabel: 'Alarm', sampleFajr: 'Sabah Namazı', sampleTahajjud: 'Teheccüd', sampleWork: 'İş / Okul',
+      days: ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'],
+      once: 'Tek seferlik', everyDay: 'Her gün', weekdays: 'Hafta içi', weekends: 'Hafta sonu',
+      newTitle: 'Yeni Alarm', editTitle: 'Alarmı Düzenle', save: 'Kaydet', cancel: 'İptal', backAria: 'İptal ve geri', deleteBtn: 'Alarmı Sil',
+      hour: 'Saat', minute: 'Dakika', daysLabel: 'Günler',
+      dismissLabel: 'Alarm Kapatma Yöntemi',
+      dismissDefault: 'Normal', dismissDefaultDesc: 'Tek dokunuşla kapat',
+      dismissHadith: 'Yazı', dismissHadithDesc: 'Kısa Hadis-i Şerif yazarak kapat',
+      dismissMath: 'Matematik', dismissMathDesc: 'İşlem çözerek kapat',
+      mathDiffLabel: 'Zorluk Seviyesi', mathEasy: 'Kolay', mathMedium: 'Orta', mathHard: 'Zor', mathCountLabel: 'Problem Sayısı',
+      ringtoneLabel: 'Zil Sesi', ringtones: ['Seher Melodisi', 'Huzur Çanı', 'Sabah Esintisi', 'Klasik Alarm', 'Kristal Ziller'],
+      previewPlay: 'Dinle', previewStop: 'Durdur', volumeLabel: 'Ses Seviyesi', vibrateLabel: 'Titreşim',
+      snoozeLabel: 'Ertele', snoozeOff: 'Kapalı', minUnit: 'dk',
+      labelField: 'Etiket', labelPlaceholder: 'Örn. Sabah Namazı, Teheccüd, İş / Okul',
+      ringingAria: 'Alarm Çalıyor', snoozedBadge: 'Ertelenen Alarm', dismissBtn: 'Kapat',
+      hadithPrefix: 'Rasulullah (sav) buyurdu ki:',
+      hadiths: [
+        'Ameller niyetlere göredir.',
+        'Kolaylaştırınız, zorlaştırmayınız; müjdeleyiniz, nefret ettirmeyiniz.',
+        'Temizlik imanın yarısıdır.',
+        'Namaz dinin direğidir.',
+        "Sizin en hayırlınız, Kur'an'ı öğrenen ve öğretendir.",
+        'Hayra vesile olan, hayrı yapan gibidir.',
+        'Güzel söz sadakadır.',
+        'Müslüman, elinden ve dilinden diğer Müslümanların güvende olduğu kimsedir.',
+        'Merhamet etmeyene merhamet olunmaz.',
+        'Din nasihattir.'
+      ],
+      hadithPlaceholder: 'Hadis-i şerifi buraya yazın...', hadithPrompt: 'Yukarıdaki hadis-i şerifi harf, boşluk ve noktalama işaretleriyle birebir yazın.',
+      hadithProgressTpl: 'Doğru gidiyorsunuz ({done} / {total})', hadithError: 'Hatalı karakter var (kırmızı alanları silip düzeltin).',
+      hadithComplete: 'Hadis-i şerif eksiksiz yazıldı. Alarmı durdurabilirsiniz.', hadithCompleteBtn: 'Durdur / Tamamla',
+      mathProgressTpl: 'Soru {cur} / {total}', mathPlaceholder: 'Cevabı yazın', mathSubmitBtn: 'Kontrol Et / Onayla', mathTryAgain: 'Tekrar dene'
+    },
+    en: {
+      tab: 'Alarm', settingsTitle: 'Alarms', settingsSub: 'Manage custom alarms, ringtones and dismiss methods',
+      addAria: 'Add new alarm', empty: 'No alarms set yet. Tap the + button to add a new alarm.',
+      defaultLabel: 'Alarm', sampleFajr: 'Fajr Prayer', sampleTahajjud: 'Tahajjud', sampleWork: 'Work / School',
+      days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+      once: 'Once', everyDay: 'Every day', weekdays: 'Weekdays', weekends: 'Weekends',
+      newTitle: 'New Alarm', editTitle: 'Edit Alarm', save: 'Save', cancel: 'Cancel', backAria: 'Cancel and go back', deleteBtn: 'Delete Alarm',
+      hour: 'Hour', minute: 'Minute', daysLabel: 'Days',
+      dismissLabel: 'Dismiss Method',
+      dismissDefault: 'Normal', dismissDefaultDesc: 'Dismiss with a single tap',
+      dismissHadith: 'Writing', dismissHadithDesc: 'Dismiss by typing a short Hadith',
+      dismissMath: 'Math', dismissMathDesc: 'Dismiss by solving math problems',
+      mathDiffLabel: 'Difficulty', mathEasy: 'Easy', mathMedium: 'Medium', mathHard: 'Hard', mathCountLabel: 'Number of Problems',
+      ringtoneLabel: 'Ringtone', ringtones: ['Dawn Melody', 'Peace Chime', 'Morning Breeze', 'Classic Alarm', 'Crystal Bells'],
+      previewPlay: 'Preview', previewStop: 'Stop', volumeLabel: 'Volume', vibrateLabel: 'Vibration',
+      snoozeLabel: 'Snooze', snoozeOff: 'Off', minUnit: 'min',
+      labelField: 'Label', labelPlaceholder: 'e.g. Fajr Prayer, Tahajjud, Work / School',
+      ringingAria: 'Alarm Ringing', snoozedBadge: 'Snoozed Alarm', dismissBtn: 'Dismiss',
+      hadithPrefix: 'The Messenger of Allah (pbuh) said:',
+      hadiths: [
+        'Actions are judged by intentions.',
+        'Make things easy and do not make them difficult; give glad tidings and do not repel people.',
+        'Cleanliness is half of faith.',
+        'Prayer is the pillar of religion.',
+        'The best among you are those who learn the Quran and teach it.',
+        'Whoever guides to goodness has a reward like the one who does it.',
+        'A good word is charity.',
+        'A Muslim is one from whose tongue and hand other Muslims are safe.',
+        'Whoever does not show mercy will not be shown mercy.',
+        'Religion is sincere advice.'
+      ],
+      hadithPlaceholder: 'Type the Hadith here...', hadithPrompt: 'Type the Hadith above exactly, including letters, spaces, and punctuation.',
+      hadithProgressTpl: 'Looking good ({done} / {total})', hadithError: 'There is a mistake (delete and fix the red characters).',
+      hadithComplete: 'Hadith typed accurately. You can stop the alarm now.', hadithCompleteBtn: 'Stop / Complete',
+      mathProgressTpl: 'Question {cur} / {total}', mathPlaceholder: 'Enter answer', mathSubmitBtn: 'Check / Confirm', mathTryAgain: 'Try again'
+    },
+    ru: {
+      tab: 'Будильник', settingsTitle: 'Будильники', settingsSub: 'Настройка будильников, мелодий и способов отключения',
+      addAria: 'Добавить будильник', empty: 'Будильников пока нет. Нажмите +, чтобы добавить новый будильник.',
+      defaultLabel: 'Будильник', sampleFajr: 'Утренний намаз', sampleTahajjud: 'Тахаджуд', sampleWork: 'Работа / Учёба',
+      days: ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'],
+      once: 'Один раз', everyDay: 'Каждый день', weekdays: 'Будни', weekends: 'Выходные',
+      newTitle: 'Новый будильник', editTitle: 'Изменить будильник', save: 'Сохранить', cancel: 'Отмена', backAria: 'Отменить и вернуться', deleteBtn: 'Удалить будильник',
+      hour: 'Часы', minute: 'Минуты', daysLabel: 'Дни',
+      dismissLabel: 'Способ отключения',
+      dismissDefault: 'Обычный', dismissDefaultDesc: 'Отключить одним нажатием',
+      dismissHadith: 'Текст', dismissHadithDesc: 'Отключить, введя короткий хадис',
+      dismissMath: 'Математика', dismissMathDesc: 'Отключить, решив примеры',
+      mathDiffLabel: 'Сложность', mathEasy: 'Лёгкий', mathMedium: 'Средний', mathHard: 'Сложный', mathCountLabel: 'Количество задач',
+      ringtoneLabel: 'Мелодия', ringtones: ['Мелодия рассвета', 'Колокол покоя', 'Утренний бриз', 'Классический звонок', 'Хрустальный звон'],
+      previewPlay: 'Прослушать', previewStop: 'Стоп', volumeLabel: 'Громкость', vibrateLabel: 'Вибрация',
+      snoozeLabel: 'Отложить', snoozeOff: 'Выкл.', minUnit: 'мин',
+      labelField: 'Название', labelPlaceholder: 'Напр.: Утренний намаз, Тахаджуд, Работа',
+      ringingAria: 'Звонит будильник', snoozedBadge: 'Отложенный будильник', dismissBtn: 'Отключить',
+      hadithPrefix: 'Посланник Аллаха (мир ему и благословение) сказал:',
+      hadiths: [
+        'Дела оцениваются по намерениям.',
+        'Облегчайте, а не усложняйте; радуйте, а не отталкивайте.',
+        'Чистота — половина веры.',
+        'Намаз — опора религии.',
+        'Лучший из вас тот, кто изучает Коран и обучает ему других.',
+        'Указавший на благое подобен совершившему его.',
+        'Доброе слово — это милостыня.',
+        'Мусульманин — тот, от языка и рук которого защищены другие мусульмане.',
+        'Не будет помилован тот, кто сам не проявляет милосердия.',
+        'Религия — это искренность.'
+      ],
+      hadithPlaceholder: 'Введите хадис здесь...', hadithPrompt: 'Введите хадис точно так же, включая буквы, пробелы и знаки препинания.',
+      hadithProgressTpl: 'Всё верно ({done} / {total})', hadithError: 'Есть ошибка (удалите и исправьте красные символы).',
+      hadithComplete: 'Хадис введён верно. Можно отключить будильник.', hadithCompleteBtn: 'Остановить / Готово',
+      mathProgressTpl: 'Вопрос {cur} / {total}', mathPlaceholder: 'Введите ответ', mathSubmitBtn: 'Проверить / Подтвердить', mathTryAgain: 'Попробуйте ещё раз'
+    },
+    ar: {
+      tab: 'المنبه', settingsTitle: 'المنبهات', settingsSub: 'إدارة المنبهات المخصصة والنغمات وطرق الإيقاف',
+      addAria: 'إضافة منبه جديد', empty: 'لا توجد منبهات حالياً. اضغط على زر + لإضافة منبه جديد.',
+      defaultLabel: 'منبه', sampleFajr: 'صلاة الفجر', sampleTahajjud: 'التهجد', sampleWork: 'العمل / الدراسة',
+      days: ['أحد', 'إثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت'],
+      once: 'مرة واحدة', everyDay: 'كل يوم', weekdays: 'أيام العمل', weekends: 'نهاية الأسبوع',
+      newTitle: 'منبه جديد', editTitle: 'تعديل المنبه', save: 'حفظ', cancel: 'إلغاء', backAria: 'إلغاء والعودة', deleteBtn: 'حذف المنبه',
+      hour: 'الساعة', minute: 'الدقيقة', daysLabel: 'الأيام',
+      dismissLabel: 'طريقة إيقاف المنبه',
+      dismissDefault: 'عادي', dismissDefaultDesc: 'إيقاف بضغطة واحدة',
+      dismissHadith: 'الكتابة', dismissHadithDesc: 'إيقاف بكتابة حديث شريف قصير',
+      dismissMath: 'الرياضيات', dismissMathDesc: 'إيقاف بحل مسائل حسابية',
+      mathDiffLabel: 'مستوى الصعوبة', mathEasy: 'سهل', mathMedium: 'متوسط', mathHard: 'صعب', mathCountLabel: 'عدد المسائل',
+      ringtoneLabel: 'نغمة الرنين', ringtones: ['لحن السحر', 'جرس السكينة', 'نسيم الصباح', 'منبه كلاسيكي', 'أجراس الكريستال'],
+      previewPlay: 'استماع', previewStop: 'إيقاف', volumeLabel: 'مستوى الصوت', vibrateLabel: 'الاهتزاز',
+      snoozeLabel: 'غفوة', snoozeOff: 'إيقاف', minUnit: 'د',
+      labelField: 'التسمية', labelPlaceholder: 'مثال: صلاة الفجر، التهجد، العمل',
+      ringingAria: 'المنبه يرن', snoozedBadge: 'منبه مؤجل', dismissBtn: 'إيقاف',
+      hadithPrefix: 'قال رسول الله ﷺ:',
+      hadiths: [
+        'إنما الأعمال بالنيات.',
+        'يسروا ولا تعسروا، وبشروا ولا تنفروا.',
+        'الطهور شطر الإيمان.',
+        'الصلاة عماد الدين.',
+        'خيركم من تعلم القرآن وعلمه.',
+        'الدال على الخير كفاعله.',
+        'الكلمة الطيبة صدقة.',
+        'المسلم من سلم المسلمون من لسانه ويده.',
+        'من لا يرحم لا يرحم.',
+        'الدين النصيحة.'
+      ],
+      hadithPlaceholder: 'اكتب الحديث الشريف هنا...', hadithPrompt: 'اكتب الحديث الشريف أعلاه بدقة شاملة الحروف والمسافات وعلامات الترقيم.',
+      hadithProgressTpl: 'أحسنت، استمر ({done} / {total})', hadithError: 'يوجد خطأ (احذف الأحرف الحمراء وصححها).',
+      hadithComplete: 'تمت كتابة الحديث بدقة. يمكنك إيقاف المنبه الآن.', hadithCompleteBtn: 'إيقاف / إتمام',
+      mathProgressTpl: 'سؤال {cur} / {total}', mathPlaceholder: 'أدخل الإجابة', mathSubmitBtn: 'تحقق / تأكيد', mathTryAgain: 'حاول مرة أخرى'
+    },
+    de: {
+      tab: 'Wecker', settingsTitle: 'Wecker', settingsSub: 'Eigene Wecker, Klingeltöne und Ausschaltmethoden verwalten',
+      addAria: 'Neuen Wecker hinzufügen', empty: 'Noch kein Wecker eingerichtet. Tippe auf +, um einen Wecker hinzuzufügen.',
+      defaultLabel: 'Wecker', sampleFajr: 'Fadschr-Gebet', sampleTahajjud: 'Tahaddschud', sampleWork: 'Arbeit / Schule',
+      days: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'],
+      once: 'Einmalig', everyDay: 'Täglich', weekdays: 'Werktags', weekends: 'Wochenende',
+      newTitle: 'Neuer Wecker', editTitle: 'Wecker bearbeiten', save: 'Speichern', cancel: 'Abbrechen', backAria: 'Abbrechen und zurück', deleteBtn: 'Wecker löschen',
+      hour: 'Stunde', minute: 'Minute', daysLabel: 'Tage',
+      dismissLabel: 'Ausschaltmethode',
+      dismissDefault: 'Normal', dismissDefaultDesc: 'Mit einem Tippen ausschalten',
+      dismissHadith: 'Schreiben', dismissHadithDesc: 'Durch Eingabe eines kurzen Hadiths ausschalten',
+      dismissMath: 'Mathematik', dismissMathDesc: 'Durch Lösen von Rechenaufgaben ausschalten',
+      mathDiffLabel: 'Schwierigkeitsgrad', mathEasy: 'Leicht', mathMedium: 'Mittel', mathHard: 'Schwer', mathCountLabel: 'Anzahl der Aufgaben',
+      ringtoneLabel: 'Klingelton', ringtones: ['Morgenmelodie', 'Friedensglocke', 'Morgenbrise', 'Klassischer Wecker', 'Kristallglocken'],
+      previewPlay: 'Anhören', previewStop: 'Stopp', volumeLabel: 'Lautstärke', vibrateLabel: 'Vibration',
+      snoozeLabel: 'Schlummern', snoozeOff: 'Aus', minUnit: 'Min',
+      labelField: 'Bezeichnung', labelPlaceholder: 'z. B. Fadschr-Gebet, Tahaddschud, Arbeit',
+      ringingAria: 'Wecker klingelt', snoozedBadge: 'Geschlummerter Wecker', dismissBtn: 'Ausschalten',
+      hadithPrefix: 'Der Gesandte Allahs (Friede sei mit ihm) sagte:',
+      hadiths: [
+        'Die Taten sind entsprechend den Absichten.',
+        'Macht es leicht und nicht schwer; überbringt frohe Botschaft und schreckt nicht ab.',
+        'Reinheit ist die Hälfte des Glaubens.',
+        'Das Gebet ist die Säule der Religion.',
+        'Die Besten unter euch sind jene, die den Koran lernen und lehren.',
+        'Wer zum Guten anleitet, erhält denselben Lohn wie derjenige, der es tut.',
+        'Ein gutes Wort ist eine Wohltat.',
+        'Ein Muslim ist derjenige, vor dessen Zunge und Hand andere Muslime sicher sind.',
+        'Wer keine Barmherzigkeit zeigt, dem wird keine Barmherzigkeit erwiesen.',
+        'Die Religion ist aufrichtiger Rat.'
+      ],
+      hadithPlaceholder: 'Hadith hier eingeben...', hadithPrompt: 'Gib den obigen Hadith exakt ein, einschließlich Buchstaben, Leerzeichen und Satzzeichen.',
+      hadithProgressTpl: 'Sehr gut ({done} / {total})', hadithError: 'Es gibt einen Fehler (rote Zeichen löschen und korrigieren).',
+      hadithComplete: 'Hadith vollständig richtig eingegeben. Du kannst den Wecker stoppen.', hadithCompleteBtn: 'Stoppen / Abschließen',
+      mathProgressTpl: 'Aufgabe {cur} / {total}', mathPlaceholder: 'Antwort eingeben', mathSubmitBtn: 'Prüfen / Bestätigen', mathTryAgain: 'Erneut versuchen'
+    },
+    fr: {
+      tab: 'Alarme', settingsTitle: 'Alarmes', settingsSub: 'Gérer les alarmes personnalisées, sonneries et modes d’arrêt',
+      addAria: 'Ajouter une alarme', empty: 'Aucune alarme définie. Appuyez sur + pour ajouter une nouvelle alarme.',
+      defaultLabel: 'Alarme', sampleFajr: 'Prière du Fajr', sampleTahajjud: 'Tahajjud', sampleWork: 'Travail / École',
+      days: ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'],
+      once: 'Une seule fois', everyDay: 'Tous les jours', weekdays: 'Jours ouvrés', weekends: 'Week-end',
+      newTitle: 'Nouvelle alarme', editTitle: 'Modifier l’alarme', save: 'Enregistrer', cancel: 'Annuler', backAria: 'Annuler et retour', deleteBtn: 'Supprimer l’alarme',
+      hour: 'Heure', minute: 'Minute', daysLabel: 'Jours',
+      dismissLabel: 'Méthode d’arrêt',
+      dismissDefault: 'Normal', dismissDefaultDesc: 'Arrêter d’un seul geste',
+      dismissHadith: 'Écriture', dismissHadithDesc: 'Arrêter en saisissant un court Hadith',
+      dismissMath: 'Maths', dismissMathDesc: 'Arrêter en résolvant des calculs',
+      mathDiffLabel: 'Difficulté', mathEasy: 'Facile', mathMedium: 'Moyen', mathHard: 'Difficile', mathCountLabel: 'Nombre de problèmes',
+      ringtoneLabel: 'Sonnerie', ringtones: ['Mélodie de l’aube', 'Cloche de paix', 'Brise matinale', 'Alarme classique', 'Cloches de cristal'],
+      previewPlay: 'Écouter', previewStop: 'Arrêter', volumeLabel: 'Volume', vibrateLabel: 'Vibration',
+      snoozeLabel: 'Répéter', snoozeOff: 'Désactivé', minUnit: 'min',
+      labelField: 'Libellé', labelPlaceholder: 'Ex. Prière du Fajr, Tahajjud, Travail',
+      ringingAria: 'L’alarme sonne', snoozedBadge: 'Alarme reportée', dismissBtn: 'Arrêter',
+      hadithPrefix: 'Le Messager d’Allah (paix et salut sur lui) a dit :',
+      hadiths: [
+        'Les actes ne valent que par leurs intentions.',
+        'Facilitez et ne rendez pas les choses difficiles; annoncez la bonne nouvelle et ne faites pas fuir.',
+        'La pureté est la moitié de la foi.',
+        'La prière est le pilier de la religion.',
+        'Les meilleurs d’entre vous sont ceux qui apprennent le Coran et l’enseignent.',
+        'Celui qui indique un bien a la même récompense que celui qui l’accomplit.',
+        'La bonne parole est une aumône.',
+        'Le musulman est celui dont les autres musulmans sont à l’abri de sa langue et de sa main.',
+        'Celui qui ne fait pas preuve de miséricorde ne recevra pas de miséricorde.',
+        'La religion est le bon conseil.'
+      ],
+      hadithPlaceholder: 'Saisissez le Hadith ici...', hadithPrompt: 'Recopiez le Hadith ci-dessus à l’identique (lettres, espaces et ponctuation).',
+      hadithProgressTpl: 'Très bien ({done} / {total})', hadithError: 'Il y a une erreur (corrigez les caractères en rouge).',
+      hadithComplete: 'Hadith saisi sans erreur. Vous pouvez arrêter l’alarme.', hadithCompleteBtn: 'Arrêter / Terminer',
+      mathProgressTpl: 'Question {cur} / {total}', mathPlaceholder: 'Entrez la réponse', mathSubmitBtn: 'Vérifier / Valider', mathTryAgain: 'Réessayez'
+    },
+    es: {
+      tab: 'Alarma', settingsTitle: 'Alarmas', settingsSub: 'Administra alarmas personalizadas, tonos y métodos de apagado',
+      addAria: 'Añadir nueva alarma', empty: 'Aún no hay alarmas. Pulsa + para añadir una nueva alarma.',
+      defaultLabel: 'Alarma', sampleFajr: 'Oración del Fajr', sampleTahajjud: 'Tahayyud', sampleWork: 'Trabajo / Estudio',
+      days: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'],
+      once: 'Una vez', everyDay: 'Todos los días', weekdays: 'Entre semana', weekends: 'Fin de semana',
+      newTitle: 'Nueva alarma', editTitle: 'Editar alarma', save: 'Guardar', cancel: 'Cancelar', backAria: 'Cancelar y volver', deleteBtn: 'Eliminar alarma',
+      hour: 'Hora', minute: 'Minuto', daysLabel: 'Días',
+      dismissLabel: 'Método de apagado',
+      dismissDefault: 'Normal', dismissDefaultDesc: 'Apagar con un toque',
+      dismissHadith: 'Escritura', dismissHadithDesc: 'Apagar escribiendo un Hadiz corto',
+      dismissMath: 'Matemáticas', dismissMathDesc: 'Apagar resolviendo operaciones',
+      mathDiffLabel: 'Dificultad', mathEasy: 'Fácil', mathMedium: 'Media', mathHard: 'Difícil', mathCountLabel: 'Número de problemas',
+      ringtoneLabel: 'Tono', ringtones: ['Melodía del alba', 'Campana de paz', 'Brisa matinal', 'Alarma clásica', 'Campanas de cristal'],
+      previewPlay: 'Escuchar', previewStop: 'Detener', volumeLabel: 'Volumen', vibrateLabel: 'Vibración',
+      snoozeLabel: 'Posponer', snoozeOff: 'Desactivado', minUnit: 'min',
+      labelField: 'Etiqueta', labelPlaceholder: 'Ej. Oración del Fajr, Tahayyud, Trabajo',
+      ringingAria: 'Alarma sonando', snoozedBadge: 'Alarma pospuesta', dismissBtn: 'Apagar',
+      hadithPrefix: 'El Mensajero de Allah (la paz sea con él) dijo:',
+      hadiths: [
+        'Las acciones se juzgan según las intenciones.',
+        'Facilitad las cosas y no las dificultéis; dad buenas nuevas y no ahuyentéis.',
+        'La pureza es la mitad de la fe.',
+        'La oración es el pilar de la religión.',
+        'Los mejores de vosotros son quienes aprenden el Corán y lo enseñan.',
+        'Quien guía hacia el bien tiene la misma recompensa que quien lo realiza.',
+        'Una buena palabra es caridad.',
+        'El musulmán es aquel de cuya lengua y mano están a salvo los demás musulmanes.',
+        'Quien no muestra misericordia no recibirá misericordia.',
+        'La religión es consejo sincero.'
+      ],
+      hadithPlaceholder: 'Escribe el Hadiz aquí...', hadithPrompt: 'Escribe el Hadiz de arriba exactamente igual, incluyendo letras, espacios y puntuación.',
+      hadithProgressTpl: 'Vas muy bien ({done} / {total})', hadithError: 'Hay un error (borra y corrige los caracteres en rojo).',
+      hadithComplete: 'Hadiz escrito correctamente. Ya puedes detener la alarma.', hadithCompleteBtn: 'Detener / Completar',
+      mathProgressTpl: 'Pregunta {cur} / {total}', mathPlaceholder: 'Escribe la respuesta', mathSubmitBtn: 'Comprobar / Confirmar', mathTryAgain: 'Inténtalo de nuevo'
+    },
+    pt: {
+      tab: 'Alarme', settingsTitle: 'Alarmes', settingsSub: 'Gerencie alarmes personalizados, toques e métodos de desligamento',
+      addAria: 'Adicionar novo alarme', empty: 'Nenhum alarme configurado. Toque em + para adicionar um novo alarme.',
+      defaultLabel: 'Alarme', sampleFajr: 'Oração do Fajr', sampleTahajjud: 'Tahajjud', sampleWork: 'Trabalho / Escola',
+      days: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
+      once: 'Uma vez', everyDay: 'Todos os dias', weekdays: 'Dias úteis', weekends: 'Fim de semana',
+      newTitle: 'Novo Alarme', editTitle: 'Editar Alarme', save: 'Salvar', cancel: 'Cancelar', backAria: 'Cancelar e voltar', deleteBtn: 'Excluir Alarme',
+      hour: 'Hora', minute: 'Minuto', daysLabel: 'Dias',
+      dismissLabel: 'Método para desligar',
+      dismissDefault: 'Normal', dismissDefaultDesc: 'Desligar com um toque',
+      dismissHadith: 'Escrita', dismissHadithDesc: 'Desligar digitando um Hadith curto',
+      dismissMath: 'Matemática', dismissMathDesc: 'Desligar resolvendo cálculos',
+      mathDiffLabel: 'Dificuldade', mathEasy: 'Fácil', mathMedium: 'Médio', mathHard: 'Difícil', mathCountLabel: 'Número de problemas',
+      ringtoneLabel: 'Toque', ringtones: ['Melodia da Aurora', 'Sino da Paz', 'Brisa da Manhã', 'Alarme Clássico', 'Sinos de Cristal'],
+      previewPlay: 'Ouvir', previewStop: 'Parar', volumeLabel: 'Volume', vibrateLabel: 'Vibração',
+      snoozeLabel: 'Soneca', snoozeOff: 'Desativado', minUnit: 'min',
+      labelField: 'Rótulo', labelPlaceholder: 'Ex.: Oração do Fajr, Tahajjud, Trabalho',
+      ringingAria: 'Alarme tocando', snoozedBadge: 'Alarme adiado', dismissBtn: 'Desligar',
+      hadithPrefix: 'O Mensageiro de Allah (que a paz esteja com ele) disse:',
+      hadiths: [
+        'As ações são julgadas pelas intenções.',
+        'Facilitem e não dificultem; deem boas novas e não afastem as pessoas.',
+        'A pureza é metade da fé.',
+        'A oração é o pilar da religião.',
+        'Os melhores entre vocês são os que aprendem o Alcorão e o ensinam.',
+        'Quem orienta para o bem tem recompensa igual à de quem o pratica.',
+        'Uma boa palavra é caridade.',
+        'O muçulmano é aquele de cuja língua e mão os outros muçulmanos estão seguros.',
+        'Quem não mostra misericórdia não receberá misericórdia.',
+        'A religião é conselho sincero.'
+      ],
+      hadithPlaceholder: 'Digite o Hadith aqui...', hadithPrompt: 'Digite o Hadith acima exatamente igual, incluindo letras, espaços e pontuação.',
+      hadithProgressTpl: 'Muito bem ({done} / {total})', hadithError: 'Há um erro (apague e corrija os caracteres em vermelho).',
+      hadithComplete: 'Hadith digitado corretamente. Você pode parar o alarme.', hadithCompleteBtn: 'Parar / Concluir',
+      mathProgressTpl: 'Pergunta {cur} / {total}', mathPlaceholder: 'Digite a resposta', mathSubmitBtn: 'Verificar / Confirmar', mathTryAgain: 'Tente novamente'
+    },
+    zh: {
+      tab: '闹钟', settingsTitle: '闹钟', settingsSub: '管理自定义闹钟、铃声和关闭方式',
+      addAria: '添加新闹钟', empty: '暂无闹钟。点击 + 按钮添加新闹钟。',
+      defaultLabel: '闹钟', sampleFajr: '晨礼', sampleTahajjud: '夜间拜', sampleWork: '工作 / 学习',
+      days: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'],
+      once: '仅一次', everyDay: '每天', weekdays: '工作日', weekends: '周末',
+      newTitle: '新建闹钟', editTitle: '编辑闹钟', save: '保存', cancel: '取消', backAria: '取消并返回', deleteBtn: '删除闹钟',
+      hour: '时', minute: '分', daysLabel: '重复日期',
+      dismissLabel: '闹钟关闭方式',
+      dismissDefault: '普通', dismissDefaultDesc: '一键关闭闹钟',
+      dismissHadith: '书写', dismissHadithDesc: '输入一段简短圣训以关闭闹钟',
+      dismissMath: '数学', dismissMathDesc: '解答算术题以关闭闹钟',
+      mathDiffLabel: '难度等级', mathEasy: '简单', mathMedium: '中等', mathHard: '困难', mathCountLabel: '题目数量',
+      ringtoneLabel: '铃声', ringtones: ['黎明旋律', '宁静钟声', '晨风轻吟', '经典闹铃', '水晶铃音'],
+      previewPlay: '试听', previewStop: '停止', volumeLabel: '音量', vibrateLabel: '振动',
+      snoozeLabel: '稍后提醒', snoozeOff: '关闭', minUnit: '分钟',
+      labelField: '标签', labelPlaceholder: '例如：晨礼、夜间拜、工作',
+      ringingAria: '闹钟响铃中', snoozedBadge: '稍后提醒闹钟', dismissBtn: '关闭',
+      hadithPrefix: '安拉的使者（愿主福安之）说：',
+      hadiths: [
+        '一切工作全凭举意。',
+        '你们当使人容易，不要使人困难；当给人报喜，不要使人厌恶。',
+        '洁净是信仰的一半。',
+        '礼拜是宗教的支柱。',
+        '你们中最优秀的人是学习《古兰经》并教授他人的人。',
+        '指引行善者，犹如行善者本人。',
+        '良言即是施舍。',
+        '穆斯林是使其他穆斯林免受其口舌与双手伤害的人。',
+        '不怜悯他人者，必不受怜悯。',
+        '宗教就是忠告。'
+      ],
+      hadithPlaceholder: '请在此输入圣训...', hadithPrompt: '请按上面的圣训逐字输入，包括标点符号。',
+      hadithProgressTpl: '输入正确（{done} / {total}）', hadithError: '有输入错误（请删除并更正红色字符）。',
+      hadithComplete: '圣训已准确输入，现在可以关闭闹钟。', hadithCompleteBtn: '停止 / 完成',
+      mathProgressTpl: '第 {cur} / {total} 题', mathPlaceholder: '输入答案', mathSubmitBtn: '检查 / 确认', mathTryAgain: '请重试'
+    },
+    ku: {
+      tab: 'Alarm', settingsTitle: 'Alarm', settingsSub: 'Alarmên taybet, zengil û rêbazên girtinê bi rê ve bibin',
+      addAria: 'Alarma nû zêde bike', empty: 'Hêj tu alarm nehatiye danîn. Ji bo alarmek nû pêl bişkoka + bikin.',
+      defaultLabel: 'Alarm', sampleFajr: 'Nimêja Sibehê', sampleTahajjud: 'Teheccud', sampleWork: 'Kar / Dibistan',
+      days: ['Yek', 'Duş', 'Sêş', 'Çar', 'Pên', 'În', 'Şem'],
+      once: 'Tenê carekê', everyDay: 'Her roj', weekdays: 'Rojên kar', weekends: 'Dawiya hefteyê',
+      newTitle: 'Alarma Nû', editTitle: 'Alarmê Biguherîne', save: 'Tomar bike', cancel: 'Betal bike', backAria: 'Betal bike û vegere', deleteBtn: 'Alarmê Jê Bibe',
+      hour: 'Saet', minute: 'Deqe', daysLabel: 'Roj',
+      dismissLabel: 'Rêbaza Girtina Alarmê',
+      dismissDefault: 'Asayî', dismissDefaultDesc: 'Bi yek destlêdanê bigire',
+      dismissHadith: 'Nivîs', dismissHadithDesc: 'Bi nivîsandina hedîseke kurt bigire',
+      dismissMath: 'Matematîk', dismissMathDesc: 'Bi çareserkirina pirsa matematîkê bigire',
+      mathDiffLabel: 'Asta Zehmetiyê', mathEasy: 'Hêsan', mathMedium: 'Navîn', mathHard: 'Zehmet', mathCountLabel: 'Hejmara Pirsan',
+      ringtoneLabel: 'Dengê Zengilê', ringtones: ['Awaza Seherê', 'Zengilê Aramî', 'Bayê Sibehê', 'Alarma Klasîk', 'Zengilên Krîstal'],
+      previewPlay: 'Guhdarî bike', previewStop: 'Rawestîne', volumeLabel: 'Asta Dengî', vibrateLabel: 'Lerizîn',
+      snoozeLabel: 'Paşbixe', snoozeOff: 'Girtî', minUnit: 'dq',
+      labelField: 'Navnîşan', labelPlaceholder: 'Mînak: Nimêja Sibehê, Teheccud, Kar',
+      ringingAria: 'Alarm lê dide', snoozedBadge: 'Alarma paşxistî', dismissBtn: 'Bigire',
+      hadithPrefix: 'Pêxemberê Xwedê (silavên Xwedê lê bin) got:',
+      hadiths: [
+        'Kirin li gorî niyetan in.',
+        'Hêsan bikin, zehmet nekin; mizgîniyê bidin, nefretê nedin çêkirin.',
+        'Paqijî nîvê îmanê ye.',
+        'Nimêj stûna dîn e.',
+        'Yê herî qenc ji we ew e ku Quranê fêr dibe û hîn dike.',
+        'Yê ku bibe sedema xêrê wek yê ku xêrê dike ye.',
+        'Gotina xweş sedeqe ye.',
+        'Misilman ew kes e ku misilmanên din ji dest û zimanê wî di ewlehiyê de ne.',
+        'Yê ku rehmê neke rehm lê nayê kirin.',
+        'Dîn şîret e.'
+      ],
+      hadithPlaceholder: 'Hedîsê li vir binivîse...', hadithPrompt: 'Hedîsa li jor bi hemû tîp, valahî û xalbendiyê ve rast binivîse.',
+      hadithProgressTpl: 'Rast diçe ({done} / {total})', hadithError: 'Şaşî heye (tîpên sor jê bibe û rast bike).',
+      hadithComplete: 'Hedîs bi temamî rast hat nivîsandin. Hûn dikarin alarmê rawestînin.', hadithCompleteBtn: 'Rawestîne / Temam bike',
+      mathProgressTpl: 'Pirs {cur} / {total}', mathPlaceholder: 'Bersivê binivîse', mathSubmitBtn: 'Kontrol bike / Erê bike', mathTryAgain: 'Dîsa biceribîne'
+    },
+    hi: {
+      tab: 'अलार्म', settingsTitle: 'अलार्म', settingsSub: 'कस्टम अलार्म, रिंगटोन और बंद करने के तरीके प्रबंधित करें',
+      addAria: 'नया अलार्म जोड़ें', empty: 'अभी कोई अलार्म सेट नहीं है। नया अलार्म जोड़ने के लिए + बटन दबाएं।',
+      defaultLabel: 'अलार्म', sampleFajr: 'फ़ज्र की नमाज़', sampleTahajjud: 'तहज्जुद', sampleWork: 'काम / स्कूल',
+      days: ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'],
+      once: 'एक बार', everyDay: 'प्रतिदिन', weekdays: 'कार्यदिवस', weekends: 'सप्ताहांत',
+      newTitle: 'नया अलार्म', editTitle: 'अलार्म संपादित करें', save: 'सहेजें', cancel: 'रद्द करें', backAria: 'रद्द करें और वापस जाएं', deleteBtn: 'अलार्म हटाएं',
+      hour: 'घंटा', minute: 'मिनट', daysLabel: 'दिन',
+      dismissLabel: 'अलार्म बंद करने का तरीका',
+      dismissDefault: 'सामान्य', dismissDefaultDesc: 'एक टैप से बंद करें',
+      dismissHadith: 'लेखन', dismissHadithDesc: 'छोटी हदीस लिखकर बंद करें',
+      dismissMath: 'गणित', dismissMathDesc: 'सवाल हल करके बंद करें',
+      mathDiffLabel: 'कठिनाई स्तर', mathEasy: 'आसान', mathMedium: 'मध्यम', mathHard: 'कठिन', mathCountLabel: 'प्रश्नों की संख्या',
+      ringtoneLabel: 'रिंगटोन', ringtones: ['सहर धुन', 'शांति घंटी', 'सुबह की बयार', 'क्लासिक अलार्म', 'क्रिस्टल घंटी'],
+      previewPlay: 'सुनें', previewStop: 'रोकें', volumeLabel: 'आवाज़ स्तर', vibrateLabel: 'कंपन',
+      snoozeLabel: 'स्नूज़', snoozeOff: 'बंद', minUnit: 'मिनट',
+      labelField: 'लेबल', labelPlaceholder: 'जैसे: फ़ज्र की नमाज़, तहज्जुद, काम',
+      ringingAria: 'अलार्म बज रहा है', snoozedBadge: 'स्नूज़ किया गया अलार्म', dismissBtn: 'बंद करें',
+      hadithPrefix: 'अल्लाह के रसूल (सल्लल्लाहु अलैहि वसल्लम) ने फ़रमाया:',
+      hadiths: [
+        'अमल का दारोमदार नीयतों पर है।',
+        'आसानी पैदा करो और मुश्किल न बनाओ; खुशखबरी दो और नफरत न फैलाओ।',
+        'पाकी ईमान का आधा हिस्सा है।',
+        'नमाज़ दीन का स्तंभ है।',
+        'तुममें सबसे बेहतर वह है जो कुरआन सीखे और सिखाए।',
+        'भलाई की राह दिखाने वाला भलाई करने वाले के बराबर है।',
+        'अच्छी बात कहना सदक़ा है।',
+        'मुसलमान वह है जिसकी ज़ुबान और हाथ से दूसरे मुसलमान सुरक्षित रहें।',
+        'जो रहम नहीं करता उस पर रहम नहीं किया जाता।',
+        'दीन ख़ैरख़्वाही है।'
+      ],
+      hadithPlaceholder: 'हदीस यहाँ लिखें...', hadithPrompt: 'ऊपर लिखी हदीस को अक्षर, स्पेस और विराम चिह्न सहित हूबहू लिखें।',
+      hadithProgressTpl: 'बिल्कुल सही ({done} / {total})', hadithError: 'गलती है (लाल अक्षर मिटाकर सुधारें)।',
+      hadithComplete: 'हदीस सही लिखी गई है। अब आप अलार्म बंद कर सकते हैं।', hadithCompleteBtn: 'रोकें / पूरा करें',
+      mathProgressTpl: 'प्रश्न {cur} / {total}', mathPlaceholder: 'उत्तर लिखें', mathSubmitBtn: 'जांचें / पुष्टि करें', mathTryAgain: 'फिर से प्रयास करें'
+    },
+    ur: {
+      tab: 'الارم', settingsTitle: 'الارم', settingsSub: 'اپنے الارم، رنگ ٹونز اور بند کرنے کے طریقے ترتیب دیں',
+      addAria: 'نیا الارم شامل کریں', empty: 'ابھی کوئی الارم مقرر نہیں ہے۔ نیا الارم شامل کرنے کے لیے + بٹن دبائیں۔',
+      defaultLabel: 'الارم', sampleFajr: 'نمازِ فجر', sampleTahajjud: 'تہجد', sampleWork: 'کام / اسکول',
+      days: ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'],
+      once: 'ایک بار', everyDay: 'ہر روز', weekdays: 'کام کے دن', weekends: 'ہفتے کا اختتام',
+      newTitle: 'نیا الارم', editTitle: 'الارم میں ترمیم کریں', save: 'محفوظ کریں', cancel: 'منسوخ کریں', backAria: 'منسوخ کریں اور واپس جائیں', deleteBtn: 'الارم حذف کریں',
+      hour: 'گھنٹہ', minute: 'منٹ', daysLabel: 'دن',
+      dismissLabel: 'الارم بند کرنے کا طریقہ',
+      dismissDefault: 'عام', dismissDefaultDesc: 'ایک کلک سے بند کریں',
+      dismissHadith: 'تحریر', dismissHadithDesc: 'مختصر حدیث لکھ کر بند کریں',
+      dismissMath: 'ریاضی', dismissMathDesc: 'سوال حل کر کے بند کریں',
+      mathDiffLabel: 'مشکل کی سطح', mathEasy: 'آسان', mathMedium: 'درمیانہ', mathHard: 'مشکل', mathCountLabel: 'سوالات کی تعداد',
+      ringtoneLabel: 'رنگ ٹون', ringtones: ['سحر کی دھن', 'سکون کی گھنٹی', 'صبح کی ہوا', 'کلاسک الارم', 'کرسٹل گھنٹیاں'],
+      previewPlay: 'سنیں', previewStop: 'روکیں', volumeLabel: 'آواز کی سطح', vibrateLabel: 'وائبریشن',
+      snoozeLabel: 'اسنوز', snoozeOff: 'بند', minUnit: 'منٹ',
+      labelField: 'عنوان', labelPlaceholder: 'مثلاً نمازِ فجر، تہجد، کام',
+      ringingAria: 'الارم بج رہا ہے', snoozedBadge: 'مؤخر شدہ الارم', dismissBtn: 'بند کریں',
+      hadithPrefix: 'رسول اللہ ﷺ نے فرمایا:',
+      hadiths: [
+        'اعمال کا دارومدار نیتوں پر ہے۔',
+        'آسانی پیدا کرو اور مشکل میں نہ ڈالو، خوشخبری دو اور نفرت نہ پھیلاؤ۔',
+        'پاکیزگی نصف ایمان ہے۔',
+        'نماز دین کا ستون ہے۔',
+        'تم میں سب سے بہتر وہ ہے جو قرآن سیکھے اور سکھائے۔',
+        'نیکی کی رہنمائی کرنے والا نیکی کرنے والے کی طرح ہے۔',
+        'اچھی بات صدقہ ہے۔',
+        'مسلمان وہ ہے جس کی زبان اور ہاتھ سے دوسرے مسلمان محفوظ رہیں۔',
+        'جو رحم نہیں کرتا اس پر رحم نہیں کیا جاتا۔',
+        'دین خیرخواہی ہے۔'
+      ],
+      hadithPlaceholder: 'حدیث شریف یہاں لکھیں...', hadithPrompt: 'اوپر دی گئی حدیث کو حروف، وقفے اور رموز سمیت ہو بہو لکھیں۔',
+      hadithProgressTpl: 'بہت خوب ({done} / {total})', hadithError: 'غلطی ہے (سرخ حروف مٹا کر درست کریں)۔',
+      hadithComplete: 'حدیث درست لکھی گئی ہے۔ اب آپ الارم بند کر سکتے ہیں۔', hadithCompleteBtn: 'روکیں / مکمل کریں',
+      mathProgressTpl: 'سوال {cur} / {total}', mathPlaceholder: 'جواب لکھیں', mathSubmitBtn: 'جانچیں / تصدیق کریں', mathTryAgain: 'دوبارہ کوشش کریں'
+    },
+    bn: {
+      tab: 'অ্যালার্ম', settingsTitle: 'অ্যালার্ম', settingsSub: 'কাস্টম অ্যালার্ম, রিংটোন ও বন্ধ করার পদ্ধতি পরিচালনা করুন',
+      addAria: 'নতুন অ্যালার্ম যোগ করুন', empty: 'এখনও কোনো অ্যালার্ম নেই। নতুন অ্যালার্ম যোগ করতে + বোতামে ট্যাপ করুন।',
+      defaultLabel: 'অ্যালার্ম', sampleFajr: 'ফজরের নামাজ', sampleTahajjud: 'তাহাজ্জুদ', sampleWork: 'কাজ / স্কুল',
+      days: ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র', 'শনি'],
+      once: 'একবার', everyDay: 'প্রতিদিন', weekdays: 'কর্মদিবস', weekends: 'সাপ্তাহিক ছুটি',
+      newTitle: 'নতুন অ্যালার্ম', editTitle: 'অ্যালার্ম সম্পাদনা', save: 'সংরক্ষণ', cancel: 'বাতিল', backAria: 'বাতিল করে ফিরে যান', deleteBtn: 'অ্যালার্ম মুছুন',
+      hour: 'ঘণ্টা', minute: 'মিনিট', daysLabel: 'দিনসমূহ',
+      dismissLabel: 'অ্যালার্ম বন্ধ করার পদ্ধতি',
+      dismissDefault: 'সাধারণ', dismissDefaultDesc: 'এক ট্যাপে বন্ধ করুন',
+      dismissHadith: 'লেখা', dismissHadithDesc: 'ছোট হাদিস লিখে বন্ধ করুন',
+      dismissMath: 'গণিত', dismissMathDesc: 'অঙ্ক সমাধান করে বন্ধ করুন',
+      mathDiffLabel: 'কঠিনতার স্তর', mathEasy: 'সহজ', mathMedium: 'মাঝারি', mathHard: 'কঠিন', mathCountLabel: 'প্রশ্নের সংখ্যা',
+      ringtoneLabel: 'রিংটোন', ringtones: ['ভোরের সুর', 'শান্তির ঘণ্টা', 'সকালের হাওয়া', 'ক্লাসিক অ্যালার্ম', 'ক্রিস্টাল বেল'],
+      previewPlay: 'শুনুন', previewStop: 'থামান', volumeLabel: 'শব্দের মাত্রা', vibrateLabel: 'ভাইব্রেশন',
+      snoozeLabel: 'স্নুজ', snoozeOff: 'বন্ধ', minUnit: 'মি.',
+      labelField: 'লেবেল', labelPlaceholder: 'যেমন: ফজরের নামাজ, তাহাজ্জুদ, কাজ',
+      ringingAria: 'অ্যালার্ম বাজছে', snoozedBadge: 'বিলম্বিত অ্যালার্ম', dismissBtn: 'বন্ধ করুন',
+      hadithPrefix: 'রাসূলুল্লাহ (সা.) বলেছেন:',
+      hadiths: [
+        'সকল আমল নিয়তের উপর নির্ভরশীল।',
+        'সহজ করো, কঠিন করো না; সুসংবাদ দাও, বিমুখ করো না।',
+        'পবিত্রতা ঈমানের অর্ধেক।',
+        'নামাজ দ্বীনের খুঁটি।',
+        'তোমাদের মধ্যে সর্বোত্তম সেই ব্যক্তি যে কুরআন শেখে এবং শেখায়।',
+        'যে ব্যক্তি ভালো কাজের পথ দেখায় সে তা পালনকারীর সমান সওয়াব পায়।',
+        'উত্তম কথা সদকা।',
+        'মুসলিম সেই ব্যক্তি যার জিহ্বা ও হাত থেকে অন্য মুসলিমরা নিরাপদ থাকে।',
+        'যে দয়া করে না তার প্রতি দয়া করা হয় না।',
+        'দ্বীন হলো কল্যাণকামিতা।'
+      ],
+      hadithPlaceholder: 'হাদিসটি এখানে লিখুন...', hadithPrompt: 'উপরের হাদিসটি অক্ষর, স্পেস ও বিরামচিহ্নসহ হুবহু লিখুন।',
+      hadithProgressTpl: 'সঠিক হচ্ছে ({done} / {total})', hadithError: 'ভুল হয়েছে (লাল অক্ষর মুছে ঠিক করুন)।',
+      hadithComplete: 'হাদিসটি নির্ভুলভাবে লেখা হয়েছে। এখন অ্যালার্ম বন্ধ করতে পারেন।', hadithCompleteBtn: 'থামান / সম্পূর্ণ',
+      mathProgressTpl: 'প্রশ্ন {cur} / {total}', mathPlaceholder: 'উত্তর লিখুন', mathSubmitBtn: 'যাচাই / নিশ্চিত করুন', mathTryAgain: 'আবার চেষ্টা করুন'
+    },
+    id: {
+      tab: 'Alarm', settingsTitle: 'Alarm', settingsSub: 'Kelola alarm khusus, nada dering, dan metode mematikan',
+      addAria: 'Tambah alarm baru', empty: 'Belum ada alarm. Ketuk tombol + untuk menambah alarm baru.',
+      defaultLabel: 'Alarm', sampleFajr: 'Salat Subuh', sampleTahajjud: 'Tahajud', sampleWork: 'Kerja / Sekolah',
+      days: ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'],
+      once: 'Sekali', everyDay: 'Setiap hari', weekdays: 'Hari kerja', weekends: 'Akhir pekan',
+      newTitle: 'Alarm Baru', editTitle: 'Edit Alarm', save: 'Simpan', cancel: 'Batal', backAria: 'Batal dan kembali', deleteBtn: 'Hapus Alarm',
+      hour: 'Jam', minute: 'Menit', daysLabel: 'Hari',
+      dismissLabel: 'Metode Mematikan Alarm',
+      dismissDefault: 'Normal', dismissDefaultDesc: 'Matikan dengan satu ketukan',
+      dismissHadith: 'Tulisan', dismissHadithDesc: 'Matikan dengan mengetik Hadis singkat',
+      dismissMath: 'Matematika', dismissMathDesc: 'Matikan dengan menyelesaikan hitungan',
+      mathDiffLabel: 'Tingkat Kesulitan', mathEasy: 'Mudah', mathMedium: 'Sedang', mathHard: 'Sulit', mathCountLabel: 'Jumlah Soal',
+      ringtoneLabel: 'Nada Dering', ringtones: ['Melodi Sahur', 'Lonceng Damai', 'Semilir Pagi', 'Alarm Klasik', 'Lonceng Kristal'],
+      previewPlay: 'Dengar', previewStop: 'Hentikan', volumeLabel: 'Volume', vibrateLabel: 'Getar',
+      snoozeLabel: 'Tunda', snoozeOff: 'Mati', minUnit: 'mnt',
+      labelField: 'Label', labelPlaceholder: 'Mis. Salat Subuh, Tahajud, Kerja',
+      ringingAria: 'Alarm Berbunyi', snoozedBadge: 'Alarm Ditunda', dismissBtn: 'Matikan',
+      hadithPrefix: 'Rasulullah SAW bersabda:',
+      hadiths: [
+        'Sesungguhnya amal itu tergantung pada niatnya.',
+        'Permudahlah dan jangan mempersulit; berilah kabar gembira dan jangan membuat orang lari.',
+        'Kebersihan adalah sebagian dari iman.',
+        'Salat adalah tiang agama.',
+        'Sebaik-baik kalian adalah yang mempelajari Al-Quran dan mengajarkannya.',
+        'Barang siapa menunjukkan kebaikan, baginya pahala seperti orang yang melakukannya.',
+        'Perkataan yang baik adalah sedekah.',
+        'Seorang Muslim adalah yang membuat Muslim lainnya selamat dari lisan dan tangannya.',
+        'Barang siapa tidak menyayangi, maka ia tidak akan disayangi.',
+        'Agama adalah nasihat.'
+      ],
+      hadithPlaceholder: 'Ketik Hadis di sini...', hadithPrompt: 'Ketik Hadis di atas persis sama, termasuk huruf, spasi, dan tanda baca.',
+      hadithProgressTpl: 'Sudah tepat ({done} / {total})', hadithError: 'Ada kesalahan (hapus dan perbaiki karakter merah).',
+      hadithComplete: 'Hadis diketik dengan benar. Anda dapat mematikan alarm.', hadithCompleteBtn: 'Hentikan / Selesai',
+      mathProgressTpl: 'Soal {cur} / {total}', mathPlaceholder: 'Masukkan jawaban', mathSubmitBtn: 'Periksa / Konfirmasi', mathTryAgain: 'Coba lagi'
+    },
+    ko: {
+      tab: '알람', settingsTitle: '알람', settingsSub: '사용자 지정 알람, 벨소리 및 해제 방법 관리',
+      addAria: '새 알람 추가', empty: '설정된 알람이 없습니다. + 버튼을 눌러 새 알람을 추가하세요.',
+      defaultLabel: '알람', sampleFajr: '새벽 예배', sampleTahajjud: '타하주드', sampleWork: '직장 / 학교',
+      days: ['일', '월', '화', '수', '목', '금', '토'],
+      once: '한 번만', everyDay: '매일', weekdays: '평일', weekends: '주말',
+      newTitle: '새 알람', editTitle: '알람 편집', save: '저장', cancel: '취소', backAria: '취소하고 돌아가기', deleteBtn: '알람 삭제',
+      hour: '시', minute: '분', daysLabel: '요일',
+      dismissLabel: '알람 해제 방법',
+      dismissDefault: '일반', dismissDefaultDesc: '한 번 탭하여 해제',
+      dismissHadith: '쓰기', dismissHadithDesc: '짧은 하디스를 입력하여 해제',
+      dismissMath: '수학', dismissMathDesc: '계산 문제를 풀어 해제',
+      mathDiffLabel: '난이도', mathEasy: '쉬움', mathMedium: '보통', mathHard: '어려움', mathCountLabel: '문제 수',
+      ringtoneLabel: '벨소리', ringtones: ['새벽 멜로디', '평온의 종', '아침 산들바람', '클래식 알람', '크리스탈 벨'],
+      previewPlay: '미리듣기', previewStop: '정지', volumeLabel: '음량', vibrateLabel: '진동',
+      snoozeLabel: '다시 울림', snoozeOff: '끄기', minUnit: '분',
+      labelField: '이름', labelPlaceholder: '예: 새벽 예배, 타하주드, 직장',
+      ringingAria: '알람 울리는 중', snoozedBadge: '다시 울림 알람', dismissBtn: '끄기',
+      hadithPrefix: '알라의 사도(평화가 있기를)께서 말씀하셨습니다:',
+      hadiths: [
+        '행위는 의도에 따라 평가됩니다.',
+        '쉽게 하고 어렵게 하지 말며, 기쁜 소식을 전하고 멀어지게 하지 마십시오.',
+        '청결은 믿음의 절반입니다.',
+        '예배는 종교의 기둥입니다.',
+        '여러분 가운데 가장 훌륭한 사람은 꾸란을 배우고 가르치는 사람입니다.',
+        '선으로 인도하는 사람은 선을 행하는 사람과 같은 보상을 받습니다.',
+        '선한 말은 자선입니다.',
+        '무슬림은 자신의 혀와 손으로부터 다른 무슬림이 안전한 사람입니다.',
+        '자비를 베풀지 않는 사람은 자비를 받지 못합니다.',
+        '종교는 진심 어린 조언입니다.'
+      ],
+      hadithPlaceholder: '여기에 하디스를 입력하세요...', hadithPrompt: '위의 하디스를 글자, 띄어쓰기, 문장부호까지 정확히 입력하세요.',
+      hadithProgressTpl: '정확합니다 ({done} / {total})', hadithError: '오타가 있습니다 (빨간 글자를 지우고 수정하세요).',
+      hadithComplete: '하디스를 정확히 입력했습니다. 알람을 끌 수 있습니다.', hadithCompleteBtn: '중지 / 완료',
+      mathProgressTpl: '문제 {cur} / {total}', mathPlaceholder: '정답 입력', mathSubmitBtn: '확인 / 제출', mathTryAgain: '다시 시도하세요'
+    },
+    sq: {
+      tab: 'Alarmi', settingsTitle: 'Alarmet', settingsSub: 'Menaxho alarmet, zilet dhe metodat e ndaljes',
+      addAria: 'Shto alarm të ri', empty: 'Ende nuk ka alarme. Prek butonin + për të shtuar një alarm të ri.',
+      defaultLabel: 'Alarmi', sampleFajr: 'Namazi i Sabahut', sampleTahajjud: 'Tehexhud', sampleWork: 'Punë / Shkollë',
+      days: ['Die', 'Hën', 'Mar', 'Mër', 'Enj', 'Pre', 'Sht'],
+      once: 'Një herë', everyDay: 'Çdo ditë', weekdays: 'Ditët e punës', weekends: 'Fundjavë',
+      newTitle: 'Alarm i ri', editTitle: 'Ndrysho alarmin', save: 'Ruaj', cancel: 'Anulo', backAria: 'Anulo dhe kthehu', deleteBtn: 'Fshi alarmin',
+      hour: 'Ora', minute: 'Minuta', daysLabel: 'Ditët',
+      dismissLabel: 'Metoda e ndaljes',
+      dismissDefault: 'Normal', dismissDefaultDesc: 'Ndal me një prekje',
+      dismissHadith: 'Shkrim', dismissHadithDesc: 'Ndal duke shkruar një Hadith të shkurtër',
+      dismissMath: 'Matematikë', dismissMathDesc: 'Ndal duke zgjidhur ushtrime',
+      mathDiffLabel: 'Vështirësia', mathEasy: 'Lehtë', mathMedium: 'Mesatare', mathHard: 'Vështirë', mathCountLabel: 'Numri i pyetjeve',
+      ringtoneLabel: 'Zilja', ringtones: ['Melodia e Agimit', 'Këmbana e Paqes', 'Flladi i Mëngjesit', 'Alarm Klasik', 'Këmbana Kristali'],
+      previewPlay: 'Dëgjo', previewStop: 'Ndalo', volumeLabel: 'Volumi', vibrateLabel: 'Dridhja',
+      snoozeLabel: 'Shtyje', snoozeOff: 'Joaktiv', minUnit: 'min',
+      labelField: 'Etiketa', labelPlaceholder: 'p.sh. Namazi i Sabahut, Tehexhud, Punë',
+      ringingAria: 'Alarmi po bie', snoozedBadge: 'Alarm i shtyrë', dismissBtn: 'Ndalo',
+      hadithPrefix: 'I Dërguari i Allahut (paqja qoftë mbi të) ka thënë:',
+      hadiths: [
+        'Veprat vlerësohen sipas qëllimeve.',
+        'Lehtësoni e mos vështirësoni; përgëzoni e mos largoni.',
+        'Pastërtia është gjysma e besimit.',
+        'Namazi është shtylla e fesë.',
+        'Më i miri prej jush është ai që mëson Kuranin dhe ua mëson të tjerëve.',
+        'Ai që udhëzon në të mirë ka shpërblimin e atij që e bën atë.',
+        'Fjala e mirë është sadaka.',
+        'Musliman është ai nga gjuha dhe dora e të cilit janë të sigurt muslimanët e tjerë.',
+        'Kush nuk mëshiron, nuk do të mëshirohet.',
+        'Feja është këshillë e sinqertë.'
+      ],
+      hadithPlaceholder: 'Shkruani Hadithin këtu...', hadithPrompt: 'Shkruani Hadithin më sipër saktësisht, përfshirë shkronjat, hapësirat dhe shenjat e pikësimit.',
+      hadithProgressTpl: 'Shumë mirë ({done} / {total})', hadithError: 'Ka gabim (fshini dhe korrigjoni shkronjat e kuqe).',
+      hadithComplete: 'Hadithi u shkrua saktë. Tani mund ta ndalni alarmin.', hadithCompleteBtn: 'Ndalo / Përfundo',
+      mathProgressTpl: 'Pyetja {cur} / {total}', mathPlaceholder: 'Shkruani përgjigjen', mathSubmitBtn: 'Kontrollo / Konfirmo', mathTryAgain: 'Provo përsëri'
+    },
+    az: {
+      tab: 'Zəngli saat', settingsTitle: 'Zəngli saatlar', settingsSub: 'Xüsusi zəngli saatlar, melodiyalar və söndürmə üsulları',
+      addAria: 'Yeni zəngli saat əlavə et', empty: 'Hələ qurulmuş zəngli saat yoxdur. Yenisini əlavə etmək üçün + düyməsinə toxunun.',
+      defaultLabel: 'Zəngli saat', sampleFajr: 'Sübh namazı', sampleTahajjud: 'Təhəccüd', sampleWork: 'İş / Məktəb',
+      days: ['Baz', 'B.e', 'Ç.a', 'Çər', 'C.a', 'Cüm', 'Şən'],
+      once: 'Bir dəfəlik', everyDay: 'Hər gün', weekdays: 'İş günləri', weekends: 'Həftə sonu',
+      newTitle: 'Yeni zəngli saat', editTitle: 'Zəngli saatı redaktə et', save: 'Yadda saxla', cancel: 'Ləğv et', backAria: 'Ləğv et və qayıt', deleteBtn: 'Zəngli saatı sil',
+      hour: 'Saat', minute: 'Dəqiqə', daysLabel: 'Günlər',
+      dismissLabel: 'Söndürmə üsulu',
+      dismissDefault: 'Normal', dismissDefaultDesc: 'Bir toxunuşla söndür',
+      dismissHadith: 'Yazı', dismissHadithDesc: 'Qısa hədis yazaraq söndür',
+      dismissMath: 'Riyaziyyat', dismissMathDesc: 'Məsələ həll edərək söndür',
+      mathDiffLabel: 'Çətinlik səviyyəsi', mathEasy: 'Asan', mathMedium: 'Orta', mathHard: 'Çətin', mathCountLabel: 'Sual sayı',
+      ringtoneLabel: 'Zəng səsi', ringtones: ['Səhər melodiyası', 'Hüzur zəngi', 'Səhər mehi', 'Klassik zəng', 'Kristal zənglər'],
+      previewPlay: 'Dinlə', previewStop: 'Dayandır', volumeLabel: 'Səs səviyyəsi', vibrateLabel: 'Titrəşim',
+      snoozeLabel: 'Təxirə sal', snoozeOff: 'Bağlı', minUnit: 'dəq',
+      labelField: 'Ad', labelPlaceholder: 'Məs: Sübh namazı, Təhəccüd, İş',
+      ringingAria: 'Zəngli saat çalır', snoozedBadge: 'Təxirə salınmış zəng', dismissBtn: 'Söndür',
+      hadithPrefix: 'Rəsulullah (s.ə.s.) buyurdu ki:',
+      hadiths: [
+        'Əməllər niyyətlərə görədir.',
+        'Asanlaşdırın, çətinləşdirməyin; müjdələyin, nifrət etdirməyin.',
+        'Təmizlik imanın yarısıdır.',
+        'Namaz dinin dirəyidir.',
+        'Sizin ən xeyirliniz Quranı öyrənən və öyrədəndir.',
+        'Xeyrə vəsilə olan xeyri edən kimidir.',
+        'Gözəl söz sədəqədir.',
+        'Müsəlman əlindən və dilindən digər müsəlmanların əmin olduğu kəsdir.',
+        'Mərhəmət etməyənə mərhəmət olunmaz.',
+        'Din nəsihətdir.'
+      ],
+      hadithPlaceholder: 'Hədisi-şərifi bura yazın...', hadithPrompt: 'Yuxarıdakı hədisi hərf, boşluq və durğu işarələri ilə eynilə yazın.',
+      hadithProgressTpl: 'Doğru gedirsiniz ({done} / {total})', hadithError: 'Səhv simvol var (qırmızı yerləri silib düzəldin).',
+      hadithComplete: 'Hədis tam doğru yazıldı. İndi zəngi dayandıra bilərsiniz.', hadithCompleteBtn: 'Dayandır / Tamamla',
+      mathProgressTpl: 'Sual {cur} / {total}', mathPlaceholder: 'Cavabı yazın', mathSubmitBtn: 'Yoxla / Təsdiqlə', mathTryAgain: 'Yenidən cəhd et'
+    },
+    bg: {
+      tab: 'Аларма', settingsTitle: 'Аларми', settingsSub: 'Управлявайте аларми, мелодии и начини за спиране',
+      addAria: 'Добави нова аларма', empty: 'Все още няма зададени аларми. Докоснете +, за да добавите нова.',
+      defaultLabel: 'Аларма', sampleFajr: 'Сутрешен намаз', sampleTahajjud: 'Тахаджуд', sampleWork: 'Работа / Училище',
+      days: ['Нед', 'Пон', 'Вто', 'Сря', 'Чет', 'Пет', 'Съб'],
+      once: 'Еднократно', everyDay: 'Всеки ден', weekdays: 'Делници', weekends: 'Уикенд',
+      newTitle: 'Нова аларма', editTitle: 'Редактиране на аларма', save: 'Запази', cancel: 'Отказ', backAria: 'Отказ и назад', deleteBtn: 'Изтрий алармата',
+      hour: 'Час', minute: 'Минута', daysLabel: 'Дни',
+      dismissLabel: 'Начин за спиране',
+      dismissDefault: 'Нормален', dismissDefaultDesc: 'Спиране с едно докосване',
+      dismissHadith: 'Писане', dismissHadithDesc: 'Спиране чрез изписване на кратък хадис',
+      dismissMath: 'Математика', dismissMathDesc: 'Спиране чрез решаване на задачи',
+      mathDiffLabel: 'Трудност', mathEasy: 'Лесно', mathMedium: 'Средно', mathHard: 'Трудно', mathCountLabel: 'Брой задачи',
+      ringtoneLabel: 'Мелодия', ringtones: ['Утринна мелодия', 'Камбана на мира', 'Утринен бриз', 'Класическа аларма', 'Кристални камбанки'],
+      previewPlay: 'Чуй', previewStop: 'Спри', volumeLabel: 'Сила на звука', vibrateLabel: 'Вибрация',
+      snoozeLabel: 'Отлагане', snoozeOff: 'Изкл.', minUnit: 'мин',
+      labelField: 'Етикет', labelPlaceholder: 'Напр. Сутрешен намаз, Тахаджуд, Работа',
+      ringingAria: 'Алармата звъни', snoozedBadge: 'Отложена аларма', dismissBtn: 'Спри',
+      hadithPrefix: 'Пратеникът на Аллах (мир нему) каза:',
+      hadiths: [
+        'Делата се оценяват според намеренията.',
+        'Улеснявайте, а не затруднявайте; радвайте, а не отблъсквайте.',
+        'Чистотата е половината от вярата.',
+        'Намазът е стълбът на религията.',
+        'Най-добрите сред вас са онези, които учат Корана и го преподават.',
+        'Който насочи към добро, има наградата на извършилия го.',
+        'Добрата дума е милостиня.',
+        'Мюсюлманин е този, от чийто език и ръка другите мюсюлмани са в безопасност.',
+        'На онзи, който не проявява милост, няма да бъде оказана милост.',
+        'Религията е искрен съвет.'
+      ],
+      hadithPlaceholder: 'Напишете хадиса тук...', hadithPrompt: 'Препишете хадиса по-горе точно, включително букви, интервали и пунктуация.',
+      hadithProgressTpl: 'Отлично ({done} / {total})', hadithError: 'Има грешка (изтрийте и поправете червените знаци).',
+      hadithComplete: 'Хадисът е написан точно. Вече можете да спрете алармата.', hadithCompleteBtn: 'Спри / Завърши',
+      mathProgressTpl: 'Въпрос {cur} / {total}', mathPlaceholder: 'Въведете отговор', mathSubmitBtn: 'Провери / Потвърди', mathTryAgain: 'Опитайте отново'
+    },
+    fa: {
+      tab: 'زنگ هشدار', settingsTitle: 'زنگ‌های هشدار', settingsSub: 'مدیریت زنگ‌های هشدار، آهنگ‌ها و روش‌های خاموش کردن',
+      addAria: 'افزودن زنگ جدید', empty: 'هنوز زنگی تنظیم نشده است. برای افزودن زنگ جدید دکمه + را لمس کنید.',
+      defaultLabel: 'زنگ هشدار', sampleFajr: 'نماز صبح', sampleTahajjud: 'نماز شب', sampleWork: 'کار / مدرسه',
+      days: ['یکش', 'دوش', 'سه‌ش', 'چها', 'پنج', 'جمع', 'شنب'],
+      once: 'یک بار', everyDay: 'هر روز', weekdays: 'روزهای کاری', weekends: 'آخر هفته',
+      newTitle: 'زنگ جدید', editTitle: 'ویرایش زنگ', save: 'ذخیره', cancel: 'انصراف', backAria: 'انصراف و بازگشت', deleteBtn: 'حذف زنگ',
+      hour: 'ساعت', minute: 'دقیقه', daysLabel: 'روزها',
+      dismissLabel: 'روش خاموش کردن زنگ',
+      dismissDefault: 'عادی', dismissDefaultDesc: 'خاموش کردن با یک لمس',
+      dismissHadith: 'نوشتن', dismissHadithDesc: 'خاموش کردن با نوشتن یک حدیث کوتاه',
+      dismissMath: 'ریاضی', dismissMathDesc: 'خاموش کردن با حل مسئله ریاضی',
+      mathDiffLabel: 'سطح دشواری', mathEasy: 'آسان', mathMedium: 'متوسط', mathHard: 'سخت', mathCountLabel: 'تعداد مسائل',
+      ringtoneLabel: 'آهنگ زنگ', ringtones: ['نوای سحر', 'زنگ آرامش', 'نسیم صبح', 'زنگ کلاسیک', 'زنگ‌های بلورین'],
+      previewPlay: 'پخش', previewStop: 'توقف', volumeLabel: 'میزان صدا', vibrateLabel: 'لرزش',
+      snoozeLabel: 'تعویق', snoozeOff: 'خاموش', minUnit: 'دقیقه',
+      labelField: 'برچسب', labelPlaceholder: 'مثلاً نماز صبح، نماز شب، کار',
+      ringingAria: 'زنگ در حال نواختن است', snoozedBadge: 'زنگ به تعویق افتاده', dismissBtn: 'خاموش کردن',
+      hadithPrefix: 'رسول خدا (ص) فرمودند:',
+      hadiths: [
+        'اعمال به نیت‌ها بستگی دارد.',
+        'آسان بگیرید و سخت نگیرید، مژده دهید و بیزار نکنید.',
+        'پاکیزگی نیمی از ایمان است.',
+        'نماز ستون دین است.',
+        'بهترین شما کسی است که قرآن را بیاموزد و به دیگران بیاموزد.',
+        'راهنمای کار نیک مانند انجام‌دهنده آن است.',
+        'سخن نیکو صدقه است.',
+        'مسلمان کسی است که دیگر مسلمانان از دست و زبان او در امان باشند.',
+        'کسی که رحم نکند به او رحم نمی‌شود.',
+        'دین خیرخواهی است.'
+      ],
+      hadithPlaceholder: 'حدیث شریف را اینجا بنویسید...', hadithPrompt: 'حدیث بالا را با حروف، فاصله‌ها و نشانه‌گذاری دقیقاً بنویسید.',
+      hadithProgressTpl: 'آفرین، درست است ({done} / {total})', hadithError: 'خطا وجود دارد (حروف قرمز را پاک و اصلاح کنید).',
+      hadithComplete: 'حدیث دقیق نوشته شد. اکنون می‌توانید زنگ را خاموش کنید.', hadithCompleteBtn: 'توقف / تکمیل',
+      mathProgressTpl: 'سوال {cur} / {total}', mathPlaceholder: 'پاسخ را بنویسید', mathSubmitBtn: 'بررسی / تایید', mathTryAgain: 'دوباره تلاش کنید'
+    },
+    fil: {
+      tab: 'Alarm', settingsTitle: 'Mga Alarm', settingsSub: 'Pamahalaan ang mga alarm, ringtone at paraan ng pagpatay',
+      addAria: 'Magdagdag ng bagong alarm', empty: 'Wala pang nakatakdang alarm. Pindutin ang + upang magdagdag.',
+      defaultLabel: 'Alarm', sampleFajr: 'Dasal sa Fajr', sampleTahajjud: 'Tahajjud', sampleWork: 'Trabaho / Paaralan',
+      days: ['Lin', 'Lun', 'Mar', 'Miy', 'Huw', 'Biy', 'Sab'],
+      once: 'Isang beses', everyDay: 'Araw-araw', weekdays: 'Araw ng trabaho', weekends: 'Sabado at Linggo',
+      newTitle: 'Bagong Alarm', editTitle: 'I-edit ang Alarm', save: 'I-save', cancel: 'Kanselahin', backAria: 'Kanselahin at bumalik', deleteBtn: 'Burahin ang Alarm',
+      hour: 'Oras', minute: 'Minuto', daysLabel: 'Mga Araw',
+      dismissLabel: 'Paraan ng Pagpatay ng Alarm',
+      dismissDefault: 'Normal', dismissDefaultDesc: 'Patayin sa isang pindot',
+      dismissHadith: 'Pagsulat', dismissHadithDesc: 'Patayin sa pag-type ng maikling Hadith',
+      dismissMath: 'Matematika', dismissMathDesc: 'Patayin sa pagsagot ng problema sa math',
+      mathDiffLabel: 'Antas ng Hirap', mathEasy: 'Madali', mathMedium: 'Katamtaman', mathHard: 'Mahirap', mathCountLabel: 'Bilang ng Problema',
+      ringtoneLabel: 'Ringtone', ringtones: ['Himig ng Madaling-Araw', 'Kampana ng Kapayapaan', 'Simoy ng Umaga', 'Klasikong Alarm', 'Kristal na Kampana'],
+      previewPlay: 'Pakinggan', previewStop: 'Itigil', volumeLabel: 'Lakas ng Tunog', vibrateLabel: 'Panginginig',
+      snoozeLabel: 'I-snooze', snoozeOff: 'Naka-off', minUnit: 'min',
+      labelField: 'Pangalan', labelPlaceholder: 'Hal. Dasal sa Fajr, Tahajjud, Trabaho',
+      ringingAria: 'Tumutunog ang Alarm', snoozedBadge: 'Na-snooze na Alarm', dismissBtn: 'Patayin',
+      hadithPrefix: 'Sinabi ng Sugo ng Allah (sumakanya nawa ang kapayapaan):',
+      hadiths: [
+        'Ang mga gawa ay hinuhusgahan ayon sa intensyon.',
+        'Gawing madali at huwag gawing mahirap; magbigay ng magandang balita at huwag magtaboy.',
+        'Ang kalinisan ay kalahati ng pananampalataya.',
+        'Ang salah ay ang haligi ng relihiyon.',
+        'Ang pinakamabuti sa inyo ay ang nag-aaral ng Quran at nagtuturo nito.',
+        'Ang nagtuturo sa kabutihan ay may gantimpalang katulad ng gumagawa nito.',
+        'Ang mabuting salita ay kawanggawa.',
+        'Ang Muslim ay ang taong ligtas ang ibang Muslim mula sa kanyang dila at kamay.',
+        'Ang hindi nagpapakita ng awa ay hindi kaaawaan.',
+        'Ang relihiyon ay tapat na payo.'
+      ],
+      hadithPlaceholder: 'I-type ang Hadith dito...', hadithPrompt: 'I-type nang eksakto ang Hadith sa itaas kasama ang mga titik, puwang, at bantas.',
+      hadithProgressTpl: 'Tama ang takbo ({done} / {total})', hadithError: 'May mali (burahin at ayusin ang pulang titik).',
+      hadithComplete: 'Tama ang pagka-type ng Hadith. Maaari mo nang patayin ang alarm.', hadithCompleteBtn: 'Itigil / Tapusin',
+      mathProgressTpl: 'Tanong {cur} / {total}', mathPlaceholder: 'Ilagay ang sagot', mathSubmitBtn: 'Suriin / Kumpirmahin', mathTryAgain: 'Subukan muli'
+    },
+    hr: {
+      tab: 'Alarm', settingsTitle: 'Alarmi', settingsSub: 'Upravljajte alarmima, melodijama i načinima isključivanja',
+      addAria: 'Dodaj novi alarm', empty: 'Još nema postavljenih alarma. Dodirnite + za dodavanje novog alarma.',
+      defaultLabel: 'Alarm', sampleFajr: 'Sabah-namaz', sampleTahajjud: 'Noćni namaz', sampleWork: 'Posao / Škola',
+      days: ['Ned', 'Pon', 'Uto', 'Sri', 'Čet', 'Pet', 'Sub'],
+      once: 'Jednokratno', everyDay: 'Svaki dan', weekdays: 'Radnim danima', weekends: 'Vikendom',
+      newTitle: 'Novi alarm', editTitle: 'Uredi alarm', save: 'Spremi', cancel: 'Odustani', backAria: 'Odustani i natrag', deleteBtn: 'Obriši alarm',
+      hour: 'Sat', minute: 'Minuta', daysLabel: 'Dani',
+      dismissLabel: 'Način isključivanja alarma',
+      dismissDefault: 'Normalno', dismissDefaultDesc: 'Isključi jednim dodirom',
+      dismissHadith: 'Pisanje', dismissHadithDesc: 'Isključi upisivanjem kratkog hadisa',
+      dismissMath: 'Matematika', dismissMathDesc: 'Isključi rješavanjem zadataka',
+      mathDiffLabel: 'Težina', mathEasy: 'Lako', mathMedium: 'Srednje', mathHard: 'Teško', mathCountLabel: 'Broj zadataka',
+      ringtoneLabel: 'Melodija', ringtones: ['Melodija zore', 'Zvono mira', 'Jutarnji povjetarac', 'Klasični alarm', 'Kristalna zvona'],
+      previewPlay: 'Poslušaj', previewStop: 'Zaustavi', volumeLabel: 'Glasnoća', vibrateLabel: 'Vibracija',
+      snoozeLabel: 'Odgoda', snoozeOff: 'Isklj.', minUnit: 'min',
+      labelField: 'Naziv', labelPlaceholder: 'Npr. Sabah-namaz, Noćni namaz, Posao',
+      ringingAria: 'Alarm zvoni', snoozedBadge: 'Odgođeni alarm', dismissBtn: 'Isključi',
+      hadithPrefix: 'Allahov Poslanik (mir neka je s njim) je rekao:',
+      hadiths: [
+        'Djela se vrjednuju prema namjerama.',
+        'Olakšavajte, a ne otežavajte; obradujte, a ne odbijajte.',
+        'Čistoća je pola vjere.',
+        'Namaz je stup vjere.',
+        'Najbolji među vama su oni koji uče Kuran i druge podučavaju.',
+        'Onaj ko uputi na dobro ima nagradu kao onaj ko ga učini.',
+        'Lijepa riječ je sadaka.',
+        'Musliman je onaj od čijeg su jezika i ruku sigurni drugi muslimani.',
+        'Ko nema milosti, neće mu biti ukazana milost.',
+        'Vjera je iskren savjet.'
+      ],
+      hadithPlaceholder: 'Upišite hadis ovdje...', hadithPrompt: 'Prepišite gornji hadis točno, uključujući slova, razmake i interpunkciju.',
+      hadithProgressTpl: 'Odlično ({done} / {total})', hadithError: 'Postoji greška (obrišite i ispravite crvene znakove).',
+      hadithComplete: 'Hadis je točno upisan. Sada možete isključiti alarm.', hadithCompleteBtn: 'Zaustavi / Završi',
+      mathProgressTpl: 'Zadatak {cur} / {total}', mathPlaceholder: 'Unesite odgovor', mathSubmitBtn: 'Provjeri / Potvrdi', mathTryAgain: 'Pokušaj ponovno'
+    },
+    he: {
+      tab: 'שעון מעורר', settingsTitle: 'התראות שעון', settingsSub: 'ניהול שעונים מעוררים, צלצולים ושיטות כיבוי',
+      addAria: 'הוסף שעון מעורר חדש', empty: 'אין עדיין שעונים מוגדרים. הקש על + כדי להוסיף שעון חדש.',
+      defaultLabel: 'שעון מעורר', sampleFajr: 'תפילת שחר', sampleTahajjud: 'תפילת לילה', sampleWork: 'עבודה / לימודים',
+      days: ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'],
+      once: 'פעם אחת', everyDay: 'כל יום', weekdays: 'ימי חול', weekends: 'סוף שבוע',
+      newTitle: 'שעון חדש', editTitle: 'עריכת שעון', save: 'שמור', cancel: 'ביטול', backAria: 'ביטול וחזרה', deleteBtn: 'מחק שעון',
+      hour: 'שעה', minute: 'דקה', daysLabel: 'ימים',
+      dismissLabel: 'שיטת כיבוי',
+      dismissDefault: 'רגיל', dismissDefaultDesc: 'כיבוי בלחיצה אחת',
+      dismissHadith: 'כתיבה', dismissHadithDesc: 'כיבוי על ידי הקלדת חדית׳ קצר',
+      dismissMath: 'מתמטיקה', dismissMathDesc: 'כיבוי על ידי פתרון תרגילים',
+      mathDiffLabel: 'רמת קושי', mathEasy: 'קל', mathMedium: 'בינוני', mathHard: 'קשה', mathCountLabel: 'מספר תרגילים',
+      ringtoneLabel: 'צלצול', ringtones: ['מנגינת שחר', 'פעמון שלווה', 'רוח בוקר', 'שעון קלאסי', 'פעמוני קריסטל'],
+      previewPlay: 'האזן', previewStop: 'עצור', volumeLabel: 'עוצמת שמע', vibrateLabel: 'רטט',
+      snoozeLabel: 'נודניק', snoozeOff: 'כבוי', minUnit: 'דק׳',
+      labelField: 'תווית', labelPlaceholder: 'לדוגמה: תפילת שחר, תפילת לילה, עבודה',
+      ringingAria: 'השעון מצלצל', snoozedBadge: 'שעון מושהה', dismissBtn: 'כבה',
+      hadithPrefix: 'שליח האל (עליו השלום) אמר:',
+      hadiths: [
+        'המעשים נמדדים לפי הכוונות.',
+        'הקלו ואל תקשו; בשרו טוב ואל תרחיקו.',
+        'הטהרה היא חצי מהאמונה.',
+        'התפילה היא עמוד הדת.',
+        'הטובים שבכם הם הלומדים את הקוראן ומלמדים אותו.',
+        'המכוון למעשה טוב שכרו כשכר העושה אותו.',
+        'מילה טובה היא צדקה.',
+        'המוסלמי הוא מי שמוסלמים אחרים בטוחים מלשונו וממעשיו.',
+        'מי שאינו מרחם לא ירחמו עליו.',
+        'הדת היא עצה כנה.'
+      ],
+      hadithPlaceholder: 'הקלד את החדית׳ כאן...', hadithPrompt: 'הקלד את הטקסט למעלה במדויק, כולל אותיות, רווחים וסימני פיסוק.',
+      hadithProgressTpl: 'נכון עד כה ({done} / {total})', hadithError: 'יש שגיאה (מחק ותקן את התווים באדום).',
+      hadithComplete: 'הטקסט הוקלד במדויק. ניתן לכבות את השעון.', hadithCompleteBtn: 'עצור / סיים',
+      mathProgressTpl: 'שאלה {cur} / {total}', mathPlaceholder: 'הזן תשובה', mathSubmitBtn: 'בדוק / אשר', mathTryAgain: 'נסה שוב'
+    },
+    it: {
+      tab: 'Sveglia', settingsTitle: 'Sveglie', settingsSub: 'Gestisci sveglie personalizzate, suonerie e metodi di disattivazione',
+      addAria: 'Aggiungi nuova sveglia', empty: 'Nessuna sveglia impostata. Tocca + per aggiungere una nuova sveglia.',
+      defaultLabel: 'Sveglia', sampleFajr: 'Preghiera del Fajr', sampleTahajjud: 'Tahajjud', sampleWork: 'Lavoro / Scuola',
+      days: ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'],
+      once: 'Una volta', everyDay: 'Ogni giorno', weekdays: 'Giorni feriali', weekends: 'Fine settimana',
+      newTitle: 'Nuova sveglia', editTitle: 'Modifica sveglia', save: 'Salva', cancel: 'Annulla', backAria: 'Annulla e torna indietro', deleteBtn: 'Elimina sveglia',
+      hour: 'Ora', minute: 'Minuto', daysLabel: 'Giorni',
+      dismissLabel: 'Metodo di disattivazione',
+      dismissDefault: 'Normale', dismissDefaultDesc: 'Spegni con un tocco',
+      dismissHadith: 'Scrittura', dismissHadithDesc: 'Spegni scrivendo un breve Hadith',
+      dismissMath: 'Matematica', dismissMathDesc: 'Spegni risolvendo operazioni',
+      mathDiffLabel: 'Difficoltà', mathEasy: 'Facile', mathMedium: 'Media', mathHard: 'Difficile', mathCountLabel: 'Numero di problemi',
+      ringtoneLabel: 'Suoneria', ringtones: ['Melodia dell’alba', 'Campana di pace', 'Brezza mattutina', 'Sveglia classica', 'Campane di cristallo'],
+      previewPlay: 'Ascolta', previewStop: 'Ferma', volumeLabel: 'Volume', vibrateLabel: 'Vibrazione',
+      snoozeLabel: 'Posticipa', snoozeOff: 'Disattivo', minUnit: 'min',
+      labelField: 'Etichetta', labelPlaceholder: 'Es. Preghiera del Fajr, Tahajjud, Lavoro',
+      ringingAria: 'Sveglia in corso', snoozedBadge: 'Sveglia posticipata', dismissBtn: 'Spegni',
+      hadithPrefix: 'Il Messaggero di Allah (pace su di lui) disse:',
+      hadiths: [
+        'Le azioni sono giudicate in base alle intenzioni.',
+        'Rendete le cose facili e non difficili; portate buone notizie e non allontanate le persone.',
+        'La purezza è metà della fede.',
+        'La preghiera è il pilastro della religione.',
+        'I migliori tra voi sono coloro che imparano il Corano e lo insegnano.',
+        'Chi guida verso il bene ha la stessa ricompensa di chi lo compie.',
+        'Una buona parola è carità.',
+        'Il musulmano è colui dalla cui lingua e mano gli altri musulmani sono al sicuro.',
+        'Chi non mostra misericordia non riceverà misericordia.',
+        'La religione è consiglio sincero.'
+      ],
+      hadithPlaceholder: 'Scrivi qui l’Hadith...', hadithPrompt: 'Trascrivi esattamente l’Hadith sopra, incluse lettere, spazi e punteggiatura.',
+      hadithProgressTpl: 'Ottimo ({done} / {total})', hadithError: 'C’è un errore (cancella e correggi i caratteri in rosso).',
+      hadithComplete: 'Hadith scritto correttamente. Puoi fermare la sveglia.', hadithCompleteBtn: 'Ferma / Completa',
+      mathProgressTpl: 'Domanda {cur} / {total}', mathPlaceholder: 'Inserisci risposta', mathSubmitBtn: 'Verifica / Conferma', mathTryAgain: 'Riprova'
+    },
+    ja: {
+      tab: 'アラーム', settingsTitle: 'アラーム', settingsSub: 'カスタムアラーム、着信音、解除方法を管理',
+      addAria: '新しいアラームを追加', empty: 'アラームはまだありません。+ ボタンをタップして追加してください。',
+      defaultLabel: 'アラーム', sampleFajr: 'ファジュル礼拝', sampleTahajjud: 'タハッジュド', sampleWork: '仕事 / 学校',
+      days: ['日', '月', '火', '水', '木', '金', '土'],
+      once: '1回のみ', everyDay: '毎日', weekdays: '平日', weekends: '週末',
+      newTitle: '新しいアラーム', editTitle: 'アラームを編集', save: '保存', cancel: 'キャンセル', backAria: 'キャンセルして戻る', deleteBtn: 'アラームを削除',
+      hour: '時', minute: '分', daysLabel: '曜日',
+      dismissLabel: 'アラーム解除方法',
+      dismissDefault: '通常', dismissDefaultDesc: 'ワンタップで停止',
+      dismissHadith: '入力', dismissHadithDesc: '短いハディースを入力して停止',
+      dismissMath: '算数', dismissMathDesc: '計算問題を解いて停止',
+      mathDiffLabel: '難易度', mathEasy: 'かんたん', mathMedium: 'ふつう', mathHard: 'むずかしい', mathCountLabel: '問題数',
+      ringtoneLabel: '着信音', ringtones: ['夜明けの旋律', '安らぎの鐘', '朝のそよ風', 'クラシックアラーム', 'クリスタルベル'],
+      previewPlay: '試聴', previewStop: '停止', volumeLabel: '音量', vibrateLabel: 'バイブレーション',
+      snoozeLabel: 'スヌーズ', snoozeOff: 'オフ', minUnit: '分',
+      labelField: 'ラベル', labelPlaceholder: '例：ファジュル礼拝、タハッジュド、仕事',
+      ringingAria: 'アラーム鳴動中', snoozedBadge: 'スヌーズ中のアラーム', dismissBtn: '停止',
+      hadithPrefix: 'アッラーの使徒（彼に平安あれ）は言われました：',
+      hadiths: [
+        '行いは意図によって決まります。',
+        '容易にし、困難にしてはなりません。吉報を伝え、遠ざけてはなりません。',
+        '清浄は信仰の半分です。',
+        '礼拝は宗教の柱です。',
+        'あなたがたの中で最も優れた者は、クルアーンを学び、教える者です。',
+        '善へ導く者は、それを行う者と同じ報いを得ます。',
+        '良い言葉は施しです。',
+        'ムスリムとは、その舌と手から他のムスリムが安全である者のことです。',
+        '慈悲を示さない者は、慈悲を受けられません。',
+        '宗教とは誠実な助言です。'
+      ],
+      hadithPlaceholder: 'ここにハディースを入力...', hadithPrompt: '上のハディースを句読点を含めて正確に入力してください。',
+      hadithProgressTpl: '順調です（{done} / {total}）', hadithError: '誤りがあります（赤い文字を消して修正してください）。',
+      hadithComplete: '正確に入力されました。アラームを停止できます。', hadithCompleteBtn: '停止 / 完了',
+      mathProgressTpl: '問題 {cur} / {total}', mathPlaceholder: '答えを入力', mathSubmitBtn: '確認 / 決定', mathTryAgain: 'もう一度お試しください'
+    },
+    ky: {
+      tab: 'Ойготкуч', settingsTitle: 'Ойготкучтар', settingsSub: 'Ыңгайлаштырылган ойготкучтар, үндөр жана өчүрүү ыкмалары',
+      addAria: 'Жаңы ойготкуч кошуу', empty: 'Азырынча ойготкуч жок. Жаңы ойготкуч кошуу үчүн + баскычын басыңыз.',
+      defaultLabel: 'Ойготкуч', sampleFajr: 'Багымдат намазы', sampleTahajjud: 'Тахажжуд', sampleWork: 'Жумуш / Мектеп',
+      days: ['Жек', 'Дүй', 'Шей', 'Шар', 'Бей', 'Жум', 'Ише'],
+      once: 'Бир жолу', everyDay: 'Күн сайын', weekdays: 'Иш күндөрү', weekends: 'Дем алыш',
+      newTitle: 'Жаңы ойготкуч', editTitle: 'Ойготкучту түзөтүү', save: 'Сактоо', cancel: 'Жокко чыгаруу', backAria: 'Жокко чыгарып кайтуу', deleteBtn: 'Ойготкучту өчүрүү',
+      hour: 'Саат', minute: 'Мүнөт', daysLabel: 'Күндөр',
+      dismissLabel: 'Өчүрүү ыкмасы',
+      dismissDefault: 'Кадимки', dismissDefaultDesc: 'Бир басуу менен өчүрүү',
+      dismissHadith: 'Жазуу', dismissHadithDesc: 'Кыска хадис жазып өчүрүү',
+      dismissMath: 'Математика', dismissMathDesc: 'Эсеп чыгарып өчүрүү',
+      mathDiffLabel: 'Татаалдыгы', mathEasy: 'Оңой', mathMedium: 'Орточо', mathHard: 'Кыйын', mathCountLabel: 'Суроолор саны',
+      ringtoneLabel: 'Обон', ringtones: ['Таң обону', 'Тынчтык коңгуроосу', 'Таңкы жел', 'Классикалык коңгуроо', 'Хрусталь коңгуроо'],
+      previewPlay: 'Угуу', previewStop: 'Токтотуу', volumeLabel: 'Үн деңгээли', vibrateLabel: 'Титирөө',
+      snoozeLabel: 'Кийинкиге калтыруу', snoozeOff: 'Өчүк', minUnit: 'мүн',
+      labelField: 'Аталышы', labelPlaceholder: 'Мис.: Багымдат намазы, Тахажжуд, Жумуш',
+      ringingAria: 'Ойготкуч шыңгырап жатат', snoozedBadge: 'Кийинкиге жылдырылган ойготкуч', dismissBtn: 'Өчүрүү',
+      hadithPrefix: 'Аллахтын Элчиси (ага тынчтык болсун) айтты:',
+      hadiths: [
+        'Амалдар ниеттерге жараша бааланат.',
+        'Жеңилдеткиле, кыйындатпагыла; сүйүндүргүлө, бездирбегиле.',
+        'Тазалык — ыймандын жарымы.',
+        'Намаз — диндин түркүгү.',
+        'Силердин эң жакшыңар — Куранды үйрөнгөн жана үйрөткөн адам.',
+        'Жакшылыкка себепчи болгон аны жасаган сыяктуу.',
+        'Жакшы сөз — садака.',
+        'Мусулман — тилинен жана колунан башка мусулмандар зыян көрбөгөн адам.',
+        'Мээримдүүлүк кылбаганга мээримдүүлүк кылынбайт.',
+        'Дин — бул насаат.'
+      ],
+      hadithPlaceholder: 'Хадисти ушул жерге жазыңыз...', hadithPrompt: 'Жогорудагы хадисти тамга, боштук жана тыныш белгилери менен так жазыңыз.',
+      hadithProgressTpl: 'Туура баратасыз ({done} / {total})', hadithError: 'Ката бар (кызыл белгилерди өчүрүп оңдоңуз).',
+      hadithComplete: 'Хадис так жазылды. Эми ойготкучту өчүрө аласыз.', hadithCompleteBtn: 'Токтотуу / Бүтүрүү',
+      mathProgressTpl: 'Суроо {cur} / {total}', mathPlaceholder: 'Жообун жазыңыз', mathSubmitBtn: 'Текшерүү / Ырастоо', mathTryAgain: 'Кайра аракет кылыңыз'
+    },
+    ms: {
+      tab: 'Penggera', settingsTitle: 'Penggera', settingsSub: 'Urus penggera tersuai, nada dering dan kaedah matikan',
+      addAria: 'Tambah penggera baharu', empty: 'Tiada penggera ditetapkan lagi. Ketik butang + untuk menambah penggera baharu.',
+      defaultLabel: 'Penggera', sampleFajr: 'Solat Subuh', sampleTahajjud: 'Tahajud', sampleWork: 'Kerja / Sekolah',
+      days: ['Ahd', 'Isn', 'Sel', 'Rab', 'Kha', 'Jum', 'Sab'],
+      once: 'Sekali', everyDay: 'Setiap hari', weekdays: 'Hari bekerja', weekends: 'Hujung minggu',
+      newTitle: 'Penggera Baharu', editTitle: 'Edit Penggera', save: 'Simpan', cancel: 'Batal', backAria: 'Batal dan kembali', deleteBtn: 'Padam Penggera',
+      hour: 'Jam', minute: 'Minit', daysLabel: 'Hari',
+      dismissLabel: 'Kaedah Matikan Penggera',
+      dismissDefault: 'Biasa', dismissDefaultDesc: 'Matikan dengan satu ketikan',
+      dismissHadith: 'Tulisan', dismissHadithDesc: 'Matikan dengan menaip Hadis ringkas',
+      dismissMath: 'Matematik', dismissMathDesc: 'Matikan dengan menyelesaikan soalan',
+      mathDiffLabel: 'Tahap Kesukaran', mathEasy: 'Mudah', mathMedium: 'Sederhana', mathHard: 'Sukar', mathCountLabel: 'Bilangan Soalan',
+      ringtoneLabel: 'Nada Dering', ringtones: ['Melodi Sahur', 'Loceng Damai', 'Bayu Pagi', 'Penggera Klasik', 'Loceng Kristal'],
+      previewPlay: 'Dengar', previewStop: 'Henti', volumeLabel: 'Kelantangan', vibrateLabel: 'Getaran',
+      snoozeLabel: 'Tunda', snoozeOff: 'Mati', minUnit: 'min',
+      labelField: 'Label', labelPlaceholder: 'Cth. Solat Subuh, Tahajud, Kerja',
+      ringingAria: 'Penggera Berbunyi', snoozedBadge: 'Penggera Ditunda', dismissBtn: 'Matikan',
+      hadithPrefix: 'Rasulullah SAW bersabda:',
+      hadiths: [
+        'Sesungguhnya setiap amalan bergantung pada niatnya.',
+        'Permudahkanlah dan jangan menyulitkan; berilah khabar gembira dan jangan menjauhkan.',
+        'Kebersihan adalah sebahagian daripada iman.',
+        'Solat adalah tiang agama.',
+        'Sebaik-baik kamu ialah orang yang belajar Al-Quran dan mengajarkannya.',
+        'Orang yang menunjukkan kebaikan mendapat pahala seperti orang yang melakukannya.',
+        'Kata-kata yang baik adalah sedekah.',
+        'Seorang Muslim ialah orang yang menyelamatkan Muslim lain daripada lidah dan tangannya.',
+        'Sesiapa yang tidak mengasihani tidak akan dikasihani.',
+        'Agama itu adalah nasihat.'
+      ],
+      hadithPlaceholder: 'Taip Hadis di sini...', hadithPrompt: 'Taip Hadis di atas dengan tepat termasuk huruf, jarak dan tanda baca.',
+      hadithProgressTpl: 'Tepat sekali ({done} / {total})', hadithError: 'Terdapat kesilapan (padam dan betulkan aksara merah).',
+      hadithComplete: 'Hadis ditaip dengan betul. Anda boleh mematikan penggera sekarang.', hadithCompleteBtn: 'Henti / Selesai',
+      mathProgressTpl: 'Soalan {cur} / {total}', mathPlaceholder: 'Masukkan jawapan', mathSubmitBtn: 'Semak / Sahkan', mathTryAgain: 'Cuba lagi'
+    },
+    uz: {
+      tab: 'Budilnik', settingsTitle: 'Budilniklar', settingsSub: 'Maxsus budilniklar, kuylar va oʻchirish usullarini boshqaring',
+      addAria: 'Yangi budilnik qoʻshish', empty: 'Hali budilnik oʻrnatilmagan. Yangi budilnik qoʻshish uchun + tugmasini bosing.',
+      defaultLabel: 'Budilnik', sampleFajr: 'Bomdod namozi', sampleTahajjud: 'Tahajjud', sampleWork: 'Ish / Maktab',
+      days: ['Yak', 'Dush', 'Sesh', 'Chor', 'Pay', 'Jum', 'Shan'],
+      once: 'Bir marta', everyDay: 'Har kuni', weekdays: 'Ish kunlari', weekends: 'Dam olish',
+      newTitle: 'Yangi budilnik', editTitle: 'Budilnikni tahrirlash', save: 'Saqlash', cancel: 'Bekor qilish', backAria: 'Bekor qilish va qaytish', deleteBtn: 'Budilnikni oʻchirish',
+      hour: 'Soat', minute: 'Daqiqa', daysLabel: 'Kunlar',
+      dismissLabel: 'Oʻchirish usuli',
+      dismissDefault: 'Oddiy', dismissDefaultDesc: 'Bir bosishda oʻchirish',
+      dismissHadith: 'Yozuv', dismissHadithDesc: 'Qisqa hadis yozib oʻchirish',
+      dismissMath: 'Matematika', dismissMathDesc: 'Misol yechib oʻchirish',
+      mathDiffLabel: 'Qiyinlik darajasi', mathEasy: 'Oson', mathMedium: 'Oʻrtacha', mathHard: 'Qiyin', mathCountLabel: 'Misollar soni',
+      ringtoneLabel: 'Qoʻngʻiroq ovozi', ringtones: ['Sahar ohangi', 'Osuda qoʻngʻiroq', 'Tonggi shabada', 'Klassik budilnik', 'Billur qoʻngʻiroq'],
+      previewPlay: 'Tinglash', previewStop: 'Toʻxtatish', volumeLabel: 'Ovoz balandligi', vibrateLabel: 'Tebranish',
+      snoozeLabel: 'Kechiktirish', snoozeOff: 'Oʻchiq', minUnit: 'daq',
+      labelField: 'Nomi', labelPlaceholder: 'Masalan: Bomdod namozi, Tahajjud, Ish',
+      ringingAria: 'Budilnik chalinmoqda', snoozedBadge: 'Kechiktirilgan budilnik', dismissBtn: 'Oʻchirish',
+      hadithPrefix: 'Rasululloh (s.a.v.) dedilar:',
+      hadiths: [
+        'Amallar niyatlarga bogʻliqdir.',
+        'Osonlashtiring, qiyinlashtirmang; xushxabar bering, bezdirmang.',
+        'Poklik imonning yarmidir.',
+        'Namoz dinning ustunidir.',
+        'Sizlarning eng yaxshilaringiz Qur’onni oʻrganib, boshqalarga oʻrgatganlaringizdir.',
+        'Yaxshilikka dalolat qiluvchi uni qilgan kabidir.',
+        'Yaxshi soʻz sadaqadir.',
+        'Musulmon tili va qoʻlidan boshqa musulmonlar omon boʻlgan kishidir.',
+        'Rahm qilmaganga rahm qilinmaydi.',
+        'Din nasihatdir.'
+      ],
+      hadithPlaceholder: 'Hadisni shu yerga yozing...', hadithPrompt: 'Yuqoridagi hadisni harf, boʻsh joy va tinish belgilari bilan aynan yozing.',
+      hadithProgressTpl: 'Toʻgʻri ketyapsiz ({done} / {total})', hadithError: 'Xato bor (qizil belgilarni oʻchirib tuzating).',
+      hadithComplete: 'Hadis toʻliq toʻgʻri yozildi. Endi budilnikni toʻxtatishingiz mumkin.', hadithCompleteBtn: 'Toʻxtatish / Yakunlash',
+      mathProgressTpl: 'Savol {cur} / {total}', mathPlaceholder: 'Javobni yozing', mathSubmitBtn: 'Tekshirish / Tasdiqlash', mathTryAgain: 'Qayta urining'
+    },
+    ps: {
+      tab: 'الارم', settingsTitle: 'الارمونه', settingsSub: 'ځانګړي الارمونه، غږونه او د بندولو لارې تنظیم کړئ',
+      addAria: 'نوی الارم زیات کړئ', empty: 'تر اوسه کوم الارم نشته. د نوي الارم لپاره + تڼۍ کېکاږئ.',
+      defaultLabel: 'الارم', sampleFajr: 'د سهار لمونځ', sampleTahajjud: 'تهجد', sampleWork: 'کار / ښوونځی',
+      days: ['یکش', 'دوش', 'سه‌ش', 'چها', 'پنج', 'جمع', 'شنب'],
+      once: 'یو ځل', everyDay: 'هر ورځ', weekdays: 'کاري ورځې', weekends: 'د اونۍ پای',
+      newTitle: 'نوی الارم', editTitle: 'الارم سمول', save: 'خوندي کول', cancel: 'لغوه کول', backAria: 'لغوه کول او بېرته تګ', deleteBtn: 'الارم لرې کول',
+      hour: 'ساعت', minute: 'دقیقه', daysLabel: 'ورځې',
+      dismissLabel: 'د الارم بندولو طریقه',
+      dismissDefault: 'عادي', dismissDefaultDesc: 'په یو ځل لمس بندول',
+      dismissHadith: 'لیکل', dismissHadithDesc: 'د لنډ حدیث په لیکلو بندول',
+      dismissMath: 'ریاضي', dismissMathDesc: 'د حسابي پوښتنو په حل کولو بندول',
+      mathDiffLabel: 'د سختۍ کچه', mathEasy: 'اسانه', mathMedium: 'منځنی', mathHard: 'سخت', mathCountLabel: 'د پوښتنو شمېر',
+      ringtoneLabel: 'زنګ غږ', ringtones: ['د سهار نغمه', 'د سکون زنګ', 'د سهار نسیم', 'کلاسیک الارم', 'بلوري زنګونه'],
+      previewPlay: 'اورېدل', previewStop: 'درول', volumeLabel: 'د غږ کچه', vibrateLabel: 'لړزه',
+      snoozeLabel: 'ځنډول', snoozeOff: 'بند', minUnit: 'دقیقې',
+      labelField: 'نوم', labelPlaceholder: 'لکه: د سهار لمونځ، تهجد، کار',
+      ringingAria: 'الارم غږېږي', snoozedBadge: 'ځنډول شوی الارم', dismissBtn: 'بندول',
+      hadithPrefix: 'رسول الله ﷺ فرمایلي دي:',
+      hadiths: [
+        'اعمال په نیتونو پورې اړه لري.',
+        'اساني کوئ او سختي مه کوئ، زیری ورکوئ او کرکه مه خپروئ.',
+        'پاکي د ایمان نیمایي ده.',
+        'لمونځ د دین ستنه ده.',
+        'ستاسو تر ټولو غوره هغه څوک دی چې قرآن زده کړي او نورو ته یې وښيي.',
+        'د نېکۍ لارښود د نېکۍ کوونکي په شان دی.',
+        'ښه خبره صدقه ده.',
+        'مسلمان هغه څوک دی چې نور مسلمانان یې له ژبې او لاس څخه خوندي وي.',
+        'څوک چې رحم ونه کړي، پر هغه رحم نه کېږي.',
+        'دین نصیحت دی.'
+      ],
+      hadithPlaceholder: 'حدیث شریف دلته ولیکئ...', hadithPrompt: 'پورتنی حدیث له تورو، تشو او نښو سره سم ولیکئ.',
+      hadithProgressTpl: 'سم روان یاست ({done} / {total})', hadithError: 'تېروتنه ده (سره توري پاک او سم کړئ).',
+      hadithComplete: 'حدیث سم ولیکل شو. اوس کولای شئ الارم بند کړئ.', hadithCompleteBtn: 'درول / بشپړول',
+      mathProgressTpl: 'پوښتنه {cur} / {total}', mathPlaceholder: 'ځواب ولیکئ', mathSubmitBtn: 'کتل / تاییدول', mathTryAgain: 'بیا هڅه وکړئ'
+    },
+    sw: {
+      tab: 'Kengele', settingsTitle: 'Kengele', settingsSub: 'Dhibiti kengele maalum, milio na njia za kuzima',
+      addAria: 'Ongeza kengele mpya', empty: 'Hakuna kengele iliyowekwa bado. Gusa kitufe cha + kuongeza kengele mpya.',
+      defaultLabel: 'Kengele', sampleFajr: 'Swala ya Alfajiri', sampleTahajjud: 'Tahajjud', sampleWork: 'Kazi / Shule',
+      days: ['Jpi', 'Jtt', 'Jnn', 'Jtn', 'Alh', 'Iju', 'Jmo'],
+      once: 'Mara moja', everyDay: 'Kila siku', weekdays: 'Siku za kazi', weekends: 'Wikendi',
+      newTitle: 'Kengele Mpya', editTitle: 'Hariri Kengele', save: 'Hifadhi', cancel: 'Ghairi', backAria: 'Ghairi na urudi', deleteBtn: 'Futa Kengele',
+      hour: 'Saa', minute: 'Dakika', daysLabel: 'Siku',
+      dismissLabel: 'Njia ya Kuzima Kengele',
+      dismissDefault: 'Kawaida', dismissDefaultDesc: 'Zima kwa mguso mmoja',
+      dismissHadith: 'Kuandika', dismissHadithDesc: 'Zima kwa kuandika Hadithi fupi',
+      dismissMath: 'Hisabati', dismissMathDesc: 'Zima kwa kutatua hesabu',
+      mathDiffLabel: 'Kiwango cha Ugumu', mathEasy: 'Rahisi', mathMedium: 'Wastani', mathHard: 'Ngumu', mathCountLabel: 'Idadi ya Maswali',
+      ringtoneLabel: 'Mlio', ringtones: ['Wimbo wa Alfajiri', 'Kengele ya Amani', 'Upepo wa Asubuhi', 'Kengele ya Kawaida', 'Kengele za Kioo'],
+      previewPlay: 'Sikiliza', previewStop: 'Simamisha', volumeLabel: 'Sauti', vibrateLabel: 'Mtetemo',
+      snoozeLabel: 'Ahirisha', snoozeOff: 'Zima', minUnit: 'dak',
+      labelField: 'Jina', labelPlaceholder: 'Mf. Swala ya Alfajiri, Tahajjud, Kazi',
+      ringingAria: 'Kengele inalia', snoozedBadge: 'Kengele iliyoahirishwa', dismissBtn: 'Zima',
+      hadithPrefix: 'Mtume wa Allah (rehema na amani zimshukie) amesema:',
+      hadiths: [
+        'Matendo hulipwa kulingana na nia.',
+        'Rahisisheni wala msifanye ugumu; toeni bishara njema wala msifukuze watu.',
+        'Usafi ni nusu ya imani.',
+        'Swala ni nguzo ya dini.',
+        'Mbora wenu ni yule anayejifunza Qurani na kuifundisha.',
+        'Anayeelekeza katika wema ana malipo sawa na mwenye kuufanya.',
+        'Neno zuri ni sadaka.',
+        'Muislamu ni yule ambaye Waislamu wengine wako salama kutokana na ulimi wake na mkono wake.',
+        'Asiyehurumia hatahurumiwa.',
+        'Dini ni nasaha njema.'
+      ],
+      hadithPlaceholder: 'Andika Hadithi hapa...', hadithPrompt: 'Andika Hadithi hapo juu kama ilivyo, pamoja na herufi, nafasi na alama za uakifishaji.',
+      hadithProgressTpl: 'Vizuri sana ({done} / {total})', hadithError: 'Kuna kosa (futa na urekebishe herufi nyekundu).',
+      hadithComplete: 'Hadithi imeandikwa kwa usahihi. Unaweza kuzima kengele sasa.', hadithCompleteBtn: 'Simamisha / Kamilisha',
+      mathProgressTpl: 'Swali {cur} / {total}', mathPlaceholder: 'Ingiza jibu', mathSubmitBtn: 'Kagua / Thibitisha', mathTryAgain: 'Jaribu tena'
+    },
+    el: {
+      tab: 'Ξυπνητήρι', settingsTitle: 'Ξυπνητήρια', settingsSub: 'Διαχειριστείτε ξυπνητήρια, ήχους και τρόπους απενεργοποίησης',
+      addAria: 'Προσθήκη νέου ξυπνητηριού', empty: 'Δεν υπάρχουν ακόμη ξυπνητήρια. Πατήστε + για να προσθέσετε ένα νέο.',
+      defaultLabel: 'Ξυπνητήρι', sampleFajr: 'Πρωινή προσευχή', sampleTahajjud: 'Ταχατζούντ', sampleWork: 'Εργασία / Σχολείο',
+      days: ['Κυρ', 'Δευ', 'Τρί', 'Τετ', 'Πέμ', 'Παρ', 'Σάβ'],
+      once: 'Μία φορά', everyDay: 'Κάθε μέρα', weekdays: 'Καθημερινές', weekends: 'Σαββατοκύριακο',
+      newTitle: 'Νέο ξυπνητήρι', editTitle: 'Επεξεργασία ξυπνητηριού', save: 'Αποθήκευση', cancel: 'Ακύρωση', backAria: 'Ακύρωση και επιστροφή', deleteBtn: 'Διαγραφή ξυπνητηριού',
+      hour: 'Ώρα', minute: 'Λεπτό', daysLabel: 'Ημέρες',
+      dismissLabel: 'Τρόπος απενεργοποίησης',
+      dismissDefault: 'Κανονικό', dismissDefaultDesc: 'Κλείσιμο με ένα άγγιγμα',
+      dismissHadith: 'Γραφή', dismissHadithDesc: 'Κλείσιμο γράφοντας ένα σύντομο Χαντίθ',
+      dismissMath: 'Μαθηματικά', dismissMathDesc: 'Κλείσιμο λύνοντας πράξεις',
+      mathDiffLabel: 'Δυσκολία', mathEasy: 'Εύκολο', mathMedium: 'Μέτριο', mathHard: 'Δύσκολο', mathCountLabel: 'Αριθμός πράξεων',
+      ringtoneLabel: 'Ήχος κλήσης', ringtones: ['Μελωδία αυγής', 'Καμπάνα γαλήνης', 'Πρωινή αύρα', 'Κλασικό ξυπνητήρι', 'Κρυστάλλινα καμπανάκια'],
+      previewPlay: 'Ακρόαση', previewStop: 'Διακοπή', volumeLabel: 'Ένταση ήχου', vibrateLabel: 'Δόνηση',
+      snoozeLabel: 'Αναβολή', snoozeOff: 'Ανενεργό', minUnit: 'λεπ',
+      labelField: 'Ετικέτα', labelPlaceholder: 'Π.χ. Πρωινή προσευχή, Ταχατζούντ, Εργασία',
+      ringingAria: 'Το ξυπνητήρι χτυπά', snoozedBadge: 'Αναβληθέν ξυπνητήρι', dismissBtn: 'Κλείσιμο',
+      hadithPrefix: 'Ο Αγγελιοφόρος του Αλλάχ (ειρήνη σ’ αυτόν) είπε:',
+      hadiths: [
+        'Οι πράξεις κρίνονται από τις προθέσεις.',
+        'Κάνετε τα πράγματα εύκολα και όχι δύσκολα; δίνετε καλά νέα και μην απομακρύνετε.',
+        'Η καθαριότητα είναι το μισό της πίστης.',
+        'Η προσευχή είναι ο στύλος της θρησκείας.',
+        'Οι καλύτεροι από εσάς είναι όσοι μαθαίνουν το Κοράνι και το διδάσκουν.',
+        'Όποιος οδηγεί στο καλό έχει την ίδια ανταμοιβή με εκείνον που το πράττει.',
+        'Ο καλός λόγος είναι ελεημοσύνη.',
+        'Μουσουλμάνος είναι εκείνος από τη γλώσσα και το χέρι του οποίου είναι ασφαλείς οι άλλοι μουσουλμάνοι.',
+        'Όποιος δεν δείχνει έλεος δεν θα λάβει έλεος.',
+        'Η θρησκεία είναι ειλικρινής συμβουλή.'
+      ],
+      hadithPlaceholder: 'Γράψτε το Χαντίθ εδώ...', hadithPrompt: 'Γράψτε το παραπάνω Χαντίθ ακριβώς, συμπεριλαμβανομένων γραμμάτων, κενών και στίξης.',
+      hadithProgressTpl: 'Πολύ καλά ({done} / {total})', hadithError: 'Υπάρχει λάθος (διαγράψτε και διορθώστε τα κόκκινα γράμματα).',
+      hadithComplete: 'Το Χαντίθ γράφτηκε σωστά. Μπορείτε να κλείσετε το ξυπνητήρι.', hadithCompleteBtn: 'Διακοπή / Ολοκλήρωση',
+      mathProgressTpl: 'Ερώτηση {cur} / {total}', mathPlaceholder: 'Εισάγετε απάντηση', mathSubmitBtn: 'Έλεγχος / Επιβεβαίωση', mathTryAgain: 'Δοκιμάστε ξανά'
+    }
+  };
+
+  function getAlarmI18n() {
+    return ALARM_I18N[CURRENT_LANG] || ALARM_I18N.en || ALARM_I18N.tr;
+  }
+
+  const ALARM_EXT_I18N = {
+    tr: {
+      ringtones5: ['1 - Seher Melodisi', '2 - Geri Sayım (Tik-Tak)', '3 - Klasik Alarm', '4 - Güçlü Siren / Acil Uyarı', '5 - Çok Yüksek Metalik Çan / Gürültülü Alarm'],
+      listTopTitle: 'Kurulu Alarmlar', infoBtnAria: 'Alarm özellikleri hakkında bilgi', infoTitle: 'Namaz Alarmı Hakkında',
+      infoStrongWakeTitle: 'Güçlü Uyandırma:', infoStrongWakeBody: 'Alarm çalarken geri tuşu ve ses kısma tuşları kilitlidir; telefon sessizde olsa bile ses çalar.',
+      infoAutoStopTitle: 'Otomatik Durma:', infoAutoStopBody: 'Telefon sizden uzakta kalırsa alarm 15 dakika sonra kendiliğinden susar; titreşim en fazla 1 dakika sürer.',
+      infoEmergencyTitle: 'Acil Kapatma:', infoEmergencyBody: 'Görevi çözemezseniz veya acil bir durumda kalırsanız, alarm ekranındaki "Acil Kapat" butonuna 30 saniye kesintisiz basılı tutarak alarmı susturabilirsiniz.',
+      infoOkBtn: 'Anladım', testBtn: 'Test', testBadge: 'Test Provası',
+      copyBtn: 'Kopyala', deleteShortBtn: 'Sil', copiedToast: 'Alarm kopyalandı', deletedToast: 'Alarm silindi',
+      emergencyBtn: 'Acil Kapat', emergencyAria: 'Acil kapatmak için 30 saniye basılı tutun', emergencyHoldTpl: 'Basılı tutun ({sec} sn)', emergencyHint: '30 sn basılı tutun',
+      hadithZoomAria: 'Hadis yazı boyutunu büyüt', hadithZoomSizePrefix: 'Yazı boyutu:',
+      keypadAria: 'Sayısal tuş takımı', keypadBackAria: 'Sil', keypadSubmit: 'Onayla',
+      hadithCountLabel: 'Hadis Sayısı', hadithNextBtn: 'Sonraki',
+      tempMuteLabel: 'Sessiz', tempMuteAria: 'Geçici sessiz kalan süre'
+    },
+    en: {
+      ringtones5: ['1 - Dawn Melody', '2 - Countdown (Tick-Tock)', '3 - Classic Alarm', '4 - Loud Siren / Emergency Alert', '5 - Extra Loud Metallic Bell / Heavy Alarm'],
+      listTopTitle: 'Scheduled Alarms', infoBtnAria: 'About alarm features', infoTitle: 'About Prayer Alarm',
+      infoStrongWakeTitle: 'Strong Wake-Up:', infoStrongWakeBody: 'Back and volume-down keys are locked while ringing; alarm audio plays even if your phone is on silent.',
+      infoAutoStopTitle: 'Auto Stop:', infoAutoStopBody: 'If left unattended, the alarm stops automatically after 15 minutes; vibration runs for at most 1 minute.',
+      infoEmergencyTitle: 'Emergency Stop:', infoEmergencyBody: 'If you cannot solve the challenge or have an emergency, press and hold the "Emergency Stop" button continuously for 30 seconds to silence the alarm.',
+      infoOkBtn: 'Got it', testBtn: 'Test', testBadge: 'Test Preview',
+      copyBtn: 'Duplicate', deleteShortBtn: 'Delete', copiedToast: 'Alarm duplicated', deletedToast: 'Alarm deleted',
+      emergencyBtn: 'Emergency Stop', emergencyAria: 'Hold for 30 seconds for emergency stop', emergencyHoldTpl: 'Hold ({sec}s)', emergencyHint: 'Hold for 30s',
+      hadithZoomAria: 'Increase Hadith font size', hadithZoomSizePrefix: 'Font size:',
+      keypadAria: 'Numeric keypad', keypadBackAria: 'Backspace', keypadSubmit: 'Confirm',
+      hadithCountLabel: 'Sentence Count', hadithNextBtn: 'Next',
+      tempMuteLabel: 'Muted', tempMuteAria: 'Temporary mute remaining time'
+    },
+    ru: {
+      ringtones5: ['1 - Мелодия рассвета', '2 - Обратный отсчёт (Тик-так)', '3 - Классический будильник', '4 - Громкая сирена / Тревога', '5 - Очень громкий металлический звон'],
+      listTopTitle: 'Установленные будильники', infoBtnAria: 'О функциях будильника', infoTitle: 'О будильнике намаза',
+      infoStrongWakeTitle: 'Надёжное пробуждение:', infoStrongWakeBody: 'Во время звонка кнопки «Назад» и уменьшения громкости заблокированы; звук играет даже в беззвучном режиме.',
+      infoAutoStopTitle: 'Автоотключение:', infoAutoStopBody: 'Если телефон оставлен без внимания, будильник автоматически остановится через 15 минут; вибрация длится не более 1 минуты.',
+      infoEmergencyTitle: 'Экстренная остановка:', infoEmergencyBody: 'Если вы не можете выполнить задание или возникла срочная ситуация, удерживайте кнопку «Экстренно» непрерывно 30 секунд.',
+      infoOkBtn: 'Понятно', testBtn: 'Тест', testBadge: 'Пробный запуск',
+      copyBtn: 'Дублировать', deleteShortBtn: 'Удалить', copiedToast: 'Будильник скопирован', deletedToast: 'Будильник удалён',
+      emergencyBtn: 'Экстренно', emergencyAria: 'Удерживайте 30 секунд для экстренной остановки', emergencyHoldTpl: 'Удерживайте ({sec} с)', emergencyHint: 'Удерживайте 30 с',
+      hadithZoomAria: 'Увеличить шрифт хадиса', hadithZoomSizePrefix: 'Размер шрифта:',
+      keypadAria: 'Цифровая клавиатура', keypadBackAria: 'Стереть', keypadSubmit: 'ОК',
+      hadithCountLabel: 'Количество хадисов', hadithNextBtn: 'Далее',
+      tempMuteLabel: 'Тихо', tempMuteAria: 'Оставшееся время паузы звука'
+    },
+    ar: {
+      ringtones5: ['1 - لحن السحر', '2 - العد التنازلي (تيك تاك)', '3 - منبه كلاسيكي', '4 - صفارة قوية / تنبيه طارئ', '5 - جرس معدني مرتفع جداً'],
+      listTopTitle: 'المنبهات المضبوطة', infoBtnAria: 'معلومات حول ميزات المنبه', infoTitle: 'حول منبه الصلاة',
+      infoStrongWakeTitle: 'إيقاظ قوي:', infoStrongWakeBody: 'أثناء رنين المنبه يتم قفل زر الرجوع وزر خفض الصوت؛ ويعمل صوت المنبه حتى لو كان الهاتف صامتاً.',
+      infoAutoStopTitle: 'إيقاف تلقائي:', infoAutoStopBody: 'إذا بقي الهاتف بعيداً عنك يتوقف المنبه تلقائياً بعد 15 دقيقة؛ ويستمر الاهتزاز دقيقة واحدة كحد أقصى.',
+      infoEmergencyTitle: 'إيقاف طارئ:', infoEmergencyBody: 'إذا تعذّر عليك حل المهمة أو طرأت حالة طارئة، اضغط مطولاً على زر «إيقاف طارئ» لمدة 30 ثانية متواصلة لإسكات المنبه.',
+      infoOkBtn: 'فهمت', testBtn: 'تجربة', testBadge: 'معاينة تجريبية',
+      copyBtn: 'نسخ', deleteShortBtn: 'حذف', copiedToast: 'تم نسخ المنبه', deletedToast: 'تم حذف المنبه',
+      emergencyBtn: 'إيقاف طارئ', emergencyAria: 'اضغط مطولاً لمدة 30 ثانية للإيقاف الطارئ', emergencyHoldTpl: 'اضغط مطولاً ({sec} ث)', emergencyHint: 'اضغط 30 ثانية',
+      hadithZoomAria: 'تكبير خط الحديث', hadithZoomSizePrefix: 'حجم الخط:',
+      keypadAria: 'لوحة الأرقام', keypadBackAria: 'مسح', keypadSubmit: 'تأكيد',
+      hadithCountLabel: 'عدد الجمل', hadithNextBtn: 'التالي',
+      tempMuteLabel: 'صامت', tempMuteAria: 'الوقت المتبقي للوضع الصامت المؤقت'
+    },
+    de: {
+      ringtones5: ['1 - Morgenmelodie', '2 - Countdown (Tick-Tack)', '3 - Klassischer Wecker', '4 - Laute Sirene / Notfallton', '5 - Sehr laute Metallglocke'],
+      listTopTitle: 'Eingerichtete Wecker', infoBtnAria: 'Infos zu Weckerfunktionen', infoTitle: 'Über den Gebetswecker',
+      infoStrongWakeTitle: 'Starkes Wecken:', infoStrongWakeBody: 'Während des Klingelns sind Zurück- und Leiser-Taste gesperrt; der Ton erklingt auch im Lautlos-Modus.',
+      infoAutoStopTitle: 'Automatischer Stopp:', infoAutoStopBody: 'Bleibt das Telefon unbeachtet, stoppt der Wecker nach 15 Minuten automatisch; Vibration dauert maximal 1 Minute.',
+      infoEmergencyTitle: 'Not-Aus:', infoEmergencyBody: 'Wenn Sie die Aufgabe nicht lösen können oder ein Notfall vorliegt, halten Sie die Taste „Not-Aus“ 30 Sekunden lang gedrückt.',
+      infoOkBtn: 'Verstanden', testBtn: 'Test', testBadge: 'Testvorschau',
+      copyBtn: 'Kopieren', deleteShortBtn: 'Löschen', copiedToast: 'Wecker kopiert', deletedToast: 'Wecker gelöscht',
+      emergencyBtn: 'Not-Aus', emergencyAria: '30 Sekunden gedrückt halten für Not-Aus', emergencyHoldTpl: 'Halten ({sec} s)', emergencyHint: '30 s halten',
+      hadithZoomAria: 'Hadith-Schrift vergrößern', hadithZoomSizePrefix: 'Schriftgröße:',
+      keypadAria: 'Ziffernblock', keypadBackAria: 'Löschen', keypadSubmit: 'OK',
+      hadithCountLabel: 'Anzahl der Sätze', hadithNextBtn: 'Weiter',
+      tempMuteLabel: 'Stumm', tempMuteAria: 'Verbleibende Stummschaltzeit'
+    },
+    fr: {
+      ringtones5: ['1 - Mélodie de l’aube', '2 - Compte à rebours (Tic-Tac)', '3 - Alarme classique', '4 - Sirène puissante / Alerte', '5 - Cloche métallique très forte'],
+      listTopTitle: 'Alarmes configurées', infoBtnAria: 'Informations sur l’alarme', infoTitle: 'À propos de l’alarme de prière',
+      infoStrongWakeTitle: 'Réveil puissant :', infoStrongWakeBody: 'Les touches Retour et Volume bas sont verrouillées pendant la sonnerie ; le son retentit même en mode silencieux.',
+      infoAutoStopTitle: 'Arrêt automatique :', infoAutoStopBody: 'Si le téléphone reste sans surveillance, l’alarme s’arrête après 15 minutes ; la vibration dure 1 minute maximum.',
+      infoEmergencyTitle: 'Arrêt d’urgence :', infoEmergencyBody: 'En cas d’urgence ou d’impossibilité de résoudre le défi, maintenez le bouton « Arrêt d’urgence » pendant 30 secondes sans relâcher.',
+      infoOkBtn: 'Compris', testBtn: 'Test', testBadge: 'Essai',
+      copyBtn: 'Copier', deleteShortBtn: 'Supprimer', copiedToast: 'Alarme copiée', deletedToast: 'Alarme supprimée',
+      emergencyBtn: 'Arrêt d’urgence', emergencyAria: 'Maintenir 30 secondes pour arrêt d’urgence', emergencyHoldTpl: 'Maintenir ({sec} s)', emergencyHint: 'Maintenir 30 s',
+      hadithZoomAria: 'Agrandir le texte du Hadith', hadithZoomSizePrefix: 'Taille du texte :',
+      keypadAria: 'Pavé numérique', keypadBackAria: 'Effacer', keypadSubmit: 'Valider',
+      hadithCountLabel: 'Nombre de phrases', hadithNextBtn: 'Suivant',
+      tempMuteLabel: 'Muet', tempMuteAria: 'Temps restant en sourdine'
+    },
+    es: {
+      ringtones5: ['1 - Melodía del alba', '2 - Cuenta regresiva (Tic-Tac)', '3 - Alarma clásica', '4 - Sirena potente / Alerta', '5 - Campana metálica muy fuerte'],
+      listTopTitle: 'Alarmas configuradas', infoBtnAria: 'Información sobre la alarma', infoTitle: 'Acerca de la alarma de oración',
+      infoStrongWakeTitle: 'Despertar potente:', infoStrongWakeBody: 'Los botones de atrás y bajar volumen quedan bloqueados al sonar; el sonido reproduce incluso en modo silencio.',
+      infoAutoStopTitle: 'Detención automática:', infoAutoStopBody: 'Si nadie atiende el teléfono, la alarma se detiene sola tras 15 minutos; la vibración dura como máximo 1 minuto.',
+      infoEmergencyTitle: 'Cierre de emergencia:', infoEmergencyBody: 'Si no puede completar la tarea o surge una urgencia, mantenga pulsado «Emergencia» durante 30 segundos sin soltar.',
+      infoOkBtn: 'Entendido', testBtn: 'Probar', testBadge: 'Prueba',
+      copyBtn: 'Copiar', deleteShortBtn: 'Eliminar', copiedToast: 'Alarma copiada', deletedToast: 'Alarma eliminada',
+      emergencyBtn: 'Emergencia', emergencyAria: 'Mantener 30 segundos para cierre de emergencia', emergencyHoldTpl: 'Mantener ({sec} s)', emergencyHint: 'Mantener 30 s',
+      hadithZoomAria: 'Aumentar tamaño del Hadiz', hadithZoomSizePrefix: 'Tamaño de letra:',
+      keypadAria: 'Teclado numérico', keypadBackAria: 'Borrar', keypadSubmit: 'Confirmar',
+      hadithCountLabel: 'Número de frases', hadithNextBtn: 'Siguiente',
+      tempMuteLabel: 'Silencio', tempMuteAria: 'Tiempo restante en silencio'
+    },
+    pt: {
+      ringtones5: ['1 - Melodia da Aurora', '2 - Contagem regressiva (Tic-Tac)', '3 - Alarme Clássico', '4 - Sirene Forte / Alerta', '5 - Sino Metálico Muito Alto'],
+      listTopTitle: 'Alarmes configurados', infoBtnAria: 'Informações do alarme', infoTitle: 'Sobre o Alarme de Oração',
+      infoStrongWakeTitle: 'Despertar forte:', infoStrongWakeBody: 'Os botões Voltar e Diminuir volume ficam bloqueados enquanto toca; o som toca mesmo no modo silencioso.',
+      infoAutoStopTitle: 'Parada automática:', infoAutoStopBody: 'Se o telefone ficar sem atenção, o alarme para automaticamente após 15 minutos; a vibração dura no máximo 1 minuto.',
+      infoEmergencyTitle: 'Parada de emergência:', infoEmergencyBody: 'Se não conseguir resolver a tarefa ou houver urgência, mantenha pressionado «Emergência» por 30 segundos contínuos.',
+      infoOkBtn: 'Entendi', testBtn: 'Testar', testBadge: 'Teste',
+      copyBtn: 'Copiar', deleteShortBtn: 'Excluir', copiedToast: 'Alarme copiado', deletedToast: 'Alarme excluído',
+      emergencyBtn: 'Emergência', emergencyAria: 'Segure por 30 segundos para parada de emergência', emergencyHoldTpl: 'Segure ({sec} s)', emergencyHint: 'Segure 30 s',
+      hadithZoomAria: 'Aumentar fonte do Hadith', hadithZoomSizePrefix: 'Tamanho da fonte:',
+      keypadAria: 'Teclado numérico', keypadBackAria: 'Apagar', keypadSubmit: 'Confirmar',
+      hadithCountLabel: 'Número de frases', hadithNextBtn: 'Próximo',
+      tempMuteLabel: 'Mudo', tempMuteAria: 'Tempo restante em silêncio'
+    },
+    zh: {
+      ringtones5: ['1 - 黎明旋律', '2 - 倒计时（滴答）', '3 - 经典闹铃', '4 - 强力警报 / 紧急提示', '5 - 超响金属双铃闹钟'],
+      listTopTitle: '已设闹钟', infoBtnAria: '闹钟功能说明', infoTitle: '关于礼拜闹钟',
+      infoStrongWakeTitle: '强力唤醒：', infoStrongWakeBody: '响铃期间返回键和音量减键会被锁定；即使手机静音也会响铃。',
+      infoAutoStopTitle: '自动停止：', infoAutoStopBody: '若无人操作，闹钟将在15分钟后自动停止；振动最长持续1分钟。',
+      infoEmergencyTitle: '紧急关闭：', infoEmergencyBody: '若无法完成任务或遇紧急情况，请持续按住“紧急关闭”按钮30秒即可静音。',
+      infoOkBtn: '知道了', testBtn: '测试', testBadge: '试听测试',
+      copyBtn: '复制', deleteShortBtn: '删除', copiedToast: '已复制闹钟', deletedToast: '已删除闹钟',
+      emergencyBtn: '紧急关闭', emergencyAria: '长按30秒紧急关闭闹钟', emergencyHoldTpl: '长按 ({sec}秒)', emergencyHint: '长按30秒',
+      hadithZoomAria: '放大圣训字体', hadithZoomSizePrefix: '字体大小：',
+      keypadAria: '数字键盘', keypadBackAria: '退格', keypadSubmit: '确认',
+      hadithCountLabel: '句子数量', hadithNextBtn: '下一句',
+      tempMuteLabel: '静音', tempMuteAria: '临时静音剩余时间'
+    },
+    ku: {
+      ringtones5: ['1 - Awaza Seherê', '2 - Jimartina Paşve (Tîk-Tak)', '3 - Alarma Klasîk', '4 - Sîrena Bihêz / Hişyariya Lezgîn', '5 - Zengilê Metalî yê Pir Bilind'],
+      listTopTitle: 'Alarmên Sazkirî', infoBtnAria: 'Agahî li ser taybetmendiyên alarmê', infoTitle: 'Derbarê Alarma Nimêjê de',
+      infoStrongWakeTitle: 'Hişyarkirina Bihêz:', infoStrongWakeBody: 'Dema alarm lêdide bişkojka vegera paş û kêmkirina deng têne kilîtkirin; heta telefon bêdeng be jî deng lêdide.',
+      infoAutoStopTitle: 'Rawestandina Xweber:', infoAutoStopBody: 'Heke telefon dûrî we bimîne, alarm piştî 15 deqîqeyan bixweber disekine; lerizîn herî zêde 1 deqîqe didome.',
+      infoEmergencyTitle: 'Girtina Lezgîn:', infoEmergencyBody: 'Heke hûn nikaribin peywirê çareser bikin an rewşeke lezgîn hebe, bişkojka «Girtina Lezgîn» 30 çirke bênavber bigirin.',
+      infoOkBtn: 'Fêm kir', testBtn: 'Ceribandin', testBadge: 'Ceribandin',
+      copyBtn: 'Kopî bike', deleteShortBtn: 'Jê bibe', copiedToast: 'Alarm hate kopîkirin', deletedToast: 'Alarm hate jêbirin',
+      emergencyBtn: 'Girtina Lezgîn', emergencyAria: 'Ji bo girtina lezgîn 30 çirke bigirin', emergencyHoldTpl: 'Bigirin ({sec} ç)', emergencyHint: '30 çirke bigirin',
+      hadithZoomAria: 'Mezinkirina nivîsa hedîsê', hadithZoomSizePrefix: 'Mezinahiya nivîsê:',
+      keypadAria: 'Klavyeya hejmaran', keypadBackAria: 'Jê bibe', keypadSubmit: 'Bipejirîne',
+      hadithCountLabel: 'Hejmara Hevokan', hadithNextBtn: 'Pêşve',
+      tempMuteLabel: 'Bêdeng', tempMuteAria: 'Dema mayî ya bêdengiya demkî'
+    },
+    hi: {
+      ringtones5: ['1 - सहर धुन', '2 - काउंटडाउन (टिक-टॉक)', '3 - क्लासिक अलार्म', '4 - तेज़ सायरन / आपातकालीन अलर्ट', '5 - अति तीव्र धातु घंटी'],
+      listTopTitle: 'सेट किए गए अलार्म', infoBtnAria: 'अलार्म सुविधाओं की जानकारी', infoTitle: 'नमाज़ अलार्म के बारे में',
+      infoStrongWakeTitle: 'मज़बूत अलार्म:', infoStrongWakeBody: 'अलार्म बजते समय बैक और वॉल्यूम-डाउन बटन लॉक रहते हैं; फोन साइलेंट होने पर भी आवाज़ बजती है।',
+      infoAutoStopTitle: 'स्वतः बंद:', infoAutoStopBody: 'फोन दूर रहने पर अलार्म 15 मिनट बाद अपने आप बंद हो जाता है; कंपन अधिकतम 1 मिनट चलता है।',
+      infoEmergencyTitle: 'आपातकालीन बंद:', infoEmergencyBody: 'यदि आप कार्य हल न कर पाएँ या आपात स्थिति हो, तो "आपात बंद" बटन को लगातार 30 सेकंड दबाए रखें।',
+      infoOkBtn: 'समझ गया', testBtn: 'टेस्ट', testBadge: 'टेस्ट पूर्वावलोकन',
+      copyBtn: 'कॉपी करें', deleteShortBtn: 'हटाएँ', copiedToast: 'अलार्म कॉपी हो गया', deletedToast: 'अलार्म हटा दिया गया',
+      emergencyBtn: 'आपात बंद', emergencyAria: 'आपातकालीन बंद के लिए 30 सेकंड दबाए रखें', emergencyHoldTpl: 'दबाए रखें ({sec} से.)', emergencyHint: '30 सेकंड दबाए रखें',
+      hadithZoomAria: 'हदीस का फ़ॉन्ट बढ़ाएँ', hadithZoomSizePrefix: 'फ़ॉन्ट आकार:',
+      keypadAria: 'संख्यात्मक कीपैड', keypadBackAria: 'मिटाएँ', keypadSubmit: 'पुष्टि',
+      hadithCountLabel: 'वाक्यों की संख्या', hadithNextBtn: 'अगला',
+      tempMuteLabel: 'म्यूट', tempMuteAria: 'अस्थायी म्यूट शेष समय'
+    },
+    ur: {
+      ringtones5: ['1 - سحر کی دھن', '2 - الٹی گنتی (ٹک ٹاک)', '3 - کلاسک الارم', '4 - تیز سائرن / ہنگامی الرٹ', '5 - انتہائی بلند دھاتی گھنٹی'],
+      listTopTitle: 'مقررہ الارم', infoBtnAria: 'الارم کی خصوصیات کے بارے میں', infoTitle: 'نماز الارم کے بارے میں',
+      infoStrongWakeTitle: 'مضبوط بیداری:', infoStrongWakeBody: 'الارم بجتے وقت بیک اور والیوم کم کرنے کے بٹن لاک رہتے ہیں؛ فون سائلنٹ ہونے پر بھی آواز بجتی ہے۔',
+      infoAutoStopTitle: 'خودکار بندش:', infoAutoStopBody: 'اگر فون آپ سے دور رہ جائے تو الارم 15 منٹ بعد خود بخود بند ہو جاتا ہے؛ وائبریشن زیادہ سے زیادہ 1 منٹ چلتی ہے۔',
+      infoEmergencyTitle: 'ہنگامی بندش:', infoEmergencyBody: 'اگر آپ سوال حل نہ کر سکیں یا ہنگامی صورتحال ہو تو «ہنگامی بند» بٹن کو مسلسل 30 سیکنڈ دبائے رکھیں۔',
+      infoOkBtn: 'سمجھ گیا', testBtn: 'ٹیسٹ', testBadge: 'ٹیسٹ پیش نظارہ',
+      copyBtn: 'نقل کریں', deleteShortBtn: 'حذف کریں', copiedToast: 'الارم نقل ہو گیا', deletedToast: 'الارم حذف ہو گیا',
+      emergencyBtn: 'ہنگامی بند', emergencyAria: 'ہنگامی بندش کے لیے 30 سیکنڈ دبائے رکھیں', emergencyHoldTpl: 'دبائے رکھیں ({sec} س)', emergencyHint: '30 سیکنڈ دبائے رکھیں',
+      hadithZoomAria: 'حدیث کا فونٹ بڑا کریں', hadithZoomSizePrefix: 'فونٹ سائز:',
+      keypadAria: 'عددی کی پیڈ', keypadBackAria: 'مٹائیں', keypadSubmit: 'تصدیق',
+      hadithCountLabel: 'جملوں کی تعداد', hadithNextBtn: 'اگلا',
+      tempMuteLabel: 'خاموش', tempMuteAria: 'عارضی خاموشی کا بقیہ وقت'
+    },
+    bn: {
+      ringtones5: ['1 - ভোরের সুর', '2 - কাউন্টডাউন (টিক-টক)', '3 - ক্লাসিক অ্যালার্ম', '4 - জোরালো সাইরেন / জরুরি সতর্কতা', '5 - অতি উচ্চ ধাতব ঘণ্টা'],
+      listTopTitle: 'সেট করা অ্যালার্ম', infoBtnAria: 'অ্যালার্মের বৈশিষ্ট্য সম্পর্কে তথ্য', infoTitle: 'নামাজ অ্যালার্ম সম্পর্কে',
+      infoStrongWakeTitle: 'শক্তিশালী জাগরণ:', infoStrongWakeBody: 'অ্যালার্ম বাজার সময় ব্যাক ও ভলিউম কমানোর বোতাম লক থাকে; ফোন সাইলেন্ট থাকলেও শব্দ বাজে।',
+      infoAutoStopTitle: 'স্বয়ংক্রিয় বন্ধ:', infoAutoStopBody: 'ফোন দূরে থাকলে ১৫ মিনিট পর অ্যালার্ম নিজেই বন্ধ হয়ে যায়; ভাইব্রেশন সর্বোচ্চ ১ মিনিট চলে।',
+      infoEmergencyTitle: 'জরুরি বন্ধ:', infoEmergencyBody: 'কাজটি সমাধান করতে না পারলে বা জরুরি প্রয়োজনে «জরুরি বন্ধ» বোতামটি একটানা ৩০ সেকেন্ড চেপে ধরে রাখুন।',
+      infoOkBtn: 'বুঝেছি', testBtn: 'টেস্ট', testBadge: 'টেস্ট প্রিভিউ',
+      copyBtn: 'কপি', deleteShortBtn: 'মুছুন', copiedToast: 'অ্যালার্ম কপি হয়েছে', deletedToast: 'অ্যালার্ম মুছে ফেলা হয়েছে',
+      emergencyBtn: 'জরুরি বন্ধ', emergencyAria: 'জরুরি বন্ধ করতে ৩০ সেকেন্ড চেপে রাখুন', emergencyHoldTpl: 'চেপে রাখুন ({sec} সে.)', emergencyHint: '৩০ সেকেন্ড চেপে রাখুন',
+      hadithZoomAria: 'হাদিসের ফন্ট বড় করুন', hadithZoomSizePrefix: 'ফন্ট সাইজ:',
+      keypadAria: 'সংখ্যার কিপ্যাড', keypadBackAria: 'মুছুন', keypadSubmit: 'নিশ্চিত',
+      hadithCountLabel: 'বাক্যের সংখ্যা', hadithNextBtn: 'পরবর্তী',
+      tempMuteLabel: 'নীরব', tempMuteAria: 'সাময়িক নীরব থাকার অবশিষ্ট সময়'
+    },
+    id: {
+      ringtones5: ['1 - Melodi Sahur', '2 - Hitung Mundur (Tik-Tak)', '3 - Alarm Klasik', '4 - Sirene Keras / Peringatan Darurat', '5 - Lonceng Logam Sangat Keras'],
+      listTopTitle: 'Alarm Terpasang', infoBtnAria: 'Info fitur alarm', infoTitle: 'Tentang Alarm Salat',
+      infoStrongWakeTitle: 'Bangun Kuat:', infoStrongWakeBody: 'Tombol kembali dan volume turun dikunci saat berbunyi; suara tetap berbunyi meski ponsel dalam mode senyap.',
+      infoAutoStopTitle: 'Berhenti Otomatis:', infoAutoStopBody: 'Jika ponsel ditinggalkan, alarm berhenti otomatis setelah 15 menit; getaran berlangsung maksimal 1 menit.',
+      infoEmergencyTitle: 'Tutup Darurat:', infoEmergencyBody: 'Jika tidak bisa menyelesaikan tantangan atau ada keadaan darurat, tekan dan tahan tombol "Darurat" terus-menerus selama 30 detik.',
+      infoOkBtn: 'Mengerti', testBtn: 'Uji', testBadge: 'Uji Coba',
+      copyBtn: 'Salin', deleteShortBtn: 'Hapus', copiedToast: 'Alarm disalin', deletedToast: 'Alarm dihapus',
+      emergencyBtn: 'Darurat', emergencyAria: 'Tahan 30 detik untuk tutup darurat', emergencyHoldTpl: 'Tahan ({sec} dtk)', emergencyHint: 'Tahan 30 dtk',
+      hadithZoomAria: 'Perbesar huruf Hadis', hadithZoomSizePrefix: 'Ukuran huruf:',
+      keypadAria: 'Tombol angka', keypadBackAria: 'Hapus', keypadSubmit: 'OK',
+      hadithCountLabel: 'Jumlah Kalimat', hadithNextBtn: 'Berikutnya',
+      tempMuteLabel: 'Senyap', tempMuteAria: 'Sisa waktu senyap sementara'
+    },
+    ko: {
+      ringtones5: ['1 - 새벽 멜로디', '2 - 카운트다운 (똑딱)', '3 - 클래식 알람', '4 - 강력 사이렌 / 긴급 경보', '5 - 초강력 금속 자명종'],
+      listTopTitle: '설정된 알람', infoBtnAria: '알람 기능 안내', infoTitle: '예배 알람 안내',
+      infoStrongWakeTitle: '강력한 기상:', infoStrongWakeBody: '알람이 울리는 동안 뒤로가기 및 음량 줄이기 버튼이 잠기며 무음 모드에서도 소리가 울립니다.',
+      infoAutoStopTitle: '자동 중지:', infoAutoStopBody: '휴대폰을 조작하지 않으면 15분 후 자동으로 멈추며 진동은 최대 1분간 작동합니다.',
+      infoEmergencyTitle: '긴급 종료:', infoEmergencyBody: '문제를 풀 수 없거나 긴급한 경우 «긴급 종료» 버튼을 30초 동안 계속 누르고 있으면 알람이 꺼집니다.',
+      infoOkBtn: '확인', testBtn: '테스트', testBadge: '테스트 미리보기',
+      copyBtn: '복사', deleteShortBtn: '삭제', copiedToast: '알람이 복사되었습니다', deletedToast: '알람이 삭제되었습니다',
+      emergencyBtn: '긴급 종료', emergencyAria: '긴급 종료하려면 30초 동안 길게 누르세요', emergencyHoldTpl: '누르고 있기 ({sec}초)', emergencyHint: '30초간 누르세요',
+      hadithZoomAria: '하디스 글자 크기 확대', hadithZoomSizePrefix: '글자 크기:',
+      keypadAria: '숫자 키패드', keypadBackAria: '지우기', keypadSubmit: '확인',
+      hadithCountLabel: '문장 수', hadithNextBtn: '다음',
+      tempMuteLabel: '음소거', tempMuteAria: '임시 음소거 남은 시간'
+    },
+    sq: {
+      ringtones5: ['1 - Melodia e Agimit', '2 - Numërim mbrapsht (Tik-Tak)', '3 - Alarm Klasik', '4 - Sirenë e Fortë / Alarm Emergjent', '5 - Këmbanë Metalike Shumë e Zhurmshme'],
+      listTopTitle: 'Alarmet e vendosura', infoBtnAria: 'Informacion mbi alarmin', infoTitle: 'Rreth Alarmit të Namazit',
+      infoStrongWakeTitle: 'Zgjim i fortë:', infoStrongWakeBody: 'Gjatë rënies së alarmit butonat e kthimit dhe uljes së zërit bllokohen; zëri bie edhe në modalitetin pa zë.',
+      infoAutoStopTitle: 'Ndalim automatik:', infoAutoStopBody: 'Nëse telefoni mbetet larg jush, alarmi ndalet automatikisht pas 15 minutash; dridhja zgjat maksimumi 1 minutë.',
+      infoEmergencyTitle: 'Ndalim emergjent:', infoEmergencyBody: 'Nëse nuk mund ta zgjidhni detyrën ose keni emergjencë, mbani shtypur «Ndalim emergjent» pa ndërprerje për 30 sekonda.',
+      infoOkBtn: 'Kuptova', testBtn: 'Testo', testBadge: 'Provë',
+      copyBtn: 'Kopjo', deleteShortBtn: 'Fshi', copiedToast: 'Alarmi u kopjua', deletedToast: 'Alarmi u fshi',
+      emergencyBtn: 'Emergjencë', emergencyAria: 'Mbajeni 30 sekonda për ndalim emergjent', emergencyHoldTpl: 'Mbajeni ({sec} s)', emergencyHint: 'Mbajeni 30 s',
+      hadithZoomAria: 'Zmadho shkronjat e Hadithit', hadithZoomSizePrefix: 'Madhësia e shkrimit:',
+      keypadAria: 'Tastiera numerike', keypadBackAria: 'Fshi', keypadSubmit: 'Konfirmo',
+      hadithCountLabel: 'Numri i fjalive', hadithNextBtn: 'Tjetra',
+      tempMuteLabel: 'Pa zë', tempMuteAria: 'Koha e mbetur pa zë'
+    },
+    az: {
+      ringtones5: ['1 - Səhər melodiyası', '2 - Geri sayım (Tik-Tak)', '3 - Klassik zəng', '4 - Güclü sirena / Təcili xəbərdarlıq', '5 - Çox yüksək metal zəng'],
+      listTopTitle: 'Qurulmuş zəngli saatlar', infoBtnAria: 'Zəngli saat xüsusiyyətləri haqqında', infoTitle: 'Namaz Zəngli Saatı Haqqında',
+      infoStrongWakeTitle: 'Güclü oyatma:', infoStrongWakeBody: 'Zəng çalarkən geri və səsi azaltma düymələri kilidlənir; telefon səssiz rejimdə olsa belə səs çalır.',
+      infoAutoStopTitle: 'Avtomatik dayanma:', infoAutoStopBody: 'Telefon sizdən uzaqda qalarsa zəng 15 dəqiqə sonra öz-özünə susar; titrəşim ən çox 1 dəqiqə davam edər.',
+      infoEmergencyTitle: 'Təcili söndürmə:', infoEmergencyBody: 'Tapşırığı həll edə bilməsəniz və ya təcili hal yaransa, «Təcili söndür» düyməsini fasiləsiz 30 saniyə basılı saxlayın.',
+      infoOkBtn: 'Anladım', testBtn: 'Test', testBadge: 'Test sınağı',
+      copyBtn: 'Kopyala', deleteShortBtn: 'Sil', copiedToast: 'Zəngli saat kopyalandı', deletedToast: 'Zəngli saat silindi',
+      emergencyBtn: 'Təcili söndür', emergencyAria: 'Təcili söndürmək üçün 30 saniyə basılı saxlayın', emergencyHoldTpl: 'Basılı saxlayın ({sec} san)', emergencyHint: '30 san basılı saxlayın',
+      hadithZoomAria: 'Hədis şriftini böyüt', hadithZoomSizePrefix: 'Yazı ölçüsü:',
+      keypadAria: 'Rəqəmli klaviatura', keypadBackAria: 'Sil', keypadSubmit: 'Təsdiqlə',
+      hadithCountLabel: 'Hədis sayı', hadithNextBtn: 'Növbəti',
+      tempMuteLabel: 'Səssiz', tempMuteAria: 'Müvəqqəti səssizlik qalan vaxt'
+    },
+    bg: {
+      ringtones5: ['1 - Утринна мелодия', '2 - Обратно броене (Тик-так)', '3 - Класическа аларма', '4 - Силна сирена / Спешен сигнал', '5 - Много силен метален звънец'],
+      listTopTitle: 'Зададени аларми', infoBtnAria: 'Информация за алармата', infoTitle: 'За алармата за намаз',
+      infoStrongWakeTitle: 'Силно събуждане:', infoStrongWakeBody: 'Докато звъни, бутоните Назад и Намаляване на звука са заключени; звукът свири дори в безшумен режим.',
+      infoAutoStopTitle: 'Автоматично спиране:', infoAutoStopBody: 'Ако телефонът остане без надзор, алармата спира сама след 15 минути; вибрацията трае най-много 1 минута.',
+      infoEmergencyTitle: 'Спешно спиране:', infoEmergencyBody: 'Ако не можете да решите задачата или има спешен случай, задръжте бутона «Спешно» непрекъснато за 30 секунди.',
+      infoOkBtn: 'Разбрах', testBtn: 'Тест', testBadge: 'Тестово пускане',
+      copyBtn: 'Копирай', deleteShortBtn: 'Изтрий', copiedToast: 'Алармата е копирана', deletedToast: 'Алармата е изтрита',
+      emergencyBtn: 'Спешно', emergencyAria: 'Задръжте 30 секунди за спешно спиране', emergencyHoldTpl: 'Задръжте ({sec} с)', emergencyHint: 'Задръжте 30 с',
+      hadithZoomAria: 'Увеличи шрифта на хадиса', hadithZoomSizePrefix: 'Размер на шрифта:',
+      keypadAria: 'Цифрова клавиатура', keypadBackAria: 'Изтрий', keypadSubmit: 'Потвърди',
+      hadithCountLabel: 'Брой изречения', hadithNextBtn: 'Напред',
+      tempMuteLabel: 'Заглушено', tempMuteAria: 'Оставащо време без звук'
+    },
+    fa: {
+      ringtones5: ['1 - نوای سحر', '2 - شمارش معکوس (تیک‌تاک)', '3 - زنگ کلاسیک', '4 - آژیر قوی / هشدار اضطراری', '5 - زنگ فلزی بسیار بلند'],
+      listTopTitle: 'زنگ‌های تنظیم‌شده', infoBtnAria: 'اطلاعات درباره امکانات زنگ', infoTitle: 'درباره زنگ نماز',
+      infoStrongWakeTitle: 'بیدارباش قوی:', infoStrongWakeBody: 'هنگام نواختن زنگ، دکمه‌های بازگشت و کاهش صدا قفل می‌شوند؛ حتی در حالت بی‌صدا نیز زنگ به صدا درمی‌آید.',
+      infoAutoStopTitle: 'توقف خودکار:', infoAutoStopBody: 'اگر گوشی در دسترس نباشد، زنگ پس از ۱۵ دقیقه به‌طور خودکار قطع می‌شود؛ لرزش حداکثر ۱ دقیقه ادامه دارد.',
+      infoEmergencyTitle: 'قطع اضطراری:', infoEmergencyBody: 'اگر نتوانستید تکلیف را حل کنید یا شرایط اضطراری پیش آمد، دکمه «قطع اضطراری» را به مدت ۳۰ ثانیه پیوسته نگه دارید.',
+      infoOkBtn: 'متوجه شدم', testBtn: 'آزمایش', testBadge: 'پیش‌نمایش آزمایشی',
+      copyBtn: 'کپی', deleteShortBtn: 'حذف', copiedToast: 'زنگ کپی شد', deletedToast: 'زنگ حذف شد',
+      emergencyBtn: 'قطع اضطراری', emergencyAria: 'برای قطع اضطراری ۳۰ ثانیه نگه دارید', emergencyHoldTpl: 'نگه دارید ({sec} ثانیه)', emergencyHint: '۳۰ ثانیه نگه دارید',
+      hadithZoomAria: 'بزرگ‌نمایی متن حدیث', hadithZoomSizePrefix: 'اندازه قلم:',
+      keypadAria: 'صفحه‌کلید عددی', keypadBackAria: 'پاک کردن', keypadSubmit: 'تأیید',
+      hadithCountLabel: 'تعداد جملات', hadithNextBtn: 'بعدی',
+      tempMuteLabel: 'بی‌صدا', tempMuteAria: 'زمان باقی‌مانده بی‌صدایی موقت'
+    },
+    fil: {
+      ringtones5: ['1 - Himig ng Madaling-Araw', '2 - Countdown (Tik-Tak)', '3 - Klasikong Alarm', '4 - Malakas na Sirena / Alerto', '5 - Sobrang Lakas na Kampanang Metal'],
+      listTopTitle: 'Mga Nakatakdang Alarm', infoBtnAria: 'Impormasyon tungkol sa alarm', infoTitle: 'Tungkol sa Alarm ng Dasal',
+      infoStrongWakeTitle: 'Malakas na Paggising:', infoStrongWakeBody: 'Naka-lock ang Back at Volume-down habang tumutunog; tumutunog pa rin kahit naka-silent ang telepono.',
+      infoAutoStopTitle: 'Awtomatikong Pagtigil:', infoAutoStopBody: 'Kung walang gumagalaw sa telepono, kusang titigil ang alarm makalipas ang 15 minuto; hanggang 1 minuto lang ang vibration.',
+      infoEmergencyTitle: 'Emergency na Pagpatay:', infoEmergencyBody: 'Kung hindi masagot ang gawain o may emergency, pindutin nang tuloy-tuloy ang "Emergency" nang 30 segundo upang patahimikin.',
+      infoOkBtn: 'Naintindihan', testBtn: 'Subukan', testBadge: 'Pagsubok',
+      copyBtn: 'Kopyahin', deleteShortBtn: 'Burahin', copiedToast: 'Nakopya ang alarm', deletedToast: 'Nabura ang alarm',
+      emergencyBtn: 'Emergency', emergencyAria: 'Pindutin nang 30 segundo para sa emergency stop', emergencyHoldTpl: 'Hawakan ({sec}s)', emergencyHint: 'Hawakan nang 30s',
+      hadithZoomAria: 'Palakihin ang teksto ng Hadith', hadithZoomSizePrefix: 'Laki ng teksto:',
+      keypadAria: 'Numerikong keypad', keypadBackAria: 'Bura', keypadSubmit: 'OK',
+      hadithCountLabel: 'Bilang ng Pangungusap', hadithNextBtn: 'Susunod',
+      tempMuteLabel: 'Tahimik', tempMuteAria: 'Natitirang oras na naka-mute'
+    },
+    hr: {
+      ringtones5: ['1 - Melodija zore', '2 - Odbrojavanje (Tik-Tak)', '3 - Klasični alarm', '4 - Glasna sirena / Hitno upozorenje', '5 - Vrlo glasno metalno zvono'],
+      listTopTitle: 'Postavljeni alarmi', infoBtnAria: 'Informacije o alarmu', infoTitle: 'O namaskom alarmu',
+      infoStrongWakeTitle: 'Snažno buđenje:', infoStrongWakeBody: 'Tipke Natrag i Smanji glasnoću su zaključane dok zvoni; zvuk svira i kada je telefon utišan.',
+      infoAutoStopTitle: 'Automatsko zaustavljanje:', infoAutoStopBody: 'Ako se telefon ne koristi, alarm se automatski gasi nakon 15 minuta; vibracija traje najviše 1 minutu.',
+      infoEmergencyTitle: 'Hitno gašenje:', infoEmergencyBody: 'Ako ne možete riješiti zadatak ili je hitno, držite gumb «Hitno» neprekidno 30 sekundi za gašenje alarma.',
+      infoOkBtn: 'Razumijem', testBtn: 'Test', testBadge: 'Probni prikaz',
+      copyBtn: 'Kopiraj', deleteShortBtn: 'Obriši', copiedToast: 'Alarm kopiran', deletedToast: 'Alarm obrisan',
+      emergencyBtn: 'Hitno', emergencyAria: 'Držite 30 sekundi za hitno gašenje', emergencyHoldTpl: 'Držite ({sec} s)', emergencyHint: 'Držite 30 s',
+      hadithZoomAria: 'Povećaj font hadisa', hadithZoomSizePrefix: 'Veličina fonta:',
+      keypadAria: 'Brojčana tipkovnica', keypadBackAria: 'Obriši', keypadSubmit: 'Potvrdi',
+      hadithCountLabel: 'Broj rečenica', hadithNextBtn: 'Dalje',
+      tempMuteLabel: 'Utišano', tempMuteAria: 'Preostalo vrijeme utišavanja'
+    },
+    he: {
+      ringtones5: ['1 - מנגינת שחר', '2 - ספירה לאחור (טיק-טק)', '3 - שעון קלאסי', '4 - סירנה חזקה / התרעת חירום', '5 - פעמון מתכת חזק במיוחד'],
+      listTopTitle: 'התראות מוגדרות', infoBtnAria: 'מידע על תכונות השעון המעורר', infoTitle: 'אודות שעון התפילה',
+      infoStrongWakeTitle: 'השכמה חזקה:', infoStrongWakeBody: 'בזמן הצלצול כפתורי החזרה והנמכת העוצמה נעולים; הצליל נשמע גם במצב שקט.',
+      infoAutoStopTitle: 'עצירה אוטומטית:', infoAutoStopBody: 'אם המכשיר נותר ללא מענה, השעון נעצר אוטומטית לאחר 15 דקות; הרטט נמשך דקה אחת לכל היותר.',
+      infoEmergencyTitle: 'כיבוי חירום:', infoEmergencyBody: 'אם אינך מצליח לפתור את המשימה או במקרה חירום, לחץ והחזק את כפתור «כיבוי חירום» ברציפות למשך 30 שניות.',
+      infoOkBtn: 'הבנתי', testBtn: 'בדיקה', testBadge: 'תצוגת בדיקה',
+      copyBtn: 'שכפל', deleteShortBtn: 'מחק', copiedToast: 'ההתראה שוכפלה', deletedToast: 'ההתראה נמחקה',
+      emergencyBtn: 'כיבוי חירום', emergencyAria: 'החזק 30 שניות לכיבוי חירום', emergencyHoldTpl: 'החזק ({sec} שנ׳)', emergencyHint: 'החזק 30 שניות',
+      hadithZoomAria: 'הגדל גופן חדית׳', hadithZoomSizePrefix: 'גודל גופן:',
+      keypadAria: 'מקלדת מספרים', keypadBackAria: 'מחק', keypadSubmit: 'אישור',
+      hadithCountLabel: 'מספר משפטים', hadithNextBtn: 'הבא',
+      tempMuteLabel: 'מושקט', tempMuteAria: 'זמן נותר להשתקה זמנית'
+    },
+    it: {
+      ringtones5: ['1 - Melodia dell’alba', '2 - Conto alla rovescia (Tic-Tac)', '3 - Sveglia classica', '4 - Sirena forte / Emergenza', '5 - Campana metallica fortissima'],
+      listTopTitle: 'Sveglie impostate', infoBtnAria: 'Informazioni sulla sveglia', infoTitle: 'Informazioni sulla sveglia',
+      infoStrongWakeTitle: 'Risveglio potente:', infoStrongWakeBody: 'Mentre suona, i tasti Indietro e Volume giù sono bloccati; l’audio suona anche in modalità silenziosa.',
+      infoAutoStopTitle: 'Arresto automatico:', infoAutoStopBody: 'Se il telefono resta incustodito, la sveglia si ferma automaticamente dopo 15 minuti; la vibrazione dura al massimo 1 minuto.',
+      infoEmergencyTitle: 'Arresto di emergenza:', infoEmergencyBody: 'In caso di emergenza o impossibilità di risolvere la prova, tieni premuto «Emergenza» per 30 secondi senza rilasciare.',
+      infoOkBtn: 'Ho capito', testBtn: 'Test', testBadge: 'Prova',
+      copyBtn: 'Copia', deleteShortBtn: 'Elimina', copiedToast: 'Sveglia copiata', deletedToast: 'Sveglia eliminata',
+      emergencyBtn: 'Emergenza', emergencyAria: 'Tieni premuto 30 secondi per arresto di emergenza', emergencyHoldTpl: 'Tieni ({sec} s)', emergencyHint: 'Tieni 30 s',
+      hadithZoomAria: 'Ingrandisci testo Hadith', hadithZoomSizePrefix: 'Dimensione testo:',
+      keypadAria: 'Tastierino numerico', keypadBackAria: 'Cancella', keypadSubmit: 'OK',
+      hadithCountLabel: 'Numero di frasi', hadithNextBtn: 'Avanti',
+      tempMuteLabel: 'Muto', tempMuteAria: 'Tempo residuo in silenzioso'
+    },
+    ja: {
+      ringtones5: ['1 - 夜明けの旋律', '2 - カウントダウン（チクタク）', '3 - クラシックアラーム', '4 - 強力サイレン / 緊急警報', '5 - 超大音量メタルベル'],
+      listTopTitle: '設定済みアラーム', infoBtnAria: 'アラーム機能について', infoTitle: '礼拝アラームについて',
+      infoStrongWakeTitle: '強力な目覚まし：', infoStrongWakeBody: '鳴動中は戻るボタンと音量下げボタンがロックされ、マナーモードでも音が鳴ります。',
+      infoAutoStopTitle: '自動停止：', infoAutoStopBody: '操作がない場合、15分後に自動停止します。バイブレーションは最大1分間です。',
+      infoEmergencyTitle: '緊急停止：', infoEmergencyBody: '課題を解けない場合や緊急時は、「緊急停止」ボタンを30秒間押し続けて停止できます。',
+      infoOkBtn: '了解', testBtn: 'テスト', testBadge: 'テスト再生',
+      copyBtn: '複製', deleteShortBtn: '削除', copiedToast: 'アラームを複製しました', deletedToast: 'アラームを削除しました',
+      emergencyBtn: '緊急停止', emergencyAria: '緊急停止するには30秒間長押ししてください', emergencyHoldTpl: '長押し ({sec}秒)', emergencyHint: '30秒長押し',
+      hadithZoomAria: 'ハディースの文字サイズを拡大', hadithZoomSizePrefix: '文字サイズ：',
+      keypadAria: '数字キーパッド', keypadBackAria: '削除', keypadSubmit: '決定',
+      hadithCountLabel: '文章数', hadithNextBtn: '次へ',
+      tempMuteLabel: '消音中', tempMuteAria: '一時消音の残り時間'
+    },
+    ky: {
+      ringtones5: ['1 - Таң обону', '2 - Артка саноо (Тик-так)', '3 - Классикалык коңгуроо', '4 - Күчтүү сирена / Шашылыш белги', '5 - Өтө катуу металл коңгуроо'],
+      listTopTitle: 'Орнотулган ойготкучтар', infoBtnAria: 'Ойготкуч тууралуу маалымат', infoTitle: 'Намаз ойготкучу тууралуу',
+      infoStrongWakeTitle: 'Күчтүү ойготуу:', infoStrongWakeBody: 'Ойготкуч чалып жатканда артка жана үн азайтуу баскычтары кулпуланат; телефон үнсүз болсо да үн чыгат.',
+      infoAutoStopTitle: 'Автоматтык токтоо:', infoAutoStopBody: 'Телефон сизден алыс калса, ойготкуч 15 мүнөттөн кийин өзү токтойт; титирөө эң көп 1 мүнөт созулат.',
+      infoEmergencyTitle: 'Шашылыш өчүрүү:', infoEmergencyBody: 'Тапшырманы чече албасаңыз же шашылыш абал болсо, «Шашылыш өчүрүү» баскычын үзгүлтүксүз 30 секунд басып туруңуз.',
+      infoOkBtn: 'Түшүндүм', testBtn: 'Сыноо', testBadge: 'Сыноо көрүнүшү',
+      copyBtn: 'Көчүрүү', deleteShortBtn: 'Өчүрүү', copiedToast: 'Ойготкуч көчүрүлдү', deletedToast: 'Ойготкуч өчүрүлдү',
+      emergencyBtn: 'Шашылыш өчүрүү', emergencyAria: 'Шашылыш өчүрүү үчүн 30 секунд басып туруңуз', emergencyHoldTpl: 'Басып туруңуз ({sec} с)', emergencyHint: '30 сек басып туруңуз',
+      hadithZoomAria: 'Хадис шрифтин чоңойтуу', hadithZoomSizePrefix: 'Шрифт өлчөмү:',
+      keypadAria: 'Сан баскычтобу', keypadBackAria: 'Өчүрүү', keypadSubmit: 'Ырастоо',
+      hadithCountLabel: 'Сүйлөм саны', hadithNextBtn: 'Кийинки',
+      tempMuteLabel: 'Үнсүз', tempMuteAria: 'Убактылуу үнсүз калган убакыт'
+    },
+    ms: {
+      ringtones5: ['1 - Melodi Sahur', '2 - Kiraan Detik (Tik-Tak)', '3 - Penggera Klasik', '4 - Siren Kuat / Amaran Kecemasan', '5 - Loceng Logam Sangat Kuat'],
+      listTopTitle: 'Penggera Ditetapkan', infoBtnAria: 'Maklumat ciri penggera', infoTitle: 'Tentang Penggera Solat',
+      infoStrongWakeTitle: 'Bangun Kuat:', infoStrongWakeBody: 'Butang kembali dan kurangkan bunyi dikunci semasa berdering; bunyi tetap dimainkan walaupun telefon senyap.',
+      infoAutoStopTitle: 'Henti Automatik:', infoAutoStopBody: 'Jika telefon dibiarkan, penggera berhenti automatik selepas 15 minit; getaran maksimum selama 1 minit.',
+      infoEmergencyTitle: 'Tutup Kecemasan:', infoEmergencyBody: 'Jika tidak dapat menyelesaikan tugasan atau ada kecemasan, tekan dan tahan «Kecemasan» secara berterusan selama 30 saat.',
+      infoOkBtn: 'Faham', testBtn: 'Uji', testBadge: 'Pratonton Ujian',
+      copyBtn: 'Salin', deleteShortBtn: 'Padam', copiedToast: 'Penggera disalin', deletedToast: 'Penggera dipadam',
+      emergencyBtn: 'Kecemasan', emergencyAria: 'Tahan 30 saat untuk tutup kecemasan', emergencyHoldTpl: 'Tahan ({sec}s)', emergencyHint: 'Tahan 30s',
+      hadithZoomAria: 'Besarkan tulisan Hadis', hadithZoomSizePrefix: 'Saiz tulisan:',
+      keypadAria: 'Pad kekunci nombor', keypadBackAria: 'Padam', keypadSubmit: 'Sahkan',
+      hadithCountLabel: 'Bilangan Ayat', hadithNextBtn: 'Seterusnya',
+      tempMuteLabel: 'Senyap', tempMuteAria: 'Baki masa senyap sementara'
+    },
+    uz: {
+      ringtones5: ['1 - Sahar ohangi', '2 - Orqaga sanoq (Tik-Tak)', '3 - Klassik budilnik', '4 - Kuchli sirena / Favqulodda ogohlantirish', '5 - Juda baland metall qoʻngʻiroq'],
+      listTopTitle: 'Oʻrnatilgan budilniklar', infoBtnAria: 'Budilnik xususiyatlari haqida', infoTitle: 'Namoz budilnigi haqida',
+      infoStrongWakeTitle: 'Kuchli uygʻotish:', infoStrongWakeBody: 'Budilnik chalinayotganda orqaga va ovoz pasaytirish tugmalari qulflanadi; telefon ovozsiz boʻlsa ham chalinadi.',
+      infoAutoStopTitle: 'Avtomatik toʻxtash:', infoAutoStopBody: 'Telefon uzoqda qolsa budilnik 15 daqiqadan soʻng oʻzi toʻxtaydi; tebranish koʻpi bilan 1 daqiqa davom etadi.',
+      infoEmergencyTitle: 'Favqulodda oʻchirish:', infoEmergencyBody: 'Vazifani yecholmasangiz yoki shoshilinch holatda «Favqulodda» tugmasini 30 soniya uzluksiz bosib turing.',
+      infoOkBtn: 'Tushundim', testBtn: 'Sinov', testBadge: 'Sinov koʻrinishi',
+      copyBtn: 'Nusxalash', deleteShortBtn: 'Oʻchirish', copiedToast: 'Budilnik nusxalandi', deletedToast: 'Budilnik oʻchirildi',
+      emergencyBtn: 'Favqulodda', emergencyAria: 'Favqulodda oʻchirish uchun 30 soniya bosib turing', emergencyHoldTpl: 'Bosib turing ({sec} s)', emergencyHint: '30 s bosib turing',
+      hadithZoomAria: 'Hadis shriftini kattalashtirish', hadithZoomSizePrefix: 'Shrift oʻlchami:',
+      keypadAria: 'Raqamli klaviatura', keypadBackAria: 'Oʻchirish', keypadSubmit: 'Tasdiqlash',
+      hadithCountLabel: 'Jumla soni', hadithNextBtn: 'Keyingi',
+      tempMuteLabel: 'Ovozsiz', tempMuteAria: 'Vaqtincha ovozsiz qolgan vaqt'
+    },
+    ps: {
+      ringtones5: ['1 - د سهار نغمه', '2 - سرچپه شمېرنه (ټیک ټاک)', '3 - کلاسیک الارم', '4 - لوړ سایرن / بېړنی خبرداری', '5 - ډېر لوړ فلزي زنګ'],
+      listTopTitle: 'ټاکل شوي الارمونه', infoBtnAria: 'د الارم ځانګړتیاوو په اړه معلومات', infoTitle: 'د لمانځه الارم په اړه',
+      infoStrongWakeTitle: 'قوي ویښول:', infoStrongWakeBody: 'د الارم پر مهال د شاته تګ او غږ کمولو تڼۍ قلف وي؛ که ټیلیفون خاموش هم وي غږ غږیږي.',
+      infoAutoStopTitle: 'خپلکاره درول:', infoAutoStopBody: 'که ټیلیفون له تاسو لرې پاتې شي، الارم ۱۵ دقیقې وروسته پخپله دریږي؛ لړزه تر ډېره ۱ دقیقه دوام کوي.',
+      infoEmergencyTitle: 'بېړنی بندول:', infoEmergencyBody: 'که دنده حل نشئ کړای یا بېړنی حالت وي، د «بېړنی بند» تڼۍ د ۳۰ ثانیو لپاره پرله‌پسې ونیسئ.',
+      infoOkBtn: 'پوه شوم', testBtn: 'ازمېښت', testBadge: 'ازمېښتي مخکتنه',
+      copyBtn: 'کاپي', deleteShortBtn: 'حذف', copiedToast: 'الارم کاپي شو', deletedToast: 'الارم حذف شو',
+      emergencyBtn: 'بېړنی بند', emergencyAria: 'د بېړني بندولو لپاره ۳۰ ثانیې ونیسئ', emergencyHoldTpl: 'ونیسا ({sec} ث)', emergencyHint: '۳۰ ثانیې ونیسئ',
+      hadithZoomAria: 'د حدیث لیک لوی کړئ', hadithZoomSizePrefix: 'د لیک کچه:',
+      keypadAria: 'شمېریز کیپډ', keypadBackAria: 'پاکول', keypadSubmit: 'تایید',
+      hadithCountLabel: 'د جملو شمېر', hadithNextBtn: 'بل',
+      tempMuteLabel: 'غلی', tempMuteAria: 'د لنډمهاله غلي پاتې وخت'
+    },
+    sw: {
+      ringtones5: ['1 - Wimbo wa Alfajiri', '2 - Hesabu ya Kurudi Nyuma (Tik-Tak)', '3 - Kengele ya Kawaida', '4 - King’ora Kikubwa / Tahadhari', '5 - Kengele ya Chuma Yenye Sauti Kubwa'],
+      listTopTitle: 'Kengele Zilizowekwa', infoBtnAria: 'Maelezo ya vipengele vya kengele', infoTitle: 'Kuhusu Kengele ya Swala',
+      infoStrongWakeTitle: 'Kuamsha kwa Nguvu:', infoStrongWakeBody: 'Vitufe vya kurudi na kupunguza sauti hufungwa wakati kengele inalia; sauti hucheza hata simu ikiwa kimya.',
+      infoAutoStopTitle: 'Kusimama Kiotomatiki:', infoAutoStopBody: 'Simu ikiachwa bila kushughulikiwa, kengele husimama baada ya dakika 15; mtetemo hudumu dakika 1 pekee.',
+      infoEmergencyTitle: 'Kuzima kwa Dharura:', infoEmergencyBody: 'Usipoweza kutatua kazi au ukiwa na dharura, shikilia kitufe cha «Dharura» mfululizo kwa sekunde 30.',
+      infoOkBtn: 'Nimeelewa', testBtn: 'Jaribu', testBadge: 'Jaribio',
+      copyBtn: 'Nakili', deleteShortBtn: 'Futa', copiedToast: 'Kengele imenakiliwa', deletedToast: 'Kengele imefutwa',
+      emergencyBtn: 'Dharura', emergencyAria: 'Shikilia sekunde 30 kuzima kwa dharura', emergencyHoldTpl: 'Shikilia ({sec}s)', emergencyHint: 'Shikilia 30s',
+      hadithZoomAria: 'Kuza maandishi ya Hadithi', hadithZoomSizePrefix: 'Ukubwa wa maandishi:',
+      keypadAria: 'Kibodi ya nambari', keypadBackAria: 'Futa', keypadSubmit: 'Thibitisha',
+      hadithCountLabel: 'Idadi ya Sentensi', hadithNextBtn: 'Inayofuata',
+      tempMuteLabel: 'Kimya', tempMuteAria: 'Muda uliosalia wa ukimya'
+    },
+    el: {
+      ringtones5: ['1 - Μελωδία αυγής', '2 - Αντίστροφη μέτρηση (Τικ-Τακ)', '3 - Κλασικό ξυπνητήρι', '4 - Δυνατή σειρήνα / Έκτακτη ειδοποίηση', '5 - Πολύ δυνατό μεταλλικό κουδούνι'],
+      listTopTitle: 'Ρυθμισμένα ξυπνητήρια', infoBtnAria: 'Πληροφορίες για το ξυπνητήρι', infoTitle: 'Σχετικά με το ξυπνητήρι προσευχής',
+      infoStrongWakeTitle: 'Ισχυρό ξύπνημα:', infoStrongWakeBody: 'Όσο χτυπάει, τα πλήκτρα επιστροφής και μείωσης έντασης κλειδώνουν· ο ήχος παίζει ακόμη και σε αθόρυβη λειτουργία.',
+      infoAutoStopTitle: 'Αυτόματη διακοπή:', infoAutoStopBody: 'Αν μείνει χωρίς ανταπόκριση, το ξυπνητήρι σταματά αυτόματα μετά από 15 λεπτά· η δόνηση διαρκεί έως 1 λεπτό.',
+      infoEmergencyTitle: 'Έκτακτη διακοπή:', infoEmergencyBody: 'Αν δεν μπορείτε να λύσετε τη δοκιμασία ή υπάρχει ανάγκη, κρατήστε πατημένο το «Έκτακτο» συνεχόμενα για 30 δευτερόλεπτα.',
+      infoOkBtn: 'Κατάλαβα', testBtn: 'Δοκιμή', testBadge: 'Δοκιμαστική προβολή',
+      copyBtn: 'Αντιγραφή', deleteShortBtn: 'Διαγραφή', copiedToast: 'Το ξυπνητήρι αντιγράφηκε', deletedToast: 'Το ξυπνητήρι διαγράφηκε',
+      emergencyBtn: 'Έκτακτο', emergencyAria: 'Κρατήστε πατημένο 30 δευτερόλεπτα για έκτακτη διακοπή', emergencyHoldTpl: 'Κρατήστε ({sec} δ)', emergencyHint: 'Κρατήστε 30 δ',
+      hadithZoomAria: 'Μεγέθυνση γραμματοσειράς Χαντίθ', hadithZoomSizePrefix: 'Μέγεθος γραμματοσειράς:',
+      keypadAria: 'Αριθμητικό πληκτρολόγιο', keypadBackAria: 'Διαγραφή', keypadSubmit: 'Επιβεβαίωση',
+      hadithCountLabel: 'Αριθμός φράσεων', hadithNextBtn: 'Επόμενο',
+      tempMuteLabel: 'Σίγαση', tempMuteAria: 'Υπόλοιπος χρόνος προσωρινής σίγασης'
+    }
+  };
+
+  function getAlarmExtI18n() {
+    return ALARM_EXT_I18N[CURRENT_LANG] || ALARM_EXT_I18N.en || ALARM_EXT_I18N.tr;
+  }
+
+  const ALARM_DISMISS_METHOD_IDS = ['default', 'hadith', 'math'];
+  const ALARM_SNOOZE_MINUTES_OPTIONS = [0, 1, 5, 10];
+  const ALARM_HADITH_COUNTS = [1, 2, 3];
+  const ALARM_MATH_DIFFICULTY_IDS = ['easy', 'medium', 'hard'];
+  const ALARM_MATH_COUNTS = [1, 2, 3, 4, 5];
+
+  function normalizeAlarmSnoozeMinutes(rawVal) {
+    const n = parseInt(rawVal, 10);
+    if (n === 0 || n === 1 || n === 5 || n === 10) return n;
+    if (n === 15) return 10;
+    return 1;
+  }
+
+  function normalizeAlarmHadithCount(rawVal) {
+    const n = parseInt(rawVal, 10);
+    return isNaN(n) ? 1 : Math.max(1, Math.min(3, n));
+  }
+  const ALARM_RINGTONES = [
+    {
+      id: 'ring_seher',
+      wave: 'triangle',
+      gainScale: 0.85,
+      cycleMs: 2200,
+      notes: [
+        { t: 0.0, f: 523.25, d: 0.42 },
+        { t: 0.35, f: 659.25, d: 0.42 },
+        { t: 0.70, f: 783.99, d: 0.48 },
+        { t: 1.15, f: 1046.50, d: 0.75 }
+      ]
+    },
+    {
+      id: 'ring_tiktak',
+      wave: 'square',
+      gainScale: 0.56,
+      sharpDecay: true,
+      cycleMs: 3200,
+      notes: [
+        { t: 0.00, f: 1280, d: 0.055, overtone: 2.1, amp: 0.50 },
+        { t: 0.38, f: 960, d: 0.055, overtone: 2.1, amp: 0.54 },
+        { t: 0.72, f: 1310, d: 0.055, overtone: 2.1, amp: 0.58 },
+        { t: 1.02, f: 980, d: 0.055, overtone: 2.1, amp: 0.63 },
+        { t: 1.28, f: 1350, d: 0.055, overtone: 2.1, amp: 0.68 },
+        { t: 1.50, f: 1010, d: 0.055, overtone: 2.1, amp: 0.73 },
+        { t: 1.70, f: 1390, d: 0.055, overtone: 2.1, amp: 0.78 },
+        { t: 1.88, f: 1040, d: 0.055, overtone: 2.1, amp: 0.83 },
+        { t: 2.04, f: 1440, d: 0.050, overtone: 2.1, amp: 0.88 },
+        { t: 2.18, f: 1080, d: 0.050, overtone: 2.1, amp: 0.91 },
+        { t: 2.30, f: 1500, d: 0.050, overtone: 2.1, amp: 0.94 },
+        { t: 2.41, f: 1120, d: 0.050, overtone: 2.1, amp: 0.97 },
+        { t: 2.51, f: 1560, d: 0.048, overtone: 2.1, amp: 0.99 },
+        { t: 2.60, f: 1180, d: 0.048, overtone: 2.1, amp: 1.00 },
+        { t: 2.69, f: 1640, d: 0.048, overtone: 2.1, amp: 1.00 },
+        { t: 2.78, f: 1240, d: 0.048, overtone: 2.1, amp: 1.00 },
+        { t: 2.88, f: 1760, d: 0.220, overtone: 1.5, amp: 1.00 }
+      ]
+    },
+    {
+      id: 'ring_huzur',
+      wave: 'sine',
+      cycleMs: 2400,
+      notes: [
+        { t: 0.0, f: 440.00, d: 0.85, overtone: 2 },
+        { t: 0.85, f: 554.37, d: 0.75, overtone: 2 },
+        { t: 1.55, f: 659.25, d: 0.75, overtone: 2 }
+      ]
+    },
+    {
+      id: 'ring_sabah',
+      wave: 'sine',
+      cycleMs: 2000,
+      notes: [
+        { t: 0.0, f: 587.33, d: 0.32 },
+        { t: 0.28, f: 739.99, d: 0.32 },
+        { t: 0.56, f: 880.00, d: 0.35 },
+        { t: 0.92, f: 739.99, d: 0.28 },
+        { t: 1.20, f: 1174.66, d: 0.62 }
+      ]
+    },
+    {
+      id: 'ring_klasik',
+      wave: 'square',
+      gainScale: 0.56,
+      cycleMs: 1400,
+      notes: [
+        { t: 0.0, f: 880.00, d: 0.14 },
+        { t: 0.20, f: 880.00, d: 0.14 },
+        { t: 0.45, f: 1046.50, d: 0.22 },
+        { t: 0.85, f: 880.00, d: 0.14 },
+        { t: 1.05, f: 880.00, d: 0.14 }
+      ]
+    },
+    {
+      id: 'ring_kristal',
+      wave: 'sine',
+      cycleMs: 2200,
+      notes: [
+        { t: 0.0, f: 1046.50, d: 0.45, overtone: 1.5 },
+        { t: 0.38, f: 1318.51, d: 0.45, overtone: 1.5 },
+        { t: 0.76, f: 1567.98, d: 0.55, overtone: 1.5 },
+        { t: 1.32, f: 1318.51, d: 0.65, overtone: 1.5 }
+      ]
+    },
+    {
+      id: 'ring_siren',
+      mode: 'siren',
+      loud: true,
+      gainScale: 1.0,
+      cycleMs: 1600,
+      notes: []
+    },
+    {
+      id: 'ring_metalik',
+      mode: 'metalik',
+      loud: true,
+      gainScale: 1.0,
+      cycleMs: 1280,
+      notes: []
+    }
+  ];
+
+  const CUSTOM_ALARM_SNOOZE_KEY = 'namaz_custom_alarm_snoozes_v1';
+  const ALARM_HADITH_ZOOM_KEY = 'namaz_alarm_hadith_zoom_v1';
+  const ALARM_HADITH_ZOOM_LABELS = ['1x', '1.25x', '1.5x'];
+  const ALARM_WHEEL_ITEM_H = 46;
+  const ALARM_WHEEL_CYCLES = 5;
+
+  const DEFAULT_ALARM_RINGTONE_ID = 'ring_seher';
+
+  let __customAlarmsCache = null;
+  let __editingAlarmId = null;
+  let __alarmEditorHour = 6;
+  let __alarmEditorMinute = 0;
+  let __alarmHourWheelCtrl = null;
+  let __alarmMinuteWheelCtrl = null;
+  let __alarmEditorDays = [];
+  let __alarmEditorDismiss = 'default';
+  let __alarmEditorHadithCount = 1;
+  let __alarmEditorMathDifficulty = 'medium';
+  let __alarmEditorMathCount = 3;
+  let __alarmEditorSnooze = 1;
+  let __alarmEditorRingtone = DEFAULT_ALARM_RINGTONE_ID;
+  let __alarmEditorVolume = 80;
+  let __alarmHadithZoomLevel = 0;
+  try {
+    const savedZoom = parseInt(localStorage.getItem(ALARM_HADITH_ZOOM_KEY), 10);
+    if (savedZoom === 1 || savedZoom === 2) __alarmHadithZoomLevel = savedZoom;
+  } catch (e) {}
+
+  let __alarmAudioCtx = null;
+  let __alarmMasterGain = null;
+  let __alarmPreviewInterval = null;
+  let __alarmPreviewStopTimer = null;
+  let __alarmPreviewActiveId = '';
+  let __alarmPreviewNative = false;
+
+  const ALARM_MAX_RING_MS = 15 * 60 * 1000;
+  const ALARM_EMERGENCY_HOLD_MS = 30000;
+  const ALARM_VIBRATION_MAX_MS = 60000;
+  const ALARM_LONG_PRESS_MS = 500;
+
+  let __alarmQuickActionTargetId = null;
+  let __alarmActionToastTimer = null;
+
+  let __alarmSchedulerTimer = null;
+  let __alarmAudioUnlockBound = false;
+  let __alarmLockListenersBound = false;
+  let __alarmAutoTimeoutTimer = null;
+  let __alarmEmergencyHoldRaf = 0;
+  let __alarmEmergencyHoldStart = 0;
+  let __alarmEmergencyHintTimer = null;
+  let __alarmWebVibrateStopTimer = null;
+  let __alarmUsingNativeMedia = false;
+  let __alarmLastFiredMinuteKeyById = {};
+  let __activeRingingAlarm = null;
+  let __activeRingHadith = '';
+  let __activeRingHadiths = [];
+  let __activeRingHadithIndex = 0;
+  let __activeMathProblems = [];
+  let __activeMathIndex = 0;
+  let __alarmRingInterval = null;
+  let __alarmVibrateInterval = null;
+
+  function isAlarmTabEnabled() {
+    return true;
+  }
+
+  function isTrAlarmRingLocked() {
+    return Boolean(__activeRingingAlarm);
+  }
+
+  function isTrNativeAlarmBridgeActive() {
+    return Boolean(window.NamazAndroid && typeof window.NamazAndroid.saveCustomAlarmsJson === 'function');
+  }
+
+  function syncCustomAlarmsToNative(list) {
+    if (!isTrNativeAlarmBridgeActive()) return;
+    try {
+      window.NamazAndroid.saveCustomAlarmsJson(JSON.stringify(Array.isArray(list) ? list : []));
+    } catch (e) {}
+  }
+
+  function syncCustomAlarmSnoozesToNative(list) {
+    if (!isTrNativeAlarmBridgeActive()) return;
+    if (typeof window.NamazAndroid.saveCustomAlarmSnoozesJson !== 'function') return;
+    try {
+      window.NamazAndroid.saveCustomAlarmSnoozesJson(JSON.stringify(Array.isArray(list) ? list : []));
+    } catch (e) {}
+  }
+
+  function getAlarmWheelItemHeight() {
+    return 42;
+  }
+
+  function getSelectableAlarmRingtones() {
+    const E = getAlarmExtI18n();
+    const names = (E && Array.isArray(E.ringtones5) && E.ringtones5.length === 5)
+      ? E.ringtones5
+      : ALARM_EXT_I18N.en.ringtones5;
+    const ids = ['ring_seher', 'ring_tiktak', 'ring_klasik', 'ring_siren', 'ring_metalik'];
+    return ids.map(function (rid, idx) {
+      return { id: rid, name: names[idx] };
+    });
+  }
+
+  function findAlarmRingtone(id) {
+    let targetId = (id === null || id === undefined) ? '' : String(id).trim();
+    if (!targetId || targetId === 'null') {
+      targetId = DEFAULT_ALARM_RINGTONE_ID;
+    }
+    if (targetId === 'ring_huzur') targetId = 'ring_tiktak';
+    else if (targetId === 'ring_sabah' || targetId === 'ring_kristal') targetId = 'ring_klasik';
+    for (let i = 0; i < ALARM_RINGTONES.length; i += 1) {
+      if (ALARM_RINGTONES[i].id === targetId) return ALARM_RINGTONES[i];
+    }
+    for (let i = 0; i < ALARM_RINGTONES.length; i += 1) {
+      if (ALARM_RINGTONES[i].id === DEFAULT_ALARM_RINGTONE_ID) return ALARM_RINGTONES[i];
+    }
+    return ALARM_RINGTONES[0];
+  }
+
+  function getAlarmRingtoneName(idx) {
+    const A = getAlarmI18n();
+    return (A.ringtones && A.ringtones[idx]) || (ALARM_I18N.en.ringtones[idx]) || '';
+  }
+
+  function getAlarmDismissMethodInfo(id) {
+    const A = getAlarmI18n();
+    if (id === 'hadith') return { id: 'hadith', title: A.dismissHadith, desc: A.dismissHadithDesc };
+    if (id === 'math') return { id: 'math', title: A.dismissMath, desc: A.dismissMathDesc };
+    return { id: 'default', title: A.dismissDefault, desc: A.dismissDefaultDesc };
+  }
+
+  function findDismissMethodLabel(id) {
+    return getAlarmDismissMethodInfo(id).title;
+  }
+
+  function getAlarmDisplayLabel(alarm) {
+    const A = getAlarmI18n();
+    if (!alarm) return A.defaultLabel;
+    if (alarm.labelKey && A[alarm.labelKey]) return A[alarm.labelKey];
+    const lbl = String(alarm.label || '').trim();
+    if (alarm.id === 'alarm_sample_sabah' && lbl === 'Sabah Namazı') return A.sampleFajr;
+    if (alarm.id === 'alarm_sample_teheccud' && lbl === 'Teheccüd') return A.sampleTahajjud;
+    if (alarm.id === 'alarm_sample_is_okul' && lbl === 'İş / Okul') return A.sampleWork;
+    return lbl || A.defaultLabel;
+  }
+
+  function formatAlarmSnoozeOptionLabel(mins) {
+    const A = getAlarmI18n();
+    if (!mins || mins <= 0) return A.snoozeOff;
+    return mins + ' ' + A.minUnit;
+  }
+
+  function formatAlarmSnoozeButtonLabel(mins) {
+    const A = getAlarmI18n();
+    return A.snoozeLabel + ' (' + mins + ' ' + A.minUnit + ')';
+  }
+
+  function updateAlarmPreviewBtnUi() {
+    const btn = el('alarmSoundPreviewBtn');
+    if (!btn) return;
+    const A = getAlarmI18n();
+    const isPlaying = Boolean(__alarmPreviewActiveId);
+    btn.classList.toggle('is-playing', isPlaying);
+    btn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+    btn.setAttribute('aria-label', isPlaying ? A.previewStop : A.previewPlay);
+    btn.innerHTML = isPlaying
+      ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>' + escapeHtml(A.previewStop) + '</span>'
+      : '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>' + escapeHtml(A.previewPlay) + '</span>';
+  }
+
+  function stopAlarmRingtonePreview() {
+    if (__alarmPreviewInterval) {
+      clearInterval(__alarmPreviewInterval);
+      __alarmPreviewInterval = null;
+    }
+    if (__alarmPreviewStopTimer) {
+      clearTimeout(__alarmPreviewStopTimer);
+      __alarmPreviewStopTimer = null;
+    }
+    if (__alarmPreviewNative && window.NamazAndroid && typeof window.NamazAndroid.stopNativeCustomAlarmPreview === 'function') {
+      try { window.NamazAndroid.stopNativeCustomAlarmPreview(); } catch (e) {}
+    }
+    __alarmPreviewNative = false;
+    __alarmPreviewActiveId = '';
+    if (__alarmMasterGain && __alarmAudioCtx) {
+      try {
+        __alarmMasterGain.gain.cancelScheduledValues(__alarmAudioCtx.currentTime);
+        __alarmMasterGain.gain.setValueAtTime(0.0001, __alarmAudioCtx.currentTime);
+      } catch (e) {}
+    }
+    updateAlarmPreviewBtnUi();
+  }
+
+  function scheduleAlarmRingtoneCycle(ringtone) {
+    if (!__alarmAudioCtx || !__alarmMasterGain || !ringtone) return;
+    const ctx = __alarmAudioCtx;
+    const now = ctx.currentTime + 0.03;
+
+    if (ringtone.mode === 'siren') {
+      try {
+        // Stage 1: sharp piercing emergency siren sweep (0.00 - 0.76s)
+        const osc1 = ctx.createOscillator();
+        const osc1Sub = ctx.createOscillator();
+        const env1 = ctx.createGain();
+        osc1.type = 'sawtooth';
+        osc1Sub.type = 'square';
+        osc1.frequency.setValueAtTime(960, now);
+        osc1.frequency.linearRampToValueAtTime(2880, now + 0.42);
+        osc1.frequency.linearRampToValueAtTime(1180, now + 0.76);
+        osc1Sub.frequency.setValueAtTime(480, now);
+        osc1Sub.frequency.linearRampToValueAtTime(1440, now + 0.42);
+        osc1Sub.frequency.linearRampToValueAtTime(590, now + 0.76);
+        env1.gain.setValueAtTime(0.001, now);
+        env1.gain.linearRampToValueAtTime(0.95, now + 0.015);
+        env1.gain.setValueAtTime(0.95, now + 0.73);
+        env1.gain.linearRampToValueAtTime(0.001, now + 0.76);
+        osc1.connect(env1);
+        osc1Sub.connect(env1);
+        env1.connect(__alarmMasterGain);
+        osc1.start(now);
+        osc1Sub.start(now);
+        osc1.stop(now + 0.78);
+        osc1Sub.stop(now + 0.78);
+
+        // Stage 2: rapid piercing alternating emergency horn blasts (0.80 - 1.56s)
+        for (let k = 0; k < 6; k += 1) {
+          const st = now + 0.80 + k * 0.125;
+          const f = (k % 2 === 0) ? 2720 : 1860;
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = 'square';
+          o.frequency.setValueAtTime(f, st);
+          g.gain.setValueAtTime(0.001, st);
+          g.gain.linearRampToValueAtTime(0.92, st + 0.006);
+          g.gain.setValueAtTime(0.92, st + 0.105);
+          g.gain.linearRampToValueAtTime(0.001, st + 0.120);
+          o.connect(g);
+          g.connect(__alarmMasterGain);
+          o.start(st);
+          o.stop(st + 0.125);
+        }
+      } catch (e) {}
+      return;
+    }
+
+    if (ringtone.mode === 'metalik') {
+      try {
+        const strikes = [];
+        for (let a = 0; a < 11; a += 1) strikes.push(a * 0.046);
+        for (let b = 0; b < 12; b += 1) strikes.push(0.60 + b * 0.044);
+        const freqs = [1320, 2140, 2980];
+        strikes.forEach(function (stSec, idx) {
+          const t0 = now + stSec;
+          const shift = (idx % 2 === 0) ? 1.0 : 1.045;
+          freqs.forEach(function (bf, pIdx) {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = pIdx < 2 ? 'square' : 'sawtooth';
+            o.frequency.setValueAtTime(bf * shift, t0);
+            const peak = pIdx === 1 ? 0.56 : 0.44;
+            g.gain.setValueAtTime(0.001, t0);
+            g.gain.linearRampToValueAtTime(peak, t0 + 0.003);
+            g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.075);
+            o.connect(g);
+            g.connect(__alarmMasterGain);
+            o.start(t0);
+            o.stop(t0 + 0.08);
+          });
+        });
+      } catch (e) {}
+      return;
+    }
+
+    const baseScale = typeof ringtone.gainScale === 'number' ? ringtone.gainScale : 0.72;
+    const attackSec = ringtone.sharpDecay ? 0.004 : 0.025;
+
+    ringtone.notes.forEach(function (n) {
+      try {
+        const noteAmp = typeof n.amp === 'number' ? n.amp : 1;
+        const scale = Math.max(0.01, baseScale * noteAmp);
+        const osc = ctx.createOscillator();
+        const env = ctx.createGain();
+        osc.type = ringtone.wave || 'sine';
+        osc.frequency.setValueAtTime(n.f, now + n.t);
+        env.gain.setValueAtTime(0.0001, now + n.t);
+        env.gain.exponentialRampToValueAtTime(scale, now + n.t + attackSec);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+        osc.connect(env);
+        env.connect(__alarmMasterGain);
+        osc.start(now + n.t);
+        osc.stop(now + n.t + n.d + 0.04);
+
+        if (n.overtone) {
+          const ov = ctx.createOscillator();
+          const ovEnv = ctx.createGain();
+          ov.type = 'sine';
+          ov.frequency.setValueAtTime(n.f * n.overtone, now + n.t);
+          ovEnv.gain.setValueAtTime(0.0001, now + n.t);
+          ovEnv.gain.exponentialRampToValueAtTime(Math.max(0.005, scale * 0.24), now + n.t + attackSec);
+          ovEnv.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d * 0.8);
+          ov.connect(ovEnv);
+          ovEnv.connect(__alarmMasterGain);
+          ov.start(now + n.t);
+          ov.stop(now + n.t + n.d + 0.03);
+        }
+      } catch (e) {}
+    });
+  }
+
+  function parseAlarmVolumePercent(rawVal, fallback) {
+    const minVol = 0;
+    const defVol = (typeof fallback === 'number' && !isNaN(fallback)) ? fallback : 80;
+    const n = parseInt(rawVal, 10);
+    if (isNaN(n)) return Math.max(minVol, Math.min(100, defVol));
+    return Math.max(minVol, Math.min(100, n));
+  }
+
+  function playAlarmRingtonePreview(ringtoneId, volumePercent, opts) {
+    stopAlertSoundPreview();
+    if (__alarmPreviewActiveId && __alarmPreviewActiveId === ringtoneId) {
+      stopAlarmRingtonePreview();
+      return;
+    }
+    stopAlarmRingtonePreview();
+
+    const ringtone = findAlarmRingtone(ringtoneId);
+    const parsedVol = parseAlarmVolumePercent(volumePercent, 80);
+    const volPct = (parsedVol <= 0 && opts && opts.forceAudible) ? 60 : parsedVol;
+    if (volPct <= 0) return;
+
+    // In Turkish on Android, play preview on native STREAM_ALARM so it works even when phone is on silent
+    if (
+      isTrNativeAlarmBridgeActive() &&
+      typeof window.NamazAndroid.previewNativeCustomAlarmRingtone === 'function'
+    ) {
+      try {
+        const started = window.NamazAndroid.previewNativeCustomAlarmRingtone(ringtone.id, volPct);
+        if (started) {
+          __alarmPreviewNative = true;
+          __alarmPreviewActiveId = ringtone.id;
+          updateAlarmPreviewBtnUi();
+          __alarmPreviewStopTimer = setTimeout(function () {
+            stopAlarmRingtonePreview();
+          }, 6400);
+          return;
+        }
+      } catch (e) {}
+    }
+
+    const AudioCtxCtor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtxCtor) return;
+
+    try {
+      if (!__alarmAudioCtx) {
+        __alarmAudioCtx = new AudioCtxCtor();
+        __alarmMasterGain = __alarmAudioCtx.createGain();
+        __alarmMasterGain.connect(__alarmAudioCtx.destination);
+      }
+      if (__alarmAudioCtx.state === 'suspended' && typeof __alarmAudioCtx.resume === 'function') {
+        __alarmAudioCtx.resume();
+      }
+      const vol = Math.max(0.05, Math.min(1, volPct / 100));
+      const gainMult = ringtone.loud ? 0.92 : 0.55;
+      __alarmMasterGain.gain.cancelScheduledValues(__alarmAudioCtx.currentTime);
+      __alarmMasterGain.gain.setValueAtTime(vol * gainMult, __alarmAudioCtx.currentTime);
+
+      __alarmPreviewActiveId = ringtone.id;
+      updateAlarmPreviewBtnUi();
+
+      scheduleAlarmRingtoneCycle(ringtone);
+      const cycleMs = ringtone.cycleMs || 2000;
+      __alarmPreviewInterval = setInterval(function () {
+        if (!__alarmPreviewActiveId) {
+          stopAlarmRingtonePreview();
+          return;
+        }
+        scheduleAlarmRingtoneCycle(ringtone);
+      }, cycleMs);
+
+      __alarmPreviewStopTimer = setTimeout(function () {
+        stopAlarmRingtonePreview();
+      }, cycleMs * 2 + 250);
+    } catch (e) {
+      stopAlarmRingtonePreview();
+    }
+  }
+
+  function setAlarmPreviewLiveVolume(volumePercent) {
+    if (!__alarmPreviewActiveId) return;
+    const volPct = parseAlarmVolumePercent(volumePercent, 80);
+    if (volPct <= 0) {
+      stopAlarmRingtonePreview();
+      return;
+    }
+    if (__alarmPreviewNative && window.NamazAndroid && typeof window.NamazAndroid.updateNativeCustomAlarmPreviewVolume === 'function') {
+      try { window.NamazAndroid.updateNativeCustomAlarmPreviewVolume(volPct); } catch (e) {}
+      return;
+    }
+    if (!__alarmAudioCtx || !__alarmMasterGain) return;
+    try {
+      const rt = findAlarmRingtone(__alarmPreviewActiveId);
+      const vol = Math.max(0.05, Math.min(1, volPct / 100));
+      const gainMult = (rt && rt.loud) ? 0.92 : 0.55;
+      __alarmMasterGain.gain.setTargetAtTime(vol * gainMult, __alarmAudioCtx.currentTime, 0.02);
+    } catch (e) {}
+  }
+
+  function getDefaultCustomAlarms() {
+    const A = getAlarmI18n();
+    return [
+      {
+        id: 'alarm_sample_sabah',
+        hour: 5,
+        minute: 15,
+        label: A.sampleFajr,
+        labelKey: 'sampleFajr',
+        days: [0, 1, 2, 3, 4, 5, 6],
+        dismissMethod: 'hadith',
+        hadithCount: 1,
+        mathDifficulty: 'medium',
+        mathCount: 3,
+        ringtoneId: DEFAULT_ALARM_RINGTONE_ID,
+        volume: 85,
+        snoozeMinutes: 1,
+        vibrate: false,
+        enabled: false
+      },
+      {
+        id: 'alarm_sample_teheccud',
+        hour: 3,
+        minute: 45,
+        label: A.sampleTahajjud,
+        labelKey: 'sampleTahajjud',
+        days: [1, 3, 5],
+        dismissMethod: 'default',
+        hadithCount: 1,
+        mathDifficulty: 'medium',
+        mathCount: 3,
+        ringtoneId: DEFAULT_ALARM_RINGTONE_ID,
+        volume: 80,
+        snoozeMinutes: 1,
+        vibrate: false,
+        enabled: false
+      },
+      {
+        id: 'alarm_sample_is_okul',
+        hour: 7,
+        minute: 30,
+        label: A.sampleWork,
+        labelKey: 'sampleWork',
+        days: [1, 2, 3, 4, 5],
+        dismissMethod: 'math',
+        hadithCount: 1,
+        mathDifficulty: 'medium',
+        mathCount: 3,
+        ringtoneId: DEFAULT_ALARM_RINGTONE_ID,
+        volume: 90,
+        snoozeMinutes: 1,
+        vibrate: false,
+        enabled: false
+      }
+    ];
+  }
+
+  function loadCustomAlarms() {
+    if (Array.isArray(__customAlarmsCache)) return __customAlarmsCache;
+    try {
+      let raw = localStorage.getItem(CUSTOM_ALARMS_STORAGE_KEY);
+      if (!raw && isTrNativeAlarmBridgeActive() && typeof window.NamazAndroid.getCustomAlarmsJson === 'function') {
+        const nativeRaw = String(window.NamazAndroid.getCustomAlarmsJson() || '').trim();
+        if (nativeRaw && nativeRaw.charAt(0) === '[') {
+          raw = nativeRaw;
+          try { localStorage.setItem(CUSTOM_ALARMS_STORAGE_KEY, raw); } catch (e) {}
+        }
+      }
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          __customAlarmsCache = parsed.map(function (a, i) {
+            const h = Math.max(0, Math.min(23, parseInt(a && a.hour, 10) || 0));
+            const m = Math.max(0, Math.min(59, parseInt(a && a.minute, 10) || 0));
+            const days = Array.isArray(a && a.days)
+              ? Array.from(new Set(a.days.map(Number).filter(function (d) { return d >= 0 && d <= 6; }))).sort(function (x, y) { return x - y; })
+              : [];
+            const rawDismiss = String((a && a.dismissMethod) || 'default');
+            const dismissMethod = (rawDismiss === 'hadith' || rawDismiss === 'math') ? rawDismiss : 'default';
+            const hadithCount = normalizeAlarmHadithCount(a && a.hadithCount);
+            const rawDiff = String((a && a.mathDifficulty) || 'medium');
+            const mathDifficulty = (rawDiff === 'easy' || rawDiff === 'hard') ? rawDiff : 'medium';
+            const rawCount = parseInt(a && a.mathCount, 10);
+            const mathCount = isNaN(rawCount) ? 3 : Math.max(1, Math.min(5, rawCount));
+            const ringtoneId = findAlarmRingtone(a && a.ringtoneId).id;
+            const volume = parseAlarmVolumePercent(a && a.volume, 80);
+            const snoozeMinutes = normalizeAlarmSnoozeMinutes(a && a.snoozeMinutes);
+            const labelKey = (a && typeof a.labelKey === 'string' && a.labelKey) ? a.labelKey : '';
+            return {
+              id: String((a && a.id) || ('alarm_' + Date.now() + '_' + i)),
+              hour: h,
+              minute: m,
+              label: String((a && a.label) || '').trim(),
+              labelKey: labelKey,
+              days: days,
+              dismissMethod: dismissMethod,
+              hadithCount: hadithCount,
+              mathDifficulty: mathDifficulty,
+              mathCount: mathCount,
+              ringtoneId: ringtoneId,
+              volume: volume,
+              snoozeMinutes: snoozeMinutes,
+              vibrate: Boolean(a && a.vibrate),
+              enabled: Boolean(a && a.enabled)
+            };
+          });
+          return __customAlarmsCache;
+        }
+      }
+    } catch (e) {}
+    __customAlarmsCache = getDefaultCustomAlarms();
+    saveCustomAlarms(__customAlarmsCache);
+    return __customAlarmsCache;
+  }
+
+  function saveCustomAlarms(list) {
+    __customAlarmsCache = Array.isArray(list) ? list : [];
+    try {
+      localStorage.setItem(CUSTOM_ALARMS_STORAGE_KEY, JSON.stringify(__customAlarmsCache));
+    } catch (e) {}
+    syncCustomAlarmsToNative(__customAlarmsCache);
+  }
+
+  function formatAlarmTimeHm(hour, minute) {
+    const hh = (hour < 10 ? '0' : '') + hour;
+    const mm = (minute < 10 ? '0' : '') + minute;
+    return hh + ':' + mm;
+  }
+
+  function formatAlarmRepeatSummary(days) {
+    const A = getAlarmI18n();
+    if (!Array.isArray(days) || days.length === 0) return A.once;
+    const uniq = Array.from(new Set(days)).sort(function (a, b) { return a - b; });
+    if (uniq.length === 7) return A.everyDay;
+    if (uniq.length === 5 && uniq.join(',') === '1,2,3,4,5') return A.weekdays;
+    if (uniq.length === 2 && uniq.join(',') === '0,6') return A.weekends;
+    return uniq.map(function (idx) { return (A.days && A.days[idx]) || ''; }).filter(Boolean).join(', ');
+  }
+
+  function syncAlarmFabVisibility() {
+    const fab = el('alarmAddFab');
+    if (!fab) return;
+    if (!isAlarmTabEnabled()) {
+      fab.classList.add('hidden');
+      fab.hidden = true;
+      fab.setAttribute('aria-hidden', 'true');
+      return;
+    }
+    const vakitView = el('vakitlerView');
+    const alarmPanel = el('vakitTabPanelAlarm');
+    const editor = el('alarmEditorPage');
+    const ringOverlay = el('alarmRingingOverlay');
+    const vakitVisible = Boolean(vakitView && !vakitView.classList.contains('hidden'));
+    const alarmPanelVisible = Boolean(alarmPanel && !alarmPanel.classList.contains('hidden'));
+    const editorOpen = Boolean(editor && !editor.classList.contains('hidden'));
+    const ringOpen = Boolean(ringOverlay && !ringOverlay.classList.contains('hidden'));
+    const show =
+      appState.currentView === 'vakitlerView' &&
+      __vakitActiveTab === 'alarm' &&
+      vakitVisible &&
+      alarmPanelVisible &&
+      !editorOpen &&
+      !ringOpen;
+    fab.classList.toggle('hidden', !show);
+    fab.hidden = !show;
+    fab.setAttribute('aria-hidden', show ? 'false' : 'true');
+  }
+
+  function ensureAlarmFabAndEditorDom() {
+    const A = getAlarmI18n();
+
+    if (!el('alarmEditorPage')) {
+      const page = document.createElement('div');
+      page.id = 'alarmEditorPage';
+      page.className = 'alarm-editor-page hidden';
+      page.setAttribute('role', 'dialog');
+      page.setAttribute('aria-modal', 'true');
+      page.setAttribute('aria-labelledby', 'alarmEditorTitle');
+
+      let hourWheelItems = '';
+      for (let c = 0; c < ALARM_WHEEL_CYCLES; c += 1) {
+        for (let h = 0; h < 24; h += 1) {
+          const idx = c * 24 + h;
+          const hs = (h < 10 ? '0' : '') + h;
+          hourWheelItems += '<div class="alarm-wheel-item" data-wheel-idx="' + idx + '" data-wheel-val="' + h + '">' + hs + '</div>';
+        }
+      }
+      let minWheelItems = '';
+      for (let c = 0; c < ALARM_WHEEL_CYCLES; c += 1) {
+        for (let m = 0; m < 60; m += 1) {
+          const idx = c * 60 + m;
+          const ms = (m < 10 ? '0' : '') + m;
+          minWheelItems += '<div class="alarm-wheel-item" data-wheel-idx="' + idx + '" data-wheel-val="' + m + '">' + ms + '</div>';
+        }
+      }
+      const E = getAlarmExtI18n();
+      let dayBtns = '';
+      (A.days || ALARM_I18N.en.days).forEach(function (lbl, idx) {
+        dayBtns +=
+          '<button type="button" class="alarm-day-chip is-led-capsule" data-alarm-day="' + idx + '" aria-pressed="false">' +
+            '<span class="day-chip-label">' + escapeHtml(lbl) + '</span>' +
+            '<span class="day-led-dot" aria-hidden="true"></span>' +
+          '</button>';
+      });
+      let dismissBtns = '';
+      ALARM_DISMISS_METHOD_IDS.forEach(function (mId) {
+        const item = getAlarmDismissMethodInfo(mId);
+        dismissBtns +=
+          '<button type="button" class="alarm-method-card" data-alarm-dismiss="' + escapeHtml(item.id) + '" aria-pressed="false">' +
+            '<span class="alarm-method-radio" aria-hidden="true"></span>' +
+            '<span class="alarm-method-texts">' +
+              '<span class="alarm-method-title">' + escapeHtml(item.title) + '</span>' +
+              '<span class="alarm-method-desc">' + escapeHtml(item.desc) + '</span>' +
+            '</span>' +
+          '</button>';
+      });
+      let ringtoneOpts = '';
+      getSelectableAlarmRingtones().forEach(function (r) {
+        const selAttr = r.id === DEFAULT_ALARM_RINGTONE_ID ? ' selected' : '';
+        ringtoneOpts += '<option value="' + escapeHtml(r.id) + '"' + selAttr + '>' + escapeHtml(r.name) + '</option>';
+      });
+      let snoozeBtns = '';
+      ALARM_SNOOZE_MINUTES_OPTIONS.forEach(function (mins) {
+        snoozeBtns += '<button type="button" class="alarm-snooze-chip" data-alarm-snooze="' + mins + '" aria-pressed="false">' + escapeHtml(formatAlarmSnoozeOptionLabel(mins)) + '</button>';
+      });
+      let mathDiffBtns = '';
+      ALARM_MATH_DIFFICULTY_IDS.forEach(function (dId) {
+        const dLabel = dId === 'easy' ? A.mathEasy : (dId === 'hard' ? A.mathHard : A.mathMedium);
+        mathDiffBtns += '<button type="button" class="alarm-math-chip" data-math-diff="' + escapeHtml(dId) + '" aria-pressed="false">' + escapeHtml(dLabel) + '</button>';
+      });
+      let hadithCountBtns = '';
+      ALARM_HADITH_COUNTS.forEach(function (cnt) {
+        hadithCountBtns += '<button type="button" class="alarm-math-chip" data-hadith-count="' + cnt + '" aria-pressed="false">' + cnt + '</button>';
+      });
+      let mathCountBtns = '';
+      ALARM_MATH_COUNTS.forEach(function (cnt) {
+        mathCountBtns += '<button type="button" class="alarm-math-chip" data-math-count="' + cnt + '" aria-pressed="false">' + cnt + '</button>';
+      });
+
+      page.innerHTML =
+        '<div class="alarm-editor-shell">' +
+          '<div class="alarm-editor-header">' +
+            '<button id="alarmEditorBackBtn" type="button" class="alarm-editor-back-btn" aria-label="' + escapeHtml(A.backAria) + '">' +
+              '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                '<polyline points="15 18 9 12 15 6"></polyline>' +
+              '</svg>' +
+            '</button>' +
+            '<h2 id="alarmEditorTitle" class="alarm-editor-title">' + escapeHtml(A.newTitle) + '</h2>' +
+            '<div class="alarm-editor-header-actions">' +
+              '<button id="alarmEditorTestTopBtn" type="button" class="alarm-editor-test-top">' + escapeHtml(E.testBtn) + '</button>' +
+              '<button id="alarmEditorSaveTopBtn" type="button" class="alarm-editor-save-top">' + escapeHtml(A.save) + '</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="alarm-editor-body">' +
+            '<div class="info-box alarm-time-picker-card is-compact-wheel">' +
+              '<div class="alarm-wheel-captions" dir="ltr">' +
+                '<span class="alarm-field-caption">' + escapeHtml(A.hour) + '</span>' +
+                '<span class="alarm-wheel-caption-gap" aria-hidden="true"></span>' +
+                '<span class="alarm-field-caption">' + escapeHtml(A.minute) + '</span>' +
+              '</div>' +
+              '<div class="alarm-wheel-stage" dir="ltr">' +
+                '<div class="alarm-wheel-highlight" aria-hidden="true"></div>' +
+                '<div id="alarmHourWheel" class="alarm-wheel-scroller" role="listbox" aria-label="' + escapeHtml(A.hour) + '">' +
+                  '<div class="alarm-wheel-spacer" aria-hidden="true"></div>' +
+                  hourWheelItems +
+                  '<div class="alarm-wheel-spacer" aria-hidden="true"></div>' +
+                '</div>' +
+                '<span class="alarm-wheel-colon" aria-hidden="true">:</span>' +
+                '<div id="alarmMinuteWheel" class="alarm-wheel-scroller" role="listbox" aria-label="' + escapeHtml(A.minute) + '">' +
+                  '<div class="alarm-wheel-spacer" aria-hidden="true"></div>' +
+                  minWheelItems +
+                  '<div class="alarm-wheel-spacer" aria-hidden="true"></div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="info-box alarm-form-card">' +
+              '<div class="alarm-form-row-head">' +
+                '<span class="alarm-form-label">' + escapeHtml(A.daysLabel) + '</span>' +
+                '<span id="alarmDaysSummary" class="alarm-days-summary">' + escapeHtml(A.everyDay) + '</span>' +
+              '</div>' +
+              '<div id="alarmDaysRow" class="alarm-days-row is-led-days-row">' + dayBtns + '</div>' +
+            '</div>' +
+
+            '<div class="info-box alarm-form-card">' +
+              '<span class="alarm-form-label">' + escapeHtml(A.dismissLabel) + '</span>' +
+              '<div id="alarmDismissMethodList" class="alarm-method-list" role="radiogroup" aria-label="' + escapeHtml(A.dismissLabel) + '">' +
+                dismissBtns +
+              '</div>' +
+              '<div id="alarmHadithOptionsBox" class="alarm-math-options hidden">' +
+                '<div class="alarm-math-opt-group">' +
+                  '<span class="alarm-math-opt-label">' + escapeHtml(E.hadithCountLabel) + '</span>' +
+                  '<div id="alarmHadithCountRow" class="alarm-math-diff-row" role="radiogroup" aria-label="' + escapeHtml(E.hadithCountLabel) + '">' +
+                    hadithCountBtns +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div id="alarmMathOptionsBox" class="alarm-math-options hidden">' +
+                '<div class="alarm-math-opt-group">' +
+                  '<span class="alarm-math-opt-label">' + escapeHtml(A.mathDiffLabel) + '</span>' +
+                  '<div id="alarmMathDifficultyRow" class="alarm-math-diff-row" role="radiogroup" aria-label="' + escapeHtml(A.mathDiffLabel) + '">' +
+                    mathDiffBtns +
+                  '</div>' +
+                '</div>' +
+                '<div class="alarm-math-opt-group">' +
+                  '<span class="alarm-math-opt-label">' + escapeHtml(A.mathCountLabel) + '</span>' +
+                  '<div id="alarmMathCountRow" class="alarm-math-count-row" role="radiogroup" aria-label="' + escapeHtml(A.mathCountLabel) + '">' +
+                    mathCountBtns +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="info-box alarm-form-card">' +
+              '<label class="alarm-form-label" for="alarmSoundSelect">' + escapeHtml(A.ringtoneLabel) + '</label>' +
+              '<div class="alarm-sound-row is-tr-sound-row">' +
+                '<select id="alarmSoundSelect" class="alarm-sound-select">' + ringtoneOpts + '</select>' +
+                '<button id="alarmSoundPreviewBtn" type="button" class="btn-secondary alarm-sound-preview-btn"></button>' +
+              '</div>' +
+              '<div class="alarm-volume-block">' +
+                '<div class="alarm-form-row-head">' +
+                  '<label class="alarm-toggle-label" for="alarmVolumeSlider">' + escapeHtml(A.volumeLabel) + '</label>' +
+                  '<span id="alarmVolumeValue" class="alarm-volume-val" dir="ltr">80%</span>' +
+                '</div>' +
+                '<input id="alarmVolumeSlider" class="alarm-volume-slider" type="range" min="0" max="100" step="5" value="80" aria-label="' + escapeHtml(A.volumeLabel) + '" />' +
+              '</div>' +
+              '<div class="alarm-toggle-row">' +
+                '<span class="alarm-toggle-label">' + escapeHtml(A.vibrateLabel) + '</span>' +
+                '<button id="alarmVibrateToggle" type="button" class="switch-btn" role="switch" aria-checked="false" aria-label="' + escapeHtml(A.vibrateLabel) + '"><span class="switch-thumb"></span></button>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="info-box alarm-form-card">' +
+              '<span class="alarm-form-label">' + escapeHtml(A.snoozeLabel) + '</span>' +
+              '<div id="alarmSnoozeRow" class="alarm-snooze-row" role="radiogroup" aria-label="' + escapeHtml(A.snoozeLabel) + '">' +
+                snoozeBtns +
+              '</div>' +
+            '</div>' +
+
+            '<div class="info-box alarm-form-card">' +
+              '<label class="alarm-form-label" for="alarmLabelInput">' + escapeHtml(A.labelField) + '</label>' +
+              '<input id="alarmLabelInput" class="alarm-text-input" type="text" maxlength="40" placeholder="' + escapeHtml(A.labelPlaceholder) + '" />' +
+            '</div>' +
+
+            '<div class="alarm-editor-actions">' +
+              '<div class="alarm-editor-btn-row">' +
+                '<button id="alarmEditorCancelBtn" type="button" class="btn-secondary alarm-editor-cancel-btn">' + escapeHtml(A.cancel) + '</button>' +
+                '<button id="alarmEditorSaveBtn" type="button" class="btn-primary alarm-editor-primary-btn">' + escapeHtml(A.save) + '</button>' +
+              '</div>' +
+              '<button id="alarmEditorDeleteBtn" type="button" class="alarm-editor-delete-btn hidden">' + escapeHtml(A.deleteBtn) + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      document.body.appendChild(page);
+
+      const backBtn = el('alarmEditorBackBtn');
+      const cancelBtn = el('alarmEditorCancelBtn');
+      const testTopBtn = el('alarmEditorTestTopBtn');
+      const saveTopBtn = el('alarmEditorSaveTopBtn');
+      const saveBtn = el('alarmEditorSaveBtn');
+      const deleteBtn = el('alarmEditorDeleteBtn');
+      const hourWheel = el('alarmHourWheel');
+      const minWheel = el('alarmMinuteWheel');
+      const vibBtn = el('alarmVibrateToggle');
+      const previewBtn = el('alarmSoundPreviewBtn');
+      const soundSel = el('alarmSoundSelect');
+      const volSlider = el('alarmVolumeSlider');
+      const volValEl = el('alarmVolumeValue');
+      const daysRow = el('alarmDaysRow');
+      const dismissList = el('alarmDismissMethodList');
+      const snoozeRow = el('alarmSnoozeRow');
+
+      if (backBtn) backBtn.addEventListener('click', closeAlarmEditorPage);
+      if (cancelBtn) cancelBtn.addEventListener('click', closeAlarmEditorPage);
+      if (testTopBtn) testTopBtn.addEventListener('click', startTestAlarmFromEditor);
+      if (saveTopBtn) saveTopBtn.addEventListener('click', submitAlarmEditorForm);
+      if (saveBtn) saveBtn.addEventListener('click', submitAlarmEditorForm);
+      if (deleteBtn) {
+        deleteBtn.addEventListener('click', function () {
+          if (!__editingAlarmId) return;
+          const removedId = __editingAlarmId;
+          const next = loadCustomAlarms().filter(function (a) { return a.id !== removedId; });
+          saveCustomAlarms(next);
+          clearPendingAlarmSnooze(removedId);
+          delete __alarmLastFiredMinuteKeyById[removedId];
+          closeAlarmEditorPage();
+          renderAlarmTabList();
+        });
+      }
+
+      if (hourWheel) {
+        __alarmHourWheelCtrl = createAlarmTimeWheelController(hourWheel, 24, function (val) {
+          __alarmEditorHour = val;
+        });
+      }
+      if (minWheel) {
+        __alarmMinuteWheelCtrl = createAlarmTimeWheelController(minWheel, 60, function (val) {
+          __alarmEditorMinute = val;
+        });
+      }
+
+      if (vibBtn) {
+        vibBtn.addEventListener('click', function () {
+          const cur = vibBtn.getAttribute('aria-checked') === 'true';
+          vibBtn.setAttribute('aria-checked', cur ? 'false' : 'true');
+        });
+      }
+      if (soundSel) {
+        soundSel.addEventListener('change', function () {
+          __alarmEditorRingtone = findAlarmRingtone(soundSel.value).id;
+          if (__alarmPreviewActiveId) {
+            stopAlarmRingtonePreview();
+          }
+        });
+      }
+      if (previewBtn && soundSel) {
+        previewBtn.addEventListener('click', function () {
+          __alarmEditorRingtone = findAlarmRingtone(soundSel.value).id;
+          if (__alarmPreviewActiveId) {
+            stopAlarmRingtonePreview();
+            return;
+          }
+          playAlarmRingtonePreview(__alarmEditorRingtone, __alarmEditorVolume, {
+            forceAudible: true
+          });
+        });
+      }
+      if (volSlider) {
+        volSlider.addEventListener('input', function () {
+          const v = parseAlarmVolumePercent(volSlider.value, 80);
+          __alarmEditorVolume = v;
+          if (volValEl) volValEl.textContent = CURRENT_LANG === 'tr' ? ('%' + v) : (v + '%');
+          setAlarmPreviewLiveVolume(v);
+        });
+      }
+      if (daysRow) {
+        daysRow.querySelectorAll('.alarm-day-chip').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            const idx = parseInt(chip.getAttribute('data-alarm-day'), 10);
+            if (isNaN(idx)) return;
+            const pos = __alarmEditorDays.indexOf(idx);
+            if (pos === -1) __alarmEditorDays.push(idx);
+            else __alarmEditorDays.splice(pos, 1);
+            __alarmEditorDays.sort(function (a, b) { return a - b; });
+            updateAlarmEditorDaysUi();
+          });
+        });
+      }
+      if (dismissList) {
+        dismissList.querySelectorAll('.alarm-method-card').forEach(function (card) {
+          card.addEventListener('click', function () {
+            const mId = card.getAttribute('data-alarm-dismiss') || 'default';
+            __alarmEditorDismiss = (mId === 'hadith' || mId === 'math') ? mId : 'default';
+            updateAlarmEditorDismissUi();
+          });
+        });
+      }
+      const hadithCountRow = el('alarmHadithCountRow');
+      if (hadithCountRow) {
+        hadithCountRow.querySelectorAll('.alarm-math-chip').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            const cnt = parseInt(chip.getAttribute('data-hadith-count'), 10);
+            __alarmEditorHadithCount = normalizeAlarmHadithCount(cnt);
+            updateAlarmEditorHadithUi();
+          });
+        });
+      }
+      const mathDiffRow = el('alarmMathDifficultyRow');
+      if (mathDiffRow) {
+        mathDiffRow.querySelectorAll('.alarm-math-chip').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            const diff = chip.getAttribute('data-math-diff') || 'medium';
+            __alarmEditorMathDifficulty = (diff === 'easy' || diff === 'hard') ? diff : 'medium';
+            updateAlarmEditorMathUi();
+          });
+        });
+      }
+      const mathCountRow = el('alarmMathCountRow');
+      if (mathCountRow) {
+        mathCountRow.querySelectorAll('.alarm-math-chip').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            const cnt = parseInt(chip.getAttribute('data-math-count'), 10);
+            __alarmEditorMathCount = isNaN(cnt) ? 3 : Math.max(1, Math.min(5, cnt));
+            updateAlarmEditorMathUi();
+          });
+        });
+      }
+      if (snoozeRow) {
+        snoozeRow.querySelectorAll('.alarm-snooze-chip').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            const mins = parseInt(chip.getAttribute('data-alarm-snooze'), 10);
+            __alarmEditorSnooze = normalizeAlarmSnoozeMinutes(mins);
+            updateAlarmEditorSnoozeUi();
+          });
+        });
+      }
+      updateAlarmPreviewBtnUi();
+    }
+  }
+
+  function updateAlarmEditorDaysUi() {
+    const daysRow = el('alarmDaysRow');
+    const summaryEl = el('alarmDaysSummary');
+    if (daysRow) {
+      daysRow.querySelectorAll('.alarm-day-chip').forEach(function (chip) {
+        const idx = parseInt(chip.getAttribute('data-alarm-day'), 10);
+        const active = __alarmEditorDays.indexOf(idx) !== -1;
+        chip.classList.toggle('is-active', active);
+        chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+    if (summaryEl) {
+      summaryEl.textContent = formatAlarmRepeatSummary(__alarmEditorDays);
+    }
+  }
+
+  function updateAlarmEditorHadithUi() {
+    const hadithBox = el('alarmHadithOptionsBox');
+    if (hadithBox) {
+      hadithBox.classList.toggle('hidden', __alarmEditorDismiss !== 'hadith');
+    }
+    const countRow = el('alarmHadithCountRow');
+    if (countRow) {
+      countRow.querySelectorAll('.alarm-math-chip').forEach(function (chip) {
+        const cnt = parseInt(chip.getAttribute('data-hadith-count'), 10);
+        const active = cnt === __alarmEditorHadithCount;
+        chip.classList.toggle('is-active', active);
+        chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+  }
+
+  function updateAlarmEditorMathUi() {
+    const mathBox = el('alarmMathOptionsBox');
+    if (mathBox) {
+      mathBox.classList.toggle('hidden', __alarmEditorDismiss !== 'math');
+    }
+    const diffRow = el('alarmMathDifficultyRow');
+    if (diffRow) {
+      diffRow.querySelectorAll('.alarm-math-chip').forEach(function (chip) {
+        const active = chip.getAttribute('data-math-diff') === __alarmEditorMathDifficulty;
+        chip.classList.toggle('is-active', active);
+        chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+    const countRow = el('alarmMathCountRow');
+    if (countRow) {
+      countRow.querySelectorAll('.alarm-math-chip').forEach(function (chip) {
+        const cnt = parseInt(chip.getAttribute('data-math-count'), 10);
+        const active = cnt === __alarmEditorMathCount;
+        chip.classList.toggle('is-active', active);
+        chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+  }
+
+  function updateAlarmEditorDismissUi() {
+    const list = el('alarmDismissMethodList');
+    if (list) {
+      list.querySelectorAll('.alarm-method-card').forEach(function (card) {
+        const mId = card.getAttribute('data-alarm-dismiss') || 'default';
+        const active = mId === __alarmEditorDismiss;
+        card.classList.toggle('is-active', active);
+        card.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+    updateAlarmEditorHadithUi();
+    updateAlarmEditorMathUi();
+  }
+
+  function updateAlarmEditorSnoozeUi() {
+    const row = el('alarmSnoozeRow');
+    if (!row) return;
+    row.querySelectorAll('.alarm-snooze-chip').forEach(function (chip) {
+      const mins = parseInt(chip.getAttribute('data-alarm-snooze'), 10);
+      const active = mins === __alarmEditorSnooze;
+      chip.classList.toggle('is-active', active);
+      chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  function createAlarmTimeWheelController(scroller, count, onChange) {
+    const items = Array.prototype.slice.call(scroller.querySelectorAll('.alarm-wheel-item'));
+    const total = items.length;
+    const itemH = getAlarmWheelItemHeight();
+    const middleCycle = Math.floor(ALARM_WHEEL_CYCLES / 2);
+    let activeIdx = -1;
+    let rafId = 0;
+    let settleTimer = null;
+
+    function decorateIndex(idx) {
+      if (idx === activeIdx) return;
+      if (activeIdx >= 0) {
+        if (items[activeIdx]) items[activeIdx].classList.remove('is-selected');
+        if (items[activeIdx - 1]) items[activeIdx - 1].classList.remove('is-near');
+        if (items[activeIdx + 1]) items[activeIdx + 1].classList.remove('is-near');
+      }
+      activeIdx = idx;
+      if (items[activeIdx]) items[activeIdx].classList.add('is-selected');
+      if (items[activeIdx - 1]) items[activeIdx - 1].classList.add('is-near');
+      if (items[activeIdx + 1]) items[activeIdx + 1].classList.add('is-near');
+    }
+
+    function readCurrentIndex() {
+      const raw = Math.round(scroller.scrollTop / itemH);
+      return Math.max(0, Math.min(total - 1, raw));
+    }
+
+    function syncFromScroll() {
+      const idx = readCurrentIndex();
+      decorateIndex(idx);
+      const val = ((idx % count) + count) % count;
+      if (typeof onChange === 'function') onChange(val);
+      return val;
+    }
+
+    function recenterIfNeeded() {
+      const idx = readCurrentIndex();
+      const val = ((idx % count) + count) % count;
+      const targetIdx = middleCycle * count + val;
+      if (idx < middleCycle * count || idx >= (middleCycle + 1) * count) {
+        scroller.scrollTop = targetIdx * itemH;
+        decorateIndex(targetIdx);
+      } else {
+        decorateIndex(idx);
+      }
+      if (typeof onChange === 'function') onChange(val);
+    }
+
+    scroller.addEventListener('scroll', function () {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(function () {
+          rafId = 0;
+          syncFromScroll();
+        });
+      }
+      if (settleTimer) clearTimeout(settleTimer);
+      settleTimer = setTimeout(function () {
+        settleTimer = null;
+        recenterIfNeeded();
+      }, 150);
+    }, { passive: true });
+
+    scroller.addEventListener('click', function (ev) {
+      const itemEl = ev && ev.target && ev.target.closest ? ev.target.closest('.alarm-wheel-item') : null;
+      if (!itemEl) return;
+      const idx = parseInt(itemEl.getAttribute('data-wheel-idx'), 10);
+      if (isNaN(idx)) return;
+      try {
+        scroller.scrollTo({ top: idx * itemH, behavior: 'smooth' });
+      } catch (e) {
+        scroller.scrollTop = idx * itemH;
+        syncFromScroll();
+      }
+    });
+
+    return {
+      setValue: function (val) {
+        if (settleTimer) {
+          clearTimeout(settleTimer);
+          settleTimer = null;
+        }
+        const norm = ((parseInt(val, 10) || 0) % count + count) % count;
+        const targetIdx = middleCycle * count + norm;
+        scroller.scrollTop = targetIdx * itemH;
+        decorateIndex(targetIdx);
+        if (typeof onChange === 'function') onChange(norm);
+      },
+      getValue: function () {
+        return syncFromScroll();
+      }
+    };
+  }
+
+  function openAlarmEditorPage(alarmId) {
+    ensureAlarmFabAndEditorDom();
+    const page = el('alarmEditorPage');
+    if (!page) return;
+    stopAlertSoundPreview();
+    stopAlarmRingtonePreview();
+
+    const list = loadCustomAlarms();
+    const existing = alarmId ? list.find(function (a) { return a.id === alarmId; }) : null;
+    __editingAlarmId = existing ? existing.id : null;
+
+    const titleEl = el('alarmEditorTitle');
+    const labelInput = el('alarmLabelInput');
+    const soundSel = el('alarmSoundSelect');
+    const volSlider = el('alarmVolumeSlider');
+    const volValEl = el('alarmVolumeValue');
+    const vibBtn = el('alarmVibrateToggle');
+    const delBtn = el('alarmEditorDeleteBtn');
+
+    const A = getAlarmI18n();
+    if (titleEl) titleEl.textContent = existing ? A.editTitle : A.newTitle;
+
+    if (existing) {
+      __alarmEditorHour = Math.max(0, Math.min(23, parseInt(existing.hour, 10) || 0));
+      __alarmEditorMinute = Math.max(0, Math.min(59, parseInt(existing.minute, 10) || 0));
+      if (labelInput) labelInput.value = getAlarmDisplayLabel(existing);
+      __alarmEditorRingtone = findAlarmRingtone(existing.ringtoneId).id;
+      __alarmEditorVolume = parseAlarmVolumePercent(existing.volume, 80);
+      __alarmEditorDismiss = (existing.dismissMethod === 'hadith' || existing.dismissMethod === 'math') ? existing.dismissMethod : 'default';
+      __alarmEditorHadithCount = normalizeAlarmHadithCount(existing.hadithCount);
+      __alarmEditorMathDifficulty = (existing.mathDifficulty === 'easy' || existing.mathDifficulty === 'hard') ? existing.mathDifficulty : 'medium';
+      const exCnt = parseInt(existing.mathCount, 10);
+      __alarmEditorMathCount = isNaN(exCnt) ? 3 : Math.max(1, Math.min(5, exCnt));
+      __alarmEditorSnooze = normalizeAlarmSnoozeMinutes(existing.snoozeMinutes);
+      __alarmEditorDays = Array.isArray(existing.days) ? existing.days.slice() : [];
+      if (vibBtn) vibBtn.setAttribute('aria-checked', existing.vibrate ? 'true' : 'false');
+      if (delBtn) delBtn.classList.remove('hidden');
+    } else {
+      const now = new Date();
+      __alarmEditorHour = (now.getHours() + 1) % 24;
+      __alarmEditorMinute = 0;
+      if (labelInput) labelInput.value = '';
+      __alarmEditorRingtone = DEFAULT_ALARM_RINGTONE_ID;
+      __alarmEditorVolume = 80;
+      __alarmEditorDismiss = 'default';
+      __alarmEditorHadithCount = 1;
+      __alarmEditorMathDifficulty = 'medium';
+      __alarmEditorMathCount = 3;
+      __alarmEditorSnooze = 1;
+      __alarmEditorDays = [0, 1, 2, 3, 4, 5, 6];
+      if (vibBtn) vibBtn.setAttribute('aria-checked', 'false');
+      if (delBtn) delBtn.classList.add('hidden');
+    }
+
+    if (soundSel) {
+      soundSel.value = __alarmEditorRingtone;
+      if (soundSel.value !== __alarmEditorRingtone) {
+        __alarmEditorRingtone = DEFAULT_ALARM_RINGTONE_ID;
+        soundSel.value = DEFAULT_ALARM_RINGTONE_ID;
+        if (soundSel.selectedIndex < 0 && soundSel.options.length > 0) {
+          soundSel.selectedIndex = 0;
+        }
+      }
+    }
+    if (volSlider) volSlider.value = String(__alarmEditorVolume);
+    if (volValEl) volValEl.textContent = CURRENT_LANG === 'tr' ? ('%' + __alarmEditorVolume) : (__alarmEditorVolume + '%');
+
+    updateAlarmEditorDaysUi();
+    updateAlarmEditorDismissUi();
+    updateAlarmEditorSnoozeUi();
+    updateAlarmPreviewBtnUi();
+    page.scrollTop = 0;
+    page.classList.remove('hidden');
+    syncAlarmFabVisibility();
+
+    const targetH = __alarmEditorHour;
+    const targetM = __alarmEditorMinute;
+    if (__alarmHourWheelCtrl) __alarmHourWheelCtrl.setValue(targetH);
+    if (__alarmMinuteWheelCtrl) __alarmMinuteWheelCtrl.setValue(targetM);
+    window.requestAnimationFrame(function () {
+      if (__alarmHourWheelCtrl) __alarmHourWheelCtrl.setValue(targetH);
+      if (__alarmMinuteWheelCtrl) __alarmMinuteWheelCtrl.setValue(targetM);
+    });
+  }
+
+  function closeAlarmEditorPage() {
+    stopAlertSoundPreview();
+    stopAlarmRingtonePreview();
+    const page = el('alarmEditorPage');
+    if (page) page.classList.add('hidden');
+    __editingAlarmId = null;
+    syncAlarmFabVisibility();
+  }
+
+  function startTestAlarmFromEditor() {
+    const A = getAlarmI18n();
+    const labelInput = el('alarmLabelInput');
+    const soundSel = el('alarmSoundSelect');
+    const volSlider = el('alarmVolumeSlider');
+    const vibBtn = el('alarmVibrateToggle');
+
+    const liveHour = __alarmHourWheelCtrl ? __alarmHourWheelCtrl.getValue() : __alarmEditorHour;
+    const liveMinute = __alarmMinuteWheelCtrl ? __alarmMinuteWheelCtrl.getValue() : __alarmEditorMinute;
+    const hour = Math.max(0, Math.min(23, parseInt(liveHour, 10) || 0));
+    const minute = Math.max(0, Math.min(59, parseInt(liveMinute, 10) || 0));
+    const label = String(labelInput ? labelInput.value : '').trim() || A.defaultLabel;
+    const ringtoneId = findAlarmRingtone(soundSel ? soundSel.value : __alarmEditorRingtone).id;
+    const volume = parseAlarmVolumePercent(volSlider ? volSlider.value : __alarmEditorVolume, 80);
+    const dismissMethod = (__alarmEditorDismiss === 'hadith' || __alarmEditorDismiss === 'math') ? __alarmEditorDismiss : 'default';
+    const hadithCount = normalizeAlarmHadithCount(__alarmEditorHadithCount);
+    const mathDifficulty = (__alarmEditorMathDifficulty === 'easy' || __alarmEditorMathDifficulty === 'hard') ? __alarmEditorMathDifficulty : 'medium';
+    const mathCount = Math.max(1, Math.min(5, parseInt(__alarmEditorMathCount, 10) || 3));
+    const snoozeMinutes = normalizeAlarmSnoozeMinutes(__alarmEditorSnooze);
+    const vibrate = Boolean(vibBtn && vibBtn.getAttribute('aria-checked') === 'true');
+
+    stopAlarmRingtonePreview();
+    stopAlertSoundPreview();
+    ensureAlarmAudioUnlocked();
+
+    const testPayload = {
+      id: '__test_alarm__',
+      _isTest: true,
+      hour: hour,
+      minute: minute,
+      label: label,
+      labelKey: '',
+      days: __alarmEditorDays.slice(),
+      dismissMethod: dismissMethod,
+      hadithCount: hadithCount,
+      mathDifficulty: mathDifficulty,
+      mathCount: mathCount,
+      ringtoneId: ringtoneId,
+      volume: volume,
+      snoozeMinutes: snoozeMinutes,
+      vibrate: vibrate,
+      enabled: false
+    };
+
+    startAlarmRinging(testPayload, { isSnoozed: false, isTest: true });
+  }
+
+  function submitAlarmEditorForm() {
+    const A = getAlarmI18n();
+    const labelInput = el('alarmLabelInput');
+    const soundSel = el('alarmSoundSelect');
+    const volSlider = el('alarmVolumeSlider');
+    const vibBtn = el('alarmVibrateToggle');
+
+    const liveHour = __alarmHourWheelCtrl ? __alarmHourWheelCtrl.getValue() : __alarmEditorHour;
+    const liveMinute = __alarmMinuteWheelCtrl ? __alarmMinuteWheelCtrl.getValue() : __alarmEditorMinute;
+    const hour = Math.max(0, Math.min(23, parseInt(liveHour, 10) || 0));
+    const minute = Math.max(0, Math.min(59, parseInt(liveMinute, 10) || 0));
+    const label = String(labelInput ? labelInput.value : '').trim() || A.defaultLabel;
+    const ringtoneId = findAlarmRingtone(soundSel ? soundSel.value : __alarmEditorRingtone).id;
+    const volume = parseAlarmVolumePercent(volSlider ? volSlider.value : __alarmEditorVolume, 80);
+    const dismissMethod = (__alarmEditorDismiss === 'hadith' || __alarmEditorDismiss === 'math') ? __alarmEditorDismiss : 'default';
+    const hadithCount = normalizeAlarmHadithCount(__alarmEditorHadithCount);
+    const mathDifficulty = (__alarmEditorMathDifficulty === 'easy' || __alarmEditorMathDifficulty === 'hard') ? __alarmEditorMathDifficulty : 'medium';
+    const mathCount = Math.max(1, Math.min(5, parseInt(__alarmEditorMathCount, 10) || 3));
+    const snoozeMinutes = normalizeAlarmSnoozeMinutes(__alarmEditorSnooze);
+    const vibrate = Boolean(vibBtn && vibBtn.getAttribute('aria-checked') === 'true');
+    const days = __alarmEditorDays.slice().sort(function (a, b) { return a - b; });
+
+    const list = loadCustomAlarms().slice();
+    const prevAlarm = __editingAlarmId
+      ? list.find(function (a) { return a.id === __editingAlarmId; })
+      : null;
+    const preservedLabelKey = (prevAlarm && prevAlarm.labelKey && label === getAlarmDisplayLabel(prevAlarm))
+      ? prevAlarm.labelKey
+      : '';
+    const payload = {
+      id: __editingAlarmId || ('alarm_' + Date.now() + '_' + Math.floor(Math.random() * 1000)),
+      hour: hour,
+      minute: minute,
+      label: label,
+      labelKey: preservedLabelKey,
+      days: days,
+      dismissMethod: dismissMethod,
+      hadithCount: hadithCount,
+      mathDifficulty: mathDifficulty,
+      mathCount: mathCount,
+      ringtoneId: ringtoneId,
+      volume: volume,
+      snoozeMinutes: snoozeMinutes,
+      vibrate: vibrate,
+      enabled: true
+    };
+    if (__editingAlarmId) {
+      const idx = list.findIndex(function (a) { return a.id === __editingAlarmId; });
+      if (idx !== -1) list[idx] = payload;
+      else list.push(payload);
+    } else {
+      list.push(payload);
+    }
+    if (!prevAlarm || prevAlarm.hour !== payload.hour || prevAlarm.minute !== payload.minute) {
+      delete __alarmLastFiredMinuteKeyById[payload.id];
+    }
+    clearPendingAlarmSnooze(payload.id);
+    list.sort(function (a, b) { return (a.hour * 60 + a.minute) - (b.hour * 60 + b.minute); });
+    saveCustomAlarms(list);
+    closeAlarmEditorPage();
+    renderAlarmTabList();
+  }
+
+  function loadPendingAlarmSnoozes() {
+    try {
+      let raw = localStorage.getItem(CUSTOM_ALARM_SNOOZE_KEY);
+      if (!raw && isTrNativeAlarmBridgeActive() && typeof window.NamazAndroid.getCustomAlarmSnoozesJson === 'function') {
+        const nativeRaw = String(window.NamazAndroid.getCustomAlarmSnoozesJson() || '').trim();
+        if (nativeRaw && nativeRaw.charAt(0) === '[') raw = nativeRaw;
+      }
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      const nowMs = Date.now();
+      return parsed.filter(function (item) {
+        return item && item.alarmId && typeof item.triggerAtMs === 'number' && (nowMs - item.triggerAtMs) < 300000;
+      });
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function savePendingAlarmSnoozes(list) {
+    const clean = Array.isArray(list) ? list : [];
+    try {
+      localStorage.setItem(CUSTOM_ALARM_SNOOZE_KEY, JSON.stringify(clean));
+    } catch (e) {}
+    syncCustomAlarmSnoozesToNative(clean);
+  }
+
+  function clearPendingAlarmSnooze(alarmId) {
+    if (!alarmId) return;
+    const filtered = loadPendingAlarmSnoozes().filter(function (item) { return item.alarmId !== alarmId; });
+    savePendingAlarmSnoozes(filtered);
+  }
+
+  function schedulePendingAlarmSnooze(alarmId, snoozeMinutes) {
+    if (!alarmId || !snoozeMinutes || snoozeMinutes <= 0) return;
+    const list = loadPendingAlarmSnoozes().filter(function (item) { return item.alarmId !== alarmId; });
+    list.push({
+      alarmId: alarmId,
+      triggerAtMs: Date.now() + snoozeMinutes * 60000
+    });
+    savePendingAlarmSnoozes(list);
+  }
+
+  function ensureAlarmAudioUnlocked() {
+    const AudioCtxCtor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtxCtor) return;
+    try {
+      if (!__alarmAudioCtx) {
+        __alarmAudioCtx = new AudioCtxCtor();
+        __alarmMasterGain = __alarmAudioCtx.createGain();
+        __alarmMasterGain.connect(__alarmAudioCtx.destination);
+        __alarmMasterGain.gain.setValueAtTime(0.0001, __alarmAudioCtx.currentTime);
+      }
+      if (__alarmAudioCtx.state === 'suspended' && typeof __alarmAudioCtx.resume === 'function') {
+        __alarmAudioCtx.resume();
+      }
+    } catch (e) {}
+  }
+
+  function pauseWebAlarmRingingMediaOnly() {
+    if (__alarmRingInterval) {
+      clearInterval(__alarmRingInterval);
+      __alarmRingInterval = null;
+    }
+    if (__alarmVibrateInterval) {
+      clearInterval(__alarmVibrateInterval);
+      __alarmVibrateInterval = null;
+    }
+    if (__alarmWebVibrateStopTimer) {
+      clearTimeout(__alarmWebVibrateStopTimer);
+      __alarmWebVibrateStopTimer = null;
+    }
+    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+      try { navigator.vibrate(0); } catch (e) {}
+    }
+    if (__alarmMasterGain && __alarmAudioCtx) {
+      try {
+        __alarmMasterGain.gain.cancelScheduledValues(__alarmAudioCtx.currentTime);
+        __alarmMasterGain.gain.setValueAtTime(0.0001, __alarmAudioCtx.currentTime);
+      } catch (e) {}
+    }
+  }
+
+  function startWebAlarmRingingMediaOnly(alarm) {
+    pauseWebAlarmRingingMediaOnly();
+    if (!alarm || !__activeRingingAlarm) return;
+    const ringtone = findAlarmRingtone(alarm.ringtoneId);
+    const volPercent = parseAlarmVolumePercent(alarm.volume, 80);
+    const AudioCtxCtor = window.AudioContext || window.webkitAudioContext;
+
+    if (AudioCtxCtor && volPercent > 0) {
+      try {
+        if (!__alarmAudioCtx) {
+          __alarmAudioCtx = new AudioCtxCtor();
+          __alarmMasterGain = __alarmAudioCtx.createGain();
+          __alarmMasterGain.connect(__alarmAudioCtx.destination);
+        }
+        if (__alarmAudioCtx.state === 'suspended' && typeof __alarmAudioCtx.resume === 'function') {
+          __alarmAudioCtx.resume();
+        }
+        const vol = Math.max(0.08, Math.min(1, volPercent / 100));
+        const ringMult = ringtone.loud ? 0.96 : 0.65;
+        __alarmMasterGain.gain.cancelScheduledValues(__alarmAudioCtx.currentTime);
+        __alarmMasterGain.gain.setValueAtTime(vol * ringMult, __alarmAudioCtx.currentTime);
+
+        scheduleAlarmRingtoneCycle(ringtone);
+        const cycleMs = ringtone.cycleMs || 2000;
+        __alarmRingInterval = setInterval(function () {
+          if (!__activeRingingAlarm) {
+            pauseWebAlarmRingingMediaOnly();
+            return;
+          }
+          if (__alarmAudioCtx && __alarmAudioCtx.state === 'suspended' && typeof __alarmAudioCtx.resume === 'function') {
+            try { __alarmAudioCtx.resume(); } catch (e) {}
+          }
+          scheduleAlarmRingtoneCycle(ringtone);
+        }, cycleMs);
+      } catch (e) {}
+    }
+
+    if (alarm.vibrate && typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+      try {
+        navigator.vibrate([500, 350, 500, 650]);
+        __alarmVibrateInterval = setInterval(function () {
+          if (!__activeRingingAlarm) {
+            if (__alarmVibrateInterval) {
+              clearInterval(__alarmVibrateInterval);
+              __alarmVibrateInterval = null;
+            }
+            try { navigator.vibrate(0); } catch (e) {}
+            return;
+          }
+          try { navigator.vibrate([500, 350, 500, 650]); } catch (e) {}
+        }, 2200);
+        __alarmWebVibrateStopTimer = setTimeout(function () {
+          __alarmWebVibrateStopTimer = null;
+          if (__alarmVibrateInterval) {
+            clearInterval(__alarmVibrateInterval);
+            __alarmVibrateInterval = null;
+          }
+          try { navigator.vibrate(0); } catch (e) {}
+        }, ALARM_VIBRATION_MAX_MS);
+      } catch (e) {}
+    }
+  }
+
+  function startAlarmRingingMedia(alarm, opts) {
+    stopAlarmRingingMedia({ keepNative: Boolean(opts && opts.fromNative) });
+    stopAlarmRingtonePreview();
+    stopAlertSoundPreview();
+    try { pausePlayback(); } catch (e) {}
+    __alarmUsingNativeMedia = Boolean(opts && opts.fromNative);
+
+    if (
+      alarm &&
+      alarm._isTest &&
+      isTrNativeAlarmBridgeActive() &&
+      typeof window.NamazAndroid.startNativeCustomAlarmTestRinging === 'function'
+    ) {
+      try {
+        const startedTestNative = window.NamazAndroid.startNativeCustomAlarmTestRinging(
+          String(alarm.ringtoneId || 'ring_seher'),
+          parseAlarmVolumePercent(alarm.volume, 80),
+          Boolean(alarm.vibrate),
+          String(alarm.label || 'Alarm'),
+          Number(alarm.hour || 0),
+          Number(alarm.minute || 0)
+        );
+        if (startedTestNative) {
+          __alarmUsingNativeMedia = true;
+          notifyNativePlaybackState(true);
+          return;
+        }
+      } catch (e) {}
+    }
+
+    if (
+      alarm &&
+      !alarm._isTest &&
+      isTrNativeAlarmBridgeActive() &&
+      typeof window.NamazAndroid.startNativeCustomAlarmRinging === 'function'
+    ) {
+      try {
+        syncCustomAlarmsToNative(loadCustomAlarms());
+        const startedNative = window.NamazAndroid.startNativeCustomAlarmRinging(
+          String(alarm.id),
+          Boolean(opts && opts.isSnoozed)
+        );
+        if (startedNative) {
+          __alarmUsingNativeMedia = true;
+          notifyNativePlaybackState(true);
+          return;
+        }
+      } catch (e) {}
+    }
+
+    startWebAlarmRingingMediaOnly(alarm);
+    notifyNativePlaybackState(true);
+  }
+
+  function ensureAlarmInfoModalDom() {
+    let modal = el('alarmInfoModal');
+    if (modal) return modal;
+
+    const E = getAlarmExtI18n();
+    modal = document.createElement('div');
+    modal.id = 'alarmInfoModal';
+    modal.className = 'alarm-info-modal hidden';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'alarmInfoModalTitle');
+    modal.innerHTML =
+      '<div class="alarm-info-modal-card">' +
+        '<div class="alarm-info-modal-head">' +
+          '<div class="alarm-info-modal-head-icon" aria-hidden="true">' +
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' +
+              '<circle cx="12" cy="12" r="10"/>' +
+              '<line x1="12" y1="16" x2="12" y2="12"/>' +
+              '<line x1="12" y1="8" x2="12.01" y2="8"/>' +
+            '</svg>' +
+          '</div>' +
+          '<h3 id="alarmInfoModalTitle" class="alarm-info-modal-title">' + escapeHtml(E.infoTitle) + '</h3>' +
+        '</div>' +
+        '<ul class="alarm-info-modal-list">' +
+          '<li class="alarm-info-modal-item">' +
+            '<span class="alarm-info-bullet" aria-hidden="true"></span>' +
+            '<span><strong>' + escapeHtml(E.infoStrongWakeTitle) + '</strong> ' + escapeHtml(E.infoStrongWakeBody) + '</span>' +
+          '</li>' +
+          '<li class="alarm-info-modal-item">' +
+            '<span class="alarm-info-bullet" aria-hidden="true"></span>' +
+            '<span><strong>' + escapeHtml(E.infoAutoStopTitle) + '</strong> ' + escapeHtml(E.infoAutoStopBody) + '</span>' +
+          '</li>' +
+          '<li class="alarm-info-modal-item">' +
+            '<span class="alarm-info-bullet" aria-hidden="true"></span>' +
+            '<span><strong>' + escapeHtml(E.infoEmergencyTitle) + '</strong> ' + escapeHtml(E.infoEmergencyBody) + '</span>' +
+          '</li>' +
+        '</ul>' +
+        '<button id="alarmInfoModalCloseBtn" type="button" class="btn-primary alarm-info-modal-ok-btn">' + escapeHtml(E.infoOkBtn) + '</button>' +
+      '</div>';
+
+    document.body.appendChild(modal);
+    modal.addEventListener('click', function (ev) {
+      if (ev && ev.target === modal) {
+        closeAlarmInfoModal();
+      }
+    });
+    const okBtn = el('alarmInfoModalCloseBtn');
+    if (okBtn) okBtn.addEventListener('click', closeAlarmInfoModal);
+    return modal;
+  }
+
+  function openAlarmInfoModal() {
+    const modal = ensureAlarmInfoModalDom();
+    if (modal) modal.classList.remove('hidden');
+  }
+
+  function closeAlarmInfoModal() {
+    const modal = el('alarmInfoModal');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  function showAlarmActionToast(message, variant) {
+    if (!message) return;
+    let toast = el('alarmActionToast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'alarmActionToast';
+      toast.className = 'alarm-action-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      toast.addEventListener('click', function () {
+        toast.classList.remove('is-visible');
+        if (__alarmActionToastTimer) {
+          clearTimeout(__alarmActionToastTimer);
+          __alarmActionToastTimer = null;
+        }
+      });
+      document.body.appendChild(toast);
+    }
+    toast.classList.toggle('is-delete', variant === 'delete');
+    const iconSvg = variant === 'delete'
+      ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>'
+      : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+    toast.innerHTML = iconSvg + '<span>' + escapeHtml(message) + '</span>';
+    if (__alarmActionToastTimer) {
+      clearTimeout(__alarmActionToastTimer);
+      __alarmActionToastTimer = null;
+    }
+    void toast.offsetWidth;
+    toast.classList.add('is-visible');
+    __alarmActionToastTimer = setTimeout(function () {
+      toast.classList.remove('is-visible');
+      __alarmActionToastTimer = null;
+    }, 2400);
+  }
+
+  function duplicateCustomAlarmById(alarmId) {
+    if (!alarmId) return;
+    const E = getAlarmExtI18n();
+    const list = loadCustomAlarms().slice();
+    const srcIdx = list.findIndex(function (a) { return a.id === alarmId; });
+    if (srcIdx === -1) return;
+    const src = list[srcIdx];
+    const clone = {
+      id: 'alarm_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
+      hour: src.hour,
+      minute: src.minute,
+      label: src.label,
+      labelKey: src.labelKey || '',
+      days: Array.isArray(src.days) ? src.days.slice() : [],
+      dismissMethod: src.dismissMethod,
+      hadithCount: normalizeAlarmHadithCount(src.hadithCount),
+      mathDifficulty: src.mathDifficulty,
+      mathCount: src.mathCount,
+      ringtoneId: src.ringtoneId,
+      volume: src.volume,
+      snoozeMinutes: normalizeAlarmSnoozeMinutes(src.snoozeMinutes),
+      vibrate: Boolean(src.vibrate),
+      enabled: Boolean(src.enabled)
+    };
+    list.splice(srcIdx + 1, 0, clone);
+    list.sort(function (a, b) { return (a.hour * 60 + a.minute) - (b.hour * 60 + b.minute); });
+    saveCustomAlarms(list);
+    renderAlarmTabList();
+    showAlarmActionToast(E.copiedToast, 'copy');
+  }
+
+  function deleteCustomAlarmById(alarmId) {
+    if (!alarmId) return;
+    const E = getAlarmExtI18n();
+    const next = loadCustomAlarms().filter(function (a) { return a.id !== alarmId; });
+    saveCustomAlarms(next);
+    clearPendingAlarmSnooze(alarmId);
+    delete __alarmLastFiredMinuteKeyById[alarmId];
+    renderAlarmTabList();
+    showAlarmActionToast(E.deletedToast, 'delete');
+  }
+
+  function ensureAlarmQuickActionModalDom() {
+    let modal = el('alarmQuickActionModal');
+    if (modal) return modal;
+
+    const A = getAlarmI18n();
+    const E = getAlarmExtI18n();
+    modal = document.createElement('div');
+    modal.id = 'alarmQuickActionModal';
+    modal.className = 'alarm-quick-modal hidden';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'alarmQuickActionTime');
+    modal.innerHTML =
+      '<div class="alarm-quick-sheet">' +
+        '<div class="alarm-quick-handle" aria-hidden="true"></div>' +
+        '<div class="alarm-quick-head">' +
+          '<div id="alarmQuickActionTime" class="alarm-quick-time" dir="ltr">00:00</div>' +
+          '<div id="alarmQuickActionMeta" class="alarm-quick-meta"></div>' +
+        '</div>' +
+        '<div class="alarm-quick-actions">' +
+          '<button id="alarmQuickCopyBtn" type="button" class="alarm-quick-btn alarm-quick-copy-btn">' +
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>' +
+              '<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>' +
+            '</svg>' +
+            '<span>' + escapeHtml(E.copyBtn) + '</span>' +
+          '</button>' +
+          '<button id="alarmQuickDeleteBtn" type="button" class="alarm-quick-btn alarm-quick-delete-btn">' +
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<polyline points="3 6 5 6 21 6"/>' +
+              '<path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>' +
+              '<path d="M10 11v6"/>' +
+              '<path d="M14 11v6"/>' +
+              '<path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>' +
+            '</svg>' +
+            '<span>' + escapeHtml(E.deleteShortBtn) + '</span>' +
+          '</button>' +
+        '</div>' +
+        '<button id="alarmQuickCancelBtn" type="button" class="btn-secondary alarm-quick-cancel-btn">' + escapeHtml(A.cancel) + '</button>' +
+      '</div>';
+
+    document.body.appendChild(modal);
+    modal.addEventListener('click', function (ev) {
+      if (ev && ev.target === modal) {
+        closeAlarmQuickActionModal();
+      }
+    });
+    const copyBtn = el('alarmQuickCopyBtn');
+    const delBtn = el('alarmQuickDeleteBtn');
+    const cancelBtn = el('alarmQuickCancelBtn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        const targetId = __alarmQuickActionTargetId;
+        closeAlarmQuickActionModal();
+        if (targetId) duplicateCustomAlarmById(targetId);
+      });
+    }
+    if (delBtn) {
+      delBtn.addEventListener('click', function () {
+        const targetId = __alarmQuickActionTargetId;
+        closeAlarmQuickActionModal();
+        if (targetId) deleteCustomAlarmById(targetId);
+      });
+    }
+    if (cancelBtn) {
+      cancelBtn.addEventListener('click', closeAlarmQuickActionModal);
+    }
+    return modal;
+  }
+
+  function openAlarmQuickActionModal(alarmId) {
+    if (!alarmId) return;
+    const alarm = loadCustomAlarms().find(function (a) { return a.id === alarmId; });
+    if (!alarm) return;
+    const modal = ensureAlarmQuickActionModalDom();
+    if (!modal) return;
+    __alarmQuickActionTargetId = alarm.id;
+    const timeEl = el('alarmQuickActionTime');
+    const metaEl = el('alarmQuickActionMeta');
+    if (timeEl) timeEl.textContent = formatAlarmTimeHm(alarm.hour, alarm.minute);
+    if (metaEl) {
+      const lbl = getAlarmDisplayLabel(alarm);
+      const rep = formatAlarmRepeatSummary(alarm.days);
+      metaEl.textContent = lbl + (rep ? (' · ' + rep) : '');
+    }
+    modal.classList.remove('hidden');
+  }
+
+  function closeAlarmQuickActionModal() {
+    __alarmQuickActionTargetId = null;
+    const modal = el('alarmQuickActionModal');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  function resetAlarmEmergencyHold() {
+    if (__alarmEmergencyHoldRaf) {
+      try { window.cancelAnimationFrame(__alarmEmergencyHoldRaf); } catch (e) {}
+      __alarmEmergencyHoldRaf = 0;
+    }
+    __alarmEmergencyHoldStart = 0;
+    if (__alarmEmergencyHintTimer) {
+      clearTimeout(__alarmEmergencyHintTimer);
+      __alarmEmergencyHintTimer = null;
+    }
+    const btn = el('alarmEmergencyHoldBtn');
+    const fill = el('alarmEmergencyFill');
+    const txt = el('alarmEmergencyText');
+    const E = getAlarmExtI18n();
+    if (btn) btn.classList.remove('is-holding', 'is-hint');
+    if (fill) fill.style.width = '0%';
+    if (txt) txt.textContent = E.emergencyBtn;
+  }
+
+  function stopAlarmRingingMedia(opts) {
+    if (__alarmAutoTimeoutTimer) {
+      clearTimeout(__alarmAutoTimeoutTimer);
+      __alarmAutoTimeoutTimer = null;
+    }
+    pauseWebAlarmRingingMediaOnly();
+    if (!(opts && opts.keepNative)) {
+      __alarmUsingNativeMedia = false;
+      if (window.NamazAndroid && typeof window.NamazAndroid.stopNativeCustomAlarmRinging === 'function') {
+        try { window.NamazAndroid.stopNativeCustomAlarmRinging(); } catch (e) {}
+      }
+    }
+    notifyNativePlaybackState(false);
+  }
+
+  function normalizeHadithTypedChar(ch, expected) {
+    if (ch === '\u2019' || ch === '\u2018' || ch === '\u02bc' || ch === '\u02bb') {
+      if (expected === "'" || expected === '\u2019' || expected === '\u02bb') return expected;
+      return "'";
+    }
+    if (ch === "'" && (expected === '\u2019' || expected === '\u02bb')) return expected;
+    if (expected === '\u060c' && ch === ',') return '\u060c';
+    if (expected === '\u061b' && ch === ';') return '\u061b';
+    if (expected === '\u3002' && ch === '.') return '\u3002';
+    if (expected === '\uff0c' && ch === ',') return '\uff0c';
+    if (expected === '\uff1b' && ch === ';') return '\uff1b';
+    if (expected === '\u3001' && ch === ',') return '\u3001';
+    if (expected === '\u0964' && ch === '.') return '\u0964';
+    if (expected === '\u06d4' && ch === '.') return '\u06d4';
+    return ch;
+  }
+
+  function normalizeMathDigitsInput(str) {
+    return String(str || '')
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06f0-\u06f9]/g, function (d) { return String(d.charCodeAt(0) - 0x06f0); })
+      .replace(/[^0-9]/g, '');
+  }
+
+  function pickRandomAlarmHadith() {
+    const A = getAlarmI18n();
+    const list = (A.hadiths && A.hadiths.length) ? A.hadiths : ALARM_I18N.en.hadiths;
+    const idx = Math.floor(Math.random() * list.length);
+    return list[idx] || list[0];
+  }
+
+  function pickRandomAlarmHadiths(count) {
+    const A = getAlarmI18n();
+    const source = (A.hadiths && A.hadiths.length) ? A.hadiths.slice() : ALARM_I18N.en.hadiths.slice();
+    const want = normalizeAlarmHadithCount(count);
+    for (let i = source.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = source[i];
+      source[i] = source[j];
+      source[j] = tmp;
+    }
+    const picked = source.slice(0, Math.min(want, source.length));
+    while (picked.length < want && source.length > 0) {
+      picked.push(source[picked.length % source.length]);
+    }
+    return picked;
+  }
+
+  function ensureAlarmRingingDom() {
+    if (!isAlarmTabEnabled()) return null;
+    let overlay = el('alarmRingingOverlay');
+    if (overlay) return overlay;
+
+    const A = getAlarmI18n();
+    const E = getAlarmExtI18n();
+    overlay = document.createElement('div');
+    overlay.id = 'alarmRingingOverlay';
+    overlay.className = 'alarm-ring-overlay hidden';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', A.ringingAria);
+
+    overlay.innerHTML =
+      '<div class="alarm-ring-shell">' +
+        '<div class="alarm-emergency-bar">' +
+          '<button id="alarmEmergencyHoldBtn" type="button" class="alarm-emergency-hold-btn" aria-label="' + escapeHtml(E.emergencyAria) + '">' +
+            '<span id="alarmEmergencyFill" class="alarm-emergency-fill" aria-hidden="true"></span>' +
+            '<span id="alarmEmergencyText" class="alarm-emergency-text">' + escapeHtml(E.emergencyBtn) + '</span>' +
+          '</button>' +
+        '</div>' +
+        '<div id="alarmRingMainStage" class="alarm-ring-main-stage">' +
+          '<div class="alarm-ring-bell-wrap" aria-hidden="true">' +
+            '<div class="alarm-ring-bell-pulse"></div>' +
+            '<div class="alarm-ring-bell-circle">' +
+              '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                '<circle cx="12" cy="13" r="8"/>' +
+                '<polyline points="12 9 12 13 15 15"/>' +
+                '<path d="M5 3 2 6"/>' +
+                '<path d="m22 6-3-3"/>' +
+              '</svg>' +
+            '</div>' +
+          '</div>' +
+          '<div id="alarmRingTimeText" class="alarm-ring-time" dir="ltr">05:15</div>' +
+          '<div id="alarmRingLabelText" class="alarm-ring-label">' + escapeHtml(A.defaultLabel) + '</div>' +
+          '<div id="alarmRingSubBadge" class="alarm-ring-subbadge hidden"></div>' +
+          '<div class="alarm-ring-actions">' +
+            '<button id="alarmRingSnoozeBtn" type="button" class="btn-secondary alarm-ring-snooze-btn hidden">' + escapeHtml(A.snoozeLabel) + '</button>' +
+            '<button id="alarmRingDismissBtn" type="button" class="btn-primary alarm-ring-dismiss-btn">' + escapeHtml(A.dismissBtn) + '</button>' +
+          '</div>' +
+        '</div>' +
+
+        '<div id="alarmRingHadithStage" class="alarm-ring-hadith-stage hidden">' +
+          '<div class="alarm-hadith-topbar">' +
+            '<div class="alarm-hadith-topmeta">' +
+              '<span id="alarmHadithTimeChip" class="alarm-hadith-time-chip" dir="ltr">05:15</span>' +
+              '<span id="alarmHadithAlarmName" class="alarm-hadith-alarm-name">' + escapeHtml(A.defaultLabel) + '</span>' +
+            '</div>' +
+            '<button id="alarmHadithSnoozeBtn" type="button" class="btn-secondary alarm-hadith-snooze-pill hidden">' + escapeHtml(A.snoozeLabel) + '</button>' +
+          '</div>' +
+
+          '<div class="info-box alarm-hadith-card">' +
+            '<div id="alarmHadithStepProgress" class="alarm-math-progress hidden" dir="ltr"></div>' +
+            '<div class="alarm-hadith-card-head">' +
+              '<div class="alarm-hadith-prefix">' + escapeHtml(A.hadithPrefix) + '</div>' +
+              '<button id="alarmHadithZoomBtn" type="button" class="alarm-hadith-zoom-btn" aria-label="' + escapeHtml(E.hadithZoomAria) + '">' +
+                '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                  '<circle cx="11" cy="11" r="7"/>' +
+                  '<line x1="21" y1="21" x2="16.65" y2="16.65"/>' +
+                  '<line x1="11" y1="8" x2="11" y2="14"/>' +
+                  '<line x1="8" y1="11" x2="14" y2="11"/>' +
+                '</svg>' +
+                '<span id="alarmHadithZoomLabel">1x</span>' +
+              '</button>' +
+            '</div>' +
+            '<div id="alarmHadithLiveBox" class="alarm-hadith-live-box is-zoom-0" aria-live="polite"></div>' +
+          '</div>' +
+
+          '<div class="alarm-hadith-input-wrap">' +
+            '<div id="alarmHadithStatusMsg" class="alarm-hadith-status">' + escapeHtml(A.hadithPrompt) + '</div>' +
+            '<textarea id="alarmHadithTextarea" class="alarm-hadith-textarea" rows="3" placeholder="' + escapeHtml(A.hadithPlaceholder) + '" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false"></textarea>' +
+          '</div>' +
+
+          '<button id="alarmHadithCompleteBtn" type="button" class="btn-primary alarm-hadith-complete-btn" disabled>' + escapeHtml(A.hadithCompleteBtn) + '</button>' +
+        '</div>' +
+
+        '<div id="alarmRingMathStage" class="alarm-ring-math-stage hidden">' +
+          '<div class="alarm-hadith-topbar">' +
+            '<div class="alarm-hadith-topmeta">' +
+              '<span id="alarmMathTimeChip" class="alarm-hadith-time-chip" dir="ltr">05:15</span>' +
+              '<span id="alarmMathAlarmName" class="alarm-hadith-alarm-name">' + escapeHtml(A.defaultLabel) + '</span>' +
+            '</div>' +
+            '<button id="alarmMathSnoozeBtn" type="button" class="btn-secondary alarm-hadith-snooze-pill hidden">' + escapeHtml(A.snoozeLabel) + '</button>' +
+          '</div>' +
+
+          '<div class="info-box alarm-math-card">' +
+            '<div id="alarmMathProgress" class="alarm-math-progress"></div>' +
+            '<div id="alarmMathQuestion" class="alarm-math-question" dir="ltr">12 + 7 = ?</div>' +
+          '</div>' +
+
+          '<div class="alarm-math-input-wrap">' +
+            '<div id="alarmMathFeedback" class="alarm-math-feedback" aria-live="polite"></div>' +
+            '<input id="alarmMathInput" class="alarm-math-input is-keypad-display" dir="ltr" type="text" inputmode="none" readonly maxlength="6" placeholder="' + escapeHtml(A.mathPlaceholder) + '" autocomplete="off" />' +
+          '</div>' +
+
+          '<div id="alarmMathKeypad" class="alarm-math-keypad" dir="ltr" role="group" aria-label="' + escapeHtml(E.keypadAria) + '">' +
+            '<button type="button" class="alarm-math-key" data-mkey="1">1</button>' +
+            '<button type="button" class="alarm-math-key" data-mkey="2">2</button>' +
+            '<button type="button" class="alarm-math-key" data-mkey="3">3</button>' +
+            '<button type="button" class="alarm-math-key" data-mkey="4">4</button>' +
+            '<button type="button" class="alarm-math-key" data-mkey="5">5</button>' +
+            '<button type="button" class="alarm-math-key" data-mkey="6">6</button>' +
+            '<button type="button" class="alarm-math-key" data-mkey="7">7</button>' +
+            '<button type="button" class="alarm-math-key" data-mkey="8">8</button>' +
+            '<button type="button" class="alarm-math-key" data-mkey="9">9</button>' +
+            '<button type="button" class="alarm-math-key is-action" data-mkey="back" aria-label="' + escapeHtml(E.keypadBackAria) + '">&#9003;</button>' +
+            '<button type="button" class="alarm-math-key" data-mkey="0">0</button>' +
+            '<button type="button" class="alarm-math-key is-submit" data-mkey="submit" aria-label="' + escapeHtml(E.keypadSubmit) + '">' + escapeHtml(E.keypadSubmit) + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(overlay);
+    overlay.addEventListener('click', function (ev) {
+      if (ev && ev.target === overlay) {
+        ev.preventDefault();
+        ev.stopPropagation();
+      }
+    });
+
+    const snoozeBtn = el('alarmRingSnoozeBtn');
+    const hadithSnoozeBtn = el('alarmHadithSnoozeBtn');
+    const mathSnoozeBtn = el('alarmMathSnoozeBtn');
+    const dismissBtn = el('alarmRingDismissBtn');
+    const emergencyBtn = el('alarmEmergencyHoldBtn');
+    const textarea = el('alarmHadithTextarea');
+    const completeBtn = el('alarmHadithCompleteBtn');
+    const mathInput = el('alarmMathInput');
+    const mathSubmitBtn = el('alarmMathSubmitBtn');
+
+    if (emergencyBtn) {
+      const startHold = function (ev) {
+        if (!__activeRingingAlarm) return;
+        if (ev && ev.button && ev.button !== 0) return;
+        try { ev.preventDefault(); } catch (e) {}
+        resetAlarmEmergencyHold();
+        __alarmEmergencyHoldStart = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+        emergencyBtn.classList.add('is-holding');
+        const fillEl = el('alarmEmergencyFill');
+        const textEl = el('alarmEmergencyText');
+        const step = function () {
+          if (!__alarmEmergencyHoldStart || !__activeRingingAlarm) {
+            resetAlarmEmergencyHold();
+            return;
+          }
+          const nowTs = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+          const elapsed = nowTs - __alarmEmergencyHoldStart;
+          const pct = Math.min(100, (elapsed / ALARM_EMERGENCY_HOLD_MS) * 100);
+          const remSec = Math.max(1, Math.ceil((ALARM_EMERGENCY_HOLD_MS - elapsed) / 1000));
+          if (fillEl) fillEl.style.width = pct.toFixed(2) + '%';
+          if (textEl) textEl.textContent = E.emergencyHoldTpl.replace('{sec}', String(remSec));
+          if (elapsed >= ALARM_EMERGENCY_HOLD_MS) {
+            resetAlarmEmergencyHold();
+            finishDismissAlarm();
+            return;
+          }
+          __alarmEmergencyHoldRaf = window.requestAnimationFrame(step);
+        };
+        __alarmEmergencyHoldRaf = window.requestAnimationFrame(step);
+      };
+      const cancelHold = function (showShortHint) {
+        if (!__alarmEmergencyHoldStart) return;
+        const nowTs = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+        const heldMs = nowTs - __alarmEmergencyHoldStart;
+        resetAlarmEmergencyHold();
+        if (showShortHint && heldMs < 700 && __activeRingingAlarm) {
+          const textEl = el('alarmEmergencyText');
+          emergencyBtn.classList.add('is-hint');
+          if (textEl) textEl.textContent = E.emergencyHint;
+          __alarmEmergencyHintTimer = setTimeout(function () {
+            __alarmEmergencyHintTimer = null;
+            emergencyBtn.classList.remove('is-hint');
+            if (textEl) textEl.textContent = E.emergencyBtn;
+          }, 1600);
+        }
+      };
+      emergencyBtn.addEventListener('pointerdown', startHold);
+      emergencyBtn.addEventListener('pointerup', function () { cancelHold(true); });
+      emergencyBtn.addEventListener('pointercancel', function () { cancelHold(false); });
+      emergencyBtn.addEventListener('pointerleave', function () { cancelHold(false); });
+      emergencyBtn.addEventListener('touchend', function () { cancelHold(true); }, { passive: true });
+      emergencyBtn.addEventListener('touchcancel', function () { cancelHold(false); }, { passive: true });
+      emergencyBtn.addEventListener('mouseleave', function () { cancelHold(false); });
+      emergencyBtn.addEventListener('contextmenu', function (ev) {
+        try { ev.preventDefault(); } catch (e) {}
+      });
+      emergencyBtn.addEventListener('click', function (ev) {
+        try { ev.preventDefault(); } catch (e) {}
+      });
+    }
+
+    if (snoozeBtn) snoozeBtn.addEventListener('click', snoozeActiveAlarm);
+    if (hadithSnoozeBtn) hadithSnoozeBtn.addEventListener('click', snoozeActiveAlarm);
+    if (mathSnoozeBtn) mathSnoozeBtn.addEventListener('click', snoozeActiveAlarm);
+    if (dismissBtn) {
+      dismissBtn.addEventListener('click', function () {
+        if (!__activeRingingAlarm) return;
+        if (__activeRingingAlarm.dismissMethod === 'hadith') {
+          openAlarmHadithChallengeStage();
+        } else if (__activeRingingAlarm.dismissMethod === 'math') {
+          openAlarmMathChallengeStage();
+        } else {
+          finishDismissAlarm();
+        }
+      });
+    }
+    if (textarea) {
+      textarea.addEventListener('input', updateAlarmHadithLiveFeedback);
+      textarea.addEventListener('paste', function (ev) {
+        try { ev.preventDefault(); } catch (e) {}
+      });
+      textarea.addEventListener('keydown', function (ev) {
+        if (ev && ev.key === 'Enter') {
+          ev.preventDefault();
+          const btn = el('alarmHadithCompleteBtn');
+          if (btn && !btn.disabled) {
+            advanceOrFinishAlarmHadithStep();
+          }
+        }
+      });
+    }
+    if (completeBtn) {
+      completeBtn.addEventListener('click', function () {
+        if (completeBtn.disabled) return;
+        advanceOrFinishAlarmHadithStep();
+      });
+    }
+    const hadithZoomBtn = el('alarmHadithZoomBtn');
+    if (hadithZoomBtn) {
+      hadithZoomBtn.addEventListener('click', function () {
+        __alarmHadithZoomLevel = (__alarmHadithZoomLevel + 1) % 3;
+        try { localStorage.setItem(ALARM_HADITH_ZOOM_KEY, String(__alarmHadithZoomLevel)); } catch (e) {}
+        applyAlarmHadithZoomUi();
+      });
+    }
+    applyAlarmHadithZoomUi();
+    if (mathInput) {
+      mathInput.addEventListener('input', function () {
+        const cleaned = normalizeMathDigitsInput(mathInput.value);
+        if (cleaned !== mathInput.value) mathInput.value = cleaned;
+        if (cleaned.length > 0) {
+          mathInput.classList.remove('is-error');
+          const fb = el('alarmMathFeedback');
+          if (fb) fb.textContent = '';
+        }
+      });
+      mathInput.addEventListener('keydown', function (ev) {
+        if (ev && ev.key === 'Enter') {
+          ev.preventDefault();
+          checkAlarmMathAnswer();
+        }
+      });
+    }
+    if (mathSubmitBtn) {
+      mathSubmitBtn.addEventListener('click', checkAlarmMathAnswer);
+    }
+    const mathKeypad = el('alarmMathKeypad');
+    if (mathKeypad && mathInput) {
+      mathKeypad.addEventListener('click', function (ev) {
+        const keyBtn = ev && ev.target && ev.target.closest ? ev.target.closest('.alarm-math-key') : null;
+        if (!keyBtn) return;
+        const mkey = keyBtn.getAttribute('data-mkey') || '';
+        if (mkey === 'submit') {
+          checkAlarmMathAnswer();
+          return;
+        }
+        if (mkey === 'back') {
+          mathInput.value = String(mathInput.value || '').slice(0, -1);
+          mathInput.classList.remove('is-error');
+          const fb = el('alarmMathFeedback');
+          if (fb) fb.textContent = '';
+          return;
+        }
+        if (/^[0-9]$/.test(mkey)) {
+          const cur = String(mathInput.value || '');
+          if (cur.length < 6) {
+            mathInput.value = cur + mkey;
+            mathInput.classList.remove('is-error');
+            const fb = el('alarmMathFeedback');
+            if (fb) fb.textContent = '';
+          }
+        }
+      });
+    }
+
+    return overlay;
+  }
+
+  function showAlarmRingMainStage() {
+    const mainStage = el('alarmRingMainStage');
+    const hadithStage = el('alarmRingHadithStage');
+    const mathStage = el('alarmRingMathStage');
+    if (mainStage) mainStage.classList.remove('hidden');
+    if (hadithStage) hadithStage.classList.add('hidden');
+    if (mathStage) mathStage.classList.add('hidden');
+  }
+
+  function applyAlarmHadithZoomUi() {
+    const liveBox = el('alarmHadithLiveBox');
+    const zoomLabel = el('alarmHadithZoomLabel');
+    const zoomBtn = el('alarmHadithZoomBtn');
+    const lvl = (__alarmHadithZoomLevel === 1 || __alarmHadithZoomLevel === 2) ? __alarmHadithZoomLevel : 0;
+    if (liveBox) {
+      liveBox.classList.remove('is-zoom-0', 'is-zoom-1', 'is-zoom-2');
+      liveBox.classList.add('is-zoom-' + lvl);
+    }
+    if (zoomLabel) {
+      zoomLabel.textContent = ALARM_HADITH_ZOOM_LABELS[lvl] || '1x';
+    }
+    if (zoomBtn) {
+      const E = getAlarmExtI18n();
+      zoomBtn.classList.toggle('is-zoomed', lvl > 0);
+      zoomBtn.setAttribute('aria-label', E.hadithZoomSizePrefix + ' ' + (ALARM_HADITH_ZOOM_LABELS[lvl] || '1x'));
+    }
+  }
+
+  function alarmMathRandInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  function generateSingleAlarmMathProblem(difficulty) {
+    if (difficulty === 'easy') {
+      if (Math.random() < 0.5) {
+        const a = alarmMathRandInt(4, 19);
+        const b = alarmMathRandInt(2, 9);
+        return { text: a + ' + ' + b, answer: a + b };
+      }
+      const a = alarmMathRandInt(8, 20);
+      const b = alarmMathRandInt(2, Math.min(9, a - 1));
+      return { text: a + ' - ' + b, answer: a - b };
+    }
+    if (difficulty === 'hard') {
+      const a = alarmMathRandInt(10, 99);
+      const b = alarmMathRandInt(10, 99);
+      const c = alarmMathRandInt(10, 99);
+      return { text: a + ' + ' + b + ' + ' + c, answer: a + b + c };
+    }
+    if (Math.random() < 0.5) {
+      const a = alarmMathRandInt(12, 59);
+      const b = alarmMathRandInt(11, 39);
+      return { text: a + ' + ' + b, answer: a + b };
+    }
+    const a = alarmMathRandInt(25, 89);
+    const b = alarmMathRandInt(11, a - 5);
+    return { text: a + ' - ' + b, answer: a - b };
+  }
+
+  function generateAlarmMathProblems(difficulty, count) {
+    const safeCount = Math.max(1, Math.min(5, parseInt(count, 10) || 3));
+    const safeDiff = (difficulty === 'easy' || difficulty === 'hard') ? difficulty : 'medium';
+    const out = [];
+    let lastText = '';
+    for (let i = 0; i < safeCount; i += 1) {
+      let p = generateSingleAlarmMathProblem(safeDiff);
+      for (let tries = 0; tries < 5 && p.text === lastText; tries += 1) {
+        p = generateSingleAlarmMathProblem(safeDiff);
+      }
+      lastText = p.text;
+      out.push(p);
+    }
+    return out;
+  }
+
+  function renderCurrentAlarmMathProblem() {
+    const A = getAlarmI18n();
+    const progEl = el('alarmMathProgress');
+    const qEl = el('alarmMathQuestion');
+    const inputEl = el('alarmMathInput');
+    const fbEl = el('alarmMathFeedback');
+    const total = __activeMathProblems.length || 1;
+    const current = __activeMathProblems[__activeMathIndex];
+    if (!current) return;
+
+    if (progEl) {
+      progEl.textContent = A.mathProgressTpl
+        .replace('{cur}', String(__activeMathIndex + 1))
+        .replace('{total}', String(total));
+    }
+    if (qEl) qEl.textContent = current.text + ' = ?';
+    if (fbEl) fbEl.textContent = '';
+    if (inputEl) {
+      inputEl.value = '';
+      inputEl.classList.remove('is-error');
+      try { inputEl.blur(); } catch (e) {}
+    }
+  }
+
+  function openAlarmMathChallengeStage() {
+    const mainStage = el('alarmRingMainStage');
+    const hadithStage = el('alarmRingHadithStage');
+    const mathStage = el('alarmRingMathStage');
+    const timeChip = el('alarmMathTimeChip');
+    const alarmName = el('alarmMathAlarmName');
+    const mathSnoozeBtn = el('alarmMathSnoozeBtn');
+    const alarm = __activeRingingAlarm;
+    if (!alarm) return;
+
+    __activeMathProblems = generateAlarmMathProblems(alarm.mathDifficulty, alarm.mathCount);
+    __activeMathIndex = 0;
+
+    if (timeChip) timeChip.textContent = formatAlarmTimeHm(alarm.hour, alarm.minute);
+    if (alarmName) alarmName.textContent = getAlarmDisplayLabel(alarm);
+    if (mathSnoozeBtn) {
+      if (alarm.snoozeMinutes && alarm.snoozeMinutes > 0) {
+        mathSnoozeBtn.textContent = formatAlarmSnoozeButtonLabel(alarm.snoozeMinutes);
+        mathSnoozeBtn.classList.remove('hidden');
+      } else {
+        mathSnoozeBtn.classList.add('hidden');
+      }
+    }
+
+    if (mainStage) mainStage.classList.add('hidden');
+    if (hadithStage) hadithStage.classList.add('hidden');
+    if (mathStage) mathStage.classList.remove('hidden');
+
+    renderCurrentAlarmMathProblem();
+  }
+
+  function checkAlarmMathAnswer() {
+    const A = getAlarmI18n();
+    const inputEl = el('alarmMathInput');
+    const fbEl = el('alarmMathFeedback');
+    const current = __activeMathProblems[__activeMathIndex];
+    if (!inputEl || !current) return;
+
+    const raw = normalizeMathDigitsInput(inputEl.value).trim();
+    const parsed = raw.length > 0 ? parseInt(raw, 10) : NaN;
+
+    if (isNaN(parsed) || parsed !== current.answer) {
+      inputEl.value = '';
+      inputEl.classList.remove('is-error');
+      void inputEl.offsetWidth;
+      inputEl.classList.add('is-error');
+      if (fbEl) fbEl.textContent = A.mathTryAgain;
+      return;
+    }
+
+    __activeMathIndex += 1;
+    if (__activeMathIndex >= __activeMathProblems.length) {
+      finishDismissAlarm();
+    } else {
+      renderCurrentAlarmMathProblem();
+    }
+  }
+
+  function renderCurrentAlarmHadithStep() {
+    const A = getAlarmI18n();
+    const E = getAlarmExtI18n();
+    const textarea = el('alarmHadithTextarea');
+    const stepEl = el('alarmHadithStepProgress');
+    const completeBtn = el('alarmHadithCompleteBtn');
+    const total = __activeRingHadiths.length || 1;
+    const idx = Math.max(0, Math.min(total - 1, __activeRingHadithIndex));
+    __activeRingHadith = __activeRingHadiths[idx] || pickRandomAlarmHadith();
+
+    if (stepEl) {
+      if (total > 1) {
+        stepEl.textContent = (idx + 1) + ' / ' + total;
+        stepEl.classList.remove('hidden');
+      } else {
+        stepEl.textContent = '';
+        stepEl.classList.add('hidden');
+      }
+    }
+    if (completeBtn) {
+      completeBtn.textContent = (idx + 1 < total && E.hadithNextBtn) ? E.hadithNextBtn : A.hadithCompleteBtn;
+      completeBtn.disabled = true;
+    }
+    if (textarea) {
+      textarea.value = '';
+      textarea.classList.remove('is-error', 'is-complete');
+    }
+    applyAlarmHadithZoomUi();
+    updateAlarmHadithLiveFeedback();
+  }
+
+  function advanceOrFinishAlarmHadithStep() {
+    const total = __activeRingHadiths.length || 1;
+    if (__activeRingHadithIndex + 1 < total) {
+      __activeRingHadithIndex += 1;
+      renderCurrentAlarmHadithStep();
+      const textarea = el('alarmHadithTextarea');
+      if (textarea) {
+        setTimeout(function () {
+          try { textarea.focus(); } catch (e) {}
+        }, 40);
+      }
+    } else {
+      finishDismissAlarm();
+    }
+  }
+
+  function openAlarmHadithChallengeStage() {
+    const mainStage = el('alarmRingMainStage');
+    const hadithStage = el('alarmRingHadithStage');
+    const mathStage = el('alarmRingMathStage');
+    const textarea = el('alarmHadithTextarea');
+    const timeChip = el('alarmHadithTimeChip');
+    const alarmName = el('alarmHadithAlarmName');
+    const hadithSnoozeBtn = el('alarmHadithSnoozeBtn');
+    const alarm = __activeRingingAlarm;
+    if (!alarm) return;
+
+    const targetCount = normalizeAlarmHadithCount(alarm.hadithCount);
+    __activeRingHadiths = pickRandomAlarmHadiths(targetCount);
+    __activeRingHadithIndex = 0;
+
+    if (timeChip) timeChip.textContent = formatAlarmTimeHm(alarm.hour, alarm.minute);
+    if (alarmName) alarmName.textContent = getAlarmDisplayLabel(alarm);
+    if (hadithSnoozeBtn) {
+      if (alarm.snoozeMinutes && alarm.snoozeMinutes > 0) {
+        hadithSnoozeBtn.textContent = formatAlarmSnoozeButtonLabel(alarm.snoozeMinutes);
+        hadithSnoozeBtn.classList.remove('hidden');
+      } else {
+        hadithSnoozeBtn.classList.add('hidden');
+      }
+    }
+
+    if (mainStage) mainStage.classList.add('hidden');
+    if (mathStage) mathStage.classList.add('hidden');
+    if (hadithStage) hadithStage.classList.remove('hidden');
+
+    renderCurrentAlarmHadithStep();
+
+    if (textarea) {
+      setTimeout(function () {
+        try { textarea.focus(); } catch (e) {}
+      }, 60);
+    }
+  }
+
+  function updateAlarmHadithLiveFeedback() {
+    const A = getAlarmI18n();
+    const target = __activeRingHadith || '';
+    const textarea = el('alarmHadithTextarea');
+    const liveBox = el('alarmHadithLiveBox');
+    const statusEl = el('alarmHadithStatusMsg');
+    const completeBtn = el('alarmHadithCompleteBtn');
+    if (!textarea || !liveBox || !completeBtn) return;
+
+    const rawTyped = String(textarea.value || '').replace(/[\r\n]+/g, '');
+    if (rawTyped !== textarea.value) {
+      textarea.value = rawTyped;
+    }
+
+    // Group adjacent characters of the same class so Arabic/Urdu/Persian/Indic shaping stays intact
+    let html = '';
+    let errorCount = 0;
+    const len = target.length;
+    let runCls = '';
+    let runBuf = '';
+
+    function flushRun() {
+      if (!runBuf) return;
+      html += '<span class="ah-char ' + runCls + '">' + runBuf + '</span>';
+      runBuf = '';
+      runCls = '';
+    }
+
+    function pushSeg(cls, safeHtml, standalone) {
+      if (standalone) {
+        flushRun();
+        html += '<span class="ah-char ' + cls + '">' + safeHtml + '</span>';
+        return;
+      }
+      if (runCls !== cls) {
+        flushRun();
+        runCls = cls;
+      }
+      runBuf += safeHtml;
+    }
+
+    for (let i = 0; i < len; i += 1) {
+      const exp = target.charAt(i);
+      if (i < rawTyped.length) {
+        const act = normalizeHadithTypedChar(rawTyped.charAt(i), exp);
+        if (act === exp) {
+          pushSeg('ah-ok', escapeHtml(exp), false);
+        } else {
+          errorCount += 1;
+          if (exp === ' ') {
+            pushSeg('ah-err ah-err-space', '&nbsp;', true);
+          } else {
+            pushSeg('ah-err', escapeHtml(exp), false);
+          }
+        }
+      } else {
+        pushSeg('ah-pending', escapeHtml(exp), false);
+      }
+    }
+
+    if (rawTyped.length > len) {
+      for (let j = len; j < rawTyped.length; j += 1) {
+        errorCount += 1;
+        const extraCh = rawTyped.charAt(j);
+        pushSeg('ah-extra', extraCh === ' ' ? '&middot;' : escapeHtml(extraCh), false);
+      }
+    }
+    flushRun();
+
+    liveBox.innerHTML = html;
+
+    const isExactMatch = (rawTyped.length === len) && (errorCount === 0) && (len > 0);
+    completeBtn.disabled = !isExactMatch;
+
+    textarea.classList.toggle('is-error', errorCount > 0);
+    textarea.classList.toggle('is-complete', isExactMatch);
+
+    if (statusEl) {
+      statusEl.classList.remove('is-ok', 'is-error');
+      if (isExactMatch) {
+        statusEl.textContent = A.hadithComplete;
+        statusEl.classList.add('is-ok');
+      } else if (errorCount > 0) {
+        statusEl.textContent = A.hadithError;
+        statusEl.classList.add('is-error');
+      } else if (rawTyped.length > 0) {
+        statusEl.textContent = A.hadithProgressTpl
+          .replace('{done}', String(rawTyped.length))
+          .replace('{total}', String(len));
+        statusEl.classList.add('is-ok');
+      } else {
+        statusEl.textContent = A.hadithPrompt;
+      }
+    }
+  }
+
+  function startAlarmRinging(alarm, opts) {
+    if (!isAlarmTabEnabled() || !alarm) return;
+    const isTestMode = Boolean((opts && opts.isTest) || alarm._isTest);
+    if (!isTestMode) {
+      closeAlarmEditorPage();
+    } else {
+      stopAlarmRingtonePreview();
+      stopAlertSoundPreview();
+    }
+    try { closeLocationPromptModal(); } catch (e) {}
+    try { closeHomeVakitTimesModal(); } catch (e) {}
+    try { closeDateConverterModal(); } catch (e) {}
+    try { closeConvertedDatePrayerTimesModal(); } catch (e) {}
+    try { closePrayerSoundPickerModal(); } catch (e) {}
+    try { closeAlarmInfoModal(); } catch (e) {}
+    try { closeAlarmQuickActionModal(); } catch (e) {}
+    resetAlarmEmergencyHold();
+    const overlay = ensureAlarmRingingDom();
+    if (!overlay) return;
+    try { document.body.appendChild(overlay); } catch (e) {}
+
+    const A = getAlarmI18n();
+    __activeRingingAlarm = Object.assign({}, alarm, { _isTest: isTestMode });
+    __activeRingHadith = '';
+    __activeRingHadiths = [];
+    __activeRingHadithIndex = 0;
+    __activeMathProblems = [];
+    __activeMathIndex = 0;
+
+    const timeEl = el('alarmRingTimeText');
+    const labelEl = el('alarmRingLabelText');
+    const subBadge = el('alarmRingSubBadge');
+    const snoozeBtn = el('alarmRingSnoozeBtn');
+
+    if (timeEl) timeEl.textContent = formatAlarmTimeHm(alarm.hour, alarm.minute);
+    if (labelEl) labelEl.textContent = getAlarmDisplayLabel(alarm);
+    if (subBadge) {
+      const E = getAlarmExtI18n();
+      if (isTestMode) {
+        subBadge.textContent = E.testBadge;
+        subBadge.classList.remove('hidden');
+      } else if (opts && opts.isSnoozed) {
+        subBadge.textContent = A.snoozedBadge;
+        subBadge.classList.remove('hidden');
+      } else {
+        subBadge.classList.add('hidden');
+      }
+    }
+    if (snoozeBtn) {
+      if (alarm.snoozeMinutes && alarm.snoozeMinutes > 0) {
+        snoozeBtn.textContent = formatAlarmSnoozeButtonLabel(alarm.snoozeMinutes);
+        snoozeBtn.classList.remove('hidden');
+      } else {
+        snoozeBtn.classList.add('hidden');
+      }
+    }
+
+    showAlarmRingMainStage();
+    overlay.scrollTop = 0;
+    overlay.classList.remove('hidden');
+    document.body.classList.add('alarm-ring-locked');
+    if (!__alarmLockListenersBound) {
+      __alarmLockListenersBound = true;
+      document.addEventListener('keydown', function (ev) {
+        if (!isTrAlarmRingLocked()) return;
+        const k = ev && ev.key;
+        if (k === 'Escape' || k === 'BrowserBack' || k === 'GoBack') {
+          ev.preventDefault();
+          ev.stopPropagation();
+        }
+      }, true);
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState !== 'visible') {
+          resetAlarmEmergencyHold();
+          return;
+        }
+        if (isTrAlarmRingLocked()) {
+          const ov = el('alarmRingingOverlay');
+          if (ov) ov.classList.remove('hidden');
+          if (__alarmAudioCtx && __alarmAudioCtx.state === 'suspended' && typeof __alarmAudioCtx.resume === 'function') {
+            try { __alarmAudioCtx.resume(); } catch (e) {}
+          }
+        }
+      });
+      window.addEventListener('blur', function () {
+        resetAlarmEmergencyHold();
+      });
+    }
+    if (__alarmAutoTimeoutTimer) {
+      clearTimeout(__alarmAutoTimeoutTimer);
+      __alarmAutoTimeoutTimer = null;
+    }
+    __alarmAutoTimeoutTimer = setTimeout(function () {
+      __alarmAutoTimeoutTimer = null;
+      if (__activeRingingAlarm) {
+        finishDismissAlarm();
+      }
+    }, ALARM_MAX_RING_MS);
+    startAlarmRingingMedia(__activeRingingAlarm, opts);
+    syncAlarmFabVisibility();
+  }
+
+  window.__namazOnNativeAlarmTimeout = function () {
+    if (__activeRingingAlarm) {
+      finishDismissAlarm();
+    }
+  };
+
+  window.__namazTriggerNativeAlarmRing = function (alarmId, isSnoozed, metaRaw) {
+    if (!alarmId) return false;
+    let meta = null;
+    if (metaRaw && typeof metaRaw === 'string') {
+      try { meta = JSON.parse(metaRaw); } catch (e) { meta = null; }
+    } else if (metaRaw && typeof metaRaw === 'object') {
+      meta = metaRaw;
+    }
+    const autoOpenChallenge = Boolean(meta && meta.autoOpenChallenge);
+
+    if (alarmId === '__test_alarm__' && __activeRingingAlarm && __activeRingingAlarm._isTest) {
+      const ovTest = el('alarmRingingOverlay');
+      if (ovTest) ovTest.classList.remove('hidden');
+      return true;
+    }
+    let alarms = loadCustomAlarms();
+    let matched = alarms.find(function (a) { return a.id === alarmId; });
+    if (!matched && isTrNativeAlarmBridgeActive() && typeof window.NamazAndroid.getCustomAlarmsJson === 'function') {
+      __customAlarmsCache = null;
+      alarms = loadCustomAlarms();
+      matched = alarms.find(function (a) { return a.id === alarmId; });
+    }
+    if (!matched && meta && meta.alarmId) {
+      const mappedDismiss = meta.alarmType === 'typing'
+        ? 'hadith'
+        : (meta.alarmType === 'math' ? 'math' : 'default');
+      matched = {
+        id: String(meta.alarmId),
+        hour: Math.max(0, Math.min(23, Number(meta.hour) || 0)),
+        minute: Math.max(0, Math.min(59, Number(meta.minute) || 0)),
+        label: String(meta.alarmLabel || 'Alarm'),
+        days: [],
+        dismissMethod: mappedDismiss,
+        hadithCount: 1,
+        mathDifficulty: 'medium',
+        mathCount: 3,
+        ringtoneId: DEFAULT_ALARM_RINGTONE_ID,
+        volume: 80,
+        snoozeMinutes: 1,
+        vibrate: false,
+        enabled: true
+      };
+    }
+    if (!matched) return false;
+
+    const maybeOpenChallengeStage = function (targetAlarm) {
+      if (!autoOpenChallenge || !targetAlarm) return;
+      const mainStage = el('alarmRingMainStage');
+      if (mainStage && mainStage.classList.contains('hidden')) return;
+      if (targetAlarm.dismissMethod === 'hadith') {
+        openAlarmHadithChallengeStage();
+      } else if (targetAlarm.dismissMethod === 'math') {
+        openAlarmMathChallengeStage();
+      }
+    };
+
+    if (__activeRingingAlarm && __activeRingingAlarm.id === matched.id) {
+      const ov = el('alarmRingingOverlay');
+      if (ov) ov.classList.remove('hidden');
+      maybeOpenChallengeStage(__activeRingingAlarm);
+      return true;
+    }
+    const now = new Date();
+    const minuteKey = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate() + ' ' + formatAlarmTimeHm(now.getHours(), now.getMinutes());
+    __alarmLastFiredMinuteKeyById[matched.id] = minuteKey;
+    startAlarmRinging(matched, { isSnoozed: Boolean(isSnoozed), fromNative: true });
+    maybeOpenChallengeStage(__activeRingingAlarm);
+    return true;
+  };
+
+  function snoozeActiveAlarm() {
+    const alarm = __activeRingingAlarm;
+    if (!alarm || !alarm.snoozeMinutes || alarm.snoozeMinutes <= 0) return;
+    const isTestMode = Boolean(alarm._isTest);
+
+    resetAlarmEmergencyHold();
+    stopAlarmRingingMedia();
+    if (!isTestMode) {
+      schedulePendingAlarmSnooze(alarm.id, alarm.snoozeMinutes);
+    }
+    __activeRingingAlarm = null;
+    __activeRingHadith = '';
+    __activeRingHadiths = [];
+    __activeRingHadithIndex = 0;
+    __activeMathProblems = [];
+    __activeMathIndex = 0;
+
+    const overlay = el('alarmRingingOverlay');
+    if (overlay) overlay.classList.add('hidden');
+    document.body.classList.remove('alarm-ring-locked');
+
+    if (!isTestMode) {
+      openVakitTabFromExternal('alarm');
+      renderAlarmTabList();
+    }
+    syncAlarmFabVisibility();
+  }
+
+  function finishDismissAlarm() {
+    const alarm = __activeRingingAlarm;
+    const isTestMode = Boolean(alarm && alarm._isTest);
+    resetAlarmEmergencyHold();
+    stopAlarmRingingMedia();
+
+    if (alarm && !isTestMode) {
+      clearPendingAlarmSnooze(alarm.id);
+      if (!Array.isArray(alarm.days) || alarm.days.length === 0) {
+        const curList = loadCustomAlarms().slice();
+        const target = curList.find(function (a) { return a.id === alarm.id; });
+        if (target && target.enabled) {
+          target.enabled = false;
+          saveCustomAlarms(curList);
+        }
+      }
+    }
+
+    __activeRingingAlarm = null;
+    __activeRingHadith = '';
+    __activeRingHadiths = [];
+    __activeRingHadithIndex = 0;
+    __activeMathProblems = [];
+    __activeMathIndex = 0;
+
+    const overlay = el('alarmRingingOverlay');
+    if (overlay) overlay.classList.add('hidden');
+    document.body.classList.remove('alarm-ring-locked');
+
+    if (!isTestMode) {
+      openVakitTabFromExternal('alarm');
+      renderAlarmTabList();
+    }
+    syncAlarmFabVisibility();
+  }
+
+  function checkDueCustomAlarmsTick() {
+    if (!isAlarmTabEnabled()) return;
+    if (__activeRingingAlarm) return;
+
+    const now = new Date();
+    const nowMs = now.getTime();
+    const alarms = loadCustomAlarms();
+
+    const snoozes = loadPendingAlarmSnoozes();
+    if (snoozes.length > 0) {
+      for (let i = 0; i < snoozes.length; i += 1) {
+        if (nowMs >= snoozes[i].triggerAtMs) {
+          const due = snoozes[i];
+          clearPendingAlarmSnooze(due.alarmId);
+          const matched = alarms.find(function (a) { return a.id === due.alarmId; });
+          if (matched) {
+            startAlarmRinging(matched, { isSnoozed: true });
+            return;
+          }
+        }
+      }
+    }
+
+    const nowDay = now.getDay();
+    const nowH = now.getHours();
+    const nowM = now.getMinutes();
+    const minuteKey = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate() + ' ' + formatAlarmTimeHm(nowH, nowM);
+
+    for (let j = 0; j < alarms.length; j += 1) {
+      const a = alarms[j];
+      if (!a || !a.enabled) continue;
+      if (a.hour !== nowH || a.minute !== nowM) continue;
+      const dayMatches = !Array.isArray(a.days) || a.days.length === 0 || a.days.indexOf(nowDay) !== -1;
+      if (!dayMatches) continue;
+      if (__alarmLastFiredMinuteKeyById[a.id] === minuteKey) continue;
+
+      __alarmLastFiredMinuteKeyById[a.id] = minuteKey;
+      startAlarmRinging(a, { isSnoozed: false });
+      return;
+    }
+  }
+
+  function startCustomAlarmScheduler() {
+    if (!isAlarmTabEnabled()) return;
+    if (isTrNativeAlarmBridgeActive()) {
+      syncCustomAlarmsToNative(loadCustomAlarms());
+      syncCustomAlarmSnoozesToNative(loadPendingAlarmSnoozes());
+    }
+    if (!__alarmAudioUnlockBound) {
+      __alarmAudioUnlockBound = true;
+      const unlockOnce = function () {
+        ensureAlarmAudioUnlocked();
+      };
+      document.addEventListener('pointerdown', unlockOnce, { passive: true, once: true });
+      document.addEventListener('keydown', unlockOnce, { passive: true, once: true });
+    }
+    if (__alarmSchedulerTimer) return;
+    checkDueCustomAlarmsTick();
+    __alarmSchedulerTimer = setInterval(checkDueCustomAlarmsTick, 1000);
+  }
+
+  function stopCustomAlarmScheduler() {
+    if (__alarmSchedulerTimer) {
+      clearInterval(__alarmSchedulerTimer);
+      __alarmSchedulerTimer = null;
+    }
+  }
+
+  function renderAlarmTabList() {
+    const listEl = el('alarmListContainer');
+    if (!listEl) return;
+    const A = getAlarmI18n();
+    const alarms = loadCustomAlarms();
+    listEl.innerHTML = '';
+
+    if (!alarms.length) {
+      const empty = document.createElement('div');
+      empty.className = 'info-box alarm-empty-state';
+      empty.textContent = A.empty;
+      listEl.appendChild(empty);
+      return;
+    }
+
+    alarms.forEach(function (alarm) {
+      const card = document.createElement('div');
+      card.className =
+        (alarm.enabled ? 'info-box alarm-item-card is-enabled' : 'info-box alarm-item-card is-disabled') +
+        ' is-tr-longpressable';
+
+      const repeatText = formatAlarmRepeatSummary(alarm.days);
+      const labelText = getAlarmDisplayLabel(alarm);
+      const methodBadge =
+        '<span class="alarm-item-method-badge">' + escapeHtml(findDismissMethodLabel(alarm.dismissMethod || 'default')) + '</span>';
+
+      card.innerHTML =
+        '<div class="alarm-item-main" role="button" tabindex="0">' +
+          '<div class="alarm-item-time" dir="ltr">' + escapeHtml(formatAlarmTimeHm(alarm.hour, alarm.minute)) + '</div>' +
+          '<div class="alarm-item-meta">' +
+            '<span class="alarm-item-label">' + escapeHtml(labelText) + '</span>' +
+            '<span class="alarm-item-repeat">' + escapeHtml(repeatText) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="alarm-item-end">' +
+          methodBadge +
+          '<button type="button" class="switch-btn alarm-item-switch" role="switch" aria-checked="' + (alarm.enabled ? 'true' : 'false') + '" aria-label="' + escapeHtml(labelText) + '">' +
+            '<span class="switch-thumb"></span>' +
+          '</button>' +
+        '</div>';
+
+      const mainArea = card.querySelector('.alarm-item-main');
+      const swBtn = card.querySelector('.alarm-item-switch');
+      let suppressClickUntil = 0;
+
+      {
+        let lpTimer = null;
+        let lpStartX = 0;
+        let lpStartY = 0;
+        let lpFired = false;
+        let lastTouchTs = 0;
+
+        const cancelLongPress = function () {
+          if (lpTimer) {
+            clearTimeout(lpTimer);
+            lpTimer = null;
+          }
+          card.classList.remove('is-longpressing');
+        };
+
+        const beginLongPress = function (clientX, clientY, targetEl) {
+          if (targetEl && targetEl.closest && targetEl.closest('.alarm-item-switch')) return;
+          cancelLongPress();
+          lpFired = false;
+          lpStartX = clientX;
+          lpStartY = clientY;
+          card.classList.add('is-longpressing');
+          lpTimer = setTimeout(function () {
+            lpTimer = null;
+            lpFired = true;
+            suppressClickUntil = Date.now() + 550;
+            card.classList.remove('is-longpressing');
+            if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+              try { navigator.vibrate(25); } catch (e) {}
+            }
+            openAlarmQuickActionModal(alarm.id);
+          }, ALARM_LONG_PRESS_MS);
+        };
+
+        const checkMoveCancel = function (clientX, clientY) {
+          if (!lpTimer) return;
+          const dx = clientX - lpStartX;
+          const dy = clientY - lpStartY;
+          if ((dx * dx + dy * dy) > 100) {
+            cancelLongPress();
+          }
+        };
+
+        card.addEventListener('touchstart', function (ev) {
+          lastTouchTs = Date.now();
+          if (!ev || !ev.touches || ev.touches.length !== 1) {
+            cancelLongPress();
+            return;
+          }
+          const t = ev.touches[0];
+          beginLongPress(t.clientX, t.clientY, ev.target);
+        }, { passive: true });
+
+        card.addEventListener('touchmove', function (ev) {
+          if (!ev || !ev.touches || ev.touches.length !== 1) {
+            cancelLongPress();
+            return;
+          }
+          const t = ev.touches[0];
+          checkMoveCancel(t.clientX, t.clientY);
+        }, { passive: true });
+
+        card.addEventListener('touchend', function () {
+          lastTouchTs = Date.now();
+          if (lpFired) suppressClickUntil = Date.now() + 450;
+          cancelLongPress();
+        }, { passive: true });
+
+        card.addEventListener('touchcancel', cancelLongPress, { passive: true });
+
+        card.addEventListener('mousedown', function (ev) {
+          if (!ev || ev.button !== 0 || (Date.now() - lastTouchTs) < 700) return;
+          beginLongPress(ev.clientX, ev.clientY, ev.target);
+        });
+
+        card.addEventListener('mousemove', function (ev) {
+          if (!ev) return;
+          checkMoveCancel(ev.clientX, ev.clientY);
+        });
+
+        card.addEventListener('mouseup', function () {
+          if (lpFired) suppressClickUntil = Date.now() + 450;
+          cancelLongPress();
+        });
+
+        card.addEventListener('mouseleave', cancelLongPress);
+
+        card.addEventListener('contextmenu', function (ev) {
+          if (ev) ev.preventDefault();
+        });
+      }
+
+      if (mainArea) {
+        mainArea.addEventListener('click', function (ev) {
+          if (Date.now() < suppressClickUntil) {
+            if (ev) {
+              ev.preventDefault();
+              ev.stopPropagation();
+            }
+            return;
+          }
+          openAlarmEditorPage(alarm.id);
+        });
+      }
+      if (swBtn) {
+        swBtn.addEventListener('click', function (ev) {
+          if (ev) ev.stopPropagation();
+          const curList = loadCustomAlarms().slice();
+          const target = curList.find(function (a) { return a.id === alarm.id; });
+          if (!target) return;
+          target.enabled = !target.enabled;
+          if (!target.enabled) {
+            clearPendingAlarmSnooze(target.id);
+          }
+          saveCustomAlarms(curList);
+          swBtn.setAttribute('aria-checked', target.enabled ? 'true' : 'false');
+          card.classList.toggle('is-enabled', target.enabled);
+          card.classList.toggle('is-disabled', !target.enabled);
+        });
+      }
+
+      listEl.appendChild(card);
+    });
   }
 
   function switchVakitTab(tabKey) {
+    if (isTrAlarmRingLocked()) return;
     ensureVakitTabsDom();
-    const valid = (tabKey === 'calendar' || tabKey === 'compass') ? tabKey : 'location';
+    const allowAlarm = isAlarmTabEnabled();
+    const valid = (tabKey === 'calendar' || tabKey === 'compass' || (allowAlarm && tabKey === 'alarm')) ? tabKey : 'location';
     __vakitActiveTab = valid;
 
     const btnLoc = el('vakitTabBtnLocation');
     const btnCal = el('vakitTabBtnCalendar');
     const btnCmp = el('vakitTabBtnCompass');
+    const btnAlm = allowAlarm ? el('vakitTabBtnAlarm') : null;
     const panLoc = el('vakitTabPanelLocation');
     const panCal = el('vakitTabPanelCalendar');
     const panCmp = el('vakitTabPanelCompass');
+    const panAlm = allowAlarm ? el('vakitTabPanelAlarm') : null;
 
     [
       { btn: btnLoc, panel: panLoc, key: 'location' },
       { btn: btnCal, panel: panCal, key: 'calendar' },
-      { btn: btnCmp, panel: panCmp, key: 'compass' }
+      { btn: btnCmp, panel: panCmp, key: 'compass' },
+      { btn: btnAlm, panel: panAlm, key: 'alarm' }
     ].forEach(function (item) {
       const active = item.key === valid;
       if (item.btn) {
@@ -6807,14 +11642,24 @@
       stopVakitCalendarTimer();
       renderQiblaLocationMeta();
       startQiblaCompass();
+    } else if (valid === 'alarm' && allowAlarm) {
+      stopVakitCalendarTimer();
+      stopQiblaCompass();
+      renderAlarmTabList();
     } else {
       stopVakitCalendarTimer();
       stopQiblaCompass();
     }
+    if (valid !== 'alarm') {
+      closeAlarmQuickActionModal();
+    }
+    syncAlarmFabVisibility();
   }
 
   function openVakitTabFromExternal(tabKey) {
-    const valid = (tabKey === 'calendar' || tabKey === 'compass') ? tabKey : 'location';
+    if (isTrAlarmRingLocked()) return false;
+    const allowAlarm = isAlarmTabEnabled();
+    const valid = (tabKey === 'calendar' || tabKey === 'compass' || (allowAlarm && tabKey === 'alarm')) ? tabKey : 'location';
     if (valid === 'calendar') {
       __vakitCalOffsetDays = 0;
     }
@@ -7076,50 +11921,208 @@
     }
   }
 
-  function renderQiblaLocationMeta() {
+  function applyQiblaContextObject(ctx) {
     ensureVakitTabsDom();
-    const loc = getSelectedLocationSafe();
-    const lat = loc && typeof loc.lat === 'number' ? loc.lat : 41.0204;
-    const lng = loc && typeof loc.lng === 'number' ? loc.lng : 28.9491;
-    __qiblaTargetDeg = computeQiblaBearing(lat, lng);
+    const QM = getQiblaModernI18n();
+    const TABS = VAKIT_TABS_I18N[CURRENT_LANG] || VAKIT_TABS_I18N.tr;
+    const savedLoc = getSelectedLocationSafe();
+    const lat = (ctx && typeof ctx.lat === 'number' && !isNaN(ctx.lat))
+      ? ctx.lat
+      : (savedLoc && typeof savedLoc.lat === 'number' ? savedLoc.lat : 41.0204);
+    const lng = (ctx && typeof ctx.lng === 'number' && !isNaN(ctx.lng))
+      ? ctx.lng
+      : (savedLoc && typeof savedLoc.lng === 'number' ? savedLoc.lng : 28.9491);
+    __qiblaTargetDeg = (ctx && typeof ctx.bearingDeg === 'number' && !isNaN(ctx.bearingDeg))
+      ? ((ctx.bearingDeg % 360) + 360) % 360
+      : computeQiblaBearing(lat, lng);
+
+    const cityLabel = (ctx && ctx.cityLabel)
+      ? String(ctx.cityLabel)
+      : ((savedLoc && (savedLoc.district || savedLoc.province)) ? (savedLoc.district || savedLoc.province) : 'İstanbul');
+    const degRounded = Math.round(__qiblaTargetDeg);
+    const mode = (ctx && ctx.mode)
+      ? String(ctx.mode)
+      : ((typeof navigator !== 'undefined' && navigator.onLine) ? 'online_city' : 'offline_city');
+    __qiblaContextMeta = { lat: lat, lng: lng, cityLabel: cityLabel, mode: mode, bearingDeg: __qiblaTargetDeg };
 
     const locEl = el('qiblaLocLabel');
-    const degEl = el('qiblaDegVal');
+    const srcPill = el('qiblaSourcePill');
+    const srcText = el('qiblaSourceText');
+    const uprightDegEl = el('qiblaUprightBearingVal');
     const needleGroup = el('qiblaNeedleGroup');
-    if (locEl) locEl.textContent = (loc && (loc.district || loc.province)) ? (loc.district || loc.province) : 'İstanbul';
-    if (degEl) degEl.textContent = Math.round(__qiblaTargetDeg) + '°';
+
+    if (locEl) {
+      locEl.textContent = QM.locPrefix + ': ' + cityLabel + ' • ' + degRounded + '°';
+    }
+    if (srcPill && srcText) {
+      srcPill.classList.remove('is-high', 'is-offline');
+      if (mode === 'high_accuracy') {
+        srcPill.classList.add('is-high');
+        srcText.textContent = QM.srcHighAcc;
+      } else if (mode === 'online_city') {
+        srcText.textContent = QM.srcOnlineCity;
+      } else {
+        srcPill.classList.add('is-offline');
+        srcText.textContent = QM.srcOfflineCity;
+      }
+    }
+    if (uprightDegEl) {
+      uprightDegEl.textContent = TABS.qiblaAngle + ': ' + degRounded + '°';
+    }
     if (needleGroup) {
       needleGroup.setAttribute('transform', 'rotate(' + __qiblaTargetDeg.toFixed(1) + ' 120 120)');
     }
+    if (__qiblaSensorUnavailable) {
+      const statusEl = el('qiblaStatusPill');
+      if (statusEl) {
+        statusEl.textContent = fmt(QM.staticNorthTpl, { deg: degRounded });
+      }
+    }
   }
 
-  function updateQiblaCompassVisual(rawHeadingDeg, tiltDeg) {
-    if (!__qiblaCompassActive) return;
-    if (typeof rawHeadingDeg !== 'number' || isNaN(rawHeadingDeg)) return;
-    const heading = ((rawHeadingDeg % 360) + 360) % 360;
-    if (__qiblaSmoothedHeading === null) {
-      __qiblaSmoothedHeading = heading;
-    } else {
-      const currentMod = ((__qiblaSmoothedHeading % 360) + 360) % 360;
-      const delta = ((heading - currentMod + 540) % 360) - 180;
-      __qiblaSmoothedHeading += delta * 0.18;
+  function renderQiblaLocationMeta() {
+    ensureVakitTabsDom();
+    let nativeCtx = null;
+    if (window.NamazAndroid && typeof window.NamazAndroid.getQiblaLocationContextJson === 'function') {
+      try {
+        const raw = String(window.NamazAndroid.getQiblaLocationContextJson() || '').trim();
+        if (raw && raw.charAt(0) === '{') {
+          nativeCtx = JSON.parse(raw);
+        }
+      } catch (e) {}
     }
+    applyQiblaContextObject(nativeCtx);
+    syncQiblaViewModeUi();
+  }
+
+  window.__namazOnQiblaContext = function (jsonRaw) {
+    try {
+      const parsed = (typeof jsonRaw === 'string') ? JSON.parse(jsonRaw) : jsonRaw;
+      if (parsed && typeof parsed === 'object') {
+        applyQiblaContextObject(parsed);
+      }
+    } catch (e) {}
+  };
+
+  function syncQiblaViewModeUi() {
+    const QM = getQiblaModernI18n();
+    const TABS = VAKIT_TABS_I18N[CURRENT_LANG] || VAKIT_TABS_I18N.tr;
+    const isClassic = (__qiblaViewMode === 'classic') || __qiblaSensorUnavailable;
+    const uprightStage = el('qiblaUprightStage');
+    const classicStage = el('qiblaStage');
+    const upBtn = el('qiblaModeUprightBtn');
+    const clBtn = el('qiblaModeClassicBtn');
+    const switchWrap = el('qiblaModeSwitch');
+    const hintEl = el('qiblaFlatHint');
+
+    if (switchWrap) switchWrap.classList.toggle('hidden', __qiblaSensorUnavailable);
+    if (uprightStage) uprightStage.classList.toggle('hidden', isClassic);
+    if (classicStage) classicStage.classList.toggle('hidden', !isClassic);
+    if (upBtn) {
+      upBtn.classList.toggle('is-active', !isClassic);
+      upBtn.setAttribute('aria-selected', !isClassic ? 'true' : 'false');
+    }
+    if (clBtn) {
+      clBtn.classList.toggle('is-active', isClassic);
+      clBtn.setAttribute('aria-selected', isClassic ? 'true' : 'false');
+    }
+    if (hintEl && !__qiblaSensorUnavailable) {
+      hintEl.classList.remove('is-tilt-warn');
+      hintEl.textContent = isClassic ? TABS.holdFlat : QM.uprightHint;
+    }
+  }
+
+  function setQiblaViewMode(mode) {
+    __qiblaViewMode = (mode === 'classic') ? 'classic' : 'upright';
+    __qiblaWasAligned = false;
+    syncQiblaViewModeUi();
+    if (__qiblaHasReading && __qiblaSmoothedHeading !== null) {
+      updateQiblaCompassVisual(__qiblaSmoothedHeading, null, null, __qiblaSmoothedUpright);
+    }
+  }
+
+  function triggerQiblaAlignmentHapticOnce() {
+    try {
+      if (window.NamazAndroid && typeof window.NamazAndroid.triggerQiblaAlignedHaptic === 'function') {
+        window.NamazAndroid.triggerQiblaAlignedHaptic();
+        return;
+      }
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        navigator.vibrate(35);
+      }
+    } catch (e) {}
+  }
+
+  function smoothQiblaDeg(prev, next, alpha) {
+    const norm = ((next % 360) + 360) % 360;
+    if (prev === null || typeof prev !== 'number' || isNaN(prev)) return norm;
+    const prevMod = ((prev % 360) + 360) % 360;
+    const delta = ((norm - prevMod + 540) % 360) - 180;
+    return prev + delta * alpha;
+  }
+
+  function updateQiblaCompassVisual(rawFlatHeadingDeg, tiltDeg, accuracy, rawUprightHeadingDeg) {
+    if (!__qiblaCompassActive) return;
+    if (typeof rawFlatHeadingDeg !== 'number' || isNaN(rawFlatHeadingDeg)) return;
+    __qiblaSensorUnavailable = false;
+    const uprightInput = (typeof rawUprightHeadingDeg === 'number' && !isNaN(rawUprightHeadingDeg))
+      ? rawUprightHeadingDeg
+      : rawFlatHeadingDeg;
+
+    __qiblaSmoothedHeading = smoothQiblaDeg(__qiblaSmoothedHeading, rawFlatHeadingDeg, 0.22);
+    __qiblaSmoothedUpright = smoothQiblaDeg(__qiblaSmoothedUpright, uprightInput, 0.22);
     __qiblaHasReading = true;
+
+    const flatDisplay = ((__qiblaSmoothedHeading % 360) + 360) % 360;
+    const uprightDisplay = ((__qiblaSmoothedUpright % 360) + 360) % 360;
+    const activeHeading = (__qiblaViewMode === 'classic') ? flatDisplay : uprightDisplay;
 
     const dial = el('qiblaDialGroup');
     if (dial) {
       dial.setAttribute('transform', 'rotate(' + (-__qiblaSmoothedHeading).toFixed(2) + ' 120 120)');
     }
 
-    const displayHeading = ((__qiblaSmoothedHeading % 360) + 360) % 360;
-    const diff = ((__qiblaTargetDeg - displayHeading + 540) % 360) - 180;
+    const diff = ((__qiblaTargetDeg - activeHeading + 540) % 360) - 180;
     const absDiff = Math.abs(diff);
     const isAligned = absDiff <= 5;
 
+    if (isAligned && !__qiblaWasAligned) {
+      __qiblaWasAligned = true;
+      triggerQiblaAlignmentHapticOnce();
+    } else if (absDiff > 10) {
+      __qiblaWasAligned = false;
+    }
+
+    const uprightStage = el('qiblaUprightStage');
+    const kaabaEl = el('qiblaUprightKaaba');
+    const arrowLeft = el('qiblaArrowLeft');
+    const arrowRight = el('qiblaArrowRight');
+    if (uprightStage) {
+      uprightStage.classList.toggle('is-aligned', isAligned);
+    }
+    if (kaabaEl) {
+      const stageW = uprightStage ? (uprightStage.clientWidth || 280) : 280;
+      const maxOffset = Math.max(68, (stageW / 2) - 46);
+      const clampedDiff = Math.max(-50, Math.min(50, diff));
+      const offsetPx = (clampedDiff / 50) * maxOffset;
+      const proximity = Math.max(0, 1 - (Math.min(absDiff, 50) / 50));
+      const scale = 0.84 + proximity * 0.24;
+      const opacity = absDiff > 85 ? 0.32 : (0.55 + proximity * 0.45);
+      kaabaEl.style.transform = 'translate3d(' + offsetPx.toFixed(1) + 'px, 0, 0) scale(' + scale.toFixed(3) + ')';
+      kaabaEl.style.opacity = opacity.toFixed(2);
+      kaabaEl.classList.toggle('is-aligned', isAligned);
+    }
+    if (arrowLeft && arrowRight) {
+      arrowLeft.classList.toggle('hidden', isAligned || diff >= 0);
+      arrowRight.classList.toggle('hidden', isAligned || diff <= 0);
+    }
+
     const TABS = VAKIT_TABS_I18N[CURRENT_LANG] || VAKIT_TABS_I18N.tr;
+    const QM = getQiblaModernI18n();
     const stageEl = el('qiblaStage');
     const statusEl = el('qiblaStatusPill');
     const hintEl = el('qiblaFlatHint');
+    const calibEl = el('qiblaCalibWarn');
     const enableBtn = el('qiblaEnableBtn');
     if (enableBtn) enableBtn.classList.add('hidden');
     if (stageEl) stageEl.classList.toggle('is-aligned', isAligned);
@@ -7129,29 +12132,51 @@
       if (isAligned) {
         statusEl.textContent = TABS.aligned + ' ✓';
       } else if (diff > 0) {
-        statusEl.textContent = fmt(TABS.turnRightTpl, { deg: Math.round(absDiff) });
+        statusEl.textContent = fmt(TABS.turnRightTpl, { deg: Math.round(absDiff) }) + ' ►';
       } else {
-        statusEl.textContent = fmt(TABS.turnLeftTpl, { deg: Math.round(absDiff) });
+        statusEl.textContent = '◄ ' + fmt(TABS.turnLeftTpl, { deg: Math.round(absDiff) });
       }
     }
+    if (calibEl && typeof accuracy === 'number' && !isNaN(accuracy)) {
+      const lowAcc = accuracy <= 1;
+      calibEl.classList.toggle('hidden', !lowAcc);
+    }
     if (hintEl) {
-      const isTilted = typeof tiltDeg === 'number' && !isNaN(tiltDeg) && tiltDeg > 35;
-      hintEl.classList.toggle('is-tilt-warn', isTilted);
-      hintEl.textContent = isTilted ? TABS.tiltWarn : TABS.holdFlat;
+      if (__qiblaViewMode === 'classic') {
+        const isTilted = typeof tiltDeg === 'number' && !isNaN(tiltDeg) && tiltDeg > 40;
+        hintEl.classList.toggle('is-tilt-warn', isTilted);
+        hintEl.textContent = isTilted ? TABS.tiltWarn : TABS.holdFlat;
+      } else {
+        hintEl.classList.remove('is-tilt-warn');
+        hintEl.textContent = QM.uprightHint;
+      }
     }
   }
 
-  window.__namazOnCompassHeading = function (headingDeg, accuracy, tiltDeg) {
-    updateQiblaCompassVisual(Number(headingDeg), Number(tiltDeg));
+  window.__namazOnCompassHeading = function (headingDeg, accuracy, tiltDeg, uprightHeadingDeg) {
+    const accNum = (typeof accuracy === 'number' && !isNaN(accuracy)) ? accuracy : Number(accuracy);
+    const upNum = (uprightHeadingDeg !== undefined && uprightHeadingDeg !== null) ? Number(uprightHeadingDeg) : NaN;
+    updateQiblaCompassVisual(Number(headingDeg), Number(tiltDeg), isNaN(accNum) ? null : accNum, isNaN(upNum) ? null : upNum);
   };
 
   window.__namazOnCompassUnavailable = function () {
-    const TABS = VAKIT_TABS_I18N[CURRENT_LANG] || VAKIT_TABS_I18N.tr;
+    __qiblaSensorUnavailable = true;
+    const QM = getQiblaModernI18n();
+    syncQiblaViewModeUi();
+    const dial = el('qiblaDialGroup');
+    if (dial) dial.setAttribute('transform', 'rotate(0 120 120)');
     const statusEl = el('qiblaStatusPill');
+    const calibEl = el('qiblaCalibWarn');
+    const hintEl = el('qiblaFlatHint');
+    if (calibEl) calibEl.classList.add('hidden');
     if (statusEl) {
       statusEl.classList.remove('is-aligned');
       statusEl.classList.add('is-error');
-      statusEl.textContent = fmt(TABS.noSensorTpl, { deg: Math.round(__qiblaTargetDeg) });
+      statusEl.textContent = fmt(QM.staticNorthTpl, { deg: Math.round(__qiblaTargetDeg) });
+    }
+    if (hintEl) {
+      hintEl.classList.remove('is-tilt-warn');
+      hintEl.textContent = '';
     }
   };
 
@@ -7167,7 +12192,7 @@
       }
       if (heading === null) return;
       const tilt = Math.max(Math.abs(Number(ev.beta) || 0), Math.abs(Number(ev.gamma) || 0));
-      updateQiblaCompassVisual(heading, tilt);
+      updateQiblaCompassVisual(heading, tilt, null, heading);
     };
     __qiblaWebAbsListener = handleOrientation;
     __qiblaWebListener = handleOrientation;
@@ -7195,10 +12220,16 @@
     if (__qiblaCompassActive) return;
     __qiblaCompassActive = true;
     __qiblaHasReading = false;
+    __qiblaSensorUnavailable = false;
+    __qiblaWasAligned = false;
     __qiblaSmoothedHeading = null;
+    __qiblaSmoothedUpright = null;
+    syncQiblaViewModeUi();
     const TABS = VAKIT_TABS_I18N[CURRENT_LANG] || VAKIT_TABS_I18N.tr;
     const statusEl = el('qiblaStatusPill');
+    const calibEl = el('qiblaCalibWarn');
     const enableBtn = el('qiblaEnableBtn');
+    if (calibEl) calibEl.classList.add('hidden');
     if (statusEl) {
       statusEl.classList.remove('is-aligned', 'is-error');
       statusEl.textContent = TABS.waitingSensor;
@@ -7511,20 +12542,10 @@
     if (heading) heading.textContent = loc.province + ' / ' + loc.district + ' (' + countryLabel + ')';
 
     let nowHm = '';
-    let displayDate = times.dateIso.split('-').reverse().join('.');
     try {
-      const now = new Date();
-      nowHm = formatTimeH23(now, times.timeZoneId);
-      displayDate = new Intl.DateTimeFormat(LOCALE, {
-        timeZone: times.timeZoneId,
-        day: '2-digit',
-        month: 'long',
-        year: 'numeric'
-      }).format(now);
+      nowHm = formatTimeH23(new Date(), times.timeZoneId);
     } catch (e) {}
 
-    const dateSub = el('vakitDateSub');
-    if (dateSub) dateSub.textContent = displayDate + (nowHm ? (' · ' + fmt(UI.localTimeTpl, { hm: nowHm })) : '');
     if (el('vakitTabPanelCalendar') && __vakitActiveTab === 'calendar') {
       renderVakitCalendar();
     }
@@ -10871,21 +15892,27 @@
     window.addEventListener('online', triggerBackgroundSync);
     window.addEventListener('focus', function () {
       checkAndTriggerFajrAutoReset();
+      checkDueCustomAlarmsTick();
       if (appState.currentView === 'homeView') renderHomeState();
       if (appState.currentView === 'namazKayitView') refreshKayitEligibility();
     });
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'visible') {
         checkAndTriggerFajrAutoReset();
+        checkDueCustomAlarmsTick();
         if (appState.currentView === 'homeView') renderHomeState();
         if (appState.currentView === 'namazKayitView') refreshKayitEligibility();
       }
     });
+    startCustomAlarmScheduler();
     function cleanupOnUnload() {
       try { persistNavState(true); } catch (e) {}
       try { notifyNativePlaybackState(false); } catch (e) {}
       try { clearPlaybackTimers(); } catch (e) {}
       try { stopSpeech(); } catch (e) {}
+      try { stopAlarmRingtonePreview(); } catch (e) {}
+      try { stopAlarmRingingMedia({ keepNative: true }); } catch (e) {}
+      try { stopCustomAlarmScheduler(); } catch (e) {}
       closeLocationPromptModal();
       closeHomeVakitTimesModal();
       stopHomeCountdownTimer();
@@ -10925,6 +15952,42 @@
         checkForAppUpdate();
       }, 450);
     }
+    function checkAndOpenActiveNativeAlarm() {
+      if (__activeRingingAlarm) {
+        const ov = el('alarmRingingOverlay');
+        if (ov && ov.classList.contains('hidden')) {
+          ov.classList.remove('hidden');
+        }
+        return true;
+      }
+      let payload = null;
+      if (window.NamazAndroid && typeof window.NamazAndroid.consumePendingRingAlarmJson === 'function') {
+        try {
+          const ringRaw = String(window.NamazAndroid.consumePendingRingAlarmJson() || '').trim();
+          if (ringRaw && ringRaw.charAt(0) === '{') {
+            const parsedRing = JSON.parse(ringRaw);
+            if (parsedRing && parsedRing.alarmId) payload = parsedRing;
+          }
+        } catch (e) {}
+      }
+      if (!payload && window.NamazAndroid && typeof window.NamazAndroid.getPersistentActiveAlarmJson === 'function') {
+        try {
+          const persistedRaw = String(window.NamazAndroid.getPersistentActiveAlarmJson() || '').trim();
+          if (persistedRaw && persistedRaw.charAt(0) === '{') {
+            const parsedPersisted = JSON.parse(persistedRaw);
+            if (parsedPersisted && parsedPersisted.isRinging && parsedPersisted.alarmId) {
+              payload = Object.assign({ autoOpenChallenge: true }, parsedPersisted);
+            }
+          }
+        } catch (e) {}
+      }
+      if (payload && payload.alarmId && typeof window.__namazTriggerNativeAlarmRing === 'function') {
+        openVakitTabFromExternal('alarm');
+        return Boolean(window.__namazTriggerNativeAlarmRing(payload.alarmId, Boolean(payload.isSnoozed), payload));
+      }
+      return false;
+    }
+
     let externalOpenTab = '';
     try {
       const qp = new URLSearchParams(window.location.search).get('open_tab');
@@ -10936,11 +15999,22 @@
         if (!externalOpenTab && nativeTab) externalOpenTab = nativeTab;
       } catch (e) {}
     }
-    if (externalOpenTab === 'calendar' || externalOpenTab === 'compass' || externalOpenTab === 'location') {
+
+    if (checkAndOpenActiveNativeAlarm()) {
+      // Directly opened active alarm screen
+    } else if (externalOpenTab === 'calendar' || externalOpenTab === 'compass' || externalOpenTab === 'location' || externalOpenTab === 'alarm') {
       openVakitTabFromExternal(externalOpenTab);
     } else if (!restoreNavState()) {
       showView('homeView');
     }
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') {
+        checkAndOpenActiveNativeAlarm();
+      }
+    });
+    window.addEventListener('focus', function () {
+      checkAndOpenActiveNativeAlarm();
+    });
     navStateReady = true;
     persistNavState(true);
   }

@@ -421,25 +421,43 @@
         </section>
 
         <section id="egitimciView" class="view hidden" aria-label="Gabay ng Guro at Magulang">
-          <div class="abdest-header-card">
-            <div>
-              <div class="abdest-header-kicker">SISTEMA NG PAGSUBAYBAY PARA SA GURO AT MAGULANG</div>
-              <h2 class="abdest-header-title">Pahina ng Guro at Magulang</h2>
-              <p class="abdest-header-desc">Walang hiwalay na password ang pahinang ito. Ang 10-digit na personal na numero ay nasa user lamang at sa guro o magulang na pinagbigyan niya nito. Ilagay ang 10-digit na numero sa ibaba upang makita ang mga naisagawang salah ng iyong mag-aaral/anak, oras, puntos, kabuuang puntos, at gumawa ng ulat na PDF.</p>
-            </div>
-            <div class="egitimci-avatar-badge" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
+          <div class="info-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduIntroAccBody">
+              <div class="edu-accordion-head-text">
+                <div class="abdest-header-kicker">SISTEMA NG PAGSUBAYBAY PARA SA GURO AT MAGULANG</div>
+                <h2 class="abdest-header-title">Pakibasa</h2>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduIntroAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p class="abdest-header-desc" style="margin:0;">Walang hiwalay na password ang pahinang ito. Ang 10-digit na personal na numero ay nasa user lamang at sa guro o magulang na pinagbigyan niya nito. Ilagay ang 10-digit na numero sa ibaba upang makita ang mga naisagawang salah ng iyong mag-aaral/anak, oras, puntos, kabuuang puntos, at gumawa ng ulat na PDF.</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="info-box attention-box">
-            <span class="setting-label" style="color:var(--primary);">Paalala</span>
-            <p style="margin:0;">Ang mga nagsasalah nang hindi ginagamit ang gabay ng app ay maaari pa ring makakuha ng puntos sa pamamagitan ng pagpunta nang direkta sa huling hakbang mula sa tab na <strong>Mga Hakbang</strong> sa alinmang pahina ng salah upang punan ang form ng pagtatala. Samakatuwid, ang pagpuno ng form ay hindi nangangahulugang sinundan ang bawat hakbang ng app habang nagsasalah.</p>
+          <div class="info-box attention-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduAttentionAccBody">
+              <span class="setting-label edu-accordion-title-accent">Paalala</span>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduAttentionAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p style="margin:0;">Ang mga nagsasalah nang hindi ginagamit ang gabay ng app ay maaari pa ring makakuha ng puntos sa pamamagitan ng pagpunta nang direkta sa huling hakbang mula sa tab na <strong>Mga Hakbang</strong> sa alinmang pahina ng salah upang punan ang form ng pagtatala. Samakatuwid, ang pagpuno ng form ay hindi nangangahulugang sinundan ang bawat hakbang ng app habang nagsasalah.</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="info-box">
@@ -489,7 +507,6 @@
         <section id="vakitlerView" class="view hidden" aria-label="Mga Oras ng Salah">
           <div class="info-box">
             <span class="setting-label">Pagpili ng Lokasyon (Bansa / Lalawigan / Lungsod / Buong Mundo)</span>
-            <p>Maaari kang pumili mula sa lahat ng bansa at lungsod sa buong mundo (kabilang ang lahat ng 81 lalawigan at 973 distrito sa Turkey) o gamitin ang kahon ng paghahanap upang mabilis na mahanap ang anumang lugar.</p>
             <div class="vakit-search-wrap">
               <label class="form-label" for="vakitSearchInput">Mabilisang Paghahanap ng Lokasyon sa Buong Mundo (Lalawigan / Distrito / Lungsod)</label>
               <div class="vakit-search-row">
@@ -520,14 +537,25 @@
             <div id="vakitTzPill" class="tz-meta-pill">Time Zone: Asia/Manila</div>
           </div>
 
-          <div class="info-box">
-            <div class="vakit-times-header">
-              <div>
-                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">Araw-araw na Oras ng Salah</span>
-                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+          <div class="info-box edu-accordion-card vakit-daily-accordion" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="vakitDailyAccBody">
+              <div class="edu-accordion-head-text">
+                <span class="abdest-header-kicker vakit-daily-acc-kicker">Araw-araw na Oras ng Salah</span>
+                <span class="setting-label vakit-daily-acc-title" id="vakitLocationHeading">Araw-araw na Oras ng Salah</span>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="vakitDailyAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <div id="vakitTimesList" class="vakit-times-list"></div>
+                </div>
               </div>
             </div>
-            <div id="vakitTimesList" class="vakit-times-list"></div>
           </div>
         </section>
 
@@ -681,13 +709,11 @@
         <section id="settingsView" class="view hidden" aria-label="Mga Setting">
           <div class="info-box">
             <span class="setting-label">Wika ng App / Language</span>
-            <p>Piliin ang wika ng app. Kapag nagpalit ng wika, magpapatuloy ka sa kasalukuyan mong pahina.</p>
             <div class="pill-row" id="langRow"></div>
           </div>
 
           <div class="info-box">
             <span class="setting-label">Tema (Anyo)</span>
-            <p>Piliin ang maliwanag na tema o madilim (gabi) na mode.</p>
             <div class="pill-row" id="themeRow">
               <button class="pill-btn active" type="button" data-theme="light">Maliwanag na Mode</button>
               <button class="pill-btn" type="button" data-theme="dark">Madilim na Mode</button>
@@ -696,7 +722,6 @@
 
           <div class="info-box">
             <span class="setting-label">Pumili ng Kasarian</span>
-            <p>Ipapakita ang mga larawan ng posisyon sa salah ayon sa napili mong kasarian.</p>
             <div class="pill-row" id="genderRow">
               <button class="pill-btn active" type="button" data-gender="e">Lalaki</button>
               <button class="pill-btn" type="button" data-gender="k">Babae</button>
@@ -705,7 +730,6 @@
 
           <div class="info-box">
             <span class="setting-label">Laki ng Teksto</span>
-            <p>I-adjust ang laki ng teksto ng pagbigkas at kahulugan sa Filipino.</p>
             <div class="pill-row" id="fontScaleRow">
               <button class="pill-btn" type="button" data-scale="0.9">Maliit</button>
               <button class="pill-btn active" type="button" data-scale="1">Normal</button>
@@ -715,7 +739,6 @@
 
           <div class="info-box">
             <span class="setting-label">Gabay na Tunog</span>
-            <p>Piliin kung nais ng binibigkas na boses o banayad na tunog sa paglipat ng bawat hakbang.</p>
             <div class="pill-row" id="audioModeRow">
               <button class="pill-btn active" type="button" data-audio="voice">May Boses</button>
               <button class="pill-btn" type="button" data-audio="chime">Tunog ng Paglipat</button>
@@ -725,7 +748,6 @@
 
           <div class="info-box">
             <span class="setting-label">Bilis ng Awtomatikong Daloy</span>
-            <p>Itakda ang bilis ng paglipat sa susunod na hakbang habang aktibo ang button na I-play (▶).</p>
             <div class="pill-row" id="speedSettingRow">
               <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
               <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
@@ -736,7 +758,6 @@
 
           <div class="info-box">
             <span class="setting-label">Mga Layer ng Teksto</span>
-            <p>Piliin kung aling mga teksto ang ipapakita sa screen ng mga hakbang ng salah.</p>
             <div class="toggle-list">
               <div class="toggle-row">
                 <span class="toggle-text">Sulat Arabe</span>
@@ -817,8 +838,8 @@ window.NAMAZ_I18N = {
     "vakitlerTitle": "Mga Oras ng Salah",
     "kayitEyebrow": "Pagsubaybay na May Puntos",
     "kayitTitle": "Screen ng Pagtatala ng Salah",
-    "settingsEyebrow": "Mga Kagustuhan",
-    "settingsTitle": "Mga Setting ng Anyo at Tunog"
+    "settingsEyebrow": "Mga Setting",
+    "settingsTitle": "Abiso, Alarm at Anyo"
   },
   "texts": {
     "tekbir": {

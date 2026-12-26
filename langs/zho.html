@@ -421,25 +421,43 @@
         </section>
 
         <section id="egitimciView" class="view hidden" aria-label="教师与家长指导">
-          <div class="abdest-header-card">
-            <div>
-              <div class="abdest-header-kicker">教师与家长跟进系统</div>
-              <h2 class="abdest-header-title">教师与家长页面</h2>
-              <p class="abdest-header-desc">本系统不设单独的页面密码。系统为用户生成的 10 位个人编号仅由用户本人及其分享的老师或家长知晓。在下方输入 10 位编号，即可查看学生/孩子所礼之拜、礼拜时间、各项积分和总分，并可生成 PDF 报告。</p>
-            </div>
-            <div class="egitimci-avatar-badge" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
+          <div class="info-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduIntroAccBody">
+              <div class="edu-accordion-head-text">
+                <div class="abdest-header-kicker">教师与家长跟进系统</div>
+                <h2 class="abdest-header-title">请阅读</h2>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduIntroAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p class="abdest-header-desc" style="margin:0;">本系统不设单独的页面密码。系统为用户生成的 10 位个人编号仅由用户本人及其分享的老师或家长知晓。在下方输入 10 位编号，即可查看学生/孩子所礼之拜、礼拜时间、各项积分和总分，并可生成 PDF 报告。</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="info-box attention-box">
-            <span class="setting-label" style="color:var(--primary);">注意</span>
-            <p style="margin:0;">不依赖本应用而独立礼拜的用户，为了累计积分，也可以在任意礼拜页面的<strong>步骤</strong>列表中直接跳至最后一步并填写记录表单。因此，填写了记录表单并不意味着该次礼拜是跟随应用逐步完成的。</p>
+          <div class="info-box attention-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduAttentionAccBody">
+              <span class="setting-label edu-accordion-title-accent">注意</span>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduAttentionAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p style="margin:0;">不依赖本应用而独立礼拜的用户，为了累计积分，也可以在任意礼拜页面的<strong>步骤</strong>列表中直接跳至最后一步并填写记录表单。因此，填写了记录表单并不意味着该次礼拜是跟随应用逐步完成的。</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="info-box">
@@ -481,7 +499,6 @@
         <section id="vakitlerView" class="view hidden" aria-label="礼拜时间">
           <div class="info-box">
             <span class="setting-label">位置选择（国家 / 省州 / 城市 / 全球）</span>
-            <p>您可以从土耳其全部 81 个省和 973 个区以及世界各地的国家与城市中进行选择，也可以使用搜索框即时查找任意地点。</p>
             <div class="vakit-search-wrap">
               <label class="form-label" for="vakitSearchInput">全球快速位置搜索（省 / 区 / 城市）</label>
               <div class="vakit-search-row">
@@ -512,14 +529,25 @@
             <div id="vakitTzPill" class="tz-meta-pill">时区：Europe/Istanbul</div>
           </div>
 
-          <div class="info-box">
-            <div class="vakit-times-header">
-              <div>
-                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">每日礼拜时间</span>
-                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+          <div class="info-box edu-accordion-card vakit-daily-accordion" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="vakitDailyAccBody">
+              <div class="edu-accordion-head-text">
+                <span class="abdest-header-kicker vakit-daily-acc-kicker">每日礼拜时间</span>
+                <span class="setting-label vakit-daily-acc-title" id="vakitLocationHeading">每日礼拜时间</span>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="vakitDailyAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <div id="vakitTimesList" class="vakit-times-list"></div>
+                </div>
               </div>
             </div>
-            <div id="vakitTimesList" class="vakit-times-list"></div>
           </div>
         </section>
 
@@ -673,13 +701,11 @@
         <section id="settingsView" class="view hidden" aria-label="设置">
           <div class="info-box">
             <span class="setting-label">应用语言 / Language</span>
-            <p>选择应用界面语言。切换语言后，您将继续留在当前页面。</p>
             <div class="pill-row" id="langRow"></div>
           </div>
 
           <div class="info-box">
             <span class="setting-label">主题外观</span>
-            <p>选择浅色模式或深色（夜间）模式。</p>
             <div class="pill-row" id="themeRow">
               <button class="pill-btn active" type="button" data-theme="light">浅色模式</button>
               <button class="pill-btn" type="button" data-theme="dark">夜间模式</button>
@@ -688,7 +714,6 @@
 
           <div class="info-box">
             <span class="setting-label">选择性别</span>
-            <p>礼拜动作示意图将根据您选择的性别显示。</p>
             <div class="pill-row" id="genderRow">
               <button class="pill-btn active" type="button" data-gender="e">男性</button>
               <button class="pill-btn" type="button" data-gender="k">女性</button>
@@ -697,7 +722,6 @@
 
           <div class="info-box">
             <span class="setting-label">字体大小</span>
-            <p>调整注音与中文释义文字的大小。</p>
             <div class="pill-row" id="fontScaleRow">
               <button class="pill-btn" type="button" data-scale="0.9">小号</button>
               <button class="pill-btn active" type="button" data-scale="1">标准</button>
@@ -707,7 +731,6 @@
 
           <div class="info-box">
             <span class="setting-label">语音引导</span>
-            <p>选择步骤切换时的语音朗读或柔和提示音偏好。</p>
             <div class="pill-row" id="audioModeRow">
               <button class="pill-btn active" type="button" data-audio="voice">语音朗读</button>
               <button class="pill-btn" type="button" data-audio="chime">切换提示音</button>
@@ -717,7 +740,6 @@
 
           <div class="info-box">
             <span class="setting-label">自动播放速度</span>
-            <p>设置播放（▶）开启时自动切换至下一步的速度。</p>
             <div class="pill-row" id="speedSettingRow">
               <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
               <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
@@ -728,7 +750,6 @@
 
           <div class="info-box">
             <span class="setting-label">显示内容</span>
-            <p>选择在礼拜步骤界面上显示的文本内容。</p>
             <div class="toggle-list">
               <div class="toggle-row">
                 <span class="toggle-text">阿拉伯文原文</span>
@@ -789,8 +810,8 @@ window.NAMAZ_I18N = {
     vakitlerTitle: "礼拜时间",
     kayitEyebrow: "积分记录",
     kayitTitle: "礼拜记录页面",
-    settingsEyebrow: "偏好设置",
-    settingsTitle: "显示与语音设置"
+    settingsEyebrow: "设置",
+    settingsTitle: "通知、闹钟与显示"
   },
 
   texts: {

@@ -421,25 +421,43 @@
         </section>
 
         <section id="egitimciView" class="view hidden" aria-label="Rêbera Perwerdekar û Dêûbavan">
-          <div class="abdest-header-card">
-            <div>
-              <div class="abdest-header-kicker">SÎSTEMA ŞOPANDINÊ YA PERWERDEKAR Û DÊÛBAVAN</div>
-              <h2 class="abdest-header-title">Rûpela Perwerdekar û Dêûbavan</h2>
-              <p class="abdest-header-desc">Di vê sîstemê de şîfreyeke rûpelê ya cuda tune ye. Hejmara kesane ya 10-reqemî ya ku ji bikarhêner re tê dayîn tenê cem bikarhêner û mamoste an dêûbavê ku wî/wê pê re parve kiriye heye. Bi nivîsandina hejmara 10-reqemî li jêr, hûn dikarin nimêjên xwendekar/zarokê xwe, saet, xal û giştiya xalên wan bibînin û rapora PDF amade bikin.</p>
-            </div>
-            <div class="egitimci-avatar-badge" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
+          <div class="info-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduIntroAccBody">
+              <div class="edu-accordion-head-text">
+                <div class="abdest-header-kicker">SÎSTEMA ŞOPANDINÊ YA PERWERDEKAR Û DÊÛBAVAN</div>
+                <h2 class="abdest-header-title">Bixwînin</h2>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduIntroAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p class="abdest-header-desc" style="margin:0;">Di vê sîstemê de şîfreyeke rûpelê ya cuda tune ye. Hejmara kesane ya 10-reqemî ya ku ji bikarhêner re tê dayîn tenê cem bikarhêner û mamoste an dêûbavê ku wî/wê pê re parve kiriye heye. Bi nivîsandina hejmara 10-reqemî li jêr, hûn dikarin nimêjên xwendekar/zarokê xwe, saet, xal û giştiya xalên wan bibînin û rapora PDF amade bikin.</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="info-box attention-box">
-            <span class="setting-label" style="color:var(--primary);">Baldarî</span>
-            <p style="margin:0;">Kesên ku bêyî bikaranîna sepanê nimêj dikin jî ji bo komkirina xalan dikarin di rûpela her nimêjê de ji beşa <strong>Gav</strong> rasterast derbasî gava dawî bibin û forma tomarkirinê dagirin. Ji ber vê yekê dagirtina formê nayê wê wateyê ku nimêj gav bi gav bi hevaltiya sepanê hatiye kirin.</p>
+          <div class="info-box attention-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduAttentionAccBody">
+              <span class="setting-label edu-accordion-title-accent">Baldarî</span>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduAttentionAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p style="margin:0;">Kesên ku bêyî bikaranîna sepanê nimêj dikin jî ji bo komkirina xalan dikarin di rûpela her nimêjê de ji beşa <strong>Gav</strong> rasterast derbasî gava dawî bibin û forma tomarkirinê dagirin. Ji ber vê yekê dagirtina formê nayê wê wateyê ku nimêj gav bi gav bi hevaltiya sepanê hatiye kirin.</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="info-box">
@@ -481,7 +499,6 @@
         <section id="vakitlerView" class="view hidden" aria-label="Demên Nimêjê">
           <div class="info-box">
             <span class="setting-label">Hilbijartina Cihî (Welat / Parêzgeh / Navçe / Li Seranserê Cîhanê)</span>
-            <p>Hûn dikarin ji hemû 81 parêzgeh û 973 navçeyên Tirkiyeyê û ji hemû welat û bajarên cîhanê hilbijêrin, an jî bi qutiya lêgerînê cihê ku hûn dixwazin di cih de bibînin.</p>
             <div class="vakit-search-wrap">
               <label class="form-label" for="vakitSearchInput">Lêgerîna Bilez a Cihî li Cîhanê (Parêzgeh / Navçe / Bajar)</label>
               <div class="vakit-search-row">
@@ -512,14 +529,25 @@
             <div id="vakitTzPill" class="tz-meta-pill">Qada Demjimêrê: Europe/Istanbul</div>
           </div>
 
-          <div class="info-box">
-            <div class="vakit-times-header">
-              <div>
-                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">Demên Nimêjê yên Rojane</span>
-                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+          <div class="info-box edu-accordion-card vakit-daily-accordion" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="vakitDailyAccBody">
+              <div class="edu-accordion-head-text">
+                <span class="abdest-header-kicker vakit-daily-acc-kicker">Demên Nimêjê yên Rojane</span>
+                <span class="setting-label vakit-daily-acc-title" id="vakitLocationHeading">Demên Nimêjê yên Rojane</span>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="vakitDailyAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <div id="vakitTimesList" class="vakit-times-list"></div>
+                </div>
               </div>
             </div>
-            <div id="vakitTimesList" class="vakit-times-list"></div>
           </div>
         </section>
 
@@ -673,13 +701,11 @@
         <section id="settingsView" class="view hidden" aria-label="Mîheng">
           <div class="info-box">
             <span class="setting-label">Zimanê Sepanê / Language</span>
-            <p>Zimanê sepanê hilbijêrin. Dema ziman biguhere hûn ê li ser heman rûpelê bidomînin.</p>
             <div class="pill-row" id="langRow"></div>
           </div>
 
           <div class="info-box">
             <span class="setting-label">Tema (Xuyang)</span>
-            <p>Vebijarka temaya ronî an moda tarî (şevê) hilbijêrin.</p>
             <div class="pill-row" id="themeRow">
               <button class="pill-btn active" type="button" data-theme="light">Moda Ronî</button>
               <button class="pill-btn" type="button" data-theme="dark">Moda Şevê</button>
@@ -688,7 +714,6 @@
 
           <div class="info-box">
             <span class="setting-label">Zayendê Hilbijêre</span>
-            <p>Wêneyên helwestên nimêjê li gorî zayenda ku we hilbijartiye tên nîşandan.</p>
             <div class="pill-row" id="genderRow">
               <button class="pill-btn active" type="button" data-gender="e">Mêr</button>
               <button class="pill-btn" type="button" data-gender="k">Jin</button>
@@ -697,7 +722,6 @@
 
           <div class="info-box">
             <span class="setting-label">Mezinahiya Nivîsê</span>
-            <p>Mezinahiya rêzikên xwendin û wateya Kurdî eyar bikin.</p>
             <div class="pill-row" id="fontScaleRow">
               <button class="pill-btn" type="button" data-scale="0.9">Biçûk</button>
               <button class="pill-btn active" type="button" data-scale="1">Normal</button>
@@ -707,7 +731,6 @@
 
           <div class="info-box">
             <span class="setting-label">Rêbera Bideng</span>
-            <p>Di derbasbûna gavan de xwendina bideng an dengê hişyariyê yê nerm hilbijêrin.</p>
             <div class="pill-row" id="audioModeRow">
               <button class="pill-btn active" type="button" data-audio="voice">Xwendina Bideng</button>
               <button class="pill-btn" type="button" data-audio="chime">Dengê Derbasbûnê</button>
@@ -717,7 +740,6 @@
 
           <div class="info-box">
             <span class="setting-label">Leza Herikîna Xweser</span>
-            <p>Dema bişkoka Lêbide (▶) çalak be, leza derbasbûna gava din diyar bikin.</p>
             <div class="pill-row" id="speedSettingRow">
               <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
               <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
@@ -728,7 +750,6 @@
 
           <div class="info-box">
             <span class="setting-label">Qatên Xuyangê</span>
-            <p>Hilbijêrin ka di ekrana gavên nimêjê de kîjan nivîs werin nîşandan.</p>
             <div class="toggle-list">
               <div class="toggle-row">
                 <span class="toggle-text">Xwendina Erebî</span>
@@ -789,8 +810,8 @@ window.NAMAZ_I18N = {
     vakitlerTitle: "Demên Nimêjê",
     kayitEyebrow: "Şopandina bi Xalan",
     kayitTitle: "Ekrana Tomarkirina Nimêjê",
-    settingsEyebrow: "Vebijark",
-    settingsTitle: "Mîhengên Xuyang û Dengî"
+    settingsEyebrow: "Mîheng",
+    settingsTitle: "Agahî, Alarm û Xuyang"
   },
 
   texts: {

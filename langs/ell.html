@@ -421,25 +421,43 @@
         </section>
 
         <section id="egitimciView" class="view hidden" aria-label="Οδηγός Εκπαιδευτικού και Γονέα">
-          <div class="abdest-header-card">
-            <div>
-              <div class="abdest-header-kicker">ΣΥΣΤΗΜΑ ΠΑΡΑΚΟΛΟΥΘΗΣΗΣ ΕΚΠΑΙΔΕΥΤΙΚΟΥ &amp; ΓΟΝΕΑ</div>
-              <h2 class="abdest-header-title">Σελίδα Εκπαιδευτικού &amp; Γονέα</h2>
-              <p class="abdest-header-desc">Δεν απαιτείται ξεχωριστός κωδικός πρόσβασης σελίδας. Ο 10ψήφιος προσωπικός αριθμός ανήκει μόνο στον χρήστη και στον εκπαιδευτικό ή γονέα με τον οποίο τον μοιράζεται. Εισαγάγετε τον 10ψήφιο κωδικό παρακάτω για να δείτε τις προσευχές, τις ώρες, τους βαθμούς και το σύνολο του μαθητή ή του παιδιού σας και να δημιουργήσετε αναφορά PDF.</p>
-            </div>
-            <div class="egitimci-avatar-badge" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
+          <div class="info-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduIntroAccBody">
+              <div class="edu-accordion-head-text">
+                <div class="abdest-header-kicker">ΣΥΣΤΗΜΑ ΠΑΡΑΚΟΛΟΥΘΗΣΗΣ ΕΚΠΑΙΔΕΥΤΙΚΟΥ &amp; ΓΟΝΕΑ</div>
+                <h2 class="abdest-header-title">Διαβάστε</h2>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduIntroAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p class="abdest-header-desc" style="margin:0;">Δεν απαιτείται ξεχωριστός κωδικός πρόσβασης σελίδας. Ο 10ψήφιος προσωπικός αριθμός ανήκει μόνο στον χρήστη και στον εκπαιδευτικό ή γονέα με τον οποίο τον μοιράζεται. Εισαγάγετε τον 10ψήφιο κωδικό παρακάτω για να δείτε τις προσευχές, τις ώρες, τους βαθμούς και το σύνολο του μαθητή ή του παιδιού σας και να δημιουργήσετε αναφορά PDF.</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="info-box attention-box">
-            <span class="setting-label" style="color:var(--primary);">Προσοχή</span>
-            <p style="margin:0;">Όσοι προσεύχονται χωρίς τη βοήθεια της εφαρμογής μπορούν επίσης να συγκεντρώνουν βαθμούς μεταβαίνοντας απευθείας στο τελευταίο βήμα από την καρτέλα <strong>Βήματα</strong> σε οποιαδήποτε σελίδα προσευχής για να συμπληρώσουν τη φόρμα καταγραφής. Επομένως, η συμπλήρωση της φόρμας δεν σημαίνει απαραίτητα ότι η προσευχή εκτελέστηκε βήμα-βήμα με την εφαρμογή.</p>
+          <div class="info-box attention-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduAttentionAccBody">
+              <span class="setting-label edu-accordion-title-accent">Προσοχή</span>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduAttentionAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p style="margin:0;">Όσοι προσεύχονται χωρίς τη βοήθεια της εφαρμογής μπορούν επίσης να συγκεντρώνουν βαθμούς μεταβαίνοντας απευθείας στο τελευταίο βήμα από την καρτέλα <strong>Βήματα</strong> σε οποιαδήποτε σελίδα προσευχής για να συμπληρώσουν τη φόρμα καταγραφής. Επομένως, η συμπλήρωση της φόρμας δεν σημαίνει απαραίτητα ότι η προσευχή εκτελέστηκε βήμα-βήμα με την εφαρμογή.</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="info-box">
@@ -489,7 +507,6 @@
         <section id="vakitlerView" class="view hidden" aria-label="Ώρες Προσευχής">
           <div class="info-box">
             <span class="setting-label">Επιλογή Τοποθεσίας (Χώρα / Περιφέρεια / Πόλη)</span>
-            <p>Επιλέξτε οποιαδήποτε χώρα, περιφέρεια ή πόλη παγκοσμίως ή χρησιμοποιήστε το πεδίο αναζήτησης για να βρείτε άμεσα την τοποθεσία σας.</p>
             <div class="vakit-search-wrap">
               <label class="form-label" for="vakitSearchInput">Γρήγορη Παγκόσμια Αναζήτηση (Περιφέρεια / Πόλη)</label>
               <div class="vakit-search-row">
@@ -520,14 +537,25 @@
             <div id="vakitTzPill" class="tz-meta-pill">Ζώνη Ώρας: Europe/Athens</div>
           </div>
 
-          <div class="info-box">
-            <div class="vakit-times-header">
-              <div>
-                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">Ημερήσιες Ώρες Προσευχής</span>
-                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+          <div class="info-box edu-accordion-card vakit-daily-accordion" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="vakitDailyAccBody">
+              <div class="edu-accordion-head-text">
+                <span class="abdest-header-kicker vakit-daily-acc-kicker">Ημερήσιες Ώρες Προσευχής</span>
+                <span class="setting-label vakit-daily-acc-title" id="vakitLocationHeading">Ημερήσιες Ώρες Προσευχής</span>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="vakitDailyAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <div id="vakitTimesList" class="vakit-times-list"></div>
+                </div>
               </div>
             </div>
-            <div id="vakitTimesList" class="vakit-times-list"></div>
           </div>
         </section>
 
@@ -681,13 +709,11 @@
         <section id="settingsView" class="view hidden" aria-label="Ρυθμίσεις">
           <div class="info-box">
             <span class="setting-label">Γλώσσα Εφαρμογής / Language</span>
-            <p>Επιλέξτε τη γλώσσα της εφαρμογής. Θα συνεχίσετε από τη σελίδα στην οποία βρίσκεστε.</p>
             <div class="pill-row" id="langRow"></div>
           </div>
 
           <div class="info-box">
             <span class="setting-label">Θέμα (Εμφάνιση)</span>
-            <p>Επιλέξτε φωτεινή ή σκοτεινή (νυχτερινή) λειτουργία.</p>
             <div class="pill-row" id="themeRow">
               <button class="pill-btn active" type="button" data-theme="light">Φωτεινό</button>
               <button class="pill-btn" type="button" data-theme="dark">Νυχτερινό</button>
@@ -696,7 +722,6 @@
 
           <div class="info-box">
             <span class="setting-label">Επιλογή Φύλου</span>
-            <p>Οι εικονογραφήσεις των στάσεων προσευχής προσαρμόζονται ανάλογα με την επιλογή σας.</p>
             <div class="pill-row" id="genderRow">
               <button class="pill-btn active" type="button" data-gender="e">Άνδρας</button>
               <button class="pill-btn" type="button" data-gender="k">Γυναίκα</button>
@@ -705,7 +730,6 @@
 
           <div class="info-box">
             <span class="setting-label">Μέγεθος Γραμματοσειράς</span>
-            <p>Ρυθμίστε το μέγεθος των γραμμών προφοράς και ελληνικής μετάφρασης.</p>
             <div class="pill-row" id="fontScaleRow">
               <button class="pill-btn" type="button" data-scale="0.9">Μικρό</button>
               <button class="pill-btn active" type="button" data-scale="1">Κανονικό</button>
@@ -715,7 +739,6 @@
 
           <div class="info-box">
             <span class="setting-label">Ηχητικός Οδηγός</span>
-            <p>Επιλέξτε φωνητική ανάγνωση ή απαλό ήχο μετάβασης μεταξύ των βημάτων.</p>
             <div class="pill-row" id="audioModeRow">
               <button class="pill-btn active" type="button" data-audio="voice">Φωνητική Ανάγνωση</button>
               <button class="pill-btn" type="button" data-audio="chime">Ήχος Μετάβασης</button>
@@ -725,7 +748,6 @@
 
           <div class="info-box">
             <span class="setting-label">Ταχύτητα Αυτόματης Ροής</span>
-            <p>Ορίστε την ταχύτητα μετάβασης στο επόμενο βήμα όταν είναι ενεργή η αναπαραγωγή (▶).</p>
             <div class="pill-row" id="speedSettingRow">
               <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
               <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
@@ -736,7 +758,6 @@
 
           <div class="info-box">
             <span class="setting-label">Επίπεδα Κειμένου</span>
-            <p>Επιλέξτε ποια κείμενα θα εμφανίζονται στην οθόνη βημάτων της προσευχής.</p>
             <div class="toggle-list">
               <div class="toggle-row">
                 <span class="toggle-text">Αραβικό Κείμενο</span>
@@ -817,8 +838,8 @@ window.NAMAZ_I18N = {
     "vakitlerTitle": "Ώρες Προσευχής",
     "kayitEyebrow": "Παρακολούθηση Βαθμών",
     "kayitTitle": "Καταγραφή Προσευχής",
-    "settingsEyebrow": "Προτιμήσεις",
-    "settingsTitle": "Εμφάνιση & Ήχος"
+    "settingsEyebrow": "Ρυθμίσεις",
+    "settingsTitle": "Ειδοποιήσεις, Ξυπνητήρι & Όψη"
   },
   "texts": {
     "tekbir": {

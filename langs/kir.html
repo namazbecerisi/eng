@@ -421,25 +421,43 @@
         </section>
 
         <section id="egitimciView" class="view hidden" aria-label="Мугалим жана ата-эне колдонмосу">
-          <div class="abdest-header-card">
-            <div>
-              <div class="abdest-header-kicker">МУГАЛИМ ЖАНА АТА-ЭНЕ КӨЗӨМӨЛ СИСТЕМАСЫ</div>
-              <h2 class="abdest-header-title">Мугалим жана ата-эне барагы</h2>
-              <p class="abdest-header-desc">Бул системада бөлөк барак сырсөзү жок. Колдонуучуга берилген 10 орундуу жеке номер колдонуучунун өзүндө жана ал бөлүшкөн мугалим же ата-энеде гана болот. Төмөнгө 10 орундуу номерди киргизүү менен окуучуңуздун/балаңыздын окуган намаздарын, сааттарын, упайларын жана жалпы упайын көрүп, PDF отчёт түзө аласыз.</p>
-            </div>
-            <div class="egitimci-avatar-badge" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
+          <div class="info-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduIntroAccBody">
+              <div class="edu-accordion-head-text">
+                <div class="abdest-header-kicker">МУГАЛИМ ЖАНА АТА-ЭНЕ КӨЗӨМӨЛ СИСТЕМАСЫ</div>
+                <h2 class="abdest-header-title">Окуп чыгыңыз</h2>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduIntroAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p class="abdest-header-desc" style="margin:0;">Бул системада бөлөк барак сырсөзү жок. Колдонуучуга берилген 10 орундуу жеке номер колдонуучунун өзүндө жана ал бөлүшкөн мугалим же ата-энеде гана болот. Төмөнгө 10 орундуу номерди киргизүү менен окуучуңуздун/балаңыздын окуган намаздарын, сааттарын, упайларын жана жалпы упайын көрүп, PDF отчёт түзө аласыз.</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="info-box attention-box">
-            <span class="setting-label" style="color:var(--primary);">Көңүл буруңуз</span>
-            <p style="margin:0;">Колдонмону колдонбой намаз окугандар да упай топтоо үчүн каалаган намаз барагындагы <strong>Кадамдар</strong> бөлүмүнөн түз эле акыркы кадамга өтүп, каттоо формасын толтура алышат. Ошондуктан форманын толтурулушу намаз колдонмонун коштоосунда кадам-кадам окулду дегенди билдирбейт.</p>
+          <div class="info-box attention-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduAttentionAccBody">
+              <span class="setting-label edu-accordion-title-accent">Көңүл буруңуз</span>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduAttentionAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p style="margin:0;">Колдонмону колдонбой намаз окугандар да упай топтоо үчүн каалаган намаз барагындагы <strong>Кадамдар</strong> бөлүмүнөн түз эле акыркы кадамга өтүп, каттоо формасын толтура алышат. Ошондуктан форманын толтурулушу намаз колдонмонун коштоосунда кадам-кадам окулду дегенди билдирбейт.</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="info-box">
@@ -489,7 +507,6 @@
         <section id="vakitlerView" class="view hidden" aria-label="Намаз убакыттары">
           <div class="info-box">
             <span class="setting-label">Жайгашкан жерди тандоо (Өлкө / Облус / Шаар / Дүйнө жүзү)</span>
-            <p>Дүйнө жүзүндөгү бардык өлкөлөрдөн, облустардан жана шаарлардан тандап же издөө талаасы аркылуу каалаган жерди дароо таба аласыз.</p>
             <div class="vakit-search-wrap">
               <label class="form-label" for="vakitSearchInput">Дүйнө боюнча тез издөө (Облус / Район / Шаар)</label>
               <div class="vakit-search-row">
@@ -520,14 +537,25 @@
             <div id="vakitTzPill" class="tz-meta-pill">Убакыт алкагы: Asia/Bishkek</div>
           </div>
 
-          <div class="info-box">
-            <div class="vakit-times-header">
-              <div>
-                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">Күнүмдүк намаз убакыттары</span>
-                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+          <div class="info-box edu-accordion-card vakit-daily-accordion" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="vakitDailyAccBody">
+              <div class="edu-accordion-head-text">
+                <span class="abdest-header-kicker vakit-daily-acc-kicker">Күнүмдүк намаз убакыттары</span>
+                <span class="setting-label vakit-daily-acc-title" id="vakitLocationHeading">Күнүмдүк намаз убакыттары</span>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="vakitDailyAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <div id="vakitTimesList" class="vakit-times-list"></div>
+                </div>
               </div>
             </div>
-            <div id="vakitTimesList" class="vakit-times-list"></div>
           </div>
         </section>
 
@@ -681,13 +709,11 @@
         <section id="settingsView" class="view hidden" aria-label="Жөндөөлөр">
           <div class="info-box">
             <span class="setting-label">Колдонмонун тили / Language</span>
-            <p>Колдонмонун тилин тандаңыз. Тил өзгөргөндө турган барагыңызда улантасыз.</p>
             <div class="pill-row" id="langRow"></div>
           </div>
 
           <div class="info-box">
             <span class="setting-label">Тема (Көрүнүш)</span>
-            <p>Жарык тема же караңгы (түнкү) режимди тандаңыз.</p>
             <div class="pill-row" id="themeRow">
               <button class="pill-btn active" type="button" data-theme="light">Жарык режим</button>
               <button class="pill-btn" type="button" data-theme="dark">Түнкү режим</button>
@@ -696,7 +722,6 @@
 
           <div class="info-box">
             <span class="setting-label">Жынысты Тандоо</span>
-            <p>Намаз кыймылдарынын сүрөттөрү сиз тандаган жыныска жараша көрсөтүлөт.</p>
             <div class="pill-row" id="genderRow">
               <button class="pill-btn active" type="button" data-gender="e">Эркек</button>
               <button class="pill-btn" type="button" data-gender="k">Аял</button>
@@ -705,7 +730,6 @@
 
           <div class="info-box">
             <span class="setting-label">Ариптин өлчөмү</span>
-            <p>Окулуш жана кыргызча маани саптарынын өлчөмүн тууралаңыз.</p>
             <div class="pill-row" id="fontScaleRow">
               <button class="pill-btn" type="button" data-scale="0.9">Кичине</button>
               <button class="pill-btn active" type="button" data-scale="1">Орточо</button>
@@ -715,7 +739,6 @@
 
           <div class="info-box">
             <span class="setting-label">Үндүү жетекчи</span>
-            <p>Кадамдар алмашканда үн менен окуу же жумшак эскертүү үнүн тандаңыз.</p>
             <div class="pill-row" id="audioModeRow">
               <button class="pill-btn active" type="button" data-audio="voice">Үндүү окуу</button>
               <button class="pill-btn" type="button" data-audio="chime">Өтүү үнү</button>
@@ -725,7 +748,6 @@
 
           <div class="info-box">
             <span class="setting-label">Автоматтык өтүү ылдамдыгы</span>
-            <p>Ойнотуу (▶) баскычы күйүп турганда кийинки кадамга өтүү ылдамдыгын белгилеңиз.</p>
             <div class="pill-row" id="speedSettingRow">
               <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
               <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
@@ -736,7 +758,6 @@
 
           <div class="info-box">
             <span class="setting-label">Көрүнүш катмарлары</span>
-            <p>Намаз кадамы экранында кайсы тексттер көрсөтүлөрүн тандаңыз.</p>
             <div class="toggle-list">
               <div class="toggle-row">
                 <span class="toggle-text">Арабча жазылышы</span>
@@ -817,8 +838,8 @@ window.NAMAZ_I18N = {
     "vakitlerTitle": "Намаз убакыттары",
     "kayitEyebrow": "Упайлуу көзөмөл",
     "kayitTitle": "Намаз каттоо экраны",
-    "settingsEyebrow": "Тандоолор",
-    "settingsTitle": "Көрүнүш жана үн жөндөөлөрү"
+    "settingsEyebrow": "Жөндөөлөр",
+    "settingsTitle": "Билдирме, ойготкуч жана көрүнүш"
   },
   "texts": {
     "tekbir": {

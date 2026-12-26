@@ -421,25 +421,43 @@
         </section>
 
         <section id="egitimciView" class="view hidden" aria-label="Vodič za odgajatelje i roditelje">
-          <div class="abdest-header-card">
-            <div>
-              <div class="abdest-header-kicker">SUSTAV PRAĆENJA ZA ODGAJATELJE I RODITELJE</div>
-              <h2 class="abdest-header-title">Stranica za odgajatelje i roditelje</h2>
-              <p class="abdest-header-desc">Ovaj sustav nema zasebnu lozinku za stranicu. 10-znamenkasti osobni broj dodijeljen korisniku posjeduje samo korisnik te učitelj ili roditelj s kojim ga je podijelio. Unosom 10-znamenkastog broja u nastavku možete pregledati klanjane namaze, vremena, bodove i ukupne bodove svojeg učenika ili djeteta te izraditi PDF izvješće.</p>
-            </div>
-            <div class="egitimci-avatar-badge" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
+          <div class="info-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduIntroAccBody">
+              <div class="edu-accordion-head-text">
+                <div class="abdest-header-kicker">SUSTAV PRAĆENJA ZA ODGAJATELJE I RODITELJE</div>
+                <h2 class="abdest-header-title">Pročitajte</h2>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduIntroAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p class="abdest-header-desc" style="margin:0;">Ovaj sustav nema zasebnu lozinku za stranicu. 10-znamenkasti osobni broj dodijeljen korisniku posjeduje samo korisnik te učitelj ili roditelj s kojim ga je podijelio. Unosom 10-znamenkastog broja u nastavku možete pregledati klanjane namaze, vremena, bodove i ukupne bodove svojeg učenika ili djeteta te izraditi PDF izvješće.</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="info-box attention-box">
-            <span class="setting-label" style="color:var(--primary);">Pozor</span>
-            <p style="margin:0;">Osobe koje klanjaju namaz bez upotrebe aplikacije također mogu prikupljati bodove tako da na bilo kojoj stranici namaza putem kartice <strong>Koraci</strong> prijeđu izravno na posljednji korak i ispune obrazac za zapis. Stoga ispunjavanje obrasca ne znači nužno da je namaz klanjan korak po korak uz aplikaciju.</p>
+          <div class="info-box attention-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduAttentionAccBody">
+              <span class="setting-label edu-accordion-title-accent">Pozor</span>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduAttentionAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p style="margin:0;">Osobe koje klanjaju namaz bez upotrebe aplikacije također mogu prikupljati bodove tako da na bilo kojoj stranici namaza putem kartice <strong>Koraci</strong> prijeđu izravno na posljednji korak i ispune obrazac za zapis. Stoga ispunjavanje obrasca ne znači nužno da je namaz klanjan korak po korak uz aplikaciju.</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="info-box">
@@ -489,7 +507,6 @@
         <section id="vakitlerView" class="view hidden" aria-label="Namaska vremena">
           <div class="info-box">
             <span class="setting-label">Odabir lokacije (Država / Regija / Grad / Cijeli svijet)</span>
-            <p>Možete birati između svih država i gradova diljem svijeta ili odmah pronaći bilo koje mjesto pomoću okvira za pretraživanje.</p>
             <div class="vakit-search-wrap">
               <label class="form-label" for="vakitSearchInput">Brza pretraga lokacije u svijetu (Regija / Grad / Mjesto)</label>
               <div class="vakit-search-row">
@@ -520,14 +537,25 @@
             <div id="vakitTzPill" class="tz-meta-pill">Vremenska zona: Europe/Zagreb</div>
           </div>
 
-          <div class="info-box">
-            <div class="vakit-times-header">
-              <div>
-                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">Dnevna namaska vremena</span>
-                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+          <div class="info-box edu-accordion-card vakit-daily-accordion" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="vakitDailyAccBody">
+              <div class="edu-accordion-head-text">
+                <span class="abdest-header-kicker vakit-daily-acc-kicker">Dnevna namaska vremena</span>
+                <span class="setting-label vakit-daily-acc-title" id="vakitLocationHeading">Dnevna namaska vremena</span>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="vakitDailyAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <div id="vakitTimesList" class="vakit-times-list"></div>
+                </div>
               </div>
             </div>
-            <div id="vakitTimesList" class="vakit-times-list"></div>
           </div>
         </section>
 
@@ -681,13 +709,11 @@
         <section id="settingsView" class="view hidden" aria-label="Postavke">
           <div class="info-box">
             <span class="setting-label">Jezik aplikacije / Language</span>
-            <p>Odaberite jezik aplikacije. Nakon promjene jezika nastavljate na stranici na kojoj se nalazite.</p>
             <div class="pill-row" id="langRow"></div>
           </div>
 
           <div class="info-box">
             <span class="setting-label">Tema (Izgled)</span>
-            <p>Odaberite svijetlu temu ili tamni (noćni) način prikaza.</p>
             <div class="pill-row" id="themeRow">
               <button class="pill-btn active" type="button" data-theme="light">Svijetli način</button>
               <button class="pill-btn" type="button" data-theme="dark">Noćni način</button>
@@ -696,7 +722,6 @@
 
           <div class="info-box">
             <span class="setting-label">Odabir Spola</span>
-            <p>Prikazi položaja u namazu prilagođavaju se odabranom spolu.</p>
             <div class="pill-row" id="genderRow">
               <button class="pill-btn active" type="button" data-gender="e">Muškarac</button>
               <button class="pill-btn" type="button" data-gender="k">Žena</button>
@@ -705,7 +730,6 @@
 
           <div class="info-box">
             <span class="setting-label">Veličina teksta</span>
-            <p>Prilagodite veličinu redaka za izgovor i hrvatski prijevod.</p>
             <div class="pill-row" id="fontScaleRow">
               <button class="pill-btn" type="button" data-scale="0.9">Mala</button>
               <button class="pill-btn active" type="button" data-scale="1">Normalna</button>
@@ -715,7 +739,6 @@
 
           <div class="info-box">
             <span class="setting-label">Glasovni vodič</span>
-            <p>Odaberite glasovno čitanje ili blagi zvučni signal pri prijelazu na sljedeći korak.</p>
             <div class="pill-row" id="audioModeRow">
               <button class="pill-btn active" type="button" data-audio="voice">Glasovno čitanje</button>
               <button class="pill-btn" type="button" data-audio="chime">Zvuk prijelaza</button>
@@ -725,7 +748,6 @@
 
           <div class="info-box">
             <span class="setting-label">Brzina automatskog tijeka</span>
-            <p>Odredite brzinu prelaska na sljedeći korak dok je gumb za reprodukciju (▶) aktivan.</p>
             <div class="pill-row" id="speedSettingRow">
               <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
               <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
@@ -736,7 +758,6 @@
 
           <div class="info-box">
             <span class="setting-label">Slojevi prikaza</span>
-            <p>Odaberite koji će se tekstovi prikazivati na zaslonu koraka namaza.</p>
             <div class="toggle-list">
               <div class="toggle-row">
                 <span class="toggle-text">Arapski tekst</span>
@@ -818,7 +839,7 @@ window.NAMAZ_I18N = {
     "kayitEyebrow": "Praćenje s bodovima",
     "kayitTitle": "Zapis namaza",
     "settingsEyebrow": "Postavke",
-    "settingsTitle": "Izgled i postavke zvuka"
+    "settingsTitle": "Obavijesti, alarm i izgled"
   },
   "texts": {
     "tekbir": {

@@ -421,25 +421,43 @@
         </section>
 
         <section id="egitimciView" class="view hidden" aria-label="Müəllim və Valideyn Bələdçisi">
-          <div class="abdest-header-card">
-            <div>
-              <div class="abdest-header-kicker">MÜƏLLİM VƏ VALİDEYN İZLƏMƏ SİSTEMİ</div>
-              <h2 class="abdest-header-title">Müəllim və Valideyn Səhifəsi</h2>
-              <p class="abdest-header-desc">Bu sistemdə ayrıca səhifə şifrəsi yoxdur. İstifadəçiyə verilən 10 rəqəmli şəxsi nömrə yalnız istifadəçidə və onun paylaşdığı müəllim və ya valideyndə olur. Aşağıya 10 rəqəmli nömrəni daxil edərək şagirdinizin/övladınızın qıldığı namazları, saatlarını, xallarını və ümumi xalını görə, PDF hesabatı yarada bilərsiniz.</p>
-            </div>
-            <div class="egitimci-avatar-badge" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
+          <div class="info-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduIntroAccBody">
+              <div class="edu-accordion-head-text">
+                <div class="abdest-header-kicker">MÜƏLLİM VƏ VALİDEYN İZLƏMƏ SİSTEMİ</div>
+                <h2 class="abdest-header-title">Oxuyun</h2>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduIntroAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p class="abdest-header-desc" style="margin:0;">Bu sistemdə ayrıca səhifə şifrəsi yoxdur. İstifadəçiyə verilən 10 rəqəmli şəxsi nömrə yalnız istifadəçidə və onun paylaşdığı müəllim və ya valideyndə olur. Aşağıya 10 rəqəmli nömrəni daxil edərək şagirdinizin/övladınızın qıldığı namazları, saatlarını, xallarını və ümumi xalını görə, PDF hesabatı yarada bilərsiniz.</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="info-box attention-box">
-            <span class="setting-label" style="color:var(--primary);">Diqqət</span>
-            <p style="margin:0;">Tətbiqdən istifadə etmədən namaz qılanlar da xal toplamaq üçün istənilən namaz səhifəsindəki <strong>Addımlar</strong> bölməsindən birbaşa son addıma keçərək qeydiyyat formasını doldura bilərlər. Buna görə formanın doldurulması namazın tətbiq vasitəsilə addım-addım qılındığı anlamına gəlmir.</p>
+          <div class="info-box attention-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduAttentionAccBody">
+              <span class="setting-label edu-accordion-title-accent">Diqqət</span>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduAttentionAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p style="margin:0;">Tətbiqdən istifadə etmədən namaz qılanlar da xal toplamaq üçün istənilən namaz səhifəsindəki <strong>Addımlar</strong> bölməsindən birbaşa son addıma keçərək qeydiyyat formasını doldura bilərlər. Buna görə formanın doldurulması namazın tətbiq vasitəsilə addım-addım qılındığı anlamına gəlmir.</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="info-box">
@@ -489,7 +507,6 @@
         <section id="vakitlerView" class="view hidden" aria-label="Namaz Vaxtları">
           <div class="info-box">
             <span class="setting-label">Məkan Seçimi (Ölkə / Bölgə / Şəhər / Dünya Üzrə)</span>
-            <p>Dünya üzrə bütün ölkə və şəhərlərdən seçim edə, yaxud axtarış xanası ilə istədiyiniz yaşayış məntəqəsini anında tapa bilərsiniz.</p>
             <div class="vakit-search-wrap">
               <label class="form-label" for="vakitSearchInput">Dünya Üzrə Sürətli Məkan Axtarışı (Bölgə / Rayon / Şəhər)</label>
               <div class="vakit-search-row">
@@ -520,14 +537,25 @@
             <div id="vakitTzPill" class="tz-meta-pill">Saat Qurşağı: Asia/Baku</div>
           </div>
 
-          <div class="info-box">
-            <div class="vakit-times-header">
-              <div>
-                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">Gündəlik Namaz Vaxtları</span>
-                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+          <div class="info-box edu-accordion-card vakit-daily-accordion" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="vakitDailyAccBody">
+              <div class="edu-accordion-head-text">
+                <span class="abdest-header-kicker vakit-daily-acc-kicker">Gündəlik Namaz Vaxtları</span>
+                <span class="setting-label vakit-daily-acc-title" id="vakitLocationHeading">Gündəlik Namaz Vaxtları</span>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="vakitDailyAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <div id="vakitTimesList" class="vakit-times-list"></div>
+                </div>
               </div>
             </div>
-            <div id="vakitTimesList" class="vakit-times-list"></div>
           </div>
         </section>
 
@@ -681,13 +709,11 @@
         <section id="settingsView" class="view hidden" aria-label="Ayarlar">
           <div class="info-box">
             <span class="setting-label">Tətbiq Dili / Language</span>
-            <p>Tətbiq dilini seçin. Dil dəyişdikdə olduğunuz səhifədə davam edirsiniz.</p>
             <div class="pill-row" id="langRow"></div>
           </div>
 
           <div class="info-box">
             <span class="setting-label">Mövzu (Görünüş)</span>
-            <p>Açıq mövzu və ya qaranlıq (gecə) rejim seçimini edin.</p>
             <div class="pill-row" id="themeRow">
               <button class="pill-btn active" type="button" data-theme="light">Açıq Rejim</button>
               <button class="pill-btn" type="button" data-theme="dark">Gecə Rejimi</button>
@@ -696,7 +722,6 @@
 
           <div class="info-box">
             <span class="setting-label">Cins Seçin</span>
-            <p>Namaz vəziyyəti təsvirləri seçdiyiniz cinsə uyğun göstərilir.</p>
             <div class="pill-row" id="genderRow">
               <button class="pill-btn active" type="button" data-gender="e">Kişi</button>
               <button class="pill-btn" type="button" data-gender="k">Qadın</button>
@@ -705,7 +730,6 @@
 
           <div class="info-box">
             <span class="setting-label">Yazı Ölçüsü</span>
-            <p>Oxunuş və Azərbaycan dilində məna sətirlərinin ölçüsünü tənzimləyin.</p>
             <div class="pill-row" id="fontScaleRow">
               <button class="pill-btn" type="button" data-scale="0.9">Kiçik</button>
               <button class="pill-btn active" type="button" data-scale="1">Normal</button>
@@ -715,7 +739,6 @@
 
           <div class="info-box">
             <span class="setting-label">Səsli Bələdçi</span>
-            <p>Addım keçidlərində səsli oxunuş və ya yumşaq xəbərdarlıq səsi seçimini edin.</p>
             <div class="pill-row" id="audioModeRow">
               <button class="pill-btn active" type="button" data-audio="voice">Səsli Oxunuş</button>
               <button class="pill-btn" type="button" data-audio="chime">Keçid Səsi</button>
@@ -725,7 +748,6 @@
 
           <div class="info-box">
             <span class="setting-label">Avtomatik Axın Sürəti</span>
-            <p>Oynat (▶) düyməsi aktiv ikən növbəti addıma keçid sürətini müəyyənləşdirin.</p>
             <div class="pill-row" id="speedSettingRow">
               <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
               <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
@@ -736,7 +758,6 @@
 
           <div class="info-box">
             <span class="setting-label">Görünüş Qatları</span>
-            <p>Namaz addımı ekranında hansı mətnlərin göstəriləcəyini seçin.</p>
             <div class="toggle-list">
               <div class="toggle-row">
                 <span class="toggle-text">Ərəbcə Oxunuş</span>
@@ -817,8 +838,8 @@ window.NAMAZ_I18N = {
     "vakitlerTitle": "Namaz Vaxtları",
     "kayitEyebrow": "Xallı İzləmə",
     "kayitTitle": "Namaz Qeydiyyat Ekranı",
-    "settingsEyebrow": "Seçimlər",
-    "settingsTitle": "Görünüş və Səs Ayarları"
+    "settingsEyebrow": "Ayarlar",
+    "settingsTitle": "Bildiriş, Zəngli Saat və Görünüş"
   },
   "texts": {
     "tekbir": {

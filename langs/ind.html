@@ -421,25 +421,43 @@
         </section>
 
         <section id="egitimciView" class="view hidden" aria-label="Panduan Pendidik dan Orang Tua">
-          <div class="abdest-header-card">
-            <div>
-              <div class="abdest-header-kicker">SISTEM PEMANTAUAN PENDIDIK DAN ORANG TUA</div>
-              <h2 class="abdest-header-title">Halaman Pendidik dan Orang Tua</h2>
-              <p class="abdest-header-desc">Sistem ini tidak menggunakan kata sandi halaman terpisah. Nomor pribadi 10 digit yang diberikan kepada pengguna hanya dimiliki oleh pengguna dan guru atau orang tua yang dibagikan nomor tersebut. Dengan memasukkan nomor 10 digit di bawah ini, Anda dapat melihat salat yang dikerjakan siswa/anak Anda, waktunya, poinnya, total poinnya, serta membuat laporan PDF.</p>
-            </div>
-            <div class="egitimci-avatar-badge" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
+          <div class="info-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduIntroAccBody">
+              <div class="edu-accordion-head-text">
+                <div class="abdest-header-kicker">SISTEM PEMANTAUAN PENDIDIK DAN ORANG TUA</div>
+                <h2 class="abdest-header-title">Harap Dibaca</h2>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduIntroAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p class="abdest-header-desc" style="margin:0;">Sistem ini tidak menggunakan kata sandi halaman terpisah. Nomor pribadi 10 digit yang diberikan kepada pengguna hanya dimiliki oleh pengguna dan guru atau orang tua yang dibagikan nomor tersebut. Dengan memasukkan nomor 10 digit di bawah ini, Anda dapat melihat salat yang dikerjakan siswa/anak Anda, waktunya, poinnya, total poinnya, serta membuat laporan PDF.</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="info-box attention-box">
-            <span class="setting-label" style="color:var(--primary);">Perhatian</span>
-            <p style="margin:0;">Orang yang melaksanakan salat tanpa menggunakan aplikasi juga dapat mengumpulkan poin dengan membuka tab <strong>Langkah</strong> di halaman salat mana pun lalu langsung menuju langkah terakhir untuk mengisi formulir pencatatan. Oleh karena itu, pengisian formulir tidak berarti salat tersebut dikerjakan langkah demi langkah dengan panduan aplikasi.</p>
+          <div class="info-box attention-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduAttentionAccBody">
+              <span class="setting-label edu-accordion-title-accent">Perhatian</span>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduAttentionAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p style="margin:0;">Orang yang melaksanakan salat tanpa menggunakan aplikasi juga dapat mengumpulkan poin dengan membuka tab <strong>Langkah</strong> di halaman salat mana pun lalu langsung menuju langkah terakhir untuk mengisi formulir pencatatan. Oleh karena itu, pengisian formulir tidak berarti salat tersebut dikerjakan langkah demi langkah dengan panduan aplikasi.</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="info-box">
@@ -481,7 +499,6 @@
         <section id="vakitlerView" class="view hidden" aria-label="Waktu Salat">
           <div class="info-box">
             <span class="setting-label">Pilihan Lokasi (Negara / Provinsi / Kota / Seluruh Dunia)</span>
-            <p>Anda dapat memilih dari seluruh 81 provinsi dan 973 distrik di Turki serta semua negara dan kota di seluruh dunia, atau menemukan lokasi yang Anda inginkan dengan cepat melalui kotak pencarian.</p>
             <div class="vakit-search-wrap">
               <label class="form-label" for="vakitSearchInput">Pencarian Cepat Lokasi Dunia (Provinsi / Distrik / Kota)</label>
               <div class="vakit-search-row">
@@ -512,14 +529,25 @@
             <div id="vakitTzPill" class="tz-meta-pill">Zona Waktu: Asia/Jakarta</div>
           </div>
 
-          <div class="info-box">
-            <div class="vakit-times-header">
-              <div>
-                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">Jadwal Waktu Salat Harian</span>
-                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+          <div class="info-box edu-accordion-card vakit-daily-accordion" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="vakitDailyAccBody">
+              <div class="edu-accordion-head-text">
+                <span class="abdest-header-kicker vakit-daily-acc-kicker">Jadwal Waktu Salat Harian</span>
+                <span class="setting-label vakit-daily-acc-title" id="vakitLocationHeading">Jadwal Waktu Salat Harian</span>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="vakitDailyAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <div id="vakitTimesList" class="vakit-times-list"></div>
+                </div>
               </div>
             </div>
-            <div id="vakitTimesList" class="vakit-times-list"></div>
           </div>
         </section>
 
@@ -673,13 +701,11 @@
         <section id="settingsView" class="view hidden" aria-label="Pengaturan">
           <div class="info-box">
             <span class="setting-label">Bahasa Aplikasi / Language</span>
-            <p>Pilih bahasa aplikasi. Saat bahasa diganti, Anda akan tetap melanjutkan dari halaman saat ini.</p>
             <div class="pill-row" id="langRow"></div>
           </div>
 
           <div class="info-box">
             <span class="setting-label">Tema (Tampilan)</span>
-            <p>Pilih tampilan mode terang atau mode gelap (malam).</p>
             <div class="pill-row" id="themeRow">
               <button class="pill-btn active" type="button" data-theme="light">Mode Terang</button>
               <button class="pill-btn" type="button" data-theme="dark">Mode Malam</button>
@@ -688,7 +714,6 @@
 
           <div class="info-box">
             <span class="setting-label">Pilih Jenis Kelamin</span>
-            <p>Ilustrasi gerakan salat akan ditampilkan sesuai jenis kelamin yang Anda pilih.</p>
             <div class="pill-row" id="genderRow">
               <button class="pill-btn active" type="button" data-gender="e">Laki-laki</button>
               <button class="pill-btn" type="button" data-gender="k">Perempuan</button>
@@ -697,7 +722,6 @@
 
           <div class="info-box">
             <span class="setting-label">Ukuran Teks</span>
-            <p>Atur ukuran teks bacaan Latin dan terjemahan.</p>
             <div class="pill-row" id="fontScaleRow">
               <button class="pill-btn" type="button" data-scale="0.9">Kecil</button>
               <button class="pill-btn active" type="button" data-scale="1">Normal</button>
@@ -707,7 +731,6 @@
 
           <div class="info-box">
             <span class="setting-label">Panduan Suara</span>
-            <p>Pilih bacaan bersuara atau bunyi nada lembut saat perpindahan langkah.</p>
             <div class="pill-row" id="audioModeRow">
               <button class="pill-btn active" type="button" data-audio="voice">Bacaan Suara</button>
               <button class="pill-btn" type="button" data-audio="chime">Nada Transisi</button>
@@ -717,7 +740,6 @@
 
           <div class="info-box">
             <span class="setting-label">Kecepatan Alur Otomatis</span>
-            <p>Tentukan kecepatan perpindahan ke langkah berikutnya saat tombol Putar (▶) aktif.</p>
             <div class="pill-row" id="speedSettingRow">
               <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
               <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
@@ -728,7 +750,6 @@
 
           <div class="info-box">
             <span class="setting-label">Lapisan Tampilan Teks</span>
-            <p>Pilih teks apa saja yang ingin ditampilkan pada layar langkah salat.</p>
             <div class="toggle-list">
               <div class="toggle-row">
                 <span class="toggle-text">Teks Arab</span>
@@ -789,8 +810,8 @@ window.NAMAZ_I18N = {
     vakitlerTitle: "Waktu Salat",
     kayitEyebrow: "Pemantauan Berpoin",
     kayitTitle: "Layar Pencatatan Salat",
-    settingsEyebrow: "Preferensi",
-    settingsTitle: "Pengaturan Tampilan dan Suara"
+    settingsEyebrow: "Pengaturan",
+    settingsTitle: "Notifikasi, Alarm & Tampilan"
   },
 
   texts: {

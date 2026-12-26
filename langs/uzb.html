@@ -421,25 +421,43 @@
         </section>
 
         <section id="egitimciView" class="view hidden" aria-label="Ustoz va ota-ona qoʻllanmasi">
-          <div class="abdest-header-card">
-            <div>
-              <div class="abdest-header-kicker">USTOZ VA OTA-ONA KUZATUV TIZIMI</div>
-              <h2 class="abdest-header-title">Ustoz va ota-ona sahifasi</h2>
-              <p class="abdest-header-desc">Ushbu tizimda alohida sahifa paroli yoʻq. Foydalanuvchiga berilgan 10 xonali shaxsiy raqam faqat foydalanuvchida va u ulashgan ustoz yoki ota-onada boʻladi. Quyiga 10 xonali raqamni kiritib, oʻquvchingiz yoki farzandingiz oʻqigan namozlarni, vaqtlarini, ballarini va umumiy ballini koʻrishingiz hamda PDF hisobot yaratishingiz mumkin.</p>
-            </div>
-            <div class="egitimci-avatar-badge" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
+          <div class="info-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduIntroAccBody">
+              <div class="edu-accordion-head-text">
+                <div class="abdest-header-kicker">USTOZ VA OTA-ONA KUZATUV TIZIMI</div>
+                <h2 class="abdest-header-title">Oʻqib chiqing</h2>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduIntroAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p class="abdest-header-desc" style="margin:0;">Ushbu tizimda alohida sahifa paroli yoʻq. Foydalanuvchiga berilgan 10 xonali shaxsiy raqam faqat foydalanuvchida va u ulashgan ustoz yoki ota-onada boʻladi. Quyiga 10 xonali raqamni kiritib, oʻquvchingiz yoki farzandingiz oʻqigan namozlarni, vaqtlarini, ballarini va umumiy ballini koʻrishingiz hamda PDF hisobot yaratishingiz mumkin.</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="info-box attention-box">
-            <span class="setting-label" style="color:var(--primary);">Diqqat</span>
-            <p style="margin:0;">Ilovadan foydalanmasdan namoz oʻqiydiganlar ham ball toʻplash uchun istalgan namoz sahifasidagi <strong>Bosqichlar</strong> boʻlimidan toʻgʻridan-toʻgʻri oxirgi bosqichga oʻtib, qayd shaklini toʻldirishlari mumkin. Shu sababli shaklning toʻldirilishi namoz ilova yordamida bosqichma-bosqich oʻqilganini anglatmaydi.</p>
+          <div class="info-box attention-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduAttentionAccBody">
+              <span class="setting-label edu-accordion-title-accent">Diqqat</span>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduAttentionAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p style="margin:0;">Ilovadan foydalanmasdan namoz oʻqiydiganlar ham ball toʻplash uchun istalgan namoz sahifasidagi <strong>Bosqichlar</strong> boʻlimidan toʻgʻridan-toʻgʻri oxirgi bosqichga oʻtib, qayd shaklini toʻldirishlari mumkin. Shu sababli shaklning toʻldirilishi namoz ilova yordamida bosqichma-bosqich oʻqilganini anglatmaydi.</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="info-box">
@@ -489,7 +507,6 @@
         <section id="vakitlerView" class="view hidden" aria-label="Namoz vaqtlari">
           <div class="info-box">
             <span class="setting-label">Joylashuvni tanlash (Davlat / Viloyat / Tuman / Dunyo boʻylab)</span>
-            <p>Dunyo boʻylab barcha davlat va shaharlar hamda batafsil hududlar roʻyxatidan tanlashingiz yoki qidiruv qutisi orqali kerakli manzilni bir zumda topishingiz mumkin.</p>
             <div class="vakit-search-wrap">
               <label class="form-label" for="vakitSearchInput">Dunyo boʻylab tezkor joylashuv qidiruvi (Viloyat / Tuman / Shahar)</label>
               <div class="vakit-search-row">
@@ -520,14 +537,25 @@
             <div id="vakitTzPill" class="tz-meta-pill">Vaqt mintaqasi: Asia/Tashkent</div>
           </div>
 
-          <div class="info-box">
-            <div class="vakit-times-header">
-              <div>
-                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">Kunlik namoz vaqtlari</span>
-                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+          <div class="info-box edu-accordion-card vakit-daily-accordion" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="vakitDailyAccBody">
+              <div class="edu-accordion-head-text">
+                <span class="abdest-header-kicker vakit-daily-acc-kicker">Kunlik namoz vaqtlari</span>
+                <span class="setting-label vakit-daily-acc-title" id="vakitLocationHeading">Kunlik namoz vaqtlari</span>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="vakitDailyAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <div id="vakitTimesList" class="vakit-times-list"></div>
+                </div>
               </div>
             </div>
-            <div id="vakitTimesList" class="vakit-times-list"></div>
           </div>
         </section>
 
@@ -681,13 +709,11 @@
         <section id="settingsView" class="view hidden" aria-label="Sozlamalar">
           <div class="info-box">
             <span class="setting-label">Ilova tili / Language</span>
-            <p>Ilova tilini tanlang. Til oʻzgarganda siz turgan sahifada davom etasiz.</p>
             <div class="pill-row" id="langRow"></div>
           </div>
 
           <div class="info-box">
             <span class="setting-label">Mavzu (Koʻrinish)</span>
-            <p>Yorugʻ mavzu yoki qorongʻi (tungi) rejimni tanlang.</p>
             <div class="pill-row" id="themeRow">
               <button class="pill-btn active" type="button" data-theme="light">Yorugʻ rejim</button>
               <button class="pill-btn" type="button" data-theme="dark">Tungi rejim</button>
@@ -696,7 +722,6 @@
 
           <div class="info-box">
             <span class="setting-label">Jinsni Tanlash</span>
-            <p>Namoz holatlari rasmlari tanlagan jinsingizga qarab koʻrsatiladi.</p>
             <div class="pill-row" id="genderRow">
               <button class="pill-btn active" type="button" data-gender="e">Erkak</button>
               <button class="pill-btn" type="button" data-gender="k">Ayol</button>
@@ -705,7 +730,6 @@
 
           <div class="info-box">
             <span class="setting-label">Shrift oʻlchami</span>
-            <p>Oʻqilish va oʻzbekcha maʼno satrlarining oʻlchamini sozlang.</p>
             <div class="pill-row" id="fontScaleRow">
               <button class="pill-btn" type="button" data-scale="0.9">Kichik</button>
               <button class="pill-btn active" type="button" data-scale="1">Oddiy</button>
@@ -715,7 +739,6 @@
 
           <div class="info-box">
             <span class="setting-label">Ovozli qoʻllanma</span>
-            <p>Bosqichlar almashganda ovozli oʻqish yoki mayin ogohlantirish ovozini tanlang.</p>
             <div class="pill-row" id="audioModeRow">
               <button class="pill-btn active" type="button" data-audio="voice">Ovozli oʻqish</button>
               <button class="pill-btn" type="button" data-audio="chime">Oʻtish ovozi</button>
@@ -725,7 +748,6 @@
 
           <div class="info-box">
             <span class="setting-label">Avtomatik oʻtish tezligi</span>
-            <p>Ijro (▶) tugmasi faol boʻlganda keyingi bosqichga oʻtish tezligini belgilang.</p>
             <div class="pill-row" id="speedSettingRow">
               <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
               <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
@@ -736,7 +758,6 @@
 
           <div class="info-box">
             <span class="setting-label">Koʻrinish qatlamlari</span>
-            <p>Namoz bosqichi ekranida qaysi matnlar koʻrsatilishini tanlang.</p>
             <div class="toggle-list">
               <div class="toggle-row">
                 <span class="toggle-text">Arabcha matn</span>
@@ -817,8 +838,8 @@ window.NAMAZ_I18N = {
     "vakitlerTitle": "Namoz vaqtlari",
     "kayitEyebrow": "Balli kuzatuv",
     "kayitTitle": "Namoz qayd etish ekrani",
-    "settingsEyebrow": "Afzalliklar",
-    "settingsTitle": "Koʻrinish va ovoz sozlamalari"
+    "settingsEyebrow": "Sozlamalar",
+    "settingsTitle": "Bildirishnoma, budilnik va koʻrinish"
   },
   "texts": {
     "tekbir": {

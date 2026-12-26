@@ -421,25 +421,43 @@
         </section>
 
         <section id="egitimciView" class="view hidden" aria-label="Area Educatori e Genitori">
-          <div class="abdest-header-card">
-            <div>
-              <div class="abdest-header-kicker">SISTEMA DI MONITORAGGIO PER EDUCATORI E GENITORI</div>
-              <h2 class="abdest-header-title">Pagina Educatori e Genitori</h2>
-              <p class="abdest-header-desc">Questo sistema non prevede una password di pagina separata. Il codice personale a 10 cifre assegnato all'utente è noto solo all'utente stesso e all'insegnante o genitore con cui decide di condividerlo. Inserendo qui sotto il codice a 10 cifre puoi visualizzare le preghiere svolte dal tuo studente o figlio, gli orari, i punteggi e il punteggio totale, oltre a generare un rapporto PDF.</p>
-            </div>
-            <div class="egitimci-avatar-badge" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
+          <div class="info-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduIntroAccBody">
+              <div class="edu-accordion-head-text">
+                <div class="abdest-header-kicker">SISTEMA DI MONITORAGGIO PER EDUCATORI E GENITORI</div>
+                <h2 class="abdest-header-title">Leggere</h2>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduIntroAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p class="abdest-header-desc" style="margin:0;">Questo sistema non prevede una password di pagina separata. Il codice personale a 10 cifre assegnato all'utente è noto solo all'utente stesso e all'insegnante o genitore con cui decide di condividerlo. Inserendo qui sotto il codice a 10 cifre puoi visualizzare le preghiere svolte dal tuo studente o figlio, gli orari, i punteggi e il punteggio totale, oltre a generare un rapporto PDF.</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="info-box attention-box">
-            <span class="setting-label" style="color:var(--primary);">Attenzione</span>
-            <p style="margin:0;">Anche chi prega senza usare la guida dell'app può raccogliere punti aprendo la scheda <strong>Passi</strong> di una preghiera, passando direttamente all'ultimo passo e compilando il modulo di registrazione. La compilazione del modulo non implica quindi che la preghiera sia stata eseguita passo dopo passo con l'app.</p>
+          <div class="info-box attention-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduAttentionAccBody">
+              <span class="setting-label edu-accordion-title-accent">Attenzione</span>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduAttentionAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p style="margin:0;">Anche chi prega senza usare la guida dell'app può raccogliere punti aprendo la scheda <strong>Passi</strong> di una preghiera, passando direttamente all'ultimo passo e compilando il modulo di registrazione. La compilazione del modulo non implica quindi che la preghiera sia stata eseguita passo dopo passo con l'app.</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="info-box">
@@ -489,7 +507,6 @@
         <section id="vakitlerView" class="view hidden" aria-label="Orari di Preghiera">
           <div class="info-box">
             <span class="setting-label">Scelta della Posizione (Paese / Regione / Città / Mondo)</span>
-            <p>Puoi selezionare qualsiasi Paese e città nel mondo (incluse tutte le 81 province e 973 distretti della Turchia) oppure trovare subito la tua località tramite la casella di ricerca.</p>
             <div class="vakit-search-wrap">
               <label class="form-label" for="vakitSearchInput">Ricerca Rapida nel Mondo (Provincia / Comune / Città)</label>
               <div class="vakit-search-row">
@@ -520,14 +537,25 @@
             <div id="vakitTzPill" class="tz-meta-pill">Fuso orario: Europe/Rome</div>
           </div>
 
-          <div class="info-box">
-            <div class="vakit-times-header">
-              <div>
-                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">Orari di Preghiera Giornalieri</span>
-                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+          <div class="info-box edu-accordion-card vakit-daily-accordion" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="vakitDailyAccBody">
+              <div class="edu-accordion-head-text">
+                <span class="abdest-header-kicker vakit-daily-acc-kicker">Orari di Preghiera Giornalieri</span>
+                <span class="setting-label vakit-daily-acc-title" id="vakitLocationHeading">Orari di Preghiera Giornalieri</span>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="vakitDailyAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <div id="vakitTimesList" class="vakit-times-list"></div>
+                </div>
               </div>
             </div>
-            <div id="vakitTimesList" class="vakit-times-list"></div>
           </div>
         </section>
 
@@ -681,13 +709,11 @@
         <section id="settingsView" class="view hidden" aria-label="Impostazioni">
           <div class="info-box">
             <span class="setting-label">Lingua dell'App / Language</span>
-            <p>Scegli la lingua dell'applicazione. Quando cambi lingua, continui dalla pagina in cui ti trovi.</p>
             <div class="pill-row" id="langRow"></div>
           </div>
 
           <div class="info-box">
             <span class="setting-label">Tema (Aspetto)</span>
-            <p>Scegli tra la modalità chiara e la modalità scura (notte).</p>
             <div class="pill-row" id="themeRow">
               <button class="pill-btn active" type="button" data-theme="light">Modalità Chiara</button>
               <button class="pill-btn" type="button" data-theme="dark">Modalità Notte</button>
@@ -696,7 +722,6 @@
 
           <div class="info-box">
             <span class="setting-label">Seleziona Genere</span>
-            <p>Le illustrazioni delle posture di preghiera vengono mostrate in base al genere selezionato.</p>
             <div class="pill-row" id="genderRow">
               <button class="pill-btn active" type="button" data-gender="e">Uomo</button>
               <button class="pill-btn" type="button" data-gender="k">Donna</button>
@@ -705,7 +730,6 @@
 
           <div class="info-box">
             <span class="setting-label">Dimensione Testo</span>
-            <p>Regola la dimensione della trascrizione fonetica e della traduzione in italiano.</p>
             <div class="pill-row" id="fontScaleRow">
               <button class="pill-btn" type="button" data-scale="0.9">Piccolo</button>
               <button class="pill-btn active" type="button" data-scale="1">Normale</button>
@@ -715,7 +739,6 @@
 
           <div class="info-box">
             <span class="setting-label">Guida Audio</span>
-            <p>Scegli tra recitazione vocale, segnale acustico delicato o modalità silenziosa al cambio passo.</p>
             <div class="pill-row" id="audioModeRow">
               <button class="pill-btn active" type="button" data-audio="voice">Recitazione Vocale</button>
               <button class="pill-btn" type="button" data-audio="chime">Segnale Sonoro</button>
@@ -725,7 +748,6 @@
 
           <div class="info-box">
             <span class="setting-label">Velocità di Avanzamento Automatico</span>
-            <p>Imposta la velocità di passaggio al passo successivo quando è attivo il pulsante Riproduci (▶).</p>
             <div class="pill-row" id="speedSettingRow">
               <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
               <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
@@ -736,7 +758,6 @@
 
           <div class="info-box">
             <span class="setting-label">Livelli di Visualizzazione</span>
-            <p>Scegli quali testi mostrare nella schermata dei passi della preghiera.</p>
             <div class="toggle-list">
               <div class="toggle-row">
                 <span class="toggle-text">Testo Arabo</span>
@@ -817,8 +838,8 @@ window.NAMAZ_I18N = {
     "vakitlerTitle": "Orari di Preghiera",
     "kayitEyebrow": "Monitoraggio a Punti",
     "kayitTitle": "Registrazione Preghiera",
-    "settingsEyebrow": "Preferenze",
-    "settingsTitle": "Aspetto e Audio"
+    "settingsEyebrow": "Impostazioni",
+    "settingsTitle": "Notifiche, Sveglia e Aspetto"
   },
   "texts": {
     "tekbir": {

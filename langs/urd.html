@@ -421,25 +421,43 @@
         </section>
 
         <section id="egitimciView" class="view hidden" aria-label="معلم اور والدین کی رہنمائی">
-          <div class="abdest-header-card">
-            <div>
-              <div class="abdest-header-kicker">معلم اور والدین کا نگرانی نظام</div>
-              <h2 class="abdest-header-title">معلم اور والدین کا صفحہ</h2>
-              <p class="abdest-header-desc">اس نظام میں صفحے کا کوئی الگ پاس ورڈ نہیں ہے۔ صارف کو دیا گیا 10 ہندسوں کا ذاتی نمبر صرف صارف اور اس کے منتخب کردہ استاد یا والدین کے پاس ہوتا ہے۔ نیچے 10 ہندسوں کا نمبر درج کر کے آپ اپنے طالب علم/بچے کی ادا کی گئی نمازیں، ان کے اوقات، پوائنٹس اور کل اسکور دیکھ سکتے ہیں اور PDF رپورٹ تیار کر سکتے ہیں۔</p>
-            </div>
-            <div class="egitimci-avatar-badge" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
+          <div class="info-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduIntroAccBody">
+              <div class="edu-accordion-head-text">
+                <div class="abdest-header-kicker">معلم اور والدین کا نگرانی نظام</div>
+                <h2 class="abdest-header-title">براہِ کرم پڑھیں</h2>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduIntroAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p class="abdest-header-desc" style="margin:0;">اس نظام میں صفحے کا کوئی الگ پاس ورڈ نہیں ہے۔ صارف کو دیا گیا 10 ہندسوں کا ذاتی نمبر صرف صارف اور اس کے منتخب کردہ استاد یا والدین کے پاس ہوتا ہے۔ نیچے 10 ہندسوں کا نمبر درج کر کے آپ اپنے طالب علم/بچے کی ادا کی گئی نمازیں، ان کے اوقات، پوائنٹس اور کل اسکور دیکھ سکتے ہیں اور PDF رپورٹ تیار کر سکتے ہیں۔</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="info-box attention-box">
-            <span class="setting-label" style="color:var(--primary);">توجہ</span>
-            <p style="margin:0;">جو لوگ ایپ استعمال کیے بغیر نماز پڑھتے ہیں وہ بھی پوائنٹس جمع کرنے کے لیے کسی بھی نماز کے صفحے پر <strong>مراحل</strong> ٹیب سے براہِ راست آخری مرحلے پر جا کر ریکارڈ فارم پُر کر سکتے ہیں۔ اس لیے فارم پُر کرنے کا مطلب یہ نہیں کہ نماز ایپ کے ساتھ قدم بہ قدم پڑھی گئی ہے۔</p>
+          <div class="info-box attention-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduAttentionAccBody">
+              <span class="setting-label edu-accordion-title-accent">توجہ</span>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduAttentionAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p style="margin:0;">جو لوگ ایپ استعمال کیے بغیر نماز پڑھتے ہیں وہ بھی پوائنٹس جمع کرنے کے لیے کسی بھی نماز کے صفحے پر <strong>مراحل</strong> ٹیب سے براہِ راست آخری مرحلے پر جا کر ریکارڈ فارم پُر کر سکتے ہیں۔ اس لیے فارم پُر کرنے کا مطلب یہ نہیں کہ نماز ایپ کے ساتھ قدم بہ قدم پڑھی گئی ہے۔</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="info-box">
@@ -481,7 +499,6 @@
         <section id="vakitlerView" class="view hidden" aria-label="اوقاتِ نماز">
           <div class="info-box">
             <span class="setting-label">مقام کا انتخاب (ملک / صوبہ / ضلع / دنیا بھر)</span>
-            <p>آپ ترکی کے تمام 81 صوبوں اور 973 اضلاع کے ساتھ ساتھ دنیا بھر کے تمام ممالک اور شہروں میں سے انتخاب کر سکتے ہیں، یا سرچ باکس کے ذریعے اپنا مطلوبہ مقام فوراً تلاش کر سکتے ہیں۔</p>
             <div class="vakit-search-wrap">
               <label class="form-label" for="vakitSearchInput">دنیا بھر میں تیز مقام کی تلاش (صوبہ / ضلع / شہر)</label>
               <div class="vakit-search-row">
@@ -512,14 +529,25 @@
             <div id="vakitTzPill" class="tz-meta-pill">ٹائم زون: Europe/Istanbul</div>
           </div>
 
-          <div class="info-box">
-            <div class="vakit-times-header">
-              <div>
-                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">روزانہ اوقاتِ نماز</span>
-                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+          <div class="info-box edu-accordion-card vakit-daily-accordion" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="vakitDailyAccBody">
+              <div class="edu-accordion-head-text">
+                <span class="abdest-header-kicker vakit-daily-acc-kicker">روزانہ اوقاتِ نماز</span>
+                <span class="setting-label vakit-daily-acc-title" id="vakitLocationHeading">روزانہ اوقاتِ نماز</span>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="vakitDailyAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <div id="vakitTimesList" class="vakit-times-list"></div>
+                </div>
               </div>
             </div>
-            <div id="vakitTimesList" class="vakit-times-list"></div>
           </div>
         </section>
 
@@ -673,13 +701,11 @@
         <section id="settingsView" class="view hidden" aria-label="ترتیبات">
           <div class="info-box">
             <span class="setting-label">ایپ کی زبان / Language</span>
-            <p>ایپ کی زبان منتخب کریں۔ زبان تبدیل ہونے پر آپ اپنے موجودہ صفحے پر ہی رہیں گے۔</p>
             <div class="pill-row" id="langRow"></div>
           </div>
 
           <div class="info-box">
             <span class="setting-label">تھیم (ظاہری شکل)</span>
-            <p>روشن (لائٹ) تھیم یا تاریک (نائٹ) موڈ منتخب کریں۔</p>
             <div class="pill-row" id="themeRow">
               <button class="pill-btn active" type="button" data-theme="light">روشن موڈ</button>
               <button class="pill-btn" type="button" data-theme="dark">نائٹ موڈ</button>
@@ -688,7 +714,6 @@
 
           <div class="info-box">
             <span class="setting-label">جنس منتخب کریں</span>
-            <p>نماز کی حالتوں کی تصاویر آپ کی منتخب کردہ جنس کے مطابق دکھائی جاتی ہیں۔</p>
             <div class="pill-row" id="genderRow">
               <button class="pill-btn active" type="button" data-gender="e">مرد</button>
               <button class="pill-btn" type="button" data-gender="k">خاتون</button>
@@ -697,7 +722,6 @@
 
           <div class="info-box">
             <span class="setting-label">تحریر کا سائز</span>
-            <p>تلاوت اور اردو ترجمے کی سطروں کا سائز مقرر کریں۔</p>
             <div class="pill-row" id="fontScaleRow">
               <button class="pill-btn" type="button" data-scale="0.9">چھوٹا</button>
               <button class="pill-btn active" type="button" data-scale="1">درمیانہ</button>
@@ -707,7 +731,6 @@
 
           <div class="info-box">
             <span class="setting-label">آواز کی رہنمائی</span>
-            <p>مراحل کی تبدیلی پر آواز کے ساتھ تلاوت یا ہلکی تنبیہی آواز کا انتخاب کریں۔</p>
             <div class="pill-row" id="audioModeRow">
               <button class="pill-btn active" type="button" data-audio="voice">آواز کے ساتھ</button>
               <button class="pill-btn" type="button" data-audio="chime">تبدیلی کی آواز</button>
@@ -717,7 +740,6 @@
 
           <div class="info-box">
             <span class="setting-label">خودکار رفتار</span>
-            <p>پلے (▶) بٹن فعال ہونے پر اگلے مرحلے پر جانے کی رفتار مقرر کریں۔</p>
             <div class="pill-row" id="speedSettingRow">
               <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
               <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
@@ -728,7 +750,6 @@
 
           <div class="info-box">
             <span class="setting-label">ظاہری تہیں</span>
-            <p>منتخب کریں کہ نماز کے مرحلے کی اسکرین پر کون سے متون دکھائے جائیں۔</p>
             <div class="toggle-list">
               <div class="toggle-row">
                 <span class="toggle-text">عربی متن</span>
@@ -789,8 +810,8 @@ window.NAMAZ_I18N = {
     vakitlerTitle: "اوقاتِ نماز",
     kayitEyebrow: "اسکور کے ساتھ ریکارڈ",
     kayitTitle: "نماز ریکارڈ اسکرین",
-    settingsEyebrow: "ترجیحات",
-    settingsTitle: "ظاہری شکل اور آواز کی ترتیبات"
+    settingsEyebrow: "ترتیبات",
+    settingsTitle: "اطلاعات، الارم اور ظاہری شکل"
   },
 
   texts: {

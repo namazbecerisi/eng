@@ -421,25 +421,43 @@
         </section>
 
         <section id="egitimciView" class="view hidden" aria-label="指導者・保護者ガイド">
-          <div class="abdest-header-card">
-            <div>
-              <div class="abdest-header-kicker">指導者・保護者向け確認システム</div>
-              <h2 class="abdest-header-title">指導者・保護者ページ</h2>
-              <p class="abdest-header-desc">このページに個別のパスワードはありません。ユーザーに発行される10桁の個人番号は、本人と共有先の指導者・保護者のみが知ることができます。以下に10桁の番号を入力すると、礼拝記録、時刻、スコア、合計スコアを確認し、PDFレポートを作成できます。</p>
-            </div>
-            <div class="egitimci-avatar-badge" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
+          <div class="info-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduIntroAccBody">
+              <div class="edu-accordion-head-text">
+                <div class="abdest-header-kicker">指導者・保護者向け確認システム</div>
+                <h2 class="abdest-header-title">お読みください</h2>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduIntroAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p class="abdest-header-desc" style="margin:0;">このページに個別のパスワードはありません。ユーザーに発行される10桁の個人番号は、本人と共有先の指導者・保護者のみが知ることができます。以下に10桁の番号を入力すると、礼拝記録、時刻、スコア、合計スコアを確認し、PDFレポートを作成できます。</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="info-box attention-box">
-            <span class="setting-label" style="color:var(--primary);">ご注意</span>
-            <p style="margin:0;">アプリを使わずに礼拝を行った方も、任意の礼拝画面の<strong>手順</strong>タブから直接最後のステップへ進んで記録を登録できます。そのため、記録があることがアプリを見ながら一歩ずつ礼拝したことを意味するわけではありません。</p>
+          <div class="info-box attention-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduAttentionAccBody">
+              <span class="setting-label edu-accordion-title-accent">ご注意</span>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduAttentionAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p style="margin:0;">アプリを使わずに礼拝を行った方も、任意の礼拝画面の<strong>手順</strong>タブから直接最後のステップへ進んで記録を登録できます。そのため、記録があることがアプリを見ながら一歩ずつ礼拝したことを意味するわけではありません。</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="info-box">
@@ -489,7 +507,6 @@
         <section id="vakitlerView" class="view hidden" aria-label="礼拝時間">
           <div class="info-box">
             <span class="setting-label">地域選択（国・地域・都市 / 世界対応）</span>
-            <p>世界中の国や都市・地域から選択するか、検索ボックスでご希望の地域をすぐに見つけることができます。</p>
             <div class="vakit-search-wrap">
               <label class="form-label" for="vakitSearchInput">世界中の地域をクイック検索（都道府県・都市名）</label>
               <div class="vakit-search-row">
@@ -520,14 +537,25 @@
             <div id="vakitTzPill" class="tz-meta-pill">タイムゾーン: Asia/Tokyo</div>
           </div>
 
-          <div class="info-box">
-            <div class="vakit-times-header">
-              <div>
-                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">本日の礼拝時間</span>
-                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+          <div class="info-box edu-accordion-card vakit-daily-accordion" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="vakitDailyAccBody">
+              <div class="edu-accordion-head-text">
+                <span class="abdest-header-kicker vakit-daily-acc-kicker">本日の礼拝時間</span>
+                <span class="setting-label vakit-daily-acc-title" id="vakitLocationHeading">本日の礼拝時間</span>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="vakitDailyAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <div id="vakitTimesList" class="vakit-times-list"></div>
+                </div>
               </div>
             </div>
-            <div id="vakitTimesList" class="vakit-times-list"></div>
           </div>
         </section>
 
@@ -681,13 +709,11 @@
         <section id="settingsView" class="view hidden" aria-label="設定">
           <div class="info-box">
             <span class="setting-label">アプリの言語 / Language</span>
-            <p>表示言語を選択してください。切り替えても現在のページからそのまま続けられます。</p>
             <div class="pill-row" id="langRow"></div>
           </div>
 
           <div class="info-box">
             <span class="setting-label">テーマ（外観）</span>
-            <p>ライトモードまたはダークモードを選択してください。</p>
             <div class="pill-row" id="themeRow">
               <button class="pill-btn active" type="button" data-theme="light">ライト</button>
               <button class="pill-btn" type="button" data-theme="dark">ダーク</button>
@@ -696,7 +722,6 @@
 
           <div class="info-box">
             <span class="setting-label">性別の選択</span>
-            <p>選択した性別に合わせて礼拝姿勢のイラストが表示されます。</p>
             <div class="pill-row" id="genderRow">
               <button class="pill-btn active" type="button" data-gender="e">男性</button>
               <button class="pill-btn" type="button" data-gender="k">女性</button>
@@ -705,7 +730,6 @@
 
           <div class="info-box">
             <span class="setting-label">文字サイズ</span>
-            <p>読み方と日本語訳の文字サイズを調整します。</p>
             <div class="pill-row" id="fontScaleRow">
               <button class="pill-btn" type="button" data-scale="0.9">小</button>
               <button class="pill-btn active" type="button" data-scale="1">標準</button>
@@ -715,7 +739,6 @@
 
           <div class="info-box">
             <span class="setting-label">音声ガイド</span>
-            <p>ステップ切り替え時の音声読み上げ、通知音、消音を選択してください。</p>
             <div class="pill-row" id="audioModeRow">
               <button class="pill-btn active" type="button" data-audio="voice">音声読み上げ</button>
               <button class="pill-btn" type="button" data-audio="chime">切替音</button>
@@ -725,7 +748,6 @@
 
           <div class="info-box">
             <span class="setting-label">自動再生速度</span>
-            <p>再生（▶）ボタンを押したときに次の手順へ進む速度を設定します。</p>
             <div class="pill-row" id="speedSettingRow">
               <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
               <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
@@ -736,7 +758,6 @@
 
           <div class="info-box">
             <span class="setting-label">表示テキスト</span>
-            <p>礼拝ステップ画面に表示するテキストを選択してください。</p>
             <div class="toggle-list">
               <div class="toggle-row">
                 <span class="toggle-text">アラビア語原文</span>
@@ -817,8 +838,8 @@ window.NAMAZ_I18N = {
     "vakitlerTitle": "礼拝時間",
     "kayitEyebrow": "スコア記録",
     "kayitTitle": "礼拝記録",
-    "settingsEyebrow": "環境設定",
-    "settingsTitle": "表示・音声設定"
+    "settingsEyebrow": "設定",
+    "settingsTitle": "通知・アラーム・表示"
   },
   "texts": {
     "tekbir": {

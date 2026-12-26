@@ -421,25 +421,43 @@
         </section>
 
         <section id="egitimciView" class="view hidden" aria-label="교육자 및 학부모 안내">
-          <div class="abdest-header-card">
-            <div>
-              <div class="abdest-header-kicker">교육자 및 학부모 관리 시스템</div>
-              <h2 class="abdest-header-title">교육자 및 학부모 페이지</h2>
-              <p class="abdest-header-desc">이 시스템에는 별도의 페이지 비밀번호가 없습니다. 사용자에게 발급된 10자리 개인 번호는 오직 본인과 본인이 공유한 교사 또는 부모님만 알 수 있습니다. 아래에 10자리 번호를 입력하면 학생/자녀가 드린 예배, 시간, 점수 및 총점을 확인하고 PDF 보고서를 생성할 수 있습니다.</p>
-            </div>
-            <div class="egitimci-avatar-badge" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
+          <div class="info-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduIntroAccBody">
+              <div class="edu-accordion-head-text">
+                <div class="abdest-header-kicker">교육자 및 학부모 관리 시스템</div>
+                <h2 class="abdest-header-title">읽어주세요</h2>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduIntroAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p class="abdest-header-desc" style="margin:0;">이 시스템에는 별도의 페이지 비밀번호가 없습니다. 사용자에게 발급된 10자리 개인 번호는 오직 본인과 본인이 공유한 교사 또는 부모님만 알 수 있습니다. 아래에 10자리 번호를 입력하면 학생/자녀가 드린 예배, 시간, 점수 및 총점을 확인하고 PDF 보고서를 생성할 수 있습니다.</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="info-box attention-box">
-            <span class="setting-label" style="color:var(--primary);">주의</span>
-            <p style="margin:0;">앱을 사용하지 않고 예배를 드린 경우에도 점수를 기록하기 위해 아무 예배 페이지의 <strong>단계</strong> 메뉴에서 바로 마지막 단계로 이동해 기록 양식을 작성할 수 있습니다. 따라서 양식을 작성했다고 해서 반드시 앱을 따라 단계별로 예배를 드렸음을 의미하지는 않습니다.</p>
+          <div class="info-box attention-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduAttentionAccBody">
+              <span class="setting-label edu-accordion-title-accent">주의</span>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduAttentionAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p style="margin:0;">앱을 사용하지 않고 예배를 드린 경우에도 점수를 기록하기 위해 아무 예배 페이지의 <strong>단계</strong> 메뉴에서 바로 마지막 단계로 이동해 기록 양식을 작성할 수 있습니다. 따라서 양식을 작성했다고 해서 반드시 앱을 따라 단계별로 예배를 드렸음을 의미하지는 않습니다.</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="info-box">
@@ -481,7 +499,6 @@
         <section id="vakitlerView" class="view hidden" aria-label="예배 시간">
           <div class="info-box">
             <span class="setting-label">위치 선택 (국가 / 지역 / 도시 / 전 세계)</span>
-            <p>튀르키예의 81개 주와 973개 구역은 물론 전 세계 모든 국가와 도시 중에서 선택하거나, 검색창을 통해 원하는 지역을 즉시 찾을 수 있습니다.</p>
             <div class="vakit-search-wrap">
               <label class="form-label" for="vakitSearchInput">전 세계 빠른 위치 검색 (주 / 구역 / 도시)</label>
               <div class="vakit-search-row">
@@ -512,14 +529,25 @@
             <div id="vakitTzPill" class="tz-meta-pill">시간대: Europe/Istanbul</div>
           </div>
 
-          <div class="info-box">
-            <div class="vakit-times-header">
-              <div>
-                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">일일 예배 시간</span>
-                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+          <div class="info-box edu-accordion-card vakit-daily-accordion" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="vakitDailyAccBody">
+              <div class="edu-accordion-head-text">
+                <span class="abdest-header-kicker vakit-daily-acc-kicker">일일 예배 시간</span>
+                <span class="setting-label vakit-daily-acc-title" id="vakitLocationHeading">일일 예배 시간</span>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="vakitDailyAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <div id="vakitTimesList" class="vakit-times-list"></div>
+                </div>
               </div>
             </div>
-            <div id="vakitTimesList" class="vakit-times-list"></div>
           </div>
         </section>
 
@@ -673,13 +701,11 @@
         <section id="settingsView" class="view hidden" aria-label="설정">
           <div class="info-box">
             <span class="setting-label">앱 언어 / Language</span>
-            <p>앱 언어를 선택하세요. 언어를 변경해도 현재 보고 있는 페이지에서 계속 이어집니다.</p>
             <div class="pill-row" id="langRow"></div>
           </div>
 
           <div class="info-box">
             <span class="setting-label">테마 (화면 모드)</span>
-            <p>밝은 테마(라이트 모드) 또는 어두운 테마(다크 모드)를 선택하세요.</p>
             <div class="pill-row" id="themeRow">
               <button class="pill-btn active" type="button" data-theme="light">라이트 모드</button>
               <button class="pill-btn" type="button" data-theme="dark">다크 모드</button>
@@ -688,7 +714,6 @@
 
           <div class="info-box">
             <span class="setting-label">성별 선택</span>
-            <p>선택한 성별에 따라 예배 자세 그림이 표시됩니다.</p>
             <div class="pill-row" id="genderRow">
               <button class="pill-btn active" type="button" data-gender="e">남성</button>
               <button class="pill-btn" type="button" data-gender="k">여성</button>
@@ -697,7 +722,6 @@
 
           <div class="info-box">
             <span class="setting-label">글자 크기</span>
-            <p>발음 표기와 한국어 의미 글자 크기를 조절합니다.</p>
             <div class="pill-row" id="fontScaleRow">
               <button class="pill-btn" type="button" data-scale="0.9">작게</button>
               <button class="pill-btn active" type="button" data-scale="1">보통</button>
@@ -707,7 +731,6 @@
 
           <div class="info-box">
             <span class="setting-label">음성 안내</span>
-            <p>단계가 넘어갈 때 음성 낭송 또는 부드러운 알림음을 선택하세요.</p>
             <div class="pill-row" id="audioModeRow">
               <button class="pill-btn active" type="button" data-audio="voice">음성 낭송</button>
               <button class="pill-btn" type="button" data-audio="chime">전환 알림음</button>
@@ -717,7 +740,6 @@
 
           <div class="info-box">
             <span class="setting-label">자동 진행 속도</span>
-            <p>재생(▶) 버튼이 켜져 있을 때 다음 단계로 넘어가는 속도를 설정하세요.</p>
             <div class="pill-row" id="speedSettingRow">
               <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
               <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
@@ -728,7 +750,6 @@
 
           <div class="info-box">
             <span class="setting-label">표시 항목</span>
-            <p>예배 단계 화면에 표시할 텍스트 항목을 선택하세요.</p>
             <div class="toggle-list">
               <div class="toggle-row">
                 <span class="toggle-text">아랍어 원문</span>
@@ -789,8 +810,8 @@ window.NAMAZ_I18N = {
     vakitlerTitle: "예배 시간",
     kayitEyebrow: "점수 기록",
     kayitTitle: "예배 기록 화면",
-    settingsEyebrow: "환경설정",
-    settingsTitle: "화면 및 소리 설정"
+    settingsEyebrow: "설정",
+    settingsTitle: "알림, 알람 및 화면"
   },
 
   texts: {

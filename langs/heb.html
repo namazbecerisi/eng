@@ -421,25 +421,43 @@
         </section>
 
         <section id="egitimciView" class="view hidden" aria-label="מדריך למורה ולהורה">
-          <div class="abdest-header-card">
-            <div>
-              <div class="abdest-header-kicker">מערכת מעקב למורים ולהורים</div>
-              <h2 class="abdest-header-title">דף מורה והורה</h2>
-              <p class="abdest-header-desc">במערכת זו אין סיסמה נפרדת לעמוד. המספר האישי בן 10 הספרות שמור אך ורק אצל המשתמש ואצל המורה או ההורה שעימם בחר לשתף אותו. הזינו מטה את המספר בן 10 הספרות כדי לצפות בתפילות, בשעות, בניקוד ובסך הנקודות של התלמיד או הילד שלכם, ולהפיק דוח PDF.</p>
-            </div>
-            <div class="egitimci-avatar-badge" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
+          <div class="info-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduIntroAccBody">
+              <div class="edu-accordion-head-text">
+                <div class="abdest-header-kicker">מערכת מעקב למורים ולהורים</div>
+                <h2 class="abdest-header-title">אנא קראו</h2>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduIntroAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p class="abdest-header-desc" style="margin:0;">במערכת זו אין סיסמה נפרדת לעמוד. המספר האישי בן 10 הספרות שמור אך ורק אצל המשתמש ואצל המורה או ההורה שעימם בחר לשתף אותו. הזינו מטה את המספר בן 10 הספרות כדי לצפות בתפילות, בשעות, בניקוד ובסך הנקודות של התלמיד או הילד שלכם, ולהפיק דוח PDF.</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="info-box attention-box">
-            <span class="setting-label" style="color:var(--primary);">שימו לב</span>
-            <p style="margin:0;">גם מי שמתפללים ללא ליווי האפליקציה יכולים לצבור נקודות על ידי מעבר ישיר לשלב האחרון מתוך כפתור <strong>שלבים</strong> בכל עמוד תפילה ומילוי טופס התיעוד. לכן מילוי הטופס אינו מעיד בהכרח שהתפילה בוצעה שלב אחר שלב בליווי האפליקציה.</p>
+          <div class="info-box attention-box edu-accordion-card" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="eduAttentionAccBody">
+              <span class="setting-label edu-accordion-title-accent">שימו לב</span>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="eduAttentionAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <p style="margin:0;">גם מי שמתפללים ללא ליווי האפליקציה יכולים לצבור נקודות על ידי מעבר ישיר לשלב האחרון מתוך כפתור <strong>שלבים</strong> בכל עמוד תפילה ומילוי טופס התיעוד. לכן מילוי הטופס אינו מעיד בהכרח שהתפילה בוצעה שלב אחר שלב בליווי האפליקציה.</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="info-box">
@@ -489,7 +507,6 @@
         <section id="vakitlerView" class="view hidden" aria-label="זמני תפילה">
           <div class="info-box">
             <span class="setting-label">בחירת מיקום (מדינה / מחוז / עיר / רחבי העולם)</span>
-            <p>ניתן לבחור מבין כל המדינות והערים ברחבי העולם וכן את כל 81 המחוזות ו-973 הנפות בטורקיה, או למצוא מיד כל יישוב באמצעות תיבת החיפוש.</p>
             <div class="vakit-search-wrap">
               <label class="form-label" for="vakitSearchInput">חיפוש מיקום מהיר ברחבי העולם (מחוז / יישוב / עיר)</label>
               <div class="vakit-search-row">
@@ -520,14 +537,25 @@
             <div id="vakitTzPill" class="tz-meta-pill">אזור זמן: Asia/Jerusalem</div>
           </div>
 
-          <div class="info-box">
-            <div class="vakit-times-header">
-              <div>
-                <span class="setting-label" style="margin-bottom:2px;" id="vakitLocationHeading">זמני תפילה יומיים</span>
-                <p id="vakitDateSub" style="margin:0;font-size:var(--label-size);"></p>
+          <div class="info-box edu-accordion-card vakit-daily-accordion" data-edu-accordion>
+            <button type="button" class="edu-accordion-trigger" aria-expanded="false" aria-controls="vakitDailyAccBody">
+              <div class="edu-accordion-head-text">
+                <span class="abdest-header-kicker vakit-daily-acc-kicker">זמני תפילה יומיים</span>
+                <span class="setting-label vakit-daily-acc-title" id="vakitLocationHeading">זמני תפילה יומיים</span>
+              </div>
+              <span class="edu-accordion-chevron" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </span>
+            </button>
+            <div id="vakitDailyAccBody" class="edu-accordion-panel" aria-hidden="true">
+              <div class="edu-accordion-body">
+                <div class="edu-accordion-body-inner">
+                  <div id="vakitTimesList" class="vakit-times-list"></div>
+                </div>
               </div>
             </div>
-            <div id="vakitTimesList" class="vakit-times-list"></div>
           </div>
         </section>
 
@@ -681,13 +709,11 @@
         <section id="settingsView" class="view hidden" aria-label="הגדרות">
           <div class="info-box">
             <span class="setting-label">שפת האפליקציה / Language</span>
-            <p>בחרו את שפת האפליקציה. לאחר שינוי השפה תמשיכו מאותו עמוד שבו הייתם.</p>
             <div class="pill-row" id="langRow"></div>
           </div>
 
           <div class="info-box">
             <span class="setting-label">ערכת נושא (תצוגה)</span>
-            <p>בחרו בין מצב בהיר למצב כהה (לילה).</p>
             <div class="pill-row" id="themeRow">
               <button class="pill-btn active" type="button" data-theme="light">מצב בהיר</button>
               <button class="pill-btn" type="button" data-theme="dark">מצב לילה</button>
@@ -696,7 +722,6 @@
 
           <div class="info-box">
             <span class="setting-label">בחירת מגדר</span>
-            <p>איורי תנוחות התפילה יוצגו בהתאם למגדר שתבחרו.</p>
             <div class="pill-row" id="genderRow">
               <button class="pill-btn active" type="button" data-gender="e">גבר</button>
               <button class="pill-btn" type="button" data-gender="k">אישה</button>
@@ -705,7 +730,6 @@
 
           <div class="info-box">
             <span class="setting-label">גודל גופן</span>
-            <p>התאימו את גודל הטקסט של ההגייה ושל התרגום לעברית.</p>
             <div class="pill-row" id="fontScaleRow">
               <button class="pill-btn" type="button" data-scale="0.9">קטן</button>
               <button class="pill-btn active" type="button" data-scale="1">רגיל</button>
@@ -715,7 +739,6 @@
 
           <div class="info-box">
             <span class="setting-label">הנחיה קולית</span>
-            <p>בחרו בין קריאה קולית, צליל מעבר עדין או מצב שקט במעבר בין שלבים.</p>
             <div class="pill-row" id="audioModeRow">
               <button class="pill-btn active" type="button" data-audio="voice">קריאה קולית</button>
               <button class="pill-btn" type="button" data-audio="chime">צליל מעבר</button>
@@ -725,7 +748,6 @@
 
           <div class="info-box">
             <span class="setting-label">מהירות מעבר אוטומטי</span>
-            <p>קבעו את קצב המעבר לשלב הבא כאשר כפתור ההפעלה (▶) פעיל.</p>
             <div class="pill-row" id="speedSettingRow">
               <button class="pill-btn" type="button" data-speed="0.75">0.75x</button>
               <button class="pill-btn active" type="button" data-speed="1">1.0x</button>
@@ -736,7 +758,6 @@
 
           <div class="info-box">
             <span class="setting-label">שכבות תצוגה</span>
-            <p>בחרו אילו שורות טקסט יוצגו במסך שלבי התפילה.</p>
             <div class="toggle-list">
               <div class="toggle-row">
                 <span class="toggle-text">כתיב ערבי</span>
@@ -817,8 +838,8 @@ window.NAMAZ_I18N = {
     "vakitlerTitle": "זמני תפילה",
     "kayitEyebrow": "מעקב עם ניקוד",
     "kayitTitle": "מסך תיעוד תפילה",
-    "settingsEyebrow": "העדפות",
-    "settingsTitle": "הגדרות תצוגה ושמע"
+    "settingsEyebrow": "הגדרות",
+    "settingsTitle": "התראות, שעון ותצוגה"
   },
   "texts": {
     "tekbir": {
