@@ -1708,6 +1708,452 @@
     if (bannerEl.dataset) bannerEl.dataset.nvReady = '1';
   }
 
+  const TAKDIM_STORAGE_KEY = 'nb_last_seen_version';
+  const TAKDIM_FONT_STEP_KEY = 'nb_takdim_font_step';
+  const TAKDIM_PENDING_LANG_KEY = 'nb_takdim_pending_lang';
+  const TAKDIM_FALLBACK_VERSION = '1.17-17';
+  const TAKDIM_RTL_LANGS = { ar: true, ur: true, fa: true, he: true, ps: true };
+  let takdimCurrentFontStep = 1;
+  let takdimActiveLang = CURRENT_LANG;
+
+  const TAKDIM_FALLBACK_TR = {
+    heading: 'TAKDÎM',
+    cards: [
+      {
+        title: '1. Hiç Bilmeyenler İçin Namaz Öğrenimi',
+        desc: 'Sadece farz namazlarla başlayan sade sistemle Başlat\'a basıp ses ve görüntüyü takip edin; kablosuz kulaklıkla kimse duymadan çalışın. Çocuklar telefonu seccadeye bırakıp tekrar ettikçe en geç 20 günde namazı tek başına kılabilir.'
+      },
+      {
+        title: '2. Namaz Puanlama Sistemi',
+        desc: 'Ertelemeyi bitiren oto-kontrol yöntemi! Erken kılana 100, geciktikçe 80 ve 50 puana düşen sistemle düzenli alışkanlık kazanın. Ebeveynler çocuklara hedef puan ve ödül belirleyerek motivasyonu zirveye taşıyabilir.'
+      },
+      {
+        title: '3. Sabah Namazına Uyandıran Alarm',
+        desc: 'Görev bitmeden susmayan akıllı alarm! Susturma tuşunun çalışmadığı bu sistemde seçtiğiniz matematik işlemlerini çözene ya da metni yazana kadar ses devam eder; uykunuz açılır, sabaha rahatça uyanırsınız.'
+      },
+      {
+        title: '4. Akıllı Namaz Bildirimleri',
+        desc: 'Bildirim çubuğunda Hicri ay bilgisiyle vakte kalan süreyi (−), vakit girdikten sonraki ilk 30 dakikayı (+) sayaçla görün. Son 15 dakikada üst satır ve kilit ekranında ikon içinde canlı geri sayım (15 → 0 dk) başlar; Hicri–Miladi çevirici, ezan, ses ve titreşim ayarlarını tek sayfadan yönetin.'
+      }
+    ],
+    bullets: [
+      { label: '30 Farklı Dil Desteği:', desc: 'Dünyanın her yerinden kullanıcılar için 30 farklı dil seçeneğiyle kolay erişim.' },
+      { label: 'Kişiselleştirilebilir Okuma & Ses:', desc: 'Arapça metin, Türkçe okunuş ve meal katmanları ile ses hızı ve yazı boyutu ayarları.' },
+      { label: 'Öğretmen ve Veli Takibi:', desc: '10 haneli kodla öğrenci gelişimini takip etme ve toplu PDF raporlama.' },
+      { label: 'Görsel Rehber:', desc: 'Abdest ve namazın şartları için sade ve anlaşılır görsel anlatım.' }
+    ],
+    videoBtn: 'Video İzle',
+    videoSoon: 'Yakında yüklenecektir.',
+    okBtn: 'Tamam',
+    startBtn: 'Uygulamaya Başla',
+    miniSub: 'Takdîm & Uygulama Bilgisi',
+    miniAria: 'Takdîm ve uygulama bilgilerini aç',
+    closeAria: 'Kapat',
+    fontAria: 'Yazı boyutunu değiştir',
+    fontTitle: 'Yazı boyutu'
+  };
+
+  function isTakdimRtlLang(code) {
+    return !!TAKDIM_RTL_LANGS[String(code || '').trim().toLowerCase()];
+  }
+
+  function normalizeSupportedLangCode(raw) {
+    const clean = String(raw || '').trim().toLowerCase().replace(/_/g, '-');
+    if (!clean) return '';
+    const primary = clean.split('-')[0];
+    const aliasMap = { iw: 'he', in: 'id', tl: 'fil', cmn: 'zh', yue: 'zh', kmr: 'ku', ckb: 'ku', prs: 'fa', pes: 'fa', zsm: 'ms', swh: 'sw' };
+    const mapped = aliasMap[primary] || primary;
+    const found = SUPPORTED_LANGUAGES.find(function (l) { return l.code === mapped; });
+    return found ? found.code : '';
+  }
+
+  function getDeviceSystemSupportedLang() {
+    const candidates = [];
+    try {
+      if (window.NamazAndroid && typeof window.NamazAndroid.getDeviceLanguage === 'function') {
+        const nativeLocale = String(window.NamazAndroid.getDeviceLanguage() || '').trim();
+        if (nativeLocale) candidates.push(nativeLocale);
+      }
+    } catch (e) {}
+    try {
+      if (navigator && Array.isArray(navigator.languages)) {
+        navigator.languages.forEach(function (tag) {
+          if (tag) candidates.push(String(tag));
+        });
+      }
+      if (navigator && navigator.language) {
+        candidates.push(String(navigator.language));
+      }
+    } catch (e) {}
+    for (let i = 0; i < candidates.length; i += 1) {
+      const code = normalizeSupportedLangCode(candidates[i]);
+      if (code) return code;
+    }
+    return '';
+  }
+
+  function getTakdimCopy(langCode) {
+    const dict = window.NAMAZ_TAKDIM_I18N || {};
+    const code = normalizeSupportedLangCode(langCode) || CURRENT_LANG || 'tr';
+    return dict[code] || dict[CURRENT_LANG] || dict.tr || TAKDIM_FALLBACK_TR;
+  }
+
+  function getCurrentTakdimVersion() {
+    try {
+      if (window.NamazAndroid) {
+        const vCode = (typeof window.NamazAndroid.getAppVersionCode === 'function')
+          ? String(window.NamazAndroid.getAppVersionCode() || '').trim()
+          : '';
+        const vName = (typeof window.NamazAndroid.getAppVersionName === 'function')
+          ? String(window.NamazAndroid.getAppVersionName() || '').trim()
+          : '';
+        if (vName && vCode) return vName + '-' + vCode;
+        if (vCode) return 'vc-' + vCode;
+        if (vName) return vName;
+      }
+    } catch (e) {}
+    return TAKDIM_FALLBACK_VERSION;
+  }
+
+  function applyTakdimFontStep(step) {
+    const clamped = (step >= 1 && step <= 3) ? step : 1;
+    takdimCurrentFontStep = clamped;
+    const modalCard = el('takdimModalCard');
+    if (modalCard) modalCard.setAttribute('data-font-step', String(clamped));
+    const fontStepLabel = el('fontStepLabel');
+    if (fontStepLabel) {
+      fontStepLabel.textContent = 'Aa';
+      fontStepLabel.style.fontSize = clamped === 1 ? '12.5px' : (clamped === 2 ? '14.5px' : '16.5px');
+    }
+    try {
+      localStorage.setItem(TAKDIM_FONT_STEP_KEY, String(clamped));
+    } catch (e) {}
+  }
+
+  function showTakdimVideoPopup(msg) {
+    const popup = el('videoPopup');
+    const msgEl = el('videoPopupMsg');
+    const copy = getTakdimCopy(takdimActiveLang);
+    if (msgEl) msgEl.textContent = msg || copy.videoSoon;
+    if (popup) popup.classList.add('show');
+  }
+
+  function hideTakdimVideoPopup() {
+    const popup = el('videoPopup');
+    if (popup) popup.classList.remove('show');
+  }
+
+  function openTakdimVideoUrl(url) {
+    try {
+      if (window.NamazAndroid && typeof window.NamazAndroid.openExternalUrl === 'function') {
+        window.NamazAndroid.openExternalUrl(url);
+        return;
+      }
+    } catch (e) {}
+    try {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    } catch (e) {}
+  }
+
+  function buildTakdimListHtml(copy) {
+    const playSvg =
+      '<svg class="takdim-video-btn-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">' +
+        '<path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/>' +
+      '</svg>';
+    const cardsHtml = (copy.cards || []).map(function (c, idx) {
+      return (
+        '<li class="takdim-highlight-card">' +
+          '<div class="takdim-title-text">' + escapeHtml(c.title) + '</div>' +
+          '<div class="takdim-body-text takdim-highlight-desc takdim-justify">' + escapeHtml(c.desc) + '</div>' +
+          '<div class="takdim-video-row">' +
+            '<button type="button" class="takdim-video-btn" data-video-index="' + idx + '" data-video-url="">' +
+              playSvg + '<span>' + escapeHtml(copy.videoBtn) + '</span>' +
+            '</button>' +
+          '</div>' +
+        '</li>'
+      );
+    }).join('');
+
+    const bulletsHtml = (copy.bullets || []).map(function (b, idx) {
+      return (
+        '<li class="takdim-bullet-item' + (idx === 0 ? ' is-first' : '') + '">' +
+          '<span class="takdim-bullet-dot" aria-hidden="true"></span>' +
+          '<span class="takdim-body-text takdim-bullet-text takdim-justify"><strong>' + escapeHtml(b.label) + '</strong> ' + escapeHtml(b.desc) + '</span>' +
+        '</li>'
+      );
+    }).join('');
+
+    return cardsHtml + bulletsHtml;
+  }
+
+  function bindTakdimVideoButtons(modal) {
+    if (!modal) return;
+    modal.querySelectorAll('.takdim-video-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const url = (btn.getAttribute('data-video-url') || '').trim();
+        if (url) {
+          openTakdimVideoUrl(url);
+        } else {
+          showTakdimVideoPopup(getTakdimCopy(takdimActiveLang).videoSoon);
+        }
+      });
+    });
+  }
+
+  function renderTakdimModalContent(langCode) {
+    const resolvedLang = normalizeSupportedLangCode(langCode) || CURRENT_LANG || 'tr';
+    takdimActiveLang = resolvedLang;
+    const copy = getTakdimCopy(resolvedLang);
+    const dir = isTakdimRtlLang(resolvedLang) ? 'rtl' : 'ltr';
+
+    const modalCard = el('takdimModalCard');
+    if (modalCard) {
+      modalCard.setAttribute('dir', dir);
+      modalCard.setAttribute('lang', resolvedLang);
+    }
+    const closeBtn = el('btnCloseModal');
+    if (closeBtn) closeBtn.setAttribute('aria-label', copy.closeAria);
+
+    const titleEl = el('takdimTitle');
+    if (titleEl) titleEl.textContent = copy.heading;
+
+    const fontScaleBtn = el('btnFontScale');
+    if (fontScaleBtn) {
+      fontScaleBtn.setAttribute('aria-label', copy.fontAria);
+      fontScaleBtn.setAttribute('title', copy.fontTitle);
+    }
+
+    const listEl = el('takdimFeatureList');
+    if (listEl) {
+      listEl.innerHTML = buildTakdimListHtml(copy);
+      bindTakdimVideoButtons(el('takdimModal'));
+    }
+
+    const startBtn = el('btnStartApp');
+    if (startBtn) startBtn.textContent = copy.startBtn;
+
+    const popupCard = el('videoPopupCard');
+    if (popupCard) {
+      popupCard.setAttribute('dir', dir);
+      popupCard.setAttribute('lang', resolvedLang);
+    }
+    const popupMsg = el('videoPopupMsg');
+    if (popupMsg) popupMsg.textContent = copy.videoSoon;
+
+    const popupOk = el('btnCloseVideoPopup');
+    if (popupOk) popupOk.textContent = copy.okBtn;
+  }
+
+  function ensureTakdimModalDom(langCode) {
+    let modal = el('takdimModal');
+    if (modal) {
+      if (langCode) renderTakdimModalContent(langCode);
+      return modal;
+    }
+
+    const resolvedLang = normalizeSupportedLangCode(langCode) || CURRENT_LANG || 'tr';
+    takdimActiveLang = resolvedLang;
+    const copy = getTakdimCopy(resolvedLang);
+    const dir = isTakdimRtlLang(resolvedLang) ? 'rtl' : 'ltr';
+    const iconSrc = ASSET_BASE + 'ikon/app_icon_takdim.png';
+
+    modal = document.createElement('div');
+    modal.id = 'takdimModal';
+    modal.className = 'takdim-modal-backdrop hidden-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'takdimTitle');
+    modal.innerHTML =
+      '<div id="takdimModalCard" class="takdim-modal-card" data-font-step="1" dir="' + dir + '" lang="' + escapeHtml(resolvedLang) + '">' +
+        '<button id="btnCloseModal" type="button" aria-label="' + escapeHtml(copy.closeAria) + '" class="takdim-close-btn">' +
+          '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">' +
+            '<path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />' +
+          '</svg>' +
+        '</button>' +
+        '<div class="takdim-modal-scroll">' +
+          '<div class="takdim-arabic-dua">' +
+            '<div>بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>' +
+            '<div class="takdim-arabic-dua-mt">اَلْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ وَ الصَّلَاةُ وَ السَّلَامُ</div>' +
+            '<div>عَلَى سَيِّدِنَا مُحَمَّدٍ وَ عَلَى آلِهِ وَ صَحْبِهِ</div>' +
+            '<div>أَجْمَعِينَ</div>' +
+          '</div>' +
+          '<div class="takdim-brand-head">' +
+            '<img src="' + escapeHtml(iconSrc) + '" alt="Namaz Becerisi" class="takdim-squircle-icon takdim-brand-icon" />' +
+            '<div class="takdim-brand-wordmark">namaz becerisi</div>' +
+          '</div>' +
+          '<div class="takdim-divider" aria-hidden="true"></div>' +
+          '<div class="takdim-heading-row">' +
+            '<h2 id="takdimTitle" class="takdim-heading">' + escapeHtml(copy.heading) + '</h2>' +
+            '<button id="btnFontScale" type="button" aria-label="' + escapeHtml(copy.fontAria) + '" title="' + escapeHtml(copy.fontTitle) + '" class="takdim-font-step-btn">' +
+              '<span id="fontStepLabel">Aa</span>' +
+            '</button>' +
+          '</div>' +
+          '<ul id="takdimFeatureList" class="takdim-list">' +
+            buildTakdimListHtml(copy) +
+          '</ul>' +
+        '</div>' +
+        '<div class="takdim-footer">' +
+          '<button id="btnStartApp" type="button" class="takdim-start-btn">' + escapeHtml(copy.startBtn) + '</button>' +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(modal);
+
+    if (!el('videoPopup')) {
+      const videoPopup = document.createElement('div');
+      videoPopup.id = 'videoPopup';
+      videoPopup.className = 'takdim-video-popup-backdrop';
+      videoPopup.setAttribute('role', 'alertdialog');
+      videoPopup.setAttribute('aria-modal', 'true');
+      videoPopup.setAttribute('aria-labelledby', 'videoPopupMsg');
+      videoPopup.innerHTML =
+        '<div id="videoPopupCard" class="takdim-video-popup-card" dir="' + dir + '" lang="' + escapeHtml(resolvedLang) + '">' +
+          '<div class="takdim-video-popup-icon" aria-hidden="true">' +
+            '<svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">' +
+              '<path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/>' +
+            '</svg>' +
+          '</div>' +
+          '<p id="videoPopupMsg" class="takdim-video-popup-msg">' + escapeHtml(copy.videoSoon) + '</p>' +
+          '<button id="btnCloseVideoPopup" type="button" class="takdim-video-popup-ok">' + escapeHtml(copy.okBtn) + '</button>' +
+        '</div>';
+      document.body.appendChild(videoPopup);
+
+      const closePopupBtn = el('btnCloseVideoPopup');
+      if (closePopupBtn) closePopupBtn.addEventListener('click', hideTakdimVideoPopup);
+      videoPopup.addEventListener('click', function (ev) {
+        if (ev.target === videoPopup) hideTakdimVideoPopup();
+      });
+    }
+
+    const closeBtn = el('btnCloseModal');
+    const startBtn = el('btnStartApp');
+    const fontScaleBtn = el('btnFontScale');
+    if (closeBtn) closeBtn.addEventListener('click', closeTakdimModal);
+    if (startBtn) startBtn.addEventListener('click', closeTakdimModal);
+    if (fontScaleBtn) {
+      fontScaleBtn.addEventListener('click', function () {
+        const nextStep = takdimCurrentFontStep >= 3 ? 1 : takdimCurrentFontStep + 1;
+        applyTakdimFontStep(nextStep);
+      });
+    }
+    modal.addEventListener('click', function (ev) {
+      if (ev.target === modal) closeTakdimModal();
+    });
+
+    bindTakdimVideoButtons(modal);
+
+    try {
+      const savedStep = Number(localStorage.getItem(TAKDIM_FONT_STEP_KEY));
+      applyTakdimFontStep((savedStep >= 1 && savedStep <= 3) ? savedStep : 1);
+    } catch (e) {
+      applyTakdimFontStep(1);
+    }
+
+    return modal;
+  }
+
+  function openTakdimModal(langCode) {
+    const targetLang = normalizeSupportedLangCode(langCode) || CURRENT_LANG || 'tr';
+    const modal = ensureTakdimModalDom(targetLang);
+    if (!modal) return;
+    renderTakdimModalContent(targetLang);
+    const scroller = modal.querySelector('.takdim-modal-scroll');
+    if (scroller) scroller.scrollTop = 0;
+    modal.classList.remove('hidden-modal');
+  }
+
+  function closeTakdimModal() {
+    hideTakdimVideoPopup();
+    const modal = el('takdimModal');
+    if (modal) modal.classList.add('hidden-modal');
+    try {
+      localStorage.setItem(TAKDIM_STORAGE_KEY, getCurrentTakdimVersion());
+    } catch (e) {}
+  }
+
+  function ensureHomeTakdimButtonDom() {
+    if (el('btnOpenTakdim')) return;
+    const homeView = el('homeView');
+    if (!homeView) return;
+    const vakitGrid = homeView.querySelector('.vakit-grid');
+    if (!vakitGrid || !vakitGrid.parentNode) return;
+
+    const copy = getTakdimCopy(CURRENT_LANG);
+    const dir = isTakdimRtlLang(CURRENT_LANG) ? 'rtl' : 'ltr';
+    const iconSrc = ASSET_BASE + 'ikon/app_icon_takdim.png';
+    const wrap = document.createElement('div');
+    wrap.id = 'homeTakdimWrap';
+    wrap.className = 'mini-takdim-wrap';
+    wrap.innerHTML =
+      '<button id="btnOpenTakdim" type="button" class="mini-takdim-btn" dir="' + dir + '" aria-label="' + escapeHtml(copy.miniAria) + '">' +
+        '<span class="mini-takdim-icon-wrap">' +
+          '<img src="' + escapeHtml(iconSrc) + '" alt="Namaz Becerisi" class="takdim-squircle-icon mini-takdim-icon" />' +
+        '</span>' +
+        '<div class="mini-takdim-texts">' +
+          '<div class="mini-takdim-title">Namaz Becerisi</div>' +
+          '<div class="mini-takdim-sub">' + escapeHtml(copy.miniSub) + '</div>' +
+        '</div>' +
+        '<span class="mini-takdim-chevron" aria-hidden="true">' +
+          '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">' +
+            '<path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/>' +
+          '</svg>' +
+        '</span>' +
+      '</button>';
+
+    vakitGrid.parentNode.insertBefore(wrap, vakitGrid.nextSibling);
+    const btn = el('btnOpenTakdim');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        openTakdimModal(CURRENT_LANG);
+      });
+    }
+  }
+
+  function consumePendingLangSwitchTakdimFlag() {
+    let triggered = false;
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('showTakdim') === '1') {
+        triggered = true;
+        urlParams.delete('showTakdim');
+        if (window.history && typeof window.history.replaceState === 'function') {
+          const qs = urlParams.toString();
+          const cleanUrl = window.location.pathname + (qs ? '?' + qs : '') + (window.location.hash || '');
+          window.history.replaceState(null, '', cleanUrl);
+        }
+      }
+    } catch (e) {}
+    try {
+      const pendingLang = localStorage.getItem(TAKDIM_PENDING_LANG_KEY);
+      if (pendingLang) {
+        if (normalizeSupportedLangCode(pendingLang) === CURRENT_LANG) {
+          triggered = true;
+        }
+        localStorage.removeItem(TAKDIM_PENDING_LANG_KEY);
+      }
+    } catch (e) {}
+    return triggered;
+  }
+
+  function maybeShowTakdimOnStartup() {
+    ensureHomeTakdimButtonDom();
+    if (consumePendingLangSwitchTakdimFlag()) {
+      openTakdimModal(CURRENT_LANG);
+      return;
+    }
+    try {
+      const currentVer = getCurrentTakdimVersion();
+      const seen = localStorage.getItem(TAKDIM_STORAGE_KEY);
+      if (seen !== currentVer) {
+        const startupLang = getDeviceSystemSupportedLang() || CURRENT_LANG;
+        openTakdimModal(startupLang);
+      }
+    } catch (e) {
+      const startupLang = getDeviceSystemSupportedLang() || CURRENT_LANG;
+      openTakdimModal(startupLang);
+    }
+  }
+
   function updateHomeCountdownBanner(forceRefresh, suppressCountdown, preloadedSnap) {
     const bannerEl = el('resumeBanner');
     if (!bannerEl) return;
@@ -2592,6 +3038,21 @@
     const soundModal = el('vakitSoundPickerModal');
     if (soundModal && !soundModal.classList.contains('hidden')) {
       closePrayerSoundPickerModal();
+      return true;
+    }
+    const takdimVideoPopup = el('videoPopup');
+    if (takdimVideoPopup && takdimVideoPopup.classList.contains('show')) {
+      hideTakdimVideoPopup();
+      return true;
+    }
+    const takdimModal = el('takdimModal');
+    if (takdimModal && !takdimModal.classList.contains('hidden-modal')) {
+      closeTakdimModal();
+      return true;
+    }
+    const ezanModal = el('vakitEzanModal');
+    if (ezanModal && !ezanModal.classList.contains('hidden')) {
+      closeEzanSettingsModal();
       return true;
     }
     const kayitUserDelBox = el('kayitUserDeleteConfirmBox');
@@ -4617,6 +5078,9 @@
     }
 
     const navState = persistNavState(true);
+    try {
+      localStorage.setItem(TAKDIM_PENDING_LANG_KEY, entry.code);
+    } catch (e) {}
     const params = new URLSearchParams();
     Object.keys(navState).forEach(function (k) {
       const val = navState[k];
@@ -4624,6 +5088,7 @@
         params.set(k, String(val));
       }
     });
+    params.set('showTakdim', '1');
     const queryStr = params.toString();
     window.location.href = targetFile + (queryStr ? '?' + queryStr : '');
   }
@@ -5901,10 +6366,55 @@
   const PRAYER_ALERT_OFFSETS = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45];
   const PRAYER_ALERT_SOUNDS = ['Bildirimsesi1.mp3', 'Bildirimsesi2.mp3', 'Bildirimsesi3.mp3', 'Bildirimsesi4.mp3', 'Bildirimsesi5.mp3'];
 
+  const EZAN_STORAGE_KEY = 'namaz_vakit_ezan_settings_v1';
+  const EZAN_VAKIT_KEYS = ['sabah', 'ogle', 'ikindi', 'aksam', 'yatsi'];
+  const EZAN_SOUND_FILES = ['ezan_1.mp3', 'ezan_2.m4a'];
+  const EZAN_DUASI_FILE = 'ezan_duasi.m4a';
+
+  const EZAN_I18N = {
+    tr: { openBtn: 'Ezanı Aç', title: 'Ezan Ayarları', sub: 'Vakit girdiğinde seçili ezan okunur, ardından Ezan Duası otomatik çalar.', off: 'Kapalı', sounds: ['Ezan Sesi 1', 'Ezan Sesi 2'] },
+    en: { openBtn: 'Open Adhan', title: 'Adhan Settings', sub: 'Selected Adhan plays at prayer time, followed automatically by Adhan Dua.', off: 'Off', sounds: ['Adhan Sound 1', 'Adhan Sound 2'] },
+    ru: { openBtn: 'Открыть азан', title: 'Настройки азана', sub: 'В назначенное время звучит азан, затем автоматически — дуа после азана.', off: 'Выкл.', sounds: ['Звук азана 1', 'Звук азана 2'] },
+    ar: { openBtn: 'فتح الأذان', title: 'إعدادات الأذان', sub: 'يُرفع الأذان المختار في وقت الصلاة، ويتبعه دعاء الأذان تلقائياً.', off: 'مغلق', sounds: ['صوت الأذان 1', 'صوت الأذان 2'] },
+    de: { openBtn: 'Adhan öffnen', title: 'Adhan-Einstellungen', sub: 'Der gewählte Adhan ertönt zur Gebetszeit, danach automatisch das Adhan-Bittgebet.', off: 'Aus', sounds: ['Adhan-Ton 1', 'Adhan-Ton 2'] },
+    fr: { openBtn: 'Ouvrir l’Adhan', title: 'Paramètres de l’Adhan', sub: 'L’Adhan choisi est lu à l’heure de la prière, suivi automatiquement de l’invocation.', off: 'Désactivé', sounds: ['Son d’Adhan 1', 'Son d’Adhan 2'] },
+    es: { openBtn: 'Abrir Adhan', title: 'Ajustes de Adhan', sub: 'El Adhan elegido suena a la hora de oración, seguido automáticamente por su súplica.', off: 'Desactivado', sounds: ['Sonido de Adhan 1', 'Sonido de Adhan 2'] },
+    pt: { openBtn: 'Abrir Adhan', title: 'Configurações do Adhan', sub: 'O Adhan escolhido toca no horário da oração, seguido automaticamente pela súplica.', off: 'Desativado', sounds: ['Som do Adhan 1', 'Som do Adhan 2'] },
+    zh: { openBtn: '开启宣礼', title: '宣礼设置', sub: '礼拜时间到时播放所选宣礼，随后自动播放宣礼祈祷词。', off: '关闭', sounds: ['宣礼声 1', '宣礼声 2'] },
+    ku: { openBtn: 'Ezanê Veke', title: 'Mîhengên Ezanê', sub: 'Di dema nimêjê de ezana hilbijartî tê xwendin û piştî wê Duaya Ezanê bixweber lê dide.', off: 'Girtî', sounds: ['Dengê Ezanê 1', 'Dengê Ezanê 2'] },
+    hi: { openBtn: 'अज़ान खोलें', title: 'अज़ान सेटिंग्स', sub: 'नमाज़ के समय चुनी हुई अज़ान बजेगी और उसके बाद अज़ान की दुआ अपने-आप चलेगी।', off: 'बंद', sounds: ['अज़ान ध्वनि 1', 'अज़ान ध्वनि 2'] },
+    ur: { openBtn: 'اذان کھولیں', title: 'اذان کی ترتیبات', sub: 'نماز کے وقت منتخب اذان چلے گی اور اس کے فوراً بعد اذان کی دعا خودکار چلے گی۔', off: 'بند', sounds: ['اذان کی آواز 1', 'اذان کی آواز 2'] },
+    bn: { openBtn: 'আজান খুলুন', title: 'আজান সেটিংস', sub: 'নামাজের সময় নির্বাচিত আজান বাজবে এবং এরপর স্বয়ংক্রিয়ভাবে আজানের দোয়া বাজবে।', off: 'বন্ধ', sounds: ['আজান সাউন্ড ১', 'আজান সাউন্ড ২'] },
+    id: { openBtn: 'Buka Azan', title: 'Pengaturan Azan', sub: 'Azan terpilih diputar tepat waktu salat, lalu Doa Setelah Azan diputar otomatis.', off: 'Mati', sounds: ['Suara Azan 1', 'Suara Azan 2'] },
+    ko: { openBtn: '아잔 열기', title: '아잔 설정', sub: '예배 시간에 선택한 아잔이 재생되고 이어서 아잔 기도가 자동으로 재생됩니다.', off: '꺼짐', sounds: ['아잔 소리 1', '아잔 소리 2'] },
+    sq: { openBtn: 'Hap Ezanin', title: 'Cilësimet e Ezanit', sub: 'Në kohën e namazit këndohet ezani i zgjedhur, pastaj automatikisht Duaja e Ezanit.', off: 'Fikur', sounds: ['Zëri i Ezanit 1', 'Zëri i Ezanit 2'] },
+    az: { openBtn: 'Azanı Aç', title: 'Azan Ayarları', sub: 'Namaz vaxtı seçilmiş azan oxunur, ardınca Azan Duası avtomatik səslənir.', off: 'Bağlı', sounds: ['Azan Səsi 1', 'Azan Səsi 2'] },
+    bg: { openBtn: 'Отвори езан', title: 'Настройки на езан', sub: 'В точния час звучи избраният езан, след което автоматично дуата след езан.', off: 'Изкл.', sounds: ['Езан звук 1', 'Езан звук 2'] },
+    fa: { openBtn: 'باز کردن اذان', title: 'تنظیمات اذان', sub: 'در وقت نماز اذان انتخاب‌شده پخش می‌شود و پس از آن دعای اذان به‌صورت خودکار پخش می‌گردد.', off: 'خاموش', sounds: ['صدای اذان 1', 'صدای اذان 2'] },
+    fil: { openBtn: 'Buksan ang Adhan', title: 'Mga Setting ng Adhan', sub: 'Tutugtog ang napiling Adhan sa oras ng salah at susundan agad ng Dua ng Adhan.', off: 'Naka-off', sounds: ['Tunog ng Adhan 1', 'Tunog ng Adhan 2'] },
+    hr: { openBtn: 'Otvori ezan', title: 'Postavke ezana', sub: 'U vrijeme namaza uči se odabrani ezan, a zatim automatski dova poslije ezana.', off: 'Isključeno', sounds: ['Zvuk ezana 1', 'Zvuk ezana 2'] },
+    he: { openBtn: 'פתח אד׳אן', title: 'הגדרות אד׳אן', sub: 'האד׳אן שנבחר מושמע בזמן התפילה ומיד אחריו תפילת האד׳אן באופן אוטומטי.', off: 'כבוי', sounds: ['קול אד׳אן 1', 'קול אד׳אן 2'] },
+    it: { openBtn: 'Apri Adhan', title: 'Impostazioni Adhan', sub: 'L’Adhan scelto suona all’ora di preghiera, seguito automaticamente dalla supplica.', off: 'Spento', sounds: ['Suono Adhan 1', 'Suono Adhan 2'] },
+    ja: { openBtn: 'アザーンを開く', title: 'アザーン設定', sub: '礼拝時刻に選択したアザーンが鳴り、続けてアザーンのドゥアーが自動再生されます。', off: 'オフ', sounds: ['アザーン音 1', 'アザーン音 2'] },
+    ky: { openBtn: 'Азанды ачуу', title: 'Азан жөндөөлөрү', sub: 'Намаз убактысында тандалган азан окулуп, артынан Азан дубасы автоматтык коюлат.', off: 'Өчүк', sounds: ['Азан үнү 1', 'Азан үнү 2'] },
+    ms: { openBtn: 'Buka Azan', title: 'Tetapan Azan', sub: 'Azan pilihan dimainkan tepat waktu solat, diikuti Doa Selepas Azan secara automatik.', off: 'Tutup', sounds: ['Bunyi Azan 1', 'Bunyi Azan 2'] },
+    uz: { openBtn: 'Azonni ochish', title: 'Azon sozlamalari', sub: 'Namoz vaqtida tanlangan azon aytiladi, ortidan Azon duosi avtomatik yangraydi.', off: 'Oʻchiq', sounds: ['Azon ovozi 1', 'Azon ovozi 2'] },
+    ps: { openBtn: 'اذان خلاص کړئ', title: 'د اذان تنظیمات', sub: 'د لمانځه پر وخت ټاکل شوی اذان غږېږي او ورپسې د اذان دعا په اتومات ډول غږېږي.', off: 'بند', sounds: ['د اذان غږ 1', 'د اذان غږ 2'] },
+    sw: { openBtn: 'Fungua Adhana', title: 'Mipangilio ya Adhana', sub: 'Adhana iliyochaguliwa hucheza wakati wa swala, kisha Dua ya Adhana hucheza kiotomatiki.', off: 'Imezimwa', sounds: ['Sauti ya Adhana 1', 'Sauti ya Adhana 2'] },
+    el: { openBtn: 'Άνοιγμα Αζάν', title: 'Ρυθμίσεις Αζάν', sub: 'Το επιλεγμένο Αζάν ακούγεται στην ώρα της προσευχής και ακολουθεί αυτόματα η δέηση.', off: 'Κλειστό', sounds: ['Ήχος Αζάν 1', 'Ήχος Αζάν 2'] }
+  };
+
+  function getEzanI18n() {
+    return EZAN_I18N[CURRENT_LANG] || EZAN_I18N.en || EZAN_I18N.tr;
+  }
+
   let __prayerSoundAlertsCache = null;
   let __alertPreviewAudio = null;
   let __alertPreviewFile = '';
   let __soundPickerActiveVakit = '';
+  let __ezanSettingsCache = null;
+  let __ezanPreviewAudio = null;
+  let __ezanPreviewVakit = '';
   let __dateConvMode = 'g2h';
 
   function createDefaultPrayerAlerts() {
@@ -5987,6 +6497,75 @@
         window.NamazAndroid.setPrayerAlertVibrate(vakitKey, entry.vibrate);
       } catch (e) {}
     }
+  }
+
+  function createDefaultEzanSettings() {
+    const out = {};
+    EZAN_VAKIT_KEYS.forEach(function (k) {
+      out[k] = '';
+    });
+    return out;
+  }
+
+  function normalizeEzanFile(raw) {
+    const s = String(raw || '').trim();
+    return EZAN_SOUND_FILES.indexOf(s) !== -1 ? s : '';
+  }
+
+  function loadEzanSettings(forceReload) {
+    if (__ezanSettingsCache && !forceReload) return __ezanSettingsCache;
+    const merged = createDefaultEzanSettings();
+    try {
+      const savedStr = localStorage.getItem(EZAN_STORAGE_KEY);
+      if (savedStr) {
+        const parsed = JSON.parse(savedStr);
+        if (parsed && typeof parsed === 'object') {
+          EZAN_VAKIT_KEYS.forEach(function (k) {
+            if (typeof parsed[k] === 'string') {
+              merged[k] = normalizeEzanFile(parsed[k]);
+            }
+          });
+        }
+      }
+    } catch (e) {}
+    if (window.NamazAndroid && typeof window.NamazAndroid.getEzanSettingsJson === 'function') {
+      try {
+        const nativeRes = JSON.parse(window.NamazAndroid.getEzanSettingsJson());
+        if (nativeRes && nativeRes.ok && nativeRes.selections) {
+          EZAN_VAKIT_KEYS.forEach(function (k) {
+            if (typeof nativeRes.selections[k] === 'string') {
+              merged[k] = normalizeEzanFile(nativeRes.selections[k]);
+            }
+          });
+          try { localStorage.setItem(EZAN_STORAGE_KEY, JSON.stringify(merged)); } catch (e) {}
+        }
+      } catch (e) {}
+    }
+    __ezanSettingsCache = merged;
+    return merged;
+  }
+
+  function saveEzanSelection(vakitKey, ezanFile) {
+    if (EZAN_VAKIT_KEYS.indexOf(vakitKey) === -1) return;
+    const settings = loadEzanSettings(false);
+    const safeFile = normalizeEzanFile(ezanFile);
+    settings[vakitKey] = safeFile;
+    __ezanSettingsCache = settings;
+    try { localStorage.setItem(EZAN_STORAGE_KEY, JSON.stringify(settings)); } catch (e) {}
+    if (window.NamazAndroid && typeof window.NamazAndroid.setEzanForVakit === 'function') {
+      try {
+        window.NamazAndroid.setEzanForVakit(vakitKey, safeFile);
+      } catch (e) {}
+    }
+    updateEzanTriggerButtonUi();
+  }
+
+  function updateEzanTriggerButtonUi() {
+    const btn = el('vakitCalEzanOpenBtn');
+    if (!btn) return;
+    const settings = loadEzanSettings(false);
+    const anyActive = EZAN_VAKIT_KEYS.some(function (k) { return Boolean(settings[k]); });
+    btn.classList.toggle('is-active', anyActive);
   }
 
   function getHijriPartsForGregorian(year, month, day, timeZoneId) {
@@ -6472,6 +7051,7 @@
   }
 
   function playAlertSoundPreview(soundFile) {
+    stopEzanSoundPreview();
     if (__alertPreviewFile && __alertPreviewFile === soundFile) {
       stopAlertSoundPreview();
       return;
@@ -6631,6 +7211,228 @@
         listEl.appendChild(row);
       });
       updateSoundPreviewButtonsUi();
+    }
+
+    modal.classList.remove('hidden');
+  }
+
+  function updateEzanPreviewButtonsUi() {
+    const T = TAKVIM_ALERT_I18N[CURRENT_LANG] || TAKVIM_ALERT_I18N.tr;
+    const settings = loadEzanSettings(false);
+    document.querySelectorAll('#vakitEzanList .ezan-preview-btn').forEach(function (btn) {
+      const vakitKey = btn.getAttribute('data-ezan-vakit') || '';
+      const selectedFile = settings[vakitKey] || '';
+      const isPlaying = Boolean(__ezanPreviewVakit && __ezanPreviewVakit === vakitKey && selectedFile);
+      btn.disabled = !selectedFile;
+      btn.classList.toggle('is-playing', isPlaying);
+      btn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+      btn.innerHTML = isPlaying
+        ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg><span>' + escapeHtml(T.previewStop) + '</span>'
+        : '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>' + escapeHtml(T.previewPlay) + '</span>';
+    });
+  }
+
+  window.__namazOnEzanPreviewFinished = function () {
+    __ezanPreviewVakit = '';
+    updateEzanPreviewButtonsUi();
+  };
+
+  function stopEzanSoundPreview() {
+    if (__ezanPreviewAudio) {
+      try {
+        __ezanPreviewAudio.pause();
+        __ezanPreviewAudio.currentTime = 0;
+      } catch (e) {}
+      __ezanPreviewAudio = null;
+    }
+    if (window.NamazAndroid && typeof window.NamazAndroid.stopEzanSoundPreview === 'function') {
+      try { window.NamazAndroid.stopEzanSoundPreview(); } catch (e) {}
+    }
+    __ezanPreviewVakit = '';
+    updateEzanPreviewButtonsUi();
+  }
+
+  function playEzanSoundPreview(vakitKey, ezanFile) {
+    const safeFile = normalizeEzanFile(ezanFile);
+    if (!safeFile) {
+      stopEzanSoundPreview();
+      return;
+    }
+    if (__ezanPreviewVakit && __ezanPreviewVakit === vakitKey) {
+      stopEzanSoundPreview();
+      return;
+    }
+    stopAlertSoundPreview();
+    stopAlarmRingtonePreview();
+    stopEzanSoundPreview();
+    __ezanPreviewVakit = vakitKey;
+    updateEzanPreviewButtonsUi();
+
+    if (window.NamazAndroid &&
+        typeof window.NamazAndroid.isNativeIosApp === 'function' &&
+        window.NamazAndroid.isNativeIosApp() === true &&
+        typeof window.NamazAndroid.previewEzanSound === 'function') {
+      try {
+        if (window.NamazAndroid.previewEzanSound(safeFile)) {
+          return;
+        }
+      } catch (e) {}
+    }
+
+    try {
+      const audio = new Audio(ASSET_BASE + 'ses/ezan/' + safeFile);
+      __ezanPreviewAudio = audio;
+      audio.onended = function () {
+        if (__ezanPreviewAudio === audio) {
+          __ezanPreviewAudio = null;
+          __ezanPreviewVakit = '';
+          updateEzanPreviewButtonsUi();
+        }
+      };
+      audio.onerror = function () {
+        if (__ezanPreviewAudio === audio) {
+          __ezanPreviewAudio = null;
+          if (window.NamazAndroid && typeof window.NamazAndroid.previewEzanSound === 'function') {
+            try { window.NamazAndroid.previewEzanSound(safeFile); } catch (e) {}
+          }
+          __ezanPreviewVakit = '';
+          updateEzanPreviewButtonsUi();
+        }
+      };
+      const playProm = audio.play();
+      if (playProm && typeof playProm.catch === 'function') {
+        playProm.catch(function () {
+          if (window.NamazAndroid && typeof window.NamazAndroid.previewEzanSound === 'function') {
+            try { window.NamazAndroid.previewEzanSound(safeFile); } catch (e) {}
+          }
+          __ezanPreviewAudio = null;
+          __ezanPreviewVakit = '';
+          updateEzanPreviewButtonsUi();
+        });
+      }
+    } catch (e) {
+      if (window.NamazAndroid && typeof window.NamazAndroid.previewEzanSound === 'function') {
+        try { window.NamazAndroid.previewEzanSound(safeFile); } catch (err) {}
+      }
+      __ezanPreviewVakit = '';
+      updateEzanPreviewButtonsUi();
+    }
+  }
+
+  function closeEzanSettingsModal() {
+    stopEzanSoundPreview();
+    const modal = el('vakitEzanModal');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  function openEzanSettingsModal() {
+    const E = getEzanI18n();
+    const M = HOME_VAKIT_MODAL_I18N[CURRENT_LANG] || HOME_VAKIT_MODAL_I18N.tr;
+    const TR = I18N.timeRows || {};
+    stopAlertSoundPreview();
+    stopAlarmRingtonePreview();
+    stopEzanSoundPreview();
+
+    let modal = el('vakitEzanModal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'vakitEzanModal';
+      modal.className = 'home-vakit-modal-backdrop hidden';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-labelledby', 'vakitEzanModalTitle');
+      modal.innerHTML =
+        '<div class="home-vakit-modal-card">' +
+          '<div class="home-vakit-modal-header">' +
+            '<div class="home-vakit-modal-title-wrap">' +
+              '<h3 id="vakitEzanModalTitle" class="home-vakit-modal-title"></h3>' +
+              '<p id="vakitEzanModalSub" class="home-vakit-modal-sub"></p>' +
+            '</div>' +
+            '<button id="vakitEzanModalCloseX" class="home-vakit-modal-close-x" type="button" aria-label="' + escapeHtml(M.closeBtn) + '">' +
+              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                '<line x1="18" y1="6" x2="6" y2="18"></line>' +
+                '<line x1="6" y1="6" x2="18" y2="18"></line>' +
+              '</svg>' +
+            '</button>' +
+          '</div>' +
+          '<div id="vakitEzanList" class="ezan-vakit-list"></div>' +
+          '<div class="home-vakit-modal-footer">' +
+            '<button id="vakitEzanModalCloseBtn" class="btn-secondary" type="button"></button>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(modal);
+
+      modal.addEventListener('click', function (ev) {
+        if (ev.target === modal) closeEzanSettingsModal();
+      });
+      const closeX = el('vakitEzanModalCloseX');
+      const closeBtn = el('vakitEzanModalCloseBtn');
+      if (closeX) closeX.addEventListener('click', closeEzanSettingsModal);
+      if (closeBtn) closeBtn.addEventListener('click', closeEzanSettingsModal);
+    }
+
+    const titleEl = el('vakitEzanModalTitle');
+    const subEl = el('vakitEzanModalSub');
+    const listEl = el('vakitEzanList');
+    const closeBtn = el('vakitEzanModalCloseBtn');
+    if (titleEl) titleEl.textContent = E.title;
+    if (subEl) subEl.textContent = E.sub;
+    if (closeBtn) closeBtn.textContent = M.closeBtn;
+
+    const settings = loadEzanSettings(true);
+    const vakitDefs = [
+      { key: 'sabah', label: (VAKITLER.sabah && VAKITLER.sabah.name) || stripParentheticalLabel(TR.imsak || 'Sabah') },
+      { key: 'ogle', label: (VAKITLER.ogle && VAKITLER.ogle.name) || TR.ogle || 'Öğle' },
+      { key: 'ikindi', label: (VAKITLER.ikindi && VAKITLER.ikindi.name) || TR.ikindi || 'İkindi' },
+      { key: 'aksam', label: (VAKITLER.aksam && VAKITLER.aksam.name) || TR.aksam || 'Akşam' },
+      { key: 'yatsi', label: (VAKITLER.yatsi && VAKITLER.yatsi.name) || TR.yatsi || 'Yatsı' }
+    ];
+
+    if (listEl) {
+      listEl.innerHTML = '';
+      vakitDefs.forEach(function (item) {
+        const curFile = settings[item.key] || '';
+        const row = document.createElement('div');
+        row.className = 'ezan-vakit-row';
+
+        let optsHtml = '<option value="">' + escapeHtml(E.off) + '</option>';
+        EZAN_SOUND_FILES.forEach(function (file, idx) {
+          const sLabel = (E.sounds && E.sounds[idx]) || ('Ezan ' + (idx + 1));
+          optsHtml += '<option value="' + escapeHtml(file) + '"' + (curFile === file ? ' selected' : '') + '>' + escapeHtml(sLabel) + '</option>';
+        });
+
+        row.innerHTML =
+          '<span class="ezan-vakit-name">' + escapeHtml(item.label) + '</span>' +
+          '<div class="ezan-vakit-controls">' +
+            '<select class="form-select ezan-vakit-select" data-ezan-vakit="' + escapeHtml(item.key) + '" aria-label="' + escapeHtml(item.label) + '">' +
+              optsHtml +
+            '</select>' +
+            '<button type="button" class="sound-preview-btn ezan-preview-btn" data-ezan-vakit="' + escapeHtml(item.key) + '"></button>' +
+          '</div>';
+
+        const sel = row.querySelector('.ezan-vakit-select');
+        const prevBtn = row.querySelector('.ezan-preview-btn');
+        if (sel) {
+          sel.addEventListener('change', function () {
+            const chosen = normalizeEzanFile(sel.value);
+            if (__ezanPreviewVakit === item.key) {
+              stopEzanSoundPreview();
+            }
+            saveEzanSelection(item.key, chosen);
+            updateEzanPreviewButtonsUi();
+          });
+        }
+        if (prevBtn) {
+          prevBtn.addEventListener('click', function (ev) {
+            if (ev) ev.stopPropagation();
+            const chosen = sel ? normalizeEzanFile(sel.value) : (loadEzanSettings(false)[item.key] || '');
+            if (!chosen) return;
+            playEzanSoundPreview(item.key, chosen);
+          });
+        }
+        listEl.appendChild(row);
+      });
+      updateEzanPreviewButtonsUi();
     }
 
     modal.classList.remove('hidden');
@@ -6822,6 +7624,7 @@
       '</button>' +
       alarmTabHtml;
 
+    const E_EZAN = getEzanI18n();
     const calPanel = document.createElement('div');
     calPanel.id = 'vakitTabPanelCalendar';
     calPanel.className = 'vakit-tab-panel hidden';
@@ -6835,6 +7638,14 @@
             '<div id="vakitCalLocName" class="vakit-cal-loc-name">-</div>' +
             '<div id="vakitCalLocSub" class="vakit-cal-loc-sub"></div>' +
           '</div>' +
+          '<button id="vakitCalEzanOpenBtn" class="vakit-cal-ezan-btn" type="button">' +
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>' +
+              '<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>' +
+              '<path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>' +
+            '</svg>' +
+            '<span>' + escapeHtml(E_EZAN.openBtn) + '</span>' +
+          '</button>' +
         '</div>' +
         '<div class="vakit-cal-nav-row">' +
           '<button id="vakitCalTodayBtn" class="vakit-cal-today-btn" type="button" aria-label="' + escapeHtml(TABS.backToday) + '" title="' + escapeHtml(TABS.backToday) + '">' +
@@ -7010,6 +7821,12 @@
         switchVakitTab(target);
       });
     });
+
+    const ezanOpenBtn = el('vakitCalEzanOpenBtn');
+    if (ezanOpenBtn) {
+      ezanOpenBtn.addEventListener('click', openEzanSettingsModal);
+    }
+    updateEzanTriggerButtonUi();
 
     const prevBtn = el('vakitCalPrevBtn');
     const nextBtn = el('vakitCalNextBtn');
@@ -8691,8 +9508,50 @@
       gainScale: 1.0,
       cycleMs: 1280,
       notes: []
+    },
+    {
+      id: 'ring_alarm_mp3',
+      mode: 'asset',
+      assetPath: 'ses/bildirim/BildirimsesiAlarm.mp3',
+      loud: true,
+      gainScale: 1.0,
+      cycleMs: 6500,
+      notes: []
     }
   ];
+
+  const ALARM_RINGTONE_6_I18N = {
+    tr: '6 - Alarm Sesi',
+    en: '6 - Alarm Sound',
+    ru: '6 - Звук будильника',
+    ar: '6 - صوت المنبه',
+    de: '6 - Alarmton',
+    fr: '6 - Son d’alarme',
+    es: '6 - Sonido de alarma',
+    pt: '6 - Som de alarme',
+    zh: '6 - 闹钟铃声',
+    ku: '6 - Dengê Alarmê',
+    hi: '6 - अलार्म ध्वनि',
+    ur: '6 - الارم کی آواز',
+    bn: '6 - অ্যালার্ম সাউন্ড',
+    id: '6 - Suara Alarm',
+    ko: '6 - 알람음',
+    sq: '6 - Tingulli i Alarmit',
+    az: '6 - Zəng səsi',
+    bg: '6 - Звук на аларма',
+    fa: '6 - صدای زنگ هشدار',
+    fil: '6 - Tunog ng Alarm',
+    hr: '6 - Zvuk alarma',
+    he: '6 - צליל שעון מעורר',
+    it: '6 - Suono sveglia',
+    ja: '6 - アラーム音',
+    ky: '6 - Коңгуроо үнү',
+    ms: '6 - Bunyi Penggera',
+    uz: '6 - Budilnik ovozi',
+    ps: '6 - د الارم غږ',
+    sw: '6 - Sauti ya Kengele',
+    el: '6 - Ήχος ξυπνητηριού'
+  };
 
   const CUSTOM_ALARM_SNOOZE_KEY = 'namaz_custom_alarm_snoozes_v1';
   const ALARM_HADITH_ZOOM_KEY = 'namaz_alarm_hadith_zoom_v1';
@@ -8728,6 +9587,8 @@
   let __alarmPreviewStopTimer = null;
   let __alarmPreviewActiveId = '';
   let __alarmPreviewNative = false;
+  let __alarmPreviewAudio = null;
+  let __alarmRingAudio = null;
 
   const ALARM_MAX_RING_MS = 15 * 60 * 1000;
   const ALARM_EMERGENCY_HOLD_MS = 30000;
@@ -8789,10 +9650,12 @@
 
   function getSelectableAlarmRingtones() {
     const E = getAlarmExtI18n();
-    const names = (E && Array.isArray(E.ringtones5) && E.ringtones5.length === 5)
+    const names5 = (E && Array.isArray(E.ringtones5) && E.ringtones5.length === 5)
       ? E.ringtones5
       : ALARM_EXT_I18N.en.ringtones5;
-    const ids = ['ring_seher', 'ring_tiktak', 'ring_klasik', 'ring_siren', 'ring_metalik'];
+    const sixthName = ALARM_RINGTONE_6_I18N[CURRENT_LANG] || ALARM_RINGTONE_6_I18N.en;
+    const names = names5.concat([sixthName]);
+    const ids = ['ring_seher', 'ring_tiktak', 'ring_klasik', 'ring_siren', 'ring_metalik', 'ring_alarm_mp3'];
     return ids.map(function (rid, idx) {
       return { id: rid, name: names[idx] };
     });
@@ -8876,6 +9739,13 @@
     }
     if (__alarmPreviewNative && window.NamazAndroid && typeof window.NamazAndroid.stopNativeCustomAlarmPreview === 'function') {
       try { window.NamazAndroid.stopNativeCustomAlarmPreview(); } catch (e) {}
+    }
+    if (__alarmPreviewAudio) {
+      try {
+        __alarmPreviewAudio.pause();
+        __alarmPreviewAudio.currentTime = 0;
+      } catch (e) {}
+      __alarmPreviewAudio = null;
     }
     __alarmPreviewNative = false;
     __alarmPreviewActiveId = '';
@@ -9014,6 +9884,7 @@
 
   function playAlarmRingtonePreview(ringtoneId, volumePercent, opts) {
     stopAlertSoundPreview();
+    stopEzanSoundPreview();
     if (__alarmPreviewActiveId && __alarmPreviewActiveId === ringtoneId) {
       stopAlarmRingtonePreview();
       return;
@@ -9042,6 +9913,31 @@
           return;
         }
       } catch (e) {}
+    }
+
+    if (ringtone.mode === 'asset' && ringtone.assetPath) {
+      try {
+        const audio = new Audio(ASSET_BASE + ringtone.assetPath);
+        audio.loop = true;
+        audio.volume = Math.max(0.05, Math.min(1, volPct / 100));
+        __alarmPreviewAudio = audio;
+        __alarmPreviewActiveId = ringtone.id;
+        updateAlarmPreviewBtnUi();
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(function () {
+            if (__alarmPreviewAudio === audio) {
+              stopAlarmRingtonePreview();
+            }
+          });
+        }
+        __alarmPreviewStopTimer = setTimeout(function () {
+          stopAlarmRingtonePreview();
+        }, 6500);
+      } catch (e) {
+        stopAlarmRingtonePreview();
+      }
+      return;
     }
 
     const AudioCtxCtor = window.AudioContext || window.webkitAudioContext;
@@ -9091,6 +9987,12 @@
     }
     if (__alarmPreviewNative && window.NamazAndroid && typeof window.NamazAndroid.updateNativeCustomAlarmPreviewVolume === 'function') {
       try { window.NamazAndroid.updateNativeCustomAlarmPreviewVolume(volPct); } catch (e) {}
+      return;
+    }
+    if (__alarmPreviewAudio) {
+      try {
+        __alarmPreviewAudio.volume = Math.max(0.05, Math.min(1, volPct / 100));
+      } catch (e) {}
       return;
     }
     if (!__alarmAudioCtx || !__alarmMasterGain) return;
@@ -10045,6 +10947,13 @@
       clearInterval(__alarmRingInterval);
       __alarmRingInterval = null;
     }
+    if (__alarmRingAudio) {
+      try {
+        __alarmRingAudio.pause();
+        __alarmRingAudio.currentTime = 0;
+      } catch (e) {}
+      __alarmRingAudio = null;
+    }
     if (__alarmVibrateInterval) {
       clearInterval(__alarmVibrateInterval);
       __alarmVibrateInterval = null;
@@ -10071,7 +10980,18 @@
     const volPercent = parseAlarmVolumePercent(alarm.volume, 80);
     const AudioCtxCtor = window.AudioContext || window.webkitAudioContext;
 
-    if (AudioCtxCtor && volPercent > 0) {
+    if (ringtone.mode === 'asset' && ringtone.assetPath && volPercent > 0) {
+      try {
+        const audio = new Audio(ASSET_BASE + ringtone.assetPath);
+        audio.loop = true;
+        audio.volume = Math.max(0.08, Math.min(1, volPercent / 100));
+        __alarmRingAudio = audio;
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(function () {});
+        }
+      } catch (e) {}
+    } else if (AudioCtxCtor && volPercent > 0) {
       try {
         if (!__alarmAudioCtx) {
           __alarmAudioCtx = new AudioCtxCtor();
@@ -11760,6 +12680,7 @@
       if (countryLabel) subParts.push(countryLabel);
       locSubEl.textContent = subParts.join(' · ');
     }
+    updateEzanTriggerButtonUi();
 
     const parts = String(times.dateIso || targetIso || '').split('-').map(Number);
     let weekdayStr = '';
@@ -12524,7 +13445,6 @@
   function renderVakitTimesResult(loc, times) {
     invalidateNextVakitCache();
     const UI = I18N.ui || {};
-    const TR = I18N.timeRows || {};
     if (!loc || !times) return;
     if (loc.tz || times.timeZoneId) {
       __kayitSelectedTz = String(times.timeZoneId || loc.tz || '');
@@ -12537,57 +13457,12 @@
     const tzPill = el('vakitTzPill');
     if (tzPill) tzPill.textContent = fmt(UI.tzPillTpl, { tz: times.timeZoneId, method: methodLabel });
 
-    const countryLabel = getCountryLabel(loc.countryCode, loc.countryNameEn, loc.countryNameTr);
-    const heading = el('vakitLocationHeading');
-    if (heading) heading.textContent = loc.province + ' / ' + loc.district + ' (' + countryLabel + ')';
-
-    let nowHm = '';
-    try {
-      nowHm = formatTimeH23(new Date(), times.timeZoneId);
-    } catch (e) {}
-
     if (el('vakitTabPanelCalendar') && __vakitActiveTab === 'calendar') {
       renderVakitCalendar();
     }
     if (el('vakitTabPanelCompass')) {
       renderQiblaLocationMeta();
     }
-
-    const rows = [
-      { key: 'imsak', label: TR.imsak, time: times.imsak },
-      { key: 'gunes', label: TR.gunes, time: times.gunes },
-      { key: 'ogle', label: TR.ogle, time: times.ogle },
-      { key: 'ikindi', label: TR.ikindi, time: times.ikindi },
-      { key: 'aksam', label: TR.aksam, time: times.aksam },
-      { key: 'yatsi', label: TR.yatsi, time: times.yatsi }
-    ];
-
-    let activeKey = '';
-    if (nowHm) {
-      for (let i = 0; i < rows.length; i += 1) {
-        if (nowHm < rows[i].time) {
-          activeKey = rows[i].key;
-          break;
-        }
-      }
-      if (!activeKey) activeKey = 'imsak';
-    }
-
-    const listEl = el('vakitTimesList');
-    if (!listEl) return;
-    listEl.innerHTML = '';
-    rows.forEach(function (row) {
-      const isNext = row.key === activeKey;
-      const div = document.createElement('div');
-      div.className = isNext ? 'vakit-time-row is-active-vakit' : 'vakit-time-row';
-      div.innerHTML =
-        '<span class="vakit-time-name">' +
-          '<span>' + escapeHtml(row.label) + '</span>' +
-          (isNext ? '<span class="vakit-time-badge">' + escapeHtml(TR.nextBadge) + '</span>' : '') +
-        '</span>' +
-        '<span class="vakit-time-val">' + escapeHtml(row.time) + '</span>';
-      listEl.appendChild(div);
-    });
   }
 
   const VAKIT_LABELS = I18N.vakitLabels || {};
@@ -16000,12 +16875,16 @@
       } catch (e) {}
     }
 
+    ensureHomeTakdimButtonDom();
     if (checkAndOpenActiveNativeAlarm()) {
       // Directly opened active alarm screen
     } else if (externalOpenTab === 'calendar' || externalOpenTab === 'compass' || externalOpenTab === 'location' || externalOpenTab === 'alarm') {
       openVakitTabFromExternal(externalOpenTab);
-    } else if (!restoreNavState()) {
-      showView('homeView');
+    } else {
+      if (!restoreNavState()) {
+        showView('homeView');
+      }
+      maybeShowTakdimOnStartup();
     }
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'visible') {

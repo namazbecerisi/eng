@@ -357,16 +357,18 @@ button, input, select, textarea { font-family: inherit; }
   height: auto;
   flex-shrink: 0;
   border-radius: 16px;
-  background-color: #E8F5F0;
-  border: 2px solid #00875A;
-  box-shadow: 0 3px 12px rgba(0, 135, 90, 0.14), 0 0 0 1px rgba(0, 135, 90, 0.06);
+  border: 1px solid transparent;
+  background: linear-gradient(#FFFFFF, #FFFFFF) padding-box,
+              linear-gradient(90deg, rgba(196, 111, 128, 0.45) 0%, rgba(17, 38, 75, 0.45) 100%) border-box;
+  box-shadow: 0 2px 10px -4px rgba(17, 38, 75, 0.08);
 }
 
 :root.theme-dark .home-intro,
 :root.theme-dark .hadith-card {
-  background-color: rgba(0, 135, 90, 0.16);
-  border-color: #22B573;
-  box-shadow: 0 3px 14px rgba(0, 135, 90, 0.24);
+  border: 1px solid transparent;
+  background: linear-gradient(var(--surface-container-low), var(--surface-container-low)) padding-box,
+              linear-gradient(90deg, rgba(196, 111, 128, 0.55) 0%, rgba(92, 132, 198, 0.55) 100%) border-box;
+  box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.28);
 }
 
 .hadith-card-star {
@@ -434,13 +436,14 @@ button, input, select, textarea { font-family: inherit; }
   flex-shrink: 0;
 }
 
-/* Prayer Info Card — Male/Default Theme (Balanced Medium-Dark Blue, matching Hadith & Female Card) */
+/* Prayer Info Card — Unified 1px semi-transparent rose-to-navy gradient border (Male & Female) */
 .resume-banner,
 .prayer-info-card {
-  background-color: #E8F2FC;
-  border: 2px solid #1976D2;
+  border: 1px solid transparent;
   border-radius: 16px;
-  box-shadow: 0 3px 12px rgba(25, 118, 210, 0.14), 0 0 0 1px rgba(25, 118, 210, 0.06);
+  background: linear-gradient(#FFFFFF, #FFFFFF) padding-box,
+              linear-gradient(90deg, rgba(196, 111, 128, 0.45) 0%, rgba(17, 38, 75, 0.45) 100%) border-box;
+  box-shadow: 0 2px 10px -4px rgba(17, 38, 75, 0.08);
   padding: 11px 14px;
   display: flex;
   align-items: center;
@@ -454,33 +457,41 @@ button, input, select, textarea { font-family: inherit; }
   flex-shrink: 0;
   color: #0D47A1;
   --nv-main-size: clamp(0.94rem, 0.89rem + 0.25vw, 1.04rem);
-  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  transition: transform 140ms ease, box-shadow 180ms ease;
+}
+
+.resume-banner:active,
+.prayer-info-card:active {
+  transform: scale(0.99);
 }
 
 :root.theme-dark .resume-banner,
 :root.theme-dark .prayer-info-card {
-  background-color: rgba(25, 118, 210, 0.18);
-  border-color: #2196F3;
-  box-shadow: 0 3px 14px rgba(33, 150, 243, 0.24);
+  border: 1px solid transparent;
+  background: linear-gradient(var(--surface-container-low), var(--surface-container-low)) padding-box,
+              linear-gradient(90deg, rgba(196, 111, 128, 0.55) 0%, rgba(92, 132, 198, 0.55) 100%) border-box;
+  box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.28);
   color: #E3F2FD;
 }
 
-/* Prayer Info Card — Female Theme (Rich Rose Crimson, matching Hadith Card border & glow) */
+/* Prayer Info Card — Female Theme (keeps female text color; shares 1px rose-to-navy gradient border) */
 .prayer-info-card.female-theme,
 :root.theme-female .resume-banner,
 :root.theme-female .prayer-info-card {
-  background-color: #FDF0F1;
-  border: 2px solid #AD1457;
-  box-shadow: 0 3px 12px rgba(173, 20, 87, 0.14), 0 0 0 1px rgba(173, 20, 87, 0.06);
+  border: 1px solid transparent;
+  background: linear-gradient(#FFFFFF, #FFFFFF) padding-box,
+              linear-gradient(90deg, rgba(196, 111, 128, 0.45) 0%, rgba(17, 38, 75, 0.45) 100%) border-box;
+  box-shadow: 0 2px 10px -4px rgba(17, 38, 75, 0.08);
   color: #880E4F;
 }
 
 :root.theme-dark .prayer-info-card.female-theme,
 :root.theme-dark.theme-female .resume-banner,
 :root.theme-dark.theme-female .prayer-info-card {
-  background-color: rgba(173, 20, 87, 0.2);
-  border-color: #EC407A;
-  box-shadow: 0 3px 14px rgba(236, 64, 122, 0.24);
+  border: 1px solid transparent;
+  background: linear-gradient(var(--surface-container-low), var(--surface-container-low)) padding-box,
+              linear-gradient(90deg, rgba(196, 111, 128, 0.55) 0%, rgba(92, 132, 198, 0.55) 100%) border-box;
+  box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.28);
   color: #FCE4EC;
 }
 
@@ -1209,8 +1220,7 @@ html[dir="rtl"] .nv-chevron {
 }
 
 .chip-action-btn.is-on:hover,
-.chip-action-btn.is-on:active,
-.resume-banner:active {
+.chip-action-btn.is-on:active {
   background-color: var(--primary-container-active);
   color: var(--on-primary-container);
 }
@@ -1786,22 +1796,6 @@ html[dir="rtl"] .nv-chevron {
 .edu-accordion-body-inner {
   padding: 12px 16px 14px;
   border-top: 1px solid var(--outline-variant);
-}
-
-.vakit-daily-accordion .edu-accordion-trigger {
-  min-height: 48px;
-  padding: 10px 16px;
-}
-
-.vakit-daily-acc-kicker {
-  text-transform: none;
-  letter-spacing: 0.01em;
-  margin: 0;
-}
-
-.vakit-daily-acc-title {
-  margin: 0;
-  line-height: 1.28;
 }
 
 .egitimci-cards-stack {
@@ -2723,6 +2717,9 @@ html[dir="rtl"] .sartlar-main-tab-btn {
 
 /* ALARM TAB (4th Tab) */
 .alarm-tab-panel {
+  --alarm-card-inline-pad: 16px;
+  --alarm-top-icon-size: 34px;
+  --alarm-switch-width: 50px;
   padding-bottom: 84px;
 }
 
@@ -2731,7 +2728,9 @@ html[dir="rtl"] .sartlar-main-tab-btn {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 2px 4px 0;
+  padding-top: 2px;
+  padding-bottom: 0;
+  padding-inline: var(--alarm-card-inline-pad);
 }
 
 .alarm-list-top-title {
@@ -2743,8 +2742,8 @@ html[dir="rtl"] .sartlar-main-tab-btn {
 }
 
 .alarm-info-icon-btn {
-  width: 34px;
-  height: 34px;
+  width: var(--alarm-top-icon-size);
+  height: var(--alarm-top-icon-size);
   border-radius: 50%;
   border: 1px solid var(--outline-variant);
   background-color: var(--surface-container-low);
@@ -2762,8 +2761,9 @@ html[dir="rtl"] .sartlar-main-tab-btn {
 }
 
 .alarm-add-icon-btn {
-  width: 34px;
-  height: 34px;
+  width: var(--alarm-top-icon-size);
+  height: var(--alarm-top-icon-size);
+  margin-inline-end: calc((var(--alarm-switch-width) - var(--alarm-top-icon-size)) / 2);
   border-radius: 50%;
   border: 0;
   background-color: var(--primary);
@@ -2885,7 +2885,8 @@ html[dir="rtl"] .sartlar-main-tab-btn {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 16px;
+  padding-block: 14px;
+  padding-inline: var(--alarm-card-inline-pad);
   transition: opacity 160ms ease, border-color 160ms ease, background-color 160ms ease;
 }
 
@@ -4731,10 +4732,109 @@ body.theme-female .alarm-temp-mute-badge {
 }
 
 .vakit-cal-loc-texts {
+  flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 3px;
+}
+
+.vakit-cal-ezan-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--rounded-full);
+  border: 1px solid var(--primary);
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-label);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 140ms ease, transform 100ms ease, box-shadow 140ms ease;
+}
+
+.vakit-cal-ezan-btn:active {
+  transform: scale(0.95);
+}
+
+.vakit-cal-ezan-btn.is-active {
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.ezan-vakit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.ezan-vakit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: var(--rounded-md);
+  border: 1px solid var(--outline-variant);
+  background-color: var(--surface-container-low);
+}
+
+.ezan-vakit-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  min-width: 58px;
+  flex-shrink: 0;
+}
+
+.ezan-vakit-controls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.ezan-vakit-select {
+  min-width: 0;
+  flex: 1;
+  max-width: 175px;
+  height: 34px;
+  min-height: 34px;
+  padding: 0 26px 0 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: var(--rounded-md);
+}
+
+html[dir="rtl"] .ezan-vakit-select {
+  padding: 0 10px 0 26px;
+}
+
+@media (max-width: 360px) {
+  .vakit-cal-ezan-btn {
+    padding: 6px 10px;
+    font-size: 0.76rem;
+    gap: 4px;
+  }
+  .ezan-vakit-row {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ezan-vakit-controls {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+  .ezan-vakit-select {
+    max-width: none;
+  }
 }
 
 .vakit-cal-loc-name {
@@ -5397,6 +5497,12 @@ html[dir="rtl"] .settings-notif-chevron {
   background-color: var(--primary);
   border-color: var(--primary);
   color: var(--on-primary);
+}
+
+.sound-preview-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 @media (max-width: 380px) {
@@ -7043,4 +7149,693 @@ html[data-theme="dark"] .cloud-delete-confirm-box {
   background-color: rgba(255, 69, 58, 0.14);
   border-color: rgba(255, 69, 58, 0.36);
 }
+
+/* ==========================================================================
+   KARŞILAMA / TAKDÎM MODALI & ANA SAYFA TEKRAR ERİŞİM BUTONU (IZOLE)
+   ========================================================================== */
+.mini-takdim-wrap {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mini-takdim-btn {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(196, 111, 128, 0.35);
+  border-radius: 18px;
+  padding: 10px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  box-shadow: 0 6px 18px -6px rgba(17, 38, 75, 0.22), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+  cursor: pointer;
+  max-width: 100%;
+  direction: ltr;
+}
+
+.mini-takdim-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(196, 111, 128, 0.65);
+  box-shadow: 0 10px 22px -6px rgba(17, 38, 75, 0.28);
+}
+
+.mini-takdim-btn:active {
+  transform: scale(0.97);
+}
+
+.takdim-squircle-icon {
+  border-radius: 26%;
+  overflow: hidden;
+  display: block;
+  object-fit: cover;
+  box-shadow: 0 10px 24px -8px rgba(17, 38, 75, 0.32), 0 2px 6px rgba(17, 38, 75, 0.14);
+}
+
+.mini-takdim-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 26%;
+}
+
+.mini-takdim-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.mini-takdim-texts {
+  text-align: start;
+  line-height: 1.25;
+  padding-inline-end: 4px;
+}
+
+.mini-takdim-btn[dir="rtl"] {
+  direction: rtl;
+}
+
+.mini-takdim-btn[dir="rtl"] .mini-takdim-chevron svg {
+  transform: scaleX(-1);
+}
+
+.mini-takdim-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #11264B;
+}
+
+.mini-takdim-sub {
+  font-size: 11px;
+  font-weight: 500;
+  color: #A65264;
+}
+
+.mini-takdim-chevron {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #F9F4E8;
+  border: 1px solid rgba(17, 38, 75, 0.1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #11264B;
+  flex-shrink: 0;
+}
+
+.takdim-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 38, 75, 0.44);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 14px 24px;
+  z-index: 10090;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+.takdim-modal-backdrop.hidden-modal {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.takdim-modal-card {
+  width: 100%;
+  max-width: 402px;
+  max-height: 92vh;
+  background: #FFFFFF;
+  color: #1F2937;
+  border-radius: 26px;
+  box-shadow: 0 24px 48px -12px rgba(17, 38, 75, 0.36);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transform: translateY(0) scale(1);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  direction: ltr;
+}
+
+.takdim-modal-backdrop.hidden-modal .takdim-modal-card {
+  transform: translateY(18px) scale(0.96);
+}
+
+.takdim-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: #F4F1EA;
+  color: #11264B;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.takdim-close-btn:hover {
+  background: #E9E2D4;
+}
+
+.takdim-close-btn:active {
+  transform: scale(0.95);
+}
+
+.takdim-modal-scroll {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 transparent;
+  padding: 44px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.takdim-modal-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.takdim-modal-scroll::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 999px;
+}
+
+.takdim-arabic-dua {
+  font-family: 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', serif;
+  direction: rtl;
+  unicode-bidi: isolate;
+  color: #D61F26;
+  font-size: 20.5px;
+  line-height: 2.05;
+  text-align: center;
+  padding: 0 4px;
+  margin-bottom: 16px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.takdim-arabic-dua-mt {
+  margin-top: 4px;
+}
+
+.takdim-brand-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.takdim-brand-icon {
+  width: 70px;
+  height: 70px;
+  margin-bottom: 8px;
+}
+
+.takdim-brand-wordmark {
+  background: linear-gradient(90deg, #B55C6E 0%, #11264B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.takdim-divider {
+  width: 64px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #C46F80, #11264B);
+  opacity: 0.4;
+  margin-bottom: 14px;
+  flex-shrink: 0;
+}
+
+.takdim-heading-row {
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.takdim-heading {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #11264B;
+  text-transform: uppercase;
+  margin: 0;
+  text-align: center;
+}
+
+.takdim-font-step-btn {
+  position: absolute;
+  right: 0;
+  width: 36px;
+  height: 32px;
+  border-radius: 999px;
+  background: #F4F1EA;
+  color: #11264B;
+  border: 1px solid rgba(17, 38, 75, 0.12);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.takdim-font-step-btn:hover {
+  background: #E9E2D4;
+}
+
+.takdim-font-step-btn:active {
+  transform: scale(0.95);
+}
+
+/* 3-Kademeli Yazı Puntosu (Varsayılan zaten 1 kademe büyütülmüş) */
+.takdim-modal-card[data-font-step="1"] .takdim-title-text { font-size: 14px; }
+.takdim-modal-card[data-font-step="1"] .takdim-body-text { font-size: 13.5px; line-height: 1.56; }
+.takdim-modal-card[data-font-step="1"] .takdim-heading { font-size: 18px; }
+.takdim-modal-card[data-font-step="1"] .takdim-arabic-dua { font-size: 20.5px; }
+
+.takdim-modal-card[data-font-step="2"] .takdim-title-text { font-size: 16px; }
+.takdim-modal-card[data-font-step="2"] .takdim-body-text { font-size: 15.5px; line-height: 1.58; }
+.takdim-modal-card[data-font-step="2"] .takdim-heading { font-size: 19.5px; }
+.takdim-modal-card[data-font-step="2"] .takdim-arabic-dua { font-size: 22.5px; }
+
+.takdim-modal-card[data-font-step="3"] .takdim-title-text { font-size: 18px; }
+.takdim-modal-card[data-font-step="3"] .takdim-body-text { font-size: 17.5px; line-height: 1.6; }
+.takdim-modal-card[data-font-step="3"] .takdim-heading { font-size: 21px; }
+.takdim-modal-card[data-font-step="3"] .takdim-arabic-dua { font-size: 24.5px; }
+
+.takdim-justify {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+.takdim-list {
+  width: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: start;
+}
+
+.takdim-highlight-card {
+  border-radius: 16px;
+  background: #FAF7F0;
+  border: 1px solid rgba(196, 111, 128, 0.25);
+  padding: 12px 16px;
+  box-shadow: 0 2px 8px -4px rgba(17, 38, 75, 0.08);
+}
+
+.takdim-title-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: #11264B;
+  margin-bottom: 4px;
+  line-height: 1.375;
+}
+
+.takdim-highlight-desc {
+  color: #475569;
+}
+
+.takdim-video-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.takdim-video-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 9px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(181, 92, 110, 0.12) 0%, rgba(17, 38, 75, 0.08) 100%);
+  border: 1px solid rgba(181, 92, 110, 0.35);
+  color: #11264B;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.takdim-video-btn:hover {
+  background: linear-gradient(90deg, rgba(181, 92, 110, 0.2) 0%, rgba(17, 38, 75, 0.14) 100%);
+  border-color: rgba(181, 92, 110, 0.6);
+}
+
+.takdim-video-btn:active {
+  transform: scale(0.96);
+}
+
+.takdim-video-btn-icon {
+  width: 14px;
+  height: 14px;
+  color: #B55C6E;
+  flex-shrink: 0;
+}
+
+.takdim-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 0 4px;
+}
+
+.takdim-bullet-item.is-first {
+  padding-top: 4px;
+}
+
+.takdim-bullet-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #C46F80, #11264B);
+  margin-top: 9px;
+  flex-shrink: 0;
+}
+
+.takdim-bullet-text {
+  color: #334155;
+}
+
+.takdim-bullet-text strong {
+  color: #11264B;
+  font-weight: 700;
+}
+
+.takdim-footer {
+  padding: 12px 20px;
+  background: #FFFFFF;
+  border-top: 1px solid #F1F5F9;
+  flex-shrink: 0;
+}
+
+.takdim-start-btn {
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 16px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: linear-gradient(90deg, #B55C6E 0%, #11264B 100%);
+  box-shadow: 0 4px 12px -2px rgba(17, 38, 75, 0.28);
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.takdim-start-btn:active {
+  transform: scale(0.99);
+}
+
+.takdim-video-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 38, 75, 0.42);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 10110;
+}
+
+.takdim-video-popup-backdrop.show {
+  display: flex;
+}
+
+.takdim-video-popup-card {
+  width: 100%;
+  max-width: 280px;
+  background: #FFFFFF;
+  border-radius: 22px;
+  padding: 22px 20px 18px;
+  text-align: center;
+  box-shadow: 0 24px 48px -12px rgba(17, 38, 75, 0.4);
+  border: 1px solid rgba(196, 111, 128, 0.22);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  direction: ltr;
+}
+
+.takdim-video-popup-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(181, 92, 110, 0.16) 0%, rgba(17, 38, 75, 0.12) 100%);
+  color: #B55C6E;
+}
+
+.takdim-video-popup-msg {
+  font-size: 15px;
+  font-weight: 700;
+  color: #11264B;
+  margin: 0 0 16px;
+}
+
+.takdim-video-popup-ok {
+  width: 100%;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: linear-gradient(90deg, #B55C6E 0%, #11264B 100%);
+  box-shadow: 0 2px 6px rgba(17, 38, 75, 0.22);
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.takdim-video-popup-ok:active {
+  transform: scale(0.95);
+}
+
+/* ==========================================================================
+   KARŞILAMA / TAKDÎM MODALI & MİNİ BUTON — GECE MODU (DARK THEME)
+   ========================================================================== */
+:root.theme-dark .mini-takdim-btn {
+  border: 1px solid transparent;
+  background: linear-gradient(#1E1F23, #1E1F23) padding-box,
+              linear-gradient(90deg, rgba(196, 111, 128, 0.50) 0%, rgba(92, 124, 184, 0.45) 100%) border-box;
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.5);
+}
+
+:root.theme-dark .mini-takdim-btn:hover {
+  border-color: transparent;
+  background: linear-gradient(#232429, #232429) padding-box,
+              linear-gradient(90deg, rgba(196, 111, 128, 0.68) 0%, rgba(92, 124, 184, 0.62) 100%) border-box;
+  box-shadow: 0 10px 22px -6px rgba(0, 0, 0, 0.58);
+}
+
+:root.theme-dark .mini-takdim-icon-wrap {
+  padding: 1px;
+  border-radius: 27%;
+  background: linear-gradient(90deg, rgba(196, 111, 128, 0.50) 0%, rgba(92, 124, 184, 0.45) 100%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+:root.theme-dark .mini-takdim-icon-wrap .mini-takdim-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 25%;
+  box-shadow: none;
+}
+
+:root.theme-dark .mini-takdim-title {
+  color: #FFFFFF;
+}
+
+:root.theme-dark .mini-takdim-sub {
+  color: #E295A5;
+}
+
+:root.theme-dark .mini-takdim-chevron {
+  background: #2A2B31;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #E5E7EB;
+}
+
+:root.theme-dark .takdim-modal-backdrop {
+  background: rgba(0, 0, 0, 0.68);
+}
+
+:root.theme-dark .takdim-modal-card {
+  border: 1px solid transparent;
+  background: linear-gradient(#1E1F23, #1E1F23) padding-box,
+              linear-gradient(90deg, rgba(196, 111, 128, 0.50) 0%, rgba(92, 124, 184, 0.45) 100%) border-box;
+  color: #E5E7EB;
+  box-shadow: 0 24px 52px -12px rgba(0, 0, 0, 0.65);
+}
+
+:root.theme-dark .takdim-modal-scroll {
+  scrollbar-color: #4B5563 transparent;
+}
+
+:root.theme-dark .takdim-modal-scroll::-webkit-scrollbar-thumb {
+  background: #4B5563;
+}
+
+:root.theme-dark .takdim-close-btn,
+:root.theme-dark .takdim-font-step-btn {
+  background: #2C2E35;
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+:root.theme-dark .takdim-close-btn:hover,
+:root.theme-dark .takdim-font-step-btn:hover {
+  background: #383B44;
+}
+
+:root.theme-dark .takdim-arabic-dua {
+  color: #F87171;
+}
+
+:root.theme-dark .takdim-brand-icon {
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(196, 111, 128, 0.38);
+}
+
+:root.theme-dark .takdim-brand-wordmark {
+  background: linear-gradient(90deg, #E295A5 0%, #8FAEE8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root.theme-dark .takdim-divider {
+  background: linear-gradient(90deg, #E295A5, #5C7CB8);
+  opacity: 0.55;
+}
+
+:root.theme-dark .takdim-heading,
+:root.theme-dark .takdim-title-text,
+:root.theme-dark .takdim-bullet-text strong {
+  color: #FFFFFF;
+}
+
+:root.theme-dark .takdim-highlight-card {
+  background: #26282E;
+  border: 1px solid rgba(196, 111, 128, 0.25);
+  box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.35);
+}
+
+:root.theme-dark .takdim-highlight-desc {
+  color: #CBD5E1;
+}
+
+:root.theme-dark .takdim-video-btn {
+  background: rgba(196, 111, 128, 0.16);
+  border: 1px solid rgba(196, 111, 128, 0.45);
+  color: #F9FAFB;
+}
+
+:root.theme-dark .takdim-video-btn:hover {
+  background: rgba(196, 111, 128, 0.26);
+  border-color: rgba(196, 111, 128, 0.65);
+}
+
+:root.theme-dark .takdim-video-btn-icon {
+  color: #E295A5;
+}
+
+:root.theme-dark .takdim-bullet-dot {
+  background: linear-gradient(135deg, #E295A5, #6D8FD0);
+}
+
+:root.theme-dark .takdim-bullet-text {
+  color: #E5E7EB;
+}
+
+:root.theme-dark .takdim-footer {
+  background: #1E1F23;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+:root.theme-dark .takdim-video-popup-backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+:root.theme-dark .takdim-video-popup-card {
+  border: 1px solid transparent;
+  background: linear-gradient(#1E1F23, #1E1F23) padding-box,
+              linear-gradient(90deg, rgba(196, 111, 128, 0.50) 0%, rgba(92, 124, 184, 0.45) 100%) border-box;
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
+}
+
+:root.theme-dark .takdim-video-popup-icon {
+  background: rgba(196, 111, 128, 0.18);
+  color: #E295A5;
+}
+
+:root.theme-dark .takdim-video-popup-msg {
+  color: #F9FAFB;
+}
+
+/* RTL (Sağdan Sola) Dil Uyumu — Arapça, Urduca, Farsça, İbranice, Peştuca */
+.takdim-modal-card[dir="rtl"],
+.takdim-video-popup-card[dir="rtl"] {
+  direction: rtl;
+}
+
+.takdim-modal-card[dir="rtl"] .takdim-close-btn {
+  right: auto;
+  left: 14px;
+}
+
+.takdim-modal-card[dir="rtl"] .takdim-font-step-btn {
+  right: auto;
+  left: 0;
+}
+
+.takdim-modal-card[dir="rtl"] .takdim-list {
+  text-align: right;
+}
+
+.takdim-modal-card[dir="rtl"] .takdim-heading {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 
