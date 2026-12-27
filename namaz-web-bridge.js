@@ -2170,6 +2170,9 @@
   var PRAYER_FARD_ALERT_KEYS = ['imsak', 'ogle', 'ikindi', 'aksam', 'yatsi'];
   var PRAYER_ALERT_OFFSETS = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45];
   var PRAYER_ALERT_SOUNDS = ['Bildirimsesi1.mp3', 'Bildirimsesi2.mp3', 'Bildirimsesi3.mp3', 'Bildirimsesi4.mp3', 'Bildirimsesi5.mp3'];
+  var EZAN_STORAGE_KEY = 'namaz_vakit_ezan_settings_v1';
+  var EZAN_VAKIT_KEYS = ['sabah', 'ogle', 'ikindi', 'aksam', 'yatsi'];
+  var EZAN_SOUND_FILES = ['ezan_1.mp3', 'ezan_2.m4a'];
   var __iosLocationPending = {};
   var __iosLocationSeq = 1;
 
@@ -2519,6 +2522,50 @@
     },
     stopPrayerAlertSoundPreview: function () {
       postToIosNative({ action: 'stopPrayerAlertSoundPreview' });
+      return true;
+    },
+    getEzanSettingsJson: function () {
+      var out = {};
+      for (var i = 0; i < EZAN_VAKIT_KEYS.length; i += 1) {
+        out[EZAN_VAKIT_KEYS[i]] = '';
+      }
+      try {
+        var raw = localStorage.getItem(EZAN_STORAGE_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var j = 0; j < EZAN_VAKIT_KEYS.length; j += 1) {
+              var k = EZAN_VAKIT_KEYS[j];
+              var f = String(parsed[k] || '').trim();
+              out[k] = EZAN_SOUND_FILES.indexOf(f) !== -1 ? f : '';
+            }
+          }
+        }
+      } catch (e) {}
+      return JSON.stringify({ ok: true, selections: out });
+    },
+    setEzanForVakit: function (vakitKey, ezanFile) {
+      var k = String(vakitKey || '').trim().toLowerCase();
+      if (k === 'imsak') k = 'sabah';
+      if (EZAN_VAKIT_KEYS.indexOf(k) === -1) return JSON.stringify({ ok: false, error: 'INVALID_VAKIT' });
+      var f = String(ezanFile || '').trim();
+      var safe = EZAN_SOUND_FILES.indexOf(f) !== -1 ? f : '';
+      var cur = {};
+      try {
+        var existing = JSON.parse(window.NamazAndroid.getEzanSettingsJson());
+        if (existing && existing.selections) cur = existing.selections;
+      } catch (e) {}
+      cur[k] = safe;
+      try { localStorage.setItem(EZAN_STORAGE_KEY, JSON.stringify(cur)); } catch (e) {}
+      return JSON.stringify({ ok: true, vakitKey: k, ezanFile: safe });
+    },
+    previewEzanSound: function (ezanFile) {
+      var f = String(ezanFile || '').trim();
+      if (EZAN_SOUND_FILES.indexOf(f) === -1) return false;
+      return postToIosNative({ action: 'previewEzanSound', soundFile: f });
+    },
+    stopEzanSoundPreview: function () {
+      postToIosNative({ action: 'stopEzanSoundPreview' });
       return true;
     },
     setPlaybackActive: function (active) {
